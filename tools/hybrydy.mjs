@@ -7,7 +7,7 @@ function load(file,patch){let h=fs.readFileSync(file,'utf8');if(patch)h=patch(h)
 const patch=h=>h.replace('window.__sim=()=>({','window.__sim=()=>({deckOk,buildDeck,mainClub,SPI,CSP,CURVE,')
  .replace("const oIds=buildDeck(oType);","const oIds=typeof oType==='string'?buildDeck(oType):oType.ids;").replace("o:oType==='mix'?mainClub(oIds):oType},voteView","o:typeof oType!=='string'?oType.main:oType==='mix'?mainClub(oIds):oType},voteView")
  .replace("(S.hist=S.hist||[]).unshift({o,d,s,k,pk});","(S.hist=S.hist||[]).unshift({o,d,s,k,pk});(S.full=S.full||[]).push([S.turn,o,d,k]);");
-function hybryda(s,A,B,leg,pak){const D=s.D,list=[],sc=d=>d.atk+d.hp+(d.loko?2:0)+(d.pol?1:0)+(d.pw||d.role?2:0)+(d.ab&&d.ab!=='none'?.5:0)-(d.risk?1.5:0);
+function hybryda(s,A,B,leg,pak){const D=s.D,list=[],sc=d=>d.atk+d.hp+(d.loko?2:0)+(d.pol||d.adv?1:0)+(d.pw||d.role?2:0)+(d.ab&&d.ab!=='none'?.5:0)-(d.risk?1.5:0);
  const L=leg?D.find(d=>d.star===leg):null;if(L)list.push(L.i);
  const sl=[1,1,2,2,2,3,3,3,4,4,4,5,5,6];
  sl.forEach((cost,k)=>{for(const c of(k%3===1?[B,A]:[A,B]))for(const tol of[0,1,2]){const pool=D.filter(d=>!d.spell&&!d.tb&&!d.tok&&d.c===c&&Math.abs(d.cost-cost)<=tol&&!s.deckOk(list,d,A));if(pool.length){list.push(pool.reduce((a,b)=>sc(b)>sc(a)?b:a).i);return}}});

@@ -118,7 +118,7 @@ sklad('braun','braun',(0,0,9999,9999),grad('#5a5344','#1c1a15'),szlaban,'#15130f
 def cmentarz(d):
     d.ellipse(s(396,30,566,200),fill=(232,255,196,255));d.ellipse(s(428,70,458,100),fill=(206,236,168,255));d.ellipse(s(490,118,530,158),fill=(206,236,168,255))
     for k,y in enumerate((250,300,350,400)):d.ellipse(s(-120+(k*130)%260,y,420+(k*170)%330,y+34),fill=(150,255,130,34))
-    for x,y,w,t in((10,330,130,'LPR'),(470,360,130,'LPR'),(120,270,80,''),(400,290,74,'')):
+    for x,y,w,t in((10,330,130,'MW'),(470,360,130,'MW'),(120,270,80,''),(400,290,74,'')):
         d.rounded_rectangle(s(x,y,x+w,y+420),radius=int(w*.5)*X,fill=(38,74,52,255),outline=(128,200,120,255),width=7)
         if t:f=F(38);d.text(((x+w/2)*X-d.textlength(t,font=f)/2,(y+64)*X),t,font=f,fill=(178,240,150,255))
 sklad('giertych','giertych',(60,10,728,833),grad('#1d4a3a','#06120d'),cmentarz,'#07160f','#5f9e6c','#effed8',top=70,sk=1.02)
