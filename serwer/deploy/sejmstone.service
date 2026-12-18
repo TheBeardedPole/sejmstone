@@ -1,0 +1,32 @@
+[Unit]
+Description=Sejmstone (mecze gracz-gracz, konta, ranking)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=sejmstone
+Group=sejmstone
+WorkingDirectory=/opt/sejmstone
+Environment=SEJMSTONE_DANE=/var/lib/sejmstone
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node /opt/sejmstone/serwer/serwer.mjs 8791
+Restart=on-failure
+RestartSec=3
+
+# Nigdy nie wchodzi w drogę Sejmomatowi: najwyżej jeden rdzeń, niski priorytet, twardy limit pamięci.
+CPUQuota=100%
+CPUWeight=20
+Nice=10
+IOWeight=20
+MemoryHigh=384M
+MemoryMax=512M
+TasksMax=64
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/sejmstone
+
+[Install]
+WantedBy=multi-user.target

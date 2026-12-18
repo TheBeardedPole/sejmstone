@@ -1,0 +1,188 @@
+// Sejmstone: serwer meczów gracz–gracz. Bez zależności: node serwer/serwer.mjs [port]
+// Zasady liczy ta sama gra (index.html) uruchomiona w vm; przeglądarki wysyłają ruchy i dostają tylko to, co wolno im widzieć.
+import http from 'http';import fs from 'fs';import path from 'path';import vm from 'vm';import crypto from 'crypto';import {fileURLToPath} from 'url';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),PORT=+(process.argv[2]||process.env.PORT||8790);
+function load(){const h=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),i=h.indexOf('<script>\n{'),js=h.slice(i+8,h.indexOf('</script>',i));
+ const stub=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='length'?0:['forEach','map','filter'].includes(k)?()=>[]:stub,set:()=>true,apply:()=>stub,has:()=>true});
+ const c={console,Math,structuredClone,setTimeout:()=>0,clearTimeout(){},matchMedia:()=>({matches:false}),innerWidth:1600,innerHeight:900,addEventListener(){},localStorage:{getItem:()=>null,setItem(){}},navigator:{}};
+ c.document=new Proxy({},{get:(t,k)=>k==='addEventListener'?()=>{}:k==='querySelectorAll'?()=>[]:stub});c.window=c;c.__norender=true;c.__srv=true;vm.createContext(c);
+ vm.runInContext(fs.readFileSync(path.join(ROOT,'data.js'),'utf8'),c);vm.runInContext(js,c);return c.__sim()}
+const G=load(),DECKS=new Set([...G.DECKTYPES.map(d=>d.id),...Object.keys(G.BLOKI)]),MALE=new Set(G.SMALL);
+
+// ---------- konta, ranking, diety, paczki ----------
+// Gra jest darmowa: diet nie da się kupić, zdobywa się je tylko grą. Paczka nigdy nie daje karty, którą już masz.
+const DANE=process.env.SEJMSTONE_DANE||path.join(ROOT,'serwer','dane');fs.mkdirSync(DANE,{recursive:true});
+const czytaj=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DANE,n),'utf8'))}catch(e){return d}};
+let CFG=czytaj('config.json',null);if(!CFG){CFG={sekret:crypto.randomBytes(32).toString('hex'),google_id:'',google_secret:'',baza:'',dev_login:true};fs.writeFileSync(path.join(DANE,'config.json'),JSON.stringify(CFG,null,1),{mode:0o600})}
+const KONTA=czytaj('konta.json',{}),SESJE=czytaj('sesje.json',{});let brudne=false;
+const zapisz=()=>{if(!brudne)return;brudne=false;for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}};
+setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();process.exit(0)});process.on('SIGINT',()=>{zapisz();process.exit(0)});
+const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
+ bot:{latwy:{wygrana:10,przegrana:5,mandat:0},trudny:{wygrana:20,przegrana:5,mandat:1},dzienDiety:100,dzienMandat:2}};
+const dzis=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Warsaw'});
+const botDzis=k=>{if(!k.bot||k.bot.d!==dzis())k.bot={d:dzis(),diety:0,mandat:0};return k.bot};
+const RANGI=[[0,'Wyborca'],[950,'Radny'],[1050,'Poseł'],[1150,'Wiceminister'],[1250,'Minister'],[1350,'Wicemarszałek'],[1450,'Marszałek'],[1600,'Prezydent']];
+const ranga=r=>RANGI.filter(x=>r>=x[0]).pop()[1];
+const PULA=G.D.filter(d=>!d.spell&&!d.tb&&!d.tok&&['rare','epic','legendary'].includes(d.rar)),LEG=G.D.filter(d=>d.tb&&!d.tok),ZEST=G.D.filter(d=>d.zest);
+const DOZDOBYCIA=new Set([...PULA,...LEG,...ZEST].map(d=>d.id));
+// zamknięte testy: gdy config ma "biala_lista": true, każdy adres /api/ poza kilkoma wymaga kodu z zaproszenia.json ({"KOD":"dla kogo"})
+let ZAP={},zapM=0;const zapPlik=path.join(DANE,'zaproszenia.json');
+const zaproszenia=()=>{try{const m=fs.statSync(zapPlik).mtimeMs;if(m!==zapM){zapM=m;ZAP=JSON.parse(fs.readFileSync(zapPlik,'utf8'))}}catch(e){ZAP={}}return ZAP};
+const kodZ=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);
+const wpuszczony=(req,u)=>!CFG.biala_lista||Object.hasOwn(zaproszenia(),kodZ(req.headers['x-zaproszenie']||u.searchParams.get('k')||ciastka(req).zk));
+const OPINIE=new Map(); // ile opinii z jednego adresu w ostatniej godzinie
+function opinia(req,uid,b){const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim(),t=Date.now(),L=(OPINIE.get(ip)||[]).filter(x=>t-x<3600e3);
+ const tekst=String(b.tekst||'').trim().slice(0,3000);if(tekst.length<5)return{blad:'Napisz choć kilka słów.'};if(L.length>=10)return{blad:'Za dużo opinii naraz. Spróbuj za godzinę.'};
+ const f=path.join(DANE,'opinie.jsonl');try{if(fs.statSync(f).size>20e6)return{blad:'Skrzynka jest pełna.'}}catch(e){}
+ L.push(t);OPINIE.set(ip,L);const k=uid&&KONTA[uid];
+ fs.appendFileSync(f,JSON.stringify({kiedy:new Date().toISOString(),nick:k?k.nick:null,zap:zaproszenia()[kodZ(req.headers['x-zaproszenie'])]||null,rodzaj:String(b.rodzaj||'').slice(0,20),tekst,gdzie:String(b.gdzie||'').slice(0,300),ua:String(req.headers['user-agent']||'').slice(0,160)})+'\n',{mode:0o600});return{ok:true}}
+const hmac=s=>crypto.createHmac('sha256',CFG.sekret).update(s).digest('hex');
+const ciastka=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim().split('=')).filter(x=>x[0]));
+const kto=req=>{const h=req.headers.authorization||'';const s=SESJE[h.startsWith('Bearer ')?h.slice(7):ciastka(req).ss];return s&&s.do>Date.now()&&KONTA[s.uid]?s.uid:null};
+function konto(uid,nick){if(!KONTA[uid]){let n=(nick||'Poseł').slice(0,20),k=1;const zajete=new Set(Object.values(KONTA).map(x=>x.nick.toLowerCase()));while(zajete.has((k>1?n+k:n).toLowerCase()))k++;
+  KONTA[uid]={nick:k>1?n+k:n,r:EKO.start,w:0,l:0,d:0,diety:EKO.paczka,mandat:0,karty:[],od:Date.now()};brudne=true}return KONTA[uid]}
+function sesja(uid){const t=token();SESJE[t]={uid,do:Date.now()+90*864e5};brudne=true;return t}
+// strony, z których wolno grać na tym serwerze (i na które wraca logowanie)
+const FRONTY=()=>[CFG.baza,...(CFG.fronty||[])].filter(Boolean);
+const powrot=z=>{const F=FRONTY();return z&&F.some(f=>z===f||z.startsWith(f.replace(/\/$/,'')+'/'))?z:(F[0]||'')+'/'};
+const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''));res.writeHead(302,{Location:z+'#ss='+t});res.end()};
+const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k.r),w:k.w,l:k.l});
+function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}
+function ja(uid){const k=KONTA[uid];const brak=PULA.filter(d=>!k.karty.includes(d.id));
+ return{...publiczne(uid,k),diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),bot:{...botDzis(k)},eko:{bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
+function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};let brak=PULA.filter(d=>!k.karty.includes(d.id));if(!brak.length)return{blad:'Masz już wszystkie karty z paczek.'};
+ k.diety-=EKO.paczka;const out=[];
+ for(let n=0;n<EKO.wPaczce&&brak.length;n++){const R=Object.entries(EKO.szanse).filter(([r])=>brak.some(d=>d.rar===r));let los=crypto.randomInt(R.reduce((a,x)=>a+x[1],0)),rar=R[0][0];for(const[r,w]of R){if(los<w){rar=r;break}los-=w}
+  const P=brak.filter(d=>d.rar===rar),d=P[crypto.randomInt(P.length)];k.karty.push(d.id);out.push(d.id);brak=brak.filter(x=>x!==d)}
+ brudne=true;return{karty:out,ja:ja(uid)}}
+function wezLegende(uid,id){const k=KONTA[uid],d=LEG.find(x=>x.id===id);if(!d)return{blad:'Nie ma takiej legendy.'};if(k.karty.includes(id))return{blad:'Tę legendę już masz.'};if(k.mandat<EKO.mandatLegenda)return{blad:'Za mało punktów mandatu.'};
+ k.mandat-=EKO.mandatLegenda;const dost=[id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)];for(const x of dost)if(!k.karty.includes(x))k.karty.push(x);brudne=true;return{karty:dost,ja:ja(uid)}}
+const maKlub=(uid,c)=>!MALE.has(c)||!!(uid&&LEG.some(d=>d.c===c&&KONTO[uid].karty.includes(d.id)));
+const maKarty=(uid,t)=>typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu (mały klub odblokowuje się w Drodze do legendy)'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
+// rozliczenie meczu: raz, gdy jest wynik albo ktoś wyszedł po pierwszym głosowaniu
+function rozlicz(m,zwyc){if(m.rozl||!m.S)return;m.rozl=true;
+ if(m.bot){const k=KONTA[m.uid.p];if(!k||!m.S.over)return;const E=EKO.bot[m.bot],b=botDzis(k),win=zwyc==='p';
+  const diety=Math.max(0,Math.min(win?E.wygrana:E.przegrana,EKO.bot.dzienDiety-b.diety)),mandat=Math.max(0,Math.min(win?E.mandat:0,EKO.bot.dzienMandat-b.mandat));
+  b.diety+=diety;b.mandat+=mandat;k.diety+=diety;k.mandat+=mandat;k.bw=(k.bw||0)+(win?1:0);k.bl=(k.bl||0)+(win?0:1);brudne=true;
+  wyslij(m,'p',{nagroda:{diety,mandat,bot:true,limit:b.diety>=EKO.bot.dzienDiety}});return}const U=m.uid||{},grane=m.S.results&&m.S.results.length>0;
+ const a=U.p&&KONTA[U.p],b=U.o&&KONTA[U.o];let dr={p:0,o:0};
+ if(m.rank&&a&&b&&(zwyc==='p'||zwyc==='o')){const ea=1/(1+10**((b.r-a.r)/400)),sa=zwyc==='p'?1:0;dr.p=EKO.K*(sa-ea);dr.o=-dr.p;a.r+=dr.p;b.r+=dr.o}
+ for(const s of['p','o']){const k=U[s]&&KONTA[U[s]];if(!k)continue;const win=zwyc===s,rem=zwyc!=='p'&&zwyc!=='o';if(m.rank){if(win)k.w++;else if(rem)k.d++;else k.l++}
+  const diety=grane?EKO.mecz+(win?EKO.wygrana:0):0,mandat=grane?EKO.mandatMecz+(win?EKO.mandatWygrana:0):0;k.diety+=diety;k.mandat+=mandat;
+  wyslij(m,s,{nagroda:{diety,mandat,r:Math.round(dr[s]),ranga:ranga(k.r),rank:!!m.rank}})}
+ brudne=true}
+const KOLEJKA=[]; // mecze rankingowe czekające na drugiego gracza
+// zamiana stron: gość jest na serwerze „o”, ale gra liczy i rysuje wszystko z miejsca „p”
+const NIE=new Set(['k','t','s','n','g','eff','kind','msg','pk','screen','label']);
+function swap(x,key){if(Array.isArray(x))return x.map(v=>swap(v,key));
+ if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=swap(x[k],k);if('p'in x&&'o'in x){const t=o.p;o.p=o.o;o.o=t}return o}
+ if((x==='p'||x==='o')&&!NIE.has(key))return x==='p'?'o':'p';return x}
+const M=new Map(),T=new Map(); // mecze wg kodu, gracze wg tokenu
+const kod=()=>{const A='ABCDEFGHJKLMNPRSTUWXYZ23456789';let k;do{k=Array.from({length:5},()=>A[crypto.randomInt(A.length)]).join('')}while(M.has(k));return k};
+function talia(t){if(typeof t==='string')return DECKS.has(t)?t:null;
+ if(!t||!Array.isArray(t.ids)||t.ids.length!==G.DECKN)return null;const ids=[];
+ for(const i of t.ids){const d=G.D[i];if(!Number.isInteger(i)||!d||d.tok||d.hid)return null;const main=typeof t.main==='string'&&t.main?t.main:undefined;if(G.deckOk(ids,d,main))return null;ids.push(i)}
+ return{ids,n:String(t.n||'Talia').slice(0,40),main:typeof t.main==='string'?t.main.slice(0,30):''}}
+function widok(m,side,fx,anim){const st=side==='p'?structuredClone(m.S):swap(m.S);
+ st.hand.o=st.hand.o.map(()=>-1);st.deck.o=st.deck.o.map(()=>-1);st.deck.p=st.deck.p.slice().sort((a,b)=>a-b);st.sec.o=st.sec.o.map(()=>'?');if(st.cdisc)st.cdisc.o={};
+ st.spec=null;st.mull=[];if(st.cur!=='p'||st.screen!=='play')st.tm=null;st.sel=null;st.log=m.log[side].slice(0,40);
+ if(anim&&st.screen==='vote')st.screen='voteanim';
+ const czekam=m.S.screen==='mull'&&m.got[side]?'mull':(m.S.screen==='vote'||m.S.screen==='over')&&m.ack[side]&&m.S.screen==='vote'?'vote':'';
+ if(m.S.screen==='mull'&&m.got[side])st.screen='mull';
+ return{s:st,fx:fx||[],czekam,rywal:!!m.es[side==='p'?'o':'p']}}
+function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringify(o)+'\n\n')}
+function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
+// wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
+function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];G.setS(st);G.takeFx();let blad=null;
+ try{blad=f(G.S)||null}catch(e){console.error('błąd ruchu',e);G.setS(null);m.S=przed;return'Ten ruch się nie udał.'}
+ const po=G.S,fx=G.takeFx(),nowe=po.log.slice().reverse();G.setS(null);
+ if(typeof blad==='string'){m.S=przed;return blad}
+ for(const l of nowe){m.log[side].unshift(l);if(!m.bot)m.log[side==='p'?'o':'p'].unshift('Rywal · '+l)}
+ po.log=[];m.S=side==='p'?po:swap(po);const anim=m.S.screen==='voteanim';if(anim)m.S.screen='vote';if(m.S.screen==='vote'||m.S.screen==='over')m.ack={p:false,o:false};
+ rozeslij(m,side==='p'?fx:swap(fx),side==='p'?swap(fx):fx,anim);if(m.S.over)rozlicz(m,m.S.over);if(m.bot)botPobudka(m);return null}
+// komputer gra po stronie „o” na serwerze: po jednym ruchu naraz, z przerwą, żeby strona zdążyła pokazać animacje
+function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
+ if(m.S.screen==='vote'){m.ack.o=true;return}
+ if(m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
+ m.bt=setTimeout(()=>{m.bt=null;if(M.get(m.kod)!==m||!m.S||m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
+  G.setSkill(1,m.bot==='trudny'?1:.8);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},m.bn?1250:1500)}
+function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=S0.cur===side&&S0.screen==='play';
+ if(a==='mull'){if(S0.screen!=='mull'||m.got[side])return'Karty już wybrane.';const idx=[...new Set((args[0]||[]).filter(Number.isInteger))];
+  const e=wGrzeCicho(m,side,S=>{const h=S.hand.p;if(idx.some(k=>k<0||k>=h.length))return'Zły wybór kart.';const back=idx.map(k=>h[k]);S.hand.p=h.filter((_,k)=>!idx.includes(k));S.deck.p.push(...back);G.shuf(S.deck.p);for(let k=0;k<back.length;k++)G.draw('p')});
+  if(e)return e;m.got[side]=true;if(m.got.p&&m.got.o)return wGrze(m,'p',S=>{G.giveCoin();S.screen='play';G.startTurn(S.first)});rozeslij(m);return null}
+ if(a==='closeVote'){if(S0.screen!=='vote'&&S0.screen!=='over')return null;if(S0.screen==='over')return null;m.ack[side]=true;
+  if(m.bot)m.ack.o=true;if(m.ack.p&&m.ack.o)return dalej(m);if(!m.vt)m.vt=setTimeout(()=>{m.vt=null;if(M.get(m.kod)===m&&m.S.screen==='vote')dalej(m)},20000);rozeslij(m);return null}
+ if(m.bot&&a==='bid'&&S0.screen==='play'&&S0.lic)return wGrze(m,'p',S=>{const n=Math.max(0,Math.min(5,args[0]|0));if(S.lic.pal)G.inwestuj('p',n);else G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'))});
+ if(!moja)return'Teraz nie twoja tura.';
+ return wGrze(m,side,S=>{const U=id=>Number.isInteger(id)?G.findU(id):null;
+  if(a!=='resolveAb'&&S.tm&&S.tm.kind==='ab')S.tm=null;
+  switch(a){
+   case'play':{const hi=args[0],o=args[1]||{};if(!Number.isInteger(hi)||hi<0||hi>=S.hand.p.length)return'Nie ma takiej karty.';if(S.lic)return'Najpierw licytacja.';return G.play('p',hi,{repl:Number.isInteger(o.repl)?o.repl:null,tgt:Number.isInteger(o.tgt)?o.tgt:null})}
+   case'debate':{const x=U(args[0]),y=U(args[1]);if(!x||!y||!S.board.p.includes(x)||!S.board.o.includes(y))return'Zły cel.';if(!G.targets('atk','p').includes(y))return'Tego posła nie można teraz zaatakować.';return G.debate('p',x,y)}
+   case'speech':{const x=U(args[0]);if(!x||!S.board.p.includes(x))return'Zły poseł.';return G.speech('p',x)}
+   case'usePower':return G.usePower('p',Number.isInteger(args[0])?args[0]:undefined);
+   case'resolveAb':{const tm=S.tm;if(!tm||tm.kind!=='ab'||tm.uid!==args[0]||!tm.valid.includes(args[1]))return'Zły cel.';S.tm=null;return G.resolveAb('p',U(args[0]),U(args[1]))}
+   case'bid':{if(!S.lic)return'Nie ma licytacji.';const n=Math.max(0,Math.min(5,args[0]|0));if(S.lic.pal)G.inwestuj('p',n);else G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'));return null}
+   case'endTurn':S.tm=null;G.endTurn();return null;
+   default:return'Nieznany ruch.'}})}
+function wGrzeCicho(m,side,f){const st=side==='p'?structuredClone(m.S):swap(m.S);G.setS(st);let e=null;try{e=f(G.S)||null}catch(x){console.error(x);e='Ten ruch się nie udał.'}const po=G.S;G.takeFx();G.setS(null);if(!e)m.S=side==='p'?po:swap(po);return e}
+function dalej(m){if(m.vt){clearTimeout(m.vt);m.vt=null}const kto=m.S.cur;return wGrze(m,'p',S=>{if(S.over){S.screen='over';return}S.screen='play';G.startTurn(S.cur==='p'?'o':'p')})}
+function start(m){G.setS(null);G.PODST.p=true;G.PODST.o=m.bot!=='trudny';G.newGame(m.talie.p,m.talie.o);G.PODST.p=G.PODST.o=false;const S=G.S;S.gracze={p:m.uid.p&&KONTA[m.uid.p]?publiczne(m.uid.p,KONTA[m.uid.p]):null,o:m.uid.o&&KONTA[m.uid.o]?publiczne(m.uid.o,KONTA[m.uid.o]):null};S.tryb=m.bot?'bot':m.rank?'rank':m.szuka?'tow':'stol';G.takeFx();G.setS(null);S.log=[];m.S=S;m.log={p:[],o:[]};m.got={p:false,o:!!m.bot};m.ack={p:false,o:false};rozeslij(m)}
+// ---------- http ----------
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.css':'text/css','.json':'application/json'};
+let ORIGIN='*';
+const json=(res,o,kod=200)=>{res.writeHead(kod,{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin'});res.end(JSON.stringify(o))};
+const body=req=>new Promise((ok,no)=>{let b='';req.on('data',d=>{b+=d;if(b.length>20000){no(new Error('za duże'));req.destroy()}});req.on('end',()=>{try{ok(b?JSON.parse(b):{})}catch(e){no(e)}})});
+const token=()=>crypto.randomBytes(18).toString('base64url');
+http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og=req.headers.origin,F=FRONTY().map(f=>new URL(f).origin);ORIGIN=!F.length?'*':og&&F.includes(og)?og:F[0]}
+ try{
+  if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization, X-Zaproszenie','Access-Control-Allow-Methods':'POST, GET','Access-Control-Max-Age':'600'});return res.end()}
+  if(u.pathname==='/api/ping')return json(res,{ok:true,mecze:M.size,szuka:KOLEJKA.length,zamkniete:!!CFG.biala_lista,wstep:wpuszczony(req,u)});
+  if(u.pathname.startsWith('/api/')&&!['/api/zdarzenia','/api/callback'].includes(u.pathname)&&!wpuszczony(req,u))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.',zamkniete:true},403);
+  if(u.pathname==='/api/zdarzenia'){const g=T.get(u.searchParams.get('t'));if(!g)return json(res,{blad:'Nie ma takiego stołu.'},404);const m=g.m;
+   res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no','Access-Control-Allow-Origin':ORIGIN});res.write(': ok\n\n');
+   if(m.es[g.side])try{m.es[g.side].end()}catch(e){}m.es[g.side]=res;const inny=g.side==='p'?'o':'p';
+   if(m.S)wyslij(m,g.side,widok(m,g.side));wyslij(m,inny,{rywal:true});
+   req.on('close',()=>{if(m.es[g.side]===res){m.es[g.side]=null;wyslij(m,inny,{rywal:false})}});return}
+  if(u.pathname==='/api/ja'){const uid=kto(req);return json(res,{konto:uid?ja(uid):null,ranking:ranking(),google:!!CFG.google_id,dev:!!CFG.dev_login})}
+  if(u.pathname==='/api/devlogin'){if(!CFG.dev_login)return json(res,{blad:'Wyłączone.'},403);const n=String(u.searchParams.get('nick')||'Tester').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,20)||'Tester';const uid=hmac('dev|'+n).slice(0,24);konto(uid,n);res.setHeader('Set-Cookie',`zp=${encodeURIComponent(u.searchParams.get('z')||'')}; Path=/; Max-Age=60`);req.headers.cookie=`zp=${encodeURIComponent(u.searchParams.get('z')||'')}`;return wroc(res,req,sesja(uid))}
+  if(u.pathname==='/api/login'){if(!CFG.google_id)return json(res,{blad:'Logowanie przez Google nie jest jeszcze ustawione.'},503);const st=token();res.setHeader('Set-Cookie',[`zk=${kodZ(u.searchParams.get('k'))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`,`st=${st}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`,`zp=${encodeURIComponent(u.searchParams.get('z')||'')}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`]);
+   res.writeHead(302,{Location:'https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CFG.google_id,redirect_uri:CFG.google_redirect||CFG.baza+'/api/callback',response_type:'code',scope:'openid',state:'sejmstone.'+st,prompt:'select_account'})});return res.end()}
+  if(u.pathname==='/api/callback'){const st=ciastka(req).st;if(!st||'sejmstone.'+st!==u.searchParams.get('state')||!u.searchParams.get('code'))return json(res,{blad:'Logowanie nie powiodło się.'},400);
+   const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({code:u.searchParams.get('code'),client_id:CFG.google_id,client_secret:CFG.google_secret,redirect_uri:CFG.google_redirect||CFG.baza+'/api/callback',grant_type:'authorization_code'})}).then(x=>x.json());
+   let sub=null;try{sub=JSON.parse(Buffer.from(r.id_token.split('.')[1],'base64url').toString()).sub}catch(e){}if(!sub)return json(res,{blad:'Logowanie nie powiodło się.'},400);
+   if(CFG.biala_lista&&!Object.hasOwn(zaproszenia(),kodZ(ciastka(req).zk)))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.'},403);
+   const uid=hmac('google|'+sub).slice(0,24);konto(uid).zap=kodZ(ciastka(req).zk)||undefined;return wroc(res,req,sesja(uid))}
+  if(req.method!=='POST')return plik(u.pathname,res);
+  const b=await body(req);
+  const UID=kto(req);
+  if(u.pathname==='/api/wyloguj'){const h=req.headers.authorization||'';delete SESJE[h.slice(7)];brudne=true;return json(res,{ok:true})}
+  if(u.pathname==='/api/opinia')return json(res,opinia(req,UID,b));
+  if(u.pathname==='/api/bot'){if(!UID)return json(res,{blad:'Mecze o nagrody są po zalogowaniu.'});const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});const brak=maKarty(UID,t);if(brak)return json(res,{blad:`Nie masz jeszcze karty: ${brak.n}.`});
+   for(const g of[...T.values()])if(g.m.bot&&g.m.uid.p===UID)koniec(g.m,'p');
+   const poziom=b.poziom==='trudny'?'trudny':'latwy',inne=[...DECKS].filter(x=>x!=='mix'&&x!==t&&(poziom==='trudny'?!G.BLOKI[x]:!MALE.has(x))),tk=token();
+   const m={kod:kod(),bot:poziom,talie:{p:t,o:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
+  if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
+   if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
+  if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,paczka(UID))}
+  if(u.pathname==='/api/legenda'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,wezLegende(UID,String(b.id)))}
+  if(u.pathname==='/api/nowy'||u.pathname==='/api/dolacz'||u.pathname==='/api/szukaj'){const t0=talia(b.talia);if(t0){const brak=maKarty(UID,t0);if(brak)return json(res,{blad:UID?`Nie masz jeszcze karty: ${brak.n}.`:'Tą talią zagrasz po zalogowaniu. Talie podstawowe są dla każdego.'})}}
+  if(u.pathname==='/api/szukaj'){const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});
+   if(UID)for(const g of[...T.values()])if(g.m.uid&&g.m.uid[g.side]===UID&&!g.m.S&&g.m.szuka)koniec(g.m,g.side);
+   const rk=x=>x&&KONTA[x]?KONTA[x].r:EKO.start,r=rk(UID),cz=KOLEJKA.filter(m=>!UID||m.uid.p!==UID).sort((x,y)=>(!!x.uid.p!==!!UID)-(!!y.uid.p!==!!UID)||Math.abs(rk(x.uid.p)-r)-Math.abs(rk(y.uid.p)-r))[0];const tk=token();
+   if(cz){KOLEJKA.splice(KOLEJKA.indexOf(cz),1);cz.talie.o=t;cz.tok.o=tk;cz.uid.o=UID;cz.rank=!!(UID&&cz.uid.p);T.set(tk,{m:cz,side:'o'});json(res,{t:tk,kod:'szukanie',szuka:true});start(cz);return}
+   const m={kod:kod(),szuka:true,talie:{p:t,o:null},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});KOLEJKA.push(m);return json(res,{t:tk,kod:'szukanie',szuka:true})}
+  if(u.pathname==='/api/nowy'){const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});if(M.size>=2000)return json(res,{blad:'Serwer jest pełny, spróbuj za chwilę.'});
+   const m={kod:kod(),talie:{p:t,o:null},S:null,es:{p:null,o:null},tok:{},uid:{p:UID},ts:Date.now()};const tk=token();m.tok.p=tk;M.set(m.kod,m);T.set(tk,{m,side:'p'});return json(res,{t:tk,kod:m.kod})}
+  if(u.pathname==='/api/dolacz'){const m=M.get(String(b.kod||'').toUpperCase());if(!m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});if(m.talie.o||m.szuka)return json(res,{blad:'Ten stół jest już zajęty.'});if(UID&&m.uid.p===UID)return json(res,{blad:'Nie możesz grać sam ze sobą.'});
+   const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});m.talie.o=t;m.uid.o=UID;const tk=token();m.tok.o=tk;T.set(tk,{m,side:'o'});json(res,{t:tk,kod:m.kod});start(m);return}
+  const g=T.get(b.t);if(!g)return json(res,{blad:'Nie ma takiego stołu.'});
+  if(u.pathname==='/api/ruch'){if(!g.m.S)return json(res,{blad:'Rywal jeszcze nie dołączył.'});const e=ruch(g.m,g.side,String(b.a),b.args);return json(res,e?{blad:e}:{ok:true})}
+  if(u.pathname==='/api/wyjdz'){koniec(g.m,g.side);return json(res,{ok:true})}
+  json(res,{blad:'Nie ma takiego adresu.'},404)
+ }catch(e){console.error(e);try{json(res,{blad:'Błąd serwera.'},500)}catch(x){}}}).listen(PORT,process.env.HOST||'127.0.0.1',()=>console.log('Sejmstone PvP: http://localhost:'+PORT));
+function koniec(m,side){const inny=side==='p'?'o':'p';const qi=KOLEJKA.indexOf(m);if(qi>=0)KOLEJKA.splice(qi,1);if(m.S&&!m.S.over)rozlicz(m,inny);wyslij(m,inny,{koniec:'Rywal wyszedł z gry.'});for(const s of['p','o']){if(m.es[s])try{m.es[s].end()}catch(e){}if(m.tok[s])T.delete(m.tok[s])}if(m.vt)clearTimeout(m.vt);if(m.bt)clearTimeout(m.bt);M.delete(m.kod)}
+function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join(ROOT,decodeURIComponent(p)));
+ if(!f.startsWith(ROOT+path.sep)||/(^|\/)(\.|tools\/|serwer\/)/.test(path.relative(ROOT,f))||!MIME[path.extname(f)])return json(res,{blad:'Nie ma takiego pliku.'},404);
+ fs.readFile(f,(e,d)=>{if(e)return json(res,{blad:'Nie ma takiego pliku.'},404);res.writeHead(200,{'Content-Type':MIME[path.extname(f)],'Cache-Control':'no-cache'});res.end(d)})}
+setInterval(()=>{const t=Date.now();for(const m of M.values()){for(const s of['p','o'])if(m.es[s])m.es[s].write(': .\n\n');if(t-m.ts>2*3600e3)koniec(m,'p')}},20000);
