@@ -16,7 +16,7 @@ const czytaj=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DANE,n),'ut
 let CFG=czytaj('config.json',null);if(!CFG){CFG={sekret:crypto.randomBytes(32).toString('hex'),google_id:'',google_secret:'',baza:'',dev_login:true};fs.writeFileSync(path.join(DANE,'config.json'),JSON.stringify(CFG,null,1),{mode:0o600})}
 const KONTA=czytaj('konta.json',{}),SESJE=czytaj('sesje.json',{});let brudne=false;
 const zapisz=()=>{if(!brudne)return;brudne=false;for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}};
-setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();process.exit(0)});process.on('SIGINT',()=>{zapisz();process.exit(0)});
+setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();zapiszMecze();process.exit(0)});process.on('SIGINT',()=>{zapisz();zapiszMecze();process.exit(0)});
 const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
  bot:{latwy:{wygrana:10,przegrana:5,mandat:0},trudny:{wygrana:20,przegrana:5,mandat:1},dzienDiety:100,dzienMandat:2}};
 // Kadencja: jedna droga na konto. Każdy mecz daje punkty, każdy krok ma z góry znaną nagrodę; klucz do małego klubu jest już w kroku 2.
@@ -161,6 +161,7 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization, X-Zaproszenie','Access-Control-Allow-Methods':'POST, GET','Access-Control-Max-Age':'600'});return res.end()}
   if(u.pathname==='/api/ping')return json(res,{ok:true,mecze:M.size,szuka:KOLEJKA.length,zamkniete:!!CFG.biala_lista,wstep:wpuszczony(req,u)});
   if(u.pathname.startsWith('/api/')&&!['/api/zdarzenia','/api/callback'].includes(u.pathname)&&!wpuszczony(req,u))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.',zamkniete:true},403);
+  if(u.pathname==='/api/stol'){const g=T.get(u.searchParams.get('t'));if(!g)return json(res,{blad:'Nie ma takiego stołu.',brak:true},404);return json(res,{ok:true,gra:!!g.m.S,over:!!(g.m.S&&g.m.S.over),bot:g.m.bot||''})}
   if(u.pathname==='/api/zdarzenia'){const g=T.get(u.searchParams.get('t'));if(!g)return json(res,{blad:'Nie ma takiego stołu.'},404);const m=g.m;
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no','Access-Control-Allow-Origin':ORIGIN});res.write(': ok\n\n');
    if(m.es[g.side])try{m.es[g.side].end()}catch(e){}m.es[g.side]=res;const inny=g.side==='p'?'o':'p';
@@ -209,3 +210,11 @@ function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join
  if(!f.startsWith(ROOT+path.sep)||/(^|\/)(\.|tools\/|serwer\/)/.test(path.relative(ROOT,f))||!MIME[path.extname(f)])return json(res,{blad:'Nie ma takiego pliku.'},404);
  fs.readFile(f,(e,d)=>{if(e)return json(res,{blad:'Nie ma takiego pliku.'},404);res.writeHead(200,{'Content-Type':MIME[path.extname(f)],'Cache-Control':'no-cache'});res.end(d)})}
 setInterval(()=>{const t=Date.now();for(const m of M.values()){for(const s of['p','o'])if(m.es[s])m.es[s].write(': .\n\n');if(t-m.ts>2*3600e3)koniec(m,'p')}},20000);
+// ---------- mecze przeżywają restart serwera (wdrożenie): stan na dysk przy wyłączeniu i co kilkanaście sekund ----------
+const MECZE=path.join(DANE,'mecze.json');
+function zapiszMecze(){try{const a=[...M.values()].filter(m=>m.S&&!m.S.over).map(m=>({kod:m.kod,bot:m.bot,rank:m.rank,szuka:m.szuka,talie:m.talie,S:m.S,tok:m.tok,uid:m.uid,ts:m.ts,log:m.log,got:m.got,ack:m.ack,bn:m.bn||0}));
+  if(!a.length){if(fs.existsSync(MECZE))fs.unlinkSync(MECZE);return}fs.writeFileSync(MECZE+'.tmp',JSON.stringify(a),{mode:0o600});fs.renameSync(MECZE+'.tmp',MECZE)}catch(e){console.error('zapis meczów',e)}}
+{let n=0;for(const x of czytaj('mecze.json',[])){try{if(!x||!x.kod||!x.S||!x.tok||!x.tok.p||M.has(x.kod)||Date.now()-x.ts>2*3600e3)continue;
+   const m={...x,es:{p:null,o:null},uid:x.uid||{},log:x.log||{p:[],o:[]},got:x.got||{p:true,o:true},ack:x.ack||{p:false,o:false}};M.set(m.kod,m);T.set(m.tok.p,{m,side:'p'});if(m.tok.o)T.set(m.tok.o,{m,side:'o'});if(m.bot)botPobudka(m);n++}catch(e){console.error('wczytanie meczu',e)}}
+ if(n)console.log('Wznowione mecze: '+n)}
+setInterval(zapiszMecze,15000);

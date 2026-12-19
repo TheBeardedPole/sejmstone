@@ -184,6 +184,9 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.05}
 #hov .kwp h4{margin:0 0 2px;font:800 14px Archivo;color:#ffd77a}
 #hov .kwp p{margin:0;color:#efe3d6}
 #hov .pts{border-color:#22a45d}
+.wznow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:50px 0 14px;padding:10px 14px;border:2px solid #c9a24a;border-radius:8px;background:rgba(40,24,10,.85);color:#fff3d6;font-size:15px}.wznow span{flex:1 1 240px}.wznow button{min-height:36px}
+#hov .hmv{display:flex;flex-direction:column;gap:8px;align-items:center}#hov .hrow{display:flex;gap:10px}#hov .hmv .kwp{align-self:stretch;min-width:228px}
+.hist>span{cursor:pointer}.hist>span:hover,.hist>span:focus-visible{outline:2px solid #ffe9b8;outline-offset:1px}
 #hov .pts div{display:flex;justify-content:space-between}
 #hov .pts div span{color:var(--mute)}
 @media (max-height:700px){#hov .hcard{display:none}}
@@ -1814,7 +1817,7 @@ function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{rep
     if(k){t=findU(tgt);if(!t||!targets(k,o).includes(t))return'Wybierz cel.'}
     S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;
     if(S.cdisc[o][i])delete S.cdisc[o][i];
-    hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Rywal zagrywa utajnione':`${o==='p'?'Ty':'Rywal'}: ${d.n}${t?` (cel: ${nm(t)})`:''}`);
+    hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Rywal zagrywa utajnione':`${o==='p'?'Ty':'Rywal'}: ${d.n}${t?` (cel: ${nm(t)})`:''}`,null,null,t&&!(d.sec&&o==='o')?t.d:null);
     if(d.sec){S.sec[o].push(d.spell);if(o==='p'){fx({t:'card',d:i,label:'Utajnione',ms:900});log(`Utajnione: ${d.n} czeka w ukryciu.`)}else{fx({t:'sec'});log('Przeciwnik zagrywa utajnione.')}S.ev[o]++;afterEvent(o);return''}
     fx({t:'card',d:i,label:o==='p'?'Zagrywasz wydarzenie':'Przeciwnik zagrywa wydarzenie',ms:o==='p'?650:1700});
     if(!d.tok&&secHit(other(o),'s_zamr')){log(`${d.n} ląduje w zamrażarce.`);S.ev[o]++;return''}
@@ -2028,7 +2031,7 @@ function usePower0(o,tgt){
     else if(r===1&&A.length){const t=pick(A);t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});log(`Zamęt: ${nm(t)} traci wątek.`)}
     else if(bill()){const b=bill();b.eff=pick(EK.filter(k=>k!==b.eff));b.off=false;log(`Zamęt: nowy efekt ustawy, ${EFF[b.eff][0]}.`)}}
   if(['tok','cwk','elek'].includes(k)){const u=mkUnit(listMP(o),o);u.list=true;if(k==='cwk'){u.mil=true;u.hp+=2;u.mhp+=2;u.grow=2}if(k==='elek'){u.hp++;u.mhp++;u.grow=1}S.board[o].push(u);fx({t:'play',u:u.u,o});log(`Z listy wchodzi: ${nm(u)}${k==='cwk'?' (Milczek)':''}.`)}
-  hist(o,leaderOf(S.club[o]).i,`Moc klubu: ${POWERS[k][0]}${t?` (${nm(t)})`:''}`,'pow',k);
+  hist(o,leaderOf(S.club[o]).i,`Moc klubu: ${POWERS[k][0]}${t?` (${nm(t)})`:''}`,'pow',k,t&&t.d!=null?t.d:null);
   log(`${o==='p'?'Używasz':'Przeciwnik używa'} mocy: ${POWERS[k][0]}${t?` (${nm(t)})`:''}.`);cleanup();return''}
 function listMP(o){const c=S.club[o],used=new Set([...allU(),].map(u=>u.d));const P=D.filter(d=>!d.spell&&!d.tb&&!d.tok&&d.c===c&&d.cost===1&&d.rar!=='legendary'&&!FAMOUS[d.n]&&!used.has(d.i));return P.length?pick(P).i:TOK[c]}
 function canAttack(o,u){return S.cur===o&&u.can&&!u.fresh||(S.cur===o&&u.can&&hasAdv(u))}
@@ -2039,11 +2042,11 @@ function debate0(o,a,t){
   if(!attackOk(o,a))return'Ten poseł nie może teraz debatować.';
   if(!targets('atk',o).includes(t))return'Najpierw trzeba debatować z Milczkami.';
   if(secHit(other(o),'s_tecz')){withSrc({o:other(o),k:'teczka'},()=>hurt(a,3));cleanup();if(!allU().includes(a)){log(`${nm(a)} nie dochodzi do mównicy.`);return''}}
-  if(hulaj(t)){t.hul=S.turn;a.can=false;a.hid=false;fx({t:'atk',a:a.u,b:t.u});fx({t:'unik',u:t.u});fx({t:'txt',u:t.u,s:'Kukiriniarz!'});hist(o,a.d,`${nm(t)} odjeżdża na hulajnodze`,'atk');log(`${nm(t)} odjeżdża na hulajnodze: debata z ${nm(a)} nie doszła do skutku.`);return''}
+  if(hulaj(t)){t.hul=S.turn;a.can=false;a.hid=false;fx({t:'atk',a:a.u,b:t.u});fx({t:'unik',u:t.u});fx({t:'txt',u:t.u,s:'Kukiriniarz!'});hist(o,a.d,`${nm(t)} odjeżdża na hulajnodze`,'atk',null,t.d);log(`${nm(t)} odjeżdża na hulajnodze: debata z ${nm(a)} nie doszła do skutku.`);return''}
   const x=effOn('gorac')?1:0,da=atkOf(a,o)+x,dt=atkOf(t,other(o))+x;
   const shield=hasPol(a)&&(D[t.d].sp||0)<(D[a.d].sp||0);
   a.hid=false;fx({t:'atk',a:a.u,b:t.u});hurt(t,da);if(!shield)hurt(a,dt);else fx({t:'txt',u:a.u,s:`Polemika: bez kontry (${D[a.d].sp||0} wystąpień > ${D[t.d].sp||0})`});a.can=false;
-  hist(o,a.d,`Debata: ${nm(a)} (${da}) i ${nm(t)} (${shield?'0, Polemika':dt})`,'atk');
+  hist(o,a.d,`Debata: ${nm(a)} (${da}) i ${nm(t)} (${shield?'0, Polemika':dt})`,'atk',null,t.d);
   log(`Debata: ${nm(a)} (${da}) z ${nm(t)} (${shield?'0, Polemika':dt}).`);
   const zas=!a.sil&&cab(D[a.d],'Konfederacja')&&hpOf(t)<=0&&hpOf(a)>0&&(a.zas||0)<2;
   cleanup();if(zas&&allU().includes(a)){a.zas=(a.zas||0)+1;a.grow=(a.grow||0)+1;fx({t:'txt',u:a.u,s:'Zasięgi +1'})}return''}
@@ -2534,6 +2537,8 @@ function mech(d,u,o){
 let hovEl=null,hovT=0;
 function hovHtml(el){
   let u=null,d,o=null;
+  if(el.dataset.hh!=null){const h=S&&S.hist&&S.hist[+el.dataset.hh];if(!h)return'';const c=[h.d,h.t].filter(x=>x!=null&&D[x]);
+    return`<div class="hmv">${c.length?`<div class="hrow">${c.map(i=>`<div class="hcard">${cardHtml(i,{cls:'big',info:false})}</div>`).join('')}</div>`:''}<div class="kwp"><h4>${h.o==='p'?'Twój ruch':'Ruch rywala'}</h4><p>${esc(h.s)}</p></div></div>`}
   if(el.dataset.u){u=S&&findU(+el.dataset.u);if(!u)return'';d=D[u.d];o=ownerOf(u)}
   else{const k=el.dataset.c??el.dataset.i??(el.dataset.h!=null&&S?S.hand.p[+el.dataset.h]:el.dataset.m!=null&&S?S.hand.p[+el.dataset.m]:null);if(k==null)return'';d=D[+k]}
   let left='',pts='';
@@ -2553,10 +2558,10 @@ function pvDiff(b){const R={u:{},add:[],txt:[...S.log].reverse()},now=new Map();
   for(const[id,[u,o]]of now)if(!b.m.has(id))R.add.push(o);
   const v=previewTally();R.v={p:v.p-b.v.p,o:v.o-b.v.o};R.dp=S.hand.p.length-b.hp;R.do=S.hand.o.length-b.ho;R.eff=S.bills.map(b=>b.eff+(b.off?'-':'')).join()!==b.eff;return R}
 function predict(run){
-  if(!S)return null;const save=S,sf=FAST,r0=Math.random,outs=[];let used=false;PV=true;
+  if(!S)return null;const save=S,sf=FAST,r0=Math.random,outs=[],net=NET;let used=false;PV=true;NET=null; // podgląd liczy się zawsze lokalnie, na kopii: nigdy nie wysyła ruchu na serwer
   try{for(let k=0;k<5;k++){S=structuredClone(save);S.log=[];FAST=true;let sd=k*48271+9973;Math.random=()=>{used=true;sd=(sd*16807)%2147483647;return sd/2147483647};
     const b=pvSnap();const r=run();if(r)break;outs.push(pvDiff(b));if(!used)break}}
-  catch(e){outs.length=0}finally{S=save;FAST=sf;Math.random=r0;PV=false}
+  catch(e){outs.length=0}finally{S=save;FAST=sf;Math.random=r0;PV=false;NET=net}
   if(!outs.length)return null;
   const P=outs[0],J=x=>JSON.stringify(x),rand=outs.some(o=>J(o.u)!==J(P.u)||o.dp!==P.dp||o.do!==P.do);
   if(rand){const ids=new Set(outs.flatMap(o=>Object.keys(o.u)));P.u={};for(const id of ids){const v=outs.map(o=>J(o.u[id]||null));P.u[id]=v.every(x=>x===v[0])?outs[0].u[id]:{rand:1}}}
@@ -2613,14 +2618,14 @@ function showHov(el){
   const hv=document.getElementById('hov'),h=hovHtml(el);if(!h){hideHov();return}
   hovEl=el;hv.innerHTML=h;hv.hidden=false;
   hv.classList.toggle('dock',!!el.dataset.u&&innerWidth>820);if(hv.classList.contains('dock')){hv.style.left='12px';hv.style.top='8px';return}
-  let r=el.getBoundingClientRect();if(el.dataset.h!=null){const cx=r.left+r.width/2;r={left:cx-104,right:cx+104,top:innerHeight-380,height:360}}const w=hv.offsetWidth,hh=hv.offsetHeight;
+  let r=el.getBoundingClientRect();if(el.dataset.hh!=null){const g=el.closest('.agenda');if(g){const R=g.getBoundingClientRect();r={left:R.left,right:R.right,top:r.top,height:r.height}}}if(el.dataset.h!=null){const cx=r.left+r.width/2;r={left:cx-104,right:cx+104,top:innerHeight-380,height:360}}const w=hv.offsetWidth,hh=hv.offsetHeight;
   let x=r.right+12;if(x+w>innerWidth-8)x=r.left-12-w;if(x<8)x=Math.max(8,(innerWidth-w)/2);
   const y=Math.min(Math.max(8,r.top+r.height/2-hh/2),Math.max(8,innerHeight-hh-8));
   hv.style.left=x+'px';hv.style.top=y+'px'}
 function hideHov(){hovEl=null;clearTimeout(hovT);const hv=document.getElementById('hov');if(hv)hv.hidden=true}
-const HOVSEL='[data-u],.card[data-c],.card[data-h],.card[data-m]';
+const HOVSEL='[data-u],.card[data-c],.card[data-h],.card[data-m],.hist [data-hh]';
 if(matchMedia('(hover:hover)').matches){
-  document.addEventListener('mouseover',e=>{if(drag&&drag.on)return;const el=e.target.closest(HOVSEL);if(el===hovEl)return;hideHov();if(!el||!document.getElementById('insp').hidden)return;hovEl=el;hovT=setTimeout(()=>{if(el.isConnected)showHov(el)},el.dataset.u?320:420)});
+  document.addEventListener('mouseover',e=>{if(drag&&drag.on)return;const el=e.target.closest(HOVSEL);if(el===hovEl)return;hideHov();if(!el||!document.getElementById('insp').hidden)return;hovEl=el;hovT=setTimeout(()=>{if(el.isConnected)showHov(el)},el.dataset.hh?140:el.dataset.u?320:420)});
   addEventListener('scroll',hideHov,true)}
 
 function previewTally(){if(S.bn>=3)return{p:0,o:0};const s=o=>Math.max(0,units(o).reduce((a,u)=>a+voteOf(u,o),0)-(S.press[o]||0));return{p:s('p'),o:s('o')}}
@@ -2676,10 +2681,10 @@ function agendaHtml(){
       <div class="de">${eic(b.off?'off':b.eff)}<span><b>${esc(e[0])}.</b> ${esc(e[1])}</span></div><p class="real">${esc(x.s)}</p></div>`;
     return`<div class="druk nxt" title="${esc(e[0]+': '+e[1])}"><h3>${esc(x.t)}</h3><p class="dm">${gicon(b.g)} ${GR[b.g][0]}</p><p class="dm">${eic(b.off?'off':b.eff)} Efekt: ${esc(e[0])}</p></div>`}).join('');
   const H=(S.hist||[]).slice(0,innerHeight<760?6:12);
-  return`<aside class="agenda"><h4>Porządek obrad</h4>${row}<h4>Ostatnie ruchy <button class="ghost" id="logBtn">Przebieg</button></h4><div class="hist">${H.map(h=>`<span class="${h.o}" title="${esc(h.s)}">${h.d!=null?art(D[h.d]):'<b>?</b>'}${h.k?`<i class="hk">${h.k==='pow'?picon(h.pk):h.k==='vote'?BALLOT:kic('pol')}</i>`:''}</span>`).join('')}</div></aside>
+  return`<aside class="agenda"><h4>Porządek obrad</h4>${row}<h4>Ostatnie ruchy <button class="ghost" id="logBtn">Przebieg</button></h4><div class="hist">${H.map((h,k)=>`<span class="${h.o}" data-hh="${k}" tabindex="0" role="button" aria-label="${esc(h.s)}">${h.d!=null?art(D[h.d]):'<b>?</b>'}${h.k?`<i class="hk">${h.k==='pow'?picon(h.pk):h.k==='vote'?BALLOT:kic('pol')}</i>`:''}</span>`).join('')}</div></aside>
   ${logOpen?`<div class="logd"><h4>Przebieg <button class="ghost" id="logBtn2">Zamknij</button></h4>${S.log.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}`}
 let logOpen=false;
-const hist=(o,d,s,k,pk)=>{if(!S||PV)return;(S.hist=S.hist||[]).unshift({o,d,s,k,pk});S.hist.length=Math.min(S.hist.length,18)};
+const hist=(o,d,s,k,pk,t)=>{if(!S||PV)return;(S.hist=S.hist||[]).unshift({o,d,s,k,pk,t});S.hist.length=Math.min(S.hist.length,18)};
 function railHtml(){
   const play=S.screen==='play',mine=S.cur==='p'&&play&&!S.wait,pile=o=>`<div class="pile ${o}${S.deck[o].length?'':' emp'}"><span class="cback"></span>Talia: ${S.deck[o].length}</div>`;
   return`<aside class="rail">${pile('o')}<div class="eot"><button class="endb${mine&&!S.tm&&!movesLeft()?' done':''}" id="endBtn" ${mine?'':'disabled'}>${S.cur==='p'?'Koniec tury':'Tura rywala'}</button><small>Runda ${S.round} z ${Math.max(10,...S.votes)}</small></div>${pile('p')}</aside>`}
@@ -2697,15 +2702,23 @@ function tip(){
   if(tipNow&&tipNow.t===id){const c=C.find(c=>c[0]===tipNow.k);if(c&&c[1]())return c[2]}
   for(const[k,f,t]of C)if(!TIPS[k]&&f()){TIPS[k]=1;tipNow={k,t:id};try{localStorage.setItem('sejmstone.tips',JSON.stringify(TIPS))}catch(e){}return t}
   return''}
+// mecz z komputerem liczony w przeglądarce zapisuje się po każdym ruchu, żeby dało się do niego wrócić
+const GRAK='sejmstone.gra',graWer=()=>SJ.meta.built+'|'+D.length;
+function graZapisz(){if(SRV||NET||TUT||FAST||!S)return;try{if(S.screen==='over'||S.over)localStorage.removeItem(GRAK);else localStorage.setItem(GRAK,JSON.stringify({w:graWer(),ts:Date.now(),S}))}catch(e){}}
+function graZapis(){try{const z=JSON.parse(localStorage.getItem(GRAK)||'null');if(z&&z.w===graWer()&&Date.now()-z.ts<7*864e5&&z.S&&z.S.board&&z.S.screen)return z;if(z)localStorage.removeItem(GRAK)}catch(e){}return null}
+function graWroc(){const z=graZapis();if(!z||NET)return;S=z.S;S.tm=null;S.sel=null;for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;view='start';
+  if(S.wait){S.wait=false;if(S.screen==='play')setTimeout(doVote,300)}else if(S.screen==='voteanim')S.screen=S.over?'over':'vote';if(S.cur==='o'&&S.screen==='play')aiTurn();render()}
+function graBaner(){const z=!NET&&!TUT&&graZapis();if(!z)return'';const s=z.S,r=s.results||[];
+  return`<div class="wznow"><span><b>Masz niedokończony mecz z komputerem.</b> Runda ${s.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}.</span><button class="go" id="graWroc">Wróć do meczu</button><button class="ghost" id="graPorzuc">Porzuć</button></div>`}
 function render(){
-  if(PV||window.__norender)return;clearPV();hideHov();const snap=snapUnits(),B=document.body;netBar();
+  if(PV||window.__norender)return;graZapisz();clearPV();hideHov();const snap=snapUnits(),B=document.body;netBar();
   const ov=document.getElementById('ov'),ovp=document.getElementById('ovp');ovp.className='panel';
   B.classList.toggle('ingame',!!S&&view!=='coll'&&!rulesOpen);B.classList.toggle('nohand',!S||S.screen!=='play'&&S.screen!=='voteanim');B.classList.remove('voting');
   if(view==='coll'){ov.hidden=false;ovp.className='panel wide';renderColl();return}
   if(rulesOpen){ov.hidden=false;ovp.innerHTML=rulesHtml();return}
   const tb=document.getElementById('table');
   if(S&&S.screen==='mull'&&OTW!==S.uid0){OTW=S.uid0;glos('otwarcie')}
-  if(!S){ov.hidden=false;ovp.innerHTML=startHtml();tb.innerHTML='';document.getElementById('hand').innerHTML='';document.getElementById('banner').innerHTML='';drawArrow();return}
+  if(!S){ov.hidden=false;ovp.innerHTML=graBaner()+startHtml();tb.innerHTML='';document.getElementById('hand').innerHTML='';document.getElementById('banner').innerHTML='';drawArrow();return}
   const turn=S.screen==='play'?S.cur:'';
   tb.className='table'+(S.tm?' aim':'');
   tb.innerHTML=`${agendaHtml()}<section class="arena"><i class="flaga" aria-hidden="true"></i>${heroBar('o')}<div class="row6 opp${turn==='o'?' turn':''}" id="rowo">${rowHtml('o')}</div>${tabHtml()}<div class="row6 me${turn==='p'?' turn':''}" id="rowp">${rowHtml('p')}</div>${heroBar('p')}</section>${railHtml()}`;
@@ -3022,17 +3035,23 @@ let ZK='';try{ZK=localStorage.getItem('sejmstone.zk')||''}catch(e){}
 let SS='';try{const m=/[#&]ss=([\w-]+)/.exec(location.hash);if(m){localStorage.setItem('sejmstone.ss',m[1]);history.replaceState(null,'',location.pathname+location.search)}SS=localStorage.getItem('sejmstone.ss')||''}catch(e){}
 const netHdr=j=>({...(j?{'Content-Type':'application/json'}:{}),...(SS?{Authorization:'Bearer '+SS}:{}),...(ZK?{'X-Zaproszenie':ZK}:{})});
 const netPost=(p,b)=>fetch(NETBASE+'/api/'+p,{method:'POST',headers:netHdr(1),body:JSON.stringify(b)}).then(r=>r.json());
-function netAct(a,args){if(!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
+function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
 function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='string'?spec:{ids:spec.ids,n:spec.n,main:spec.main||''};NETMSG='Łączenie…';netBar();
-  netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true};NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
+  netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
 function netSluchaj(){const es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?t='+encodeURIComponent(NET.t));
   es.onmessage=e=>{if(!NET)return;const m=JSON.parse(e.data);if(m.rywal!=null)NET.rywal=m.rywal;if(m.nagroda){const g=m.nagroda;NETMSG=g.bot?(g.diety||g.mandat?`Za mecz z komputerem: +${g.diety} diet${g.mandat?`, +${g.mandat} do mandatu`:''}${g.kad?`, kadencja +${g.kad}`:''}.`:'Dzienny limit nagród za mecze z komputerem wyczerpany. Mecze z ludźmi nie mają limitu.')+(g.limit&&g.diety?' To był dzisiejszy limit.':''):g.diety||g.r?`Za mecz: +${g.diety} diet, +${g.mandat} do mandatu${g.kad?`, kadencja +${g.kad}`:''}${g.rank?`, ranking ${g.r>=0?'+':''}${g.r} (${g.ranga})`:''}.`:'Mecz przerwany przed pierwszym głosowaniem: bez nagrody.';kontoLoad()}
     if(m.koniec){NETMSG=m.koniec+(NETMSG?' '+NETMSG:'');netLeave();S=null;render();return}
-    if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
+    if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
       if(S.screen==='voteanim'){render();playVote(S.results[S.voteView],()=>{if(S&&S.screen==='voteanim'){S.screen=S.over?'over':'vote';render()}})}else render()}
     netBar()};
-  es.onerror=()=>{if(NET){NETMSG='Połączenie przerwane, łączę ponownie…';netBar()}};es.onopen=()=>{if(NET&&/przerwane/.test(NETMSG)){NETMSG='';netBar()}}}
-function netLeave(){if(!NET)return;try{NET.es&&NET.es.close()}catch(e){}netPost('wyjdz',{t:NET.t}).catch(()=>{});NET=null;netBar()}
+  es.onerror=()=>{if(!NET)return;NETMSG='Połączenie przerwane, łączę ponownie…';netBar();const t=NET.t;
+    fetch(NETBASE+'/api/stol?t='+encodeURIComponent(t),{headers:netHdr()}).then(r=>r.status===404?r.json():null).then(j=>{if(j&&j.brak&&NET&&NET.t===t){try{NET.es.close()}catch(e){}NET=null;netZapomnij();NETMSG='Ten mecz już się skończył na serwerze.';if(S&&S.screen!=='over'){S=null;render()}netBar()}}).catch(()=>{})};es.onopen=()=>{if(NET&&/przerwane/.test(NETMSG)){NETMSG='';netBar()}}}
+const netPamietaj=()=>{try{localStorage.setItem('sejmstone.net',JSON.stringify({t:NET.t,kod:NET.kod,rank:NET.rank,bot:NET.bot,ts:Date.now()}))}catch(e){}},netZapomnij=()=>{try{localStorage.removeItem('sejmstone.net')}catch(e){}};
+// po odświeżeniu strony albo zamknięciu karty: mecz na serwerze trwa dalej, więc wracamy do niego od razu
+function netWroc(){if(NET||S)return;let z=null;try{z=JSON.parse(localStorage.getItem('sejmstone.net')||'null')}catch(e){}if(!z||!z.t||Date.now()-z.ts>3*3600e3){netZapomnij();return}
+  fetch(NETBASE+'/api/stol?t='+encodeURIComponent(z.t),{headers:netHdr()}).then(r=>r.json()).then(j=>{if(NET||S)return;if(!j||!j.ok||!j.gra||j.over){netZapomnij();if(j&&j.ok&&!j.gra)netPost('wyjdz',{t:z.t}).catch(()=>{});return}
+    NET={t:z.t,kod:z.kod,rank:!!z.rank,bot:z.bot||'',busy:false,czeka:true,rywal:true};NETMSG='Wracasz do przerwanego meczu…';netSluchaj();netBar()}).catch(()=>{})}
+function netLeave(){if(!NET)return;netZapomnij();try{NET.es&&NET.es.close()}catch(e){}netPost('wyjdz',{t:NET.t}).catch(()=>{});NET=null;netBar()}
 function netBar(){let b=document.getElementById('netbar');if(!b){b=document.createElement('div');b.id='netbar';document.body.appendChild(b);
     b.addEventListener('click',e=>{const t=e.target.closest('[data-net]');if(!t)return;e.stopPropagation();const k=t.dataset.net;
       if(k==='opinia'){opiniaOkno();return}if(k==='msgx'){NETMSG=''}
@@ -3142,7 +3161,7 @@ function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document
    <h3>Droga do legendy: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>Każdy mecz z człowiekiem daje 1 punkt, wygrana 2. Po ${E.mandatLegenda} punktach wybierasz legendę, a jej karta-towarzysz przychodzi razem z nią.</p>
    ${K.mandat>=E.mandatLegenda&&K.legendy.length?`<div class="kk">${K.legendy.map(id=>`<button class="kl" data-k="legenda" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`:`<p class="km">Legend do zdobycia: ${K.legendy.length}.</p>`}`}
    ${rank}<p class="km">Zmień nick: <input id="knick" value="${esc(K.nick)}" maxlength="20"> <button data-k="nick">Zapisz</button> · <button data-k="wyloguj">Wyloguj</button></p></div>`}
-if(!SRV&&typeof fetch==='function'&&typeof EventSource==='function'&&(NETBASE||!/claude/.test(location.hostname)&&location.protocol!=='file:'))fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j&&j.ok){NETOK=true;PODST.p=PODST.o=true;if(j.zamkniete&&!j.wstep){bramka();return}netBar();kontoLoad();if(!S)render()}}).catch(()=>{});
+if(!SRV&&typeof fetch==='function'&&typeof EventSource==='function'&&(NETBASE||!/claude/.test(location.hostname)&&location.protocol!=='file:'))fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j&&j.ok){NETOK=true;PODST.p=PODST.o=true;if(j.zamkniete&&!j.wstep){bramka();return}netBar();kontoLoad();netWroc();if(!S)render()}}).catch(()=>{});
 
 // ---------- działania gracza ----------
 function selectHand(hi){
@@ -3244,6 +3263,8 @@ document.addEventListener('click',e=>{
   if(q('[data-rules]')||q('#rulesBtn')){rulesOpen=true;render();return}
   if(q('[data-close]')){rulesOpen=false;render();return}
   if(q('#ustBtn')){ustOkno(true);return}
+  if(q('#graWroc')){graWroc();return}
+  if(q('#graPorzuc')){try{localStorage.removeItem(GRAK)}catch(x){}render();return}
   if(!S)return;
   if(el=q('[data-m]')){const i=+el.dataset.m;S.mull=S.mull.includes(i)?S.mull.filter(x=>x!==i):[...S.mull,i];render();return}
   if(q('#keep')){keepHand();return}
@@ -3251,6 +3272,8 @@ document.addEventListener('click',e=>{
   if(q('#again')){if(NET)netLeave();S=null;render();return}
   if(q('#rematch')){if(NET){netLeave();S=null;render();return}newGame(S.spec);return}
   if(q('#logBtn')||q('#logBtn2')){logOpen=!logOpen;render();return}
+  if(el=q('.hist [data-hh]')){if(hovEl===el&&!document.getElementById('hov').hidden)hideHov();else{hideHov();showHov(el)}return}
+  if(hovEl&&hovEl.dataset.hh!=null)hideHov();
   if(S.screen!=='play')return;
   {const b=q('[data-bid]');if(b){if(S&&S.lic){if(NET){netAct('bid',[+b.dataset.bid]);snd('stamp');return}if(S.lic.pal)inwestuj('p',+b.dataset.bid);else rozstrzygnij(S.lic.by,+b.dataset.bid,ofertaAI('o'));snd('stamp');render()}return}if(S&&S.lic&&S.cur==='p'&&q('[data-h],[data-a],[data-t],#endBtn'))return}
   if(q('#tmCancel')){S.tm=null;S.sel=null;render();return}
