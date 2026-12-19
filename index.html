@@ -1056,7 +1056,8 @@ body.ingame #netbar{left:auto;right:12px;top:56%;transform:none;flex-direction:c
 #kontop button,#kontop .kgo{font:inherit;padding:5px 14px;border-radius:6px;border:1px solid #7a2828;background:#5a1e1e;color:#f3e7c8;cursor:pointer;text-decoration:none;display:inline-block}#kontop button:disabled{opacity:.45;cursor:default}
 #kontop .kx{position:absolute;right:12px;top:10px;padding:2px 11px;font-size:20px}#kontop input{color:#2a1a10;font:inherit;padding:4px 8px;border:1px solid #b38a4a;border-radius:6px;background:#fffaf0;width:150px}
 #kontop table{border-collapse:collapse;width:100%}#kontop td{padding:3px 8px;border-bottom:1px solid #dcc89a}#kontop tr.ja td{background:#ead9a8;font-weight:700}
-#kontop .kok{color:#1f6b2c;font-weight:700}#kontop .kdr{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}#kontop .kc{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:86px;padding:6px 8px;border-radius:8px;background:#e6d3a2;border:1px solid #cdb27a;font-size:12.5px;text-align:center;line-height:1.2}#kontop .kc b{font-size:17px}#kontop .kc.now{background:#5a1e1e;color:#f3e7c8;border-color:#7a2828}#kontop .kc.klucz{border-color:#b3862a;box-shadow:inset 0 0 0 2px #e3b95c}
+#kontop .kok{color:#1f6b2c;font-weight:700}.gwz{color:#e3a52c;letter-spacing:1px;white-space:nowrap}.gwz i{font-style:normal;opacity:.28}
+#kontop .krg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}#kontop .krg span{padding:3px 8px;border-radius:6px;background:#e6d3a2;border:1px solid #cdb27a;font-size:12.5px;opacity:.6}#kontop .krg .byl{opacity:1}#kontop .krg .jest{opacity:1;background:#5a1e1e;color:#f3e7c8;border-color:#7a2828;font-weight:700}#kontop .kdr{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}#kontop .kc{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:86px;padding:6px 8px;border-radius:8px;background:#e6d3a2;border:1px solid #cdb27a;font-size:12.5px;text-align:center;line-height:1.2}#kontop .kc b{font-size:17px}#kontop .kc.now{background:#5a1e1e;color:#f3e7c8;border-color:#7a2828}#kontop .kc.klucz{border-color:#b3862a;box-shadow:inset 0 0 0 2px #e3b95c}
 #kontop .kl{position:relative;display:block}#kontop .kwyb{max-height:430px;overflow:auto;border:1px solid #cdb27a;border-radius:8px;background:#ead9a8}#kontop .kkn{display:block;text-align:center;margin-top:6px;color:#2a1a10;font-size:16px}
 #topr .kdot{width:9px;height:9px;border-radius:50%;background:#ffd76a;box-shadow:0 0 0 2px #5a1e1e,0 0 8px #ffd76a}
 #kontop .kbar{height:14px;border-radius:7px;background:#d8c595;overflow:hidden;border:1px solid #b38a4a}#kontop .kbar i{display:block;height:100%;background:linear-gradient(90deg,#b3862a,#e3b95c)}
@@ -1817,7 +1818,7 @@ function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{rep
     if(k){t=findU(tgt);if(!t||!targets(k,o).includes(t))return'Wybierz cel.'}
     S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;
     if(S.cdisc[o][i])delete S.cdisc[o][i];
-    hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Rywal zagrywa utajnione':`${o==='p'?'Ty':'Rywal'}: ${d.n}${t?` (cel: ${nm(t)})`:''}`,null,null,t&&!(d.sec&&o==='o')?t.d:null);
+    hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Utajnione':`${d.n}${t?` (cel: ${nm(t)})`:''}`,null,null,t&&!(d.sec&&o==='o')?t.d:null);
     if(d.sec){S.sec[o].push(d.spell);if(o==='p'){fx({t:'card',d:i,label:'Utajnione',ms:900});log(`Utajnione: ${d.n} czeka w ukryciu.`)}else{fx({t:'sec'});log('Przeciwnik zagrywa utajnione.')}S.ev[o]++;afterEvent(o);return''}
     fx({t:'card',d:i,label:o==='p'?'Zagrywasz wydarzenie':'Przeciwnik zagrywa wydarzenie',ms:o==='p'?650:1700});
     if(!d.tok&&secHit(other(o),'s_zamr')){log(`${d.n} ląduje w zamrażarce.`);S.ev[o]++;return''}
@@ -1832,7 +1833,7 @@ function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{rep
   if(d.tb)S.zag[o][lgk(d)]=true;S.szlU[o]=1;
   if(d.ab==='tbzand'){const g=Math.ceil(S.zgrow[o]/2);u.zbb=g;u.hp+=g;u.mhp+=g}else if(d.c==='Razem')S.zgrow[o]++;
   if(lgk(d))fx({t:'legenda',d:i,o});else if(o==='o')fx({t:'card',d:i,label:'Przeciwnik zagrywa',ms:1500});fx({t:'play',u:u.u,o});if(hasAdv(u))fx({t:'txt',u:u.u,s:'Ad vocem: debatuje od razu'});
-  log(`${o==='p'?'Zagrywasz':'Przeciwnik zagrywa'}: ${d.n}.`);hist(o,i,`${o==='p'?'Ty':'Rywal'}: ${d.n} wchodzi na salę`);
+  log(`${o==='p'?'Zagrywasz':'Przeciwnik zagrywa'}: ${d.n}.`);hist(o,i,`${d.n} wchodzi na salę`);
   {const m=units(o).find(x=>x!==u&&isStar(x,'morawiecki')&&(x.xl||0)<3);if(m){m.xl=(m.xl||0)+1;u.grow+=m.xl;fx({t:'txt',u:u.u,s:`=A${m.xl}: +${m.xl} Wpływu`});log(`Tabelka w Excelu: ${d.n} +${m.xl} Wpływu.`)}}
   if(secHit(other(o),'s_prz')){spotlight(u);draw(other(o))}
   if(effOn('czyt'))draw(o);
@@ -2681,7 +2682,7 @@ function agendaHtml(){
       <div class="de">${eic(b.off?'off':b.eff)}<span><b>${esc(e[0])}.</b> ${esc(e[1])}</span></div><p class="real">${esc(x.s)}</p></div>`;
     return`<div class="druk nxt" title="${esc(e[0]+': '+e[1])}"><h3>${esc(x.t)}</h3><p class="dm">${gicon(b.g)} ${GR[b.g][0]}</p><p class="dm">${eic(b.off?'off':b.eff)} Efekt: ${esc(e[0])}</p></div>`}).join('');
   const H=(S.hist||[]).slice(0,innerHeight<760?6:12);
-  return`<aside class="agenda"><h4>Porządek obrad</h4>${row}<h4>Ostatnie ruchy <button class="ghost" id="logBtn">Przebieg</button></h4><div class="hist">${H.map((h,k)=>`<span class="${h.o}" data-hh="${k}" tabindex="0" role="button" aria-label="${esc(h.s)}">${h.d!=null?art(D[h.d]):'<b>?</b>'}${h.k?`<i class="hk">${h.k==='pow'?picon(h.pk):h.k==='vote'?BALLOT:kic('pol')}</i>`:''}</span>`).join('')}</div></aside>
+  return`<aside class="agenda"><h4>Porządek obrad</h4>${row}<h4>Ostatnie ruchy <button class="ghost" id="logBtn">Przebieg</button></h4><div class="hist">${H.map((h,k)=>`<span class="${h.o}" data-hh="${k}" tabindex="0" role="button" aria-label="${h.o==='p'?'Ty':'Rywal'}: ${esc(h.s)}">${h.d!=null?art(D[h.d]):'<b>?</b>'}${h.k?`<i class="hk">${h.k==='pow'?picon(h.pk):h.k==='vote'?BALLOT:kic('pol')}</i>`:''}</span>`).join('')}</div></aside>
   ${logOpen?`<div class="logd"><h4>Przebieg <button class="ghost" id="logBtn2">Zamknij</button></h4>${S.log.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}`}
 let logOpen=false;
 const hist=(o,d,s,k,pk,t)=>{if(!S||PV)return;(S.hist=S.hist||[]).unshift({o,d,s,k,pk,t});S.hist.length=Math.min(S.hist.length,18)};
@@ -2834,7 +2835,7 @@ function startHtml(){
   const BL=NETOK&&BLOKI[PICKED]||null,maKlub=c=>!NETOK||!SMALL.includes(c)||!!(KONTO&&D.some(d=>d.tb&&d.c===c&&KONTO.karty.includes(d.id)));
   const tile=(key,c,n,bad)=>`<button class="dt${key===PICKED?' on':''}${bad?' bad':''}" data-pick="${esc(key)}" aria-pressed="${key===PICKED}" style="--sc:${TLO[c]||'#6f745f'}"><span class="dp">${c==='mix'?`<svg viewBox="0 0 512 512" aria-hidden="true"><use href="#ev-l_kom"/></svg>`:art(leaderOf(c),1)}</span>${TLO[c]?`<i style="background-image:url(zn-${c}.webp)"></i>`:''}<b>${esc(n)}</b></button>`;
   const sv=/^s:/.test(PICKED)?+PICKED.slice(2):-1,sd=sv>=0?saved[sv]:null,t=sd?null:BL?{id:PICKED,n:BL.n,t:BL.t}:DECKTYPES.find(x=>x.id===PICKED),c=sd?cl(sd):BL?BL.main:t.id,pk=c==='mix'?null:powerOf(c),full=!sd||ids(sd).length===DECKN;
-  const small=t&&t.small,zamk=!sd&&!BL&&!maKlub(c),extra=zamk?'Mały klub gra kartami specjalnymi, więc nie ma talii podstawowej. Odblokujesz go kluczem z 2. kroku Kadencji albo legendą tego klubu w Drodze do legendy (Konto).':BL?BL.t:small?t.t:c==='mix'?t.t:NETOK?'Talia podstawowa: zwykli posłowie klubu i wydarzenia. Lepsze karty zdobywasz grą.':'';
+  const small=t&&t.small,zamk=!sd&&!BL&&!maKlub(c),extra=zamk?(KONTO?'Mały klub odblokujesz na 2. posiedzeniu Kadencji albo legendą tego klubu.':'Mały klub odblokujesz na 2. posiedzeniu Kadencji. Zaloguj się i graj.'):BL?BL.t:small?t.t:c==='mix'?t.t:NETOK?'Talia startowa. Lepsze karty zdobywasz grą.':'';
   return`<div class="wyb"><div class="wl"><h2>Sejmstone</h2><p class="lead">Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami. Kto przeforsuje dwie z trzech, wygrywa.</p>
   ${tutBylo()?'':`<div class="tutz"><span><b>Pierwszy raz?</b>Samouczek to jeden mecz treningowy: pokaże całą grę ruch po ruchu.</span><button data-tutz="start">Zacznij samouczek</button><button class="x" data-tutz="nie">Znam zasady</button></div>`}
   ${saved.length?`<h3 class="sec">Twoje talie</h3><div class="dts">${saved.map((s,k)=>tile('s:'+k,cl(s),s.n,ids(s).length!==DECKN)).join('')}</div>`:''}
@@ -2873,7 +2874,7 @@ const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
 function toggleCard(i){
   const d=D[i];
   if(C.ids.includes(d.id)){C.ids=C.ids.filter(x=>x!==d.id);C.msg=''}
-  else if(!mam(d)){C.msg=KONTO?`Nie masz jeszcze karty: ${d.n}. ${d.tb||d.zest?'Legendy zdobywasz w Drodze do legendy.':'Ta karta wypada z paczek.'}`:'Tę kartę trzeba zdobyć. Zaloguj się (Konto) i graj: karty przychodzą za mecze.'}
+  else if(!mam(d)){C.msg=KONTO?`Nie masz jeszcze: ${d.n}. ${d.tb||d.zest?'Legendy wybierasz za punkty legendy (Konto).':'Wypada z paczek.'}`:'Tę kartę trzeba zdobyć. Zaloguj się i graj, karty dostajesz za mecze.'}
   else{const m=deckOk(deckIdx(),d,C.main||undefined);C.msg=m;if(!m)C.ids.push(d.id)}
   renderDeck();markGrid()}
 function fillDeck(){
@@ -3039,7 +3040,8 @@ function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=t
 function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='string'?spec:{ids:spec.ids,n:spec.n,main:spec.main||''};NETMSG='Łączenie…';netBar();
   netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
 function netSluchaj(){const es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?t='+encodeURIComponent(NET.t));
-  es.onmessage=e=>{if(!NET)return;const m=JSON.parse(e.data);if(m.rywal!=null)NET.rywal=m.rywal;if(m.nagroda){const g=m.nagroda;NETMSG=g.bot?(g.diety||g.mandat?`Za mecz z komputerem: +${g.diety} diet${g.mandat?`, +${g.mandat} do mandatu`:''}${g.kad?`, kadencja +${g.kad}`:''}.`:'Dzienny limit nagród za mecze z komputerem wyczerpany. Mecze z ludźmi nie mają limitu.')+(g.limit&&g.diety?' To był dzisiejszy limit.':''):g.diety||g.r?`Za mecz: +${g.diety} diet, +${g.mandat} do mandatu${g.kad?`, kadencja +${g.kad}`:''}${g.rank?`, ranking ${g.r>=0?'+':''}${g.r} (${g.ranga})`:''}.`:'Mecz przerwany przed pierwszym głosowaniem: bez nagrody.';kontoLoad()}
+  es.onmessage=e=>{if(!NET)return;const m=JSON.parse(e.data);if(m.rywal!=null)NET.rywal=m.rywal;if(m.nagroda){const g=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Legenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
+      NETMSG=g.bot?(co?`Za mecz: ${co}.`:'Kilometrówka na dziś wyjeżdżona: z komputera nic więcej nie wpadnie. Z ludźmi grasz bez limitu.')+(g.limit&&g.diety?' Kilometrówka na dziś wyjeżdżona: to limit diet z komputera.':''):co?`Za mecz: ${co}.`:'Mecz przerwany przed pierwszym głosowaniem. Bez nagrody.';kontoLoad()}
     if(m.koniec){NETMSG=m.koniec+(NETMSG?' '+NETMSG:'');netLeave();S=null;render();return}
     if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
       if(S.screen==='voteanim'){render();playVote(S.results[S.voteView],()=>{if(S&&S.screen==='voteanim'){S.screen=S.over?'over':'vote';render()}})}else render()}
@@ -3070,7 +3072,7 @@ function netBar(){let b=document.getElementById('netbar');if(!b){b=document.crea
 function toprRender(){let t=document.getElementById('topr');if(!t){t=document.createElement('div');t.id='topr';document.body.appendChild(t);
     t.addEventListener('click',e=>{const b=e.target.closest('[data-top]');if(!b)return;const k=b.dataset.top;if(k==='konto'){KOPEN=true;kontoRender()}else if(k==='opinia')opiniaOkno();else ustOkno(true)})}
   const na=!S&&view==='start'&&!rulesOpen;document.body.classList.toggle('nastart',na);t.hidden=!na;if(!na)return;
-  t.innerHTML=`${NETOK?'<button data-top="opinia">Opinia</button>':''}<button data-top="ust">Ustawienia</button>${NETOK?`<button data-top="konto" class="kch">${KONTO?`${esc(KONTO.nick)}<small>${esc(KONTO.ranga)}</small>${KONTO.kad&&KONTO.kad.gotowe?'<i class="kdot" title="Krok kadencji do odebrania"></i>':''}`:'Zaloguj się'}</button>`:''}`}
+  t.innerHTML=`${NETOK?'<button data-top="opinia">Opinia</button>':''}<button data-top="ust">Ustawienia</button>${NETOK?`<button data-top="konto" class="kch">${KONTO?`${esc(KONTO.nick)}<small>${esc(KONTO.ranga)} ${gwz(KONTO)}</small>${KONTO.kad&&KONTO.kad.gotowe?'<i class="kdot" title="Nagroda do odebrania"></i>':''}`:'Zaloguj się'}</button>`:''}`}
 // ustawienia: wszystko, co dotąd było rozrzucone po paskach
 let USTOPEN=false;
 function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElementById('ustp');if(!p){if(!USTOPEN)return;p=document.createElement('div');p.id='ustp';document.body.appendChild(p);
@@ -3129,38 +3131,41 @@ function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=docu
    <p class="opr"><label><input type="radio" name="opr" value="błąd"> Błąd</label> <label><input type="radio" name="opr" value="balans"> Balans kart</label> <label><input type="radio" name="opr" value="pomysł"> Pomysł</label> <label><input type="radio" name="opr" value="inne" checked> Inne</label></p>
    <p><textarea id="optekst" maxlength="3000" rows="6" placeholder="Napisz, co widzisz…">${esc(stan.tekst||'')}</textarea></p>${stan.blad?`<p class="kerr">${esc(stan.blad)}</p>`:''}<p><button>Wyślij</button></p></form>`}
 // konto: ranking, diety, paczki i droga do legendy. Nic tu nie da się kupić: wszystko zdobywa się grą.
+const gwz=x=>x&&x.gwMax&&!(x.rangi&&x.ri===x.rangi.length-1)&&x.ranga!=='Marszałek Sejmu'?`<span class="gwz" aria-label="${x.gw} z ${x.gwMax} gwiazdek">${'★'.repeat(x.gw)}<i>${'★'.repeat(x.gwMax-x.gw)}</i></span>`:'';
 let KONTO=null,RANK=[],KCFG={},KOPEN=false,KNOWE=null,KMSG='',KOK='';
-const KADN={paczka:'Paczka',diety:'50 diet',rare:'Wybór: rzadka',epic:'Wybór: epicka',leg:'Wybór: legendarna',klucz:'Mały klub do wyboru',mandat:'10 pkt do legendy'},RARN={rare:'rzadką',epic:'epicką',legendary:'legendarną'};
+const KADN={paczka:'Paczka',diety:'50 diet',rare:'Rzadka karta',epic:'Epicka karta',leg:'Legendarna karta',klucz:'Mały klub',mandat:'Legenda +10'},RARN={rare:'rzadką',epic:'epicką',legendary:'legendarną'};
 function kontoLoad(){return fetch(NETBASE+'/api/ja',{headers:netHdr()}).then(r=>r.json()).then(j=>{KONTO=j.konto;RANK=j.ranking||[];KCFG=j;netBar();if(!S&&view==='start')render();if(KOPEN)kontoRender()}).catch(()=>{})}
 function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document.createElement('div');p.id='kontop';document.body.appendChild(p);
     p.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(e.target===p){KOPEN=false;kontoRender();return}if(!t)return;const k=t.dataset.k;KMSG='';KOK='';
       const po=r=>{if(r.blad)KMSG=r.blad;else{if(r.ja)KONTO=r.ja;if(r.karty)KNOWE=r.karty}kontoRender();netBar()};
-      if(k==='zamknij'){KOPEN=false;KNOWE=null}else if(k==='paczka'){netPost('paczka',{}).then(po);return}else if(k==='legenda'){netPost('legenda',{id:t.dataset.id}).then(po);return}else if(k==='kad'){netPost('kadencja',{wybor:t.dataset.id||null}).then(r=>{if(r.info)KOK='Kadencja: '+r.info+'.';po(r)});return}
+      if(k==='zamknij'){KOPEN=false;KNOWE=null}else if(k==='paczka'){netPost('paczka',{}).then(po);return}else if(k==='legenda'){netPost('legenda',{id:t.dataset.id}).then(po);return}else if(k==='kad'){netPost('kadencja',{wybor:t.dataset.id||null}).then(r=>{if(r.info)KOK=r.info+'.';po(r)});return}
       else if(k==='nick'){netPost('nick',{nick:document.getElementById('knick').value}).then(po);return}else if(k==='wyloguj'){netPost('wyloguj',{}).then(()=>{KONTO=null;SS='';try{localStorage.removeItem('sejmstone.ss')}catch(e){}kontoLoad()});return}
       else if(k==='dev'){location.href=NETBASE+'/api/devlogin?k='+encodeURIComponent(ZK)+'&z='+encodeURIComponent(location.origin+location.pathname)+'&nick='+encodeURIComponent(document.getElementById('kdev').value||'Tester');return}else if(k==='ok'){KNOWE=null}
       kontoRender()})}
   p.hidden=!KOPEN;if(!KOPEN)return;const K=KONTO,E=K&&K.eko,karta=id=>{const i=byId.get(id);return i==null?'':cardHtml(i,{info:false})};
-  const rank=`<h3>Ranking</h3>${RANK.length?`<table>${RANK.map(r=>`<tr${K&&r.nick===K.nick?' class="ja"':''}><td>${r.m}.</td><td>${esc(r.nick)}</td><td>${esc(r.ranga)}</td><td>${r.r}</td><td>${r.w}:${r.l}</td></tr>`).join('')}</table>`:'<p>Nikt jeszcze nie zagrał meczu rankingowego.</p>'}`;
-  if(!K){p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>Konto</h2><p>Gra jest darmowa i nic się w niej nie kupuje. Konto służy do rankingu i do zbierania kart za rozegrane mecze.</p>
-    ${KCFG.google?`<p><a class="kgo" href="${NETBASE}/api/login?k=${encodeURIComponent(ZK)}&z=${encodeURIComponent(location.origin+location.pathname)}">Zaloguj przez Google</a></p><p class="km">Pobieramy od Google tylko anonimowy identyfikator konta: bez adresu e-mail i bez nazwiska.</p>`:''}${KCFG.dev?`<p class="km">Tryb testowy: <input id="kdev" placeholder="nick" maxlength="20"> <button data-k="dev">Wejdź testowo</button></p>`:''}${rank}</div>`;return}
+  const rank=`<h3>Ranking</h3>${K&&K.rangi?`<div class="krg">${K.rangi.map((x,i)=>`<span class="${i<K.ri?'byl':i===K.ri?'jest':''}">${esc(x)}</span>`).join('')}</div>
+   <p class="km">Mecz rankingowy: wygrana +1 ★, przegrana −1 ★. Do rangi ${esc(K.rangi[K.bezStrat-1])} gwiazdek nie tracisz, a zdobytej rangi nie tracisz nigdy.</p>`:''}${RANK.length?`<table>${RANK.map(r=>`<tr${K&&r.nick===K.nick?' class="ja"':''}><td>${r.m}.</td><td>${esc(r.nick)}</td><td>${esc(r.ranga)} ${gwz(r)}</td><td>${r.w}:${r.l}</td></tr>`).join('')}</table>`:'<p>Jeszcze nikt nie grał o ranking.</p>'}`;
+  if(!K){p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>Konto</h2><p>Z kontem zbierasz karty i grasz o ranking. Za darmo, nic tu nie kupisz.</p>
+    ${KCFG.google?`<p><a class="kgo" href="${NETBASE}/api/login?k=${encodeURIComponent(ZK)}&z=${encodeURIComponent(location.origin+location.pathname)}">Zaloguj przez Google</a></p><p class="km">Od Google bierzemy tylko anonimowy identyfikator. Bez e-maila, bez nazwiska.</p>`:''}${KCFG.dev?`<p class="km">Tryb testowy: <input id="kdev" placeholder="nick" maxlength="20"> <button data-k="dev">Wejdź testowo</button></p>`:''}${rank}</div>`;return}
   const pct=Math.min(100,Math.round(100*K.mandat/E.mandatLegenda));
   // Kadencja: jedna droga konta, nagrody widać z góry
   const A=K.kad,T=A&&A.teraz,kpct=A?Math.min(100,Math.round(100*(A.p-A.od)/Math.max(1,A.do-A.od))):0,klub=c=>{const d=D.find(x=>x.tb&&x.c===c&&!x.tok);return`<button class="kl" data-k="kad" data-id="${esc(c)}">${d?cardHtml(d.i,{info:false}):''}<b class="kkn">${esc(CN[c]||c)}</b></button>`};
-  const kad=!A?'':`<h3>Kadencja: krok ${A.n}</h3><div class="kdr">${A.plan.map((x,k)=>`<span class="kc${k?'':' now'}${x.typ==='klucz'?' klucz':''}"><b>${x.n}</b>${KADN[x.typ]}</span>`).join('')}</div>
-   <div class="kbar"><i style="width:${kpct}%"></i></div><p>${A.gotowe?'<b>Krok gotowy do odebrania.</b>':`Do kroku ${A.n}: ${A.p-A.od} z ${A.do-A.od} punktów.`} Mecz z człowiekiem daje ${A.pkt.wygrana} punkty za wygraną i ${A.pkt.przegrana} za przegraną, mecz z komputerem ${A.pkt.bot} (wygrana z trudnym ${A.pkt.botTrudny}; z komputera najwyżej ${A.pkt.botDzien} dziennie).</p>
-   ${!A.gotowe?'':T.typ==='wybor'?`<p><b>Wybierz kartę ${RARN[T.rar]}, której jeszcze nie masz:</b></p><div class="kk kwyb">${T.karty.map(id=>`<button class="kl" data-k="kad" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`
-    :T.typ==='klucz'?`<p><b>Wybierz mały klub.</b> Dostajesz jego legendę z kartą-towarzyszem i możesz od razu nim grać.</p><div class="kk">${T.kluby.map(klub).join('')}</div>`
-    :`<p><button data-k="kad">Odbierz: ${T.typ==='paczka'?'paczkę ('+E.wPaczce+' karty)':T.typ==='mandat'?T.ile+' punktów do legendy':T.ile+' diet'}</button></p>`}`;
+  const kad=!A?'':`<h3>Kadencja · posiedzenie ${A.n}</h3><div class="kdr">${A.plan.map((x,k)=>`<span class="kc${k?'':' now'}${x.typ==='klucz'?' klucz':''}"><b>${x.n}</b>${KADN[x.typ]}</span>`).join('')}</div>
+   <div class="kbar"><i style="width:${kpct}%"></i></div><p>${A.gotowe?'<b>Nagroda czeka.</b>':`<b>${A.p-A.od}/${A.do-A.od} pkt</b> do nagrody: ${KADN[A.plan[0].typ].toLowerCase()}.`}</p>
+   <p class="km">Z człowiekiem: ${A.pkt.wygrana} pkt za wygraną, ${A.pkt.przegrana} za przegraną. Z komputerem: ${A.pkt.bot} pkt, ${A.pkt.botTrudny} za wygraną z trudnym (do ${A.pkt.botDzien} dziennie${K.bot&&K.bot.kad!=null?`, dziś ${K.bot.kad}`:''}).</p>
+   ${!A.gotowe?'':T.typ==='wybor'?`<p><b>Wybierz ${RARN[T.rar]} kartę:</b></p><div class="kk kwyb">${T.karty.map(id=>`<button class="kl" data-k="kad" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`
+    :T.typ==='klucz'?`<p><b>Wybierz mały klub.</b> Dostajesz jego legendę z towarzyszem i grasz nim od razu.</p><div class="kk">${T.kluby.map(klub).join('')}</div>`
+    :`<p><button data-k="kad">${T.typ==='paczka'?'Odbierz paczkę':T.typ==='mandat'?'Odbierz: Legenda +'+T.ile:'Odbierz '+T.ile+' diet'}</button></p>`}`;
   p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>${esc(K.nick)}</h2>
-   <p><b>${esc(K.ranga)}</b> · ranking ${K.r} · mecze rankingowe ${K.w}:${K.l}</p>${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}
-   ${KNOWE?`<h3>Nowe karty</h3><div class="kk">${KNOWE.map(karta).join('')}</div><p><button data-k="ok">Dobrze</button></p>`:`${kad}
-   <h3>Diety: ${K.diety}</h3><p>Za każdy mecz z człowiekiem ${E.mecz} diet, za wygraną ${E.wygrana} więcej. Diet nie da się kupić.</p>
-   <p>Mecze z komputerem też się liczą, bo rozgrywa je serwer: wygrana ${E.bot.latwy.wygrana} diet (z trudnym ${E.bot.trudny.wygrana} i ${E.bot.trudny.mandat} punkt do legendy), przegrana ${E.bot.latwy.przegrana}. Dzienny limit z komputera: ${E.bot.dzienDiety} diet i ${E.bot.dzienMandat} punkty do legendy; dziś masz ${K.bot.diety} i ${K.bot.mandat}. Mecze z ludźmi limitu nie mają.</p>
-   <p><button data-k="paczka" ${K.diety<E.paczka||!K.doPaczek?'disabled':''}>Otwórz paczkę (${E.paczka} diet)</button> ${K.doPaczek?`W paczce ${E.wPaczce} karty, których jeszcze nie masz. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>
-   <p class="km">Szanse na kartę: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%. Żadna karta się nie powtarza.</p>
-   <h3>Droga do legendy: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>Każdy mecz z człowiekiem daje 1 punkt, wygrana 2. Po ${E.mandatLegenda} punktach wybierasz legendę, a jej karta-towarzysz przychodzi razem z nią.</p>
-   ${K.mandat>=E.mandatLegenda&&K.legendy.length?`<div class="kk">${K.legendy.map(id=>`<button class="kl" data-k="legenda" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`:`<p class="km">Legend do zdobycia: ${K.legendy.length}.</p>`}`}
-   ${rank}<p class="km">Zmień nick: <input id="knick" value="${esc(K.nick)}" maxlength="20"> <button data-k="nick">Zapisz</button> · <button data-k="wyloguj">Wyloguj</button></p></div>`}
+   <p><b>${esc(K.ranga)}</b> ${gwz(K)}${K.rangi&&K.ri<K.rangi.length-1?` · do rangi ${esc(K.rangi[K.ri+1])}: ${K.gwMax-K.gw} ★`:` · ranking ${K.r}`} · bilans ${K.w}:${K.l}</p>${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}
+   ${KNOWE?`<h3>Nowe karty</h3><div class="kk">${KNOWE.map(karta).join('')}</div><p><button data-k="ok">Gotowe</button></p>`:`${kad}
+   <h3>Diety: ${K.diety}</h3><p class="km">Z człowiekiem: ${E.mecz+E.wygrana} za wygraną, ${E.mecz} za przegraną. Z komputerem: ${E.bot.latwy.wygrana} za wygraną (${E.bot.trudny.wygrana} z trudnym), ${E.bot.latwy.przegrana} za przegraną, do ${E.bot.dzienDiety} dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
+   <p><button data-k="paczka" ${K.diety<E.paczka||!K.doPaczek?'disabled':''}>Otwórz paczkę · ${E.paczka} diet</button> ${K.doPaczek?`${E.wPaczce} nowe karty, bez powtórek. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>
+   <p class="km">Szanse: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%.</p>
+   <h3>Legenda: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>${K.mandat>=E.mandatLegenda&&K.legendy.length?'<b>Wybierz legendę.</b> Towarzysz przychodzi razem z nią.':`Za ${E.mandatLegenda} pkt wybierasz legendę z towarzyszem.`}</p>
+   <p class="km">Z człowiekiem: ${E.mandatMecz!=null?E.mandatMecz+E.mandatWygrana:2} pkt za wygraną, ${E.mandatMecz!=null?E.mandatMecz:1} za przegraną. Wygrana z trudnym komputerem: ${E.bot.trudny.mandat} pkt (do ${E.bot.dzienMandat} dziennie, dziś ${K.bot.mandat}).</p>
+   ${K.mandat>=E.mandatLegenda&&K.legendy.length?`<div class="kk">${K.legendy.map(id=>`<button class="kl" data-k="legenda" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`:`<p class="km">Zostało legend: ${K.legendy.length}.</p>`}`}
+   ${rank}<p class="km">Nick: <input id="knick" value="${esc(K.nick)}" maxlength="20"> <button data-k="nick">Zapisz</button> · <button data-k="wyloguj">Wyloguj</button></p></div>`}
 if(!SRV&&typeof fetch==='function'&&typeof EventSource==='function'&&(NETBASE||!/claude/.test(location.hostname)&&location.protocol!=='file:'))fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j&&j.ok){NETOK=true;PODST.p=PODST.o=true;if(j.zamkniete&&!j.wstep){bramka();return}netBar();kontoLoad();netWroc();if(!S)render()}}).catch(()=>{});
 
 // ---------- działania gracza ----------
