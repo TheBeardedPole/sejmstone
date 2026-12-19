@@ -19,6 +19,10 @@ const zapisz=()=>{if(!brudne)return;brudne=false;for(const[n,o]of[['konta.json',
 setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();process.exit(0)});process.on('SIGINT',()=>{zapisz();process.exit(0)});
 const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
  bot:{latwy:{wygrana:10,przegrana:5,mandat:0},trudny:{wygrana:20,przegrana:5,mandat:1},dzienDiety:100,dzienMandat:2}};
+// Kadencja: jedna droga na konto. Każdy mecz daje punkty, każdy krok ma z góry znaną nagrodę; klucz do małego klubu jest już w kroku 2.
+const KAD={koszt:n=>n===1?1:n===2?2:5,klucze:[2,12,24],diety:50,mandat:10,pkt:{wygrana:3,przegrana:2,botTrudny:2,bot:1,botDzien:6},
+ typ:n=>KAD.klucze.includes(n)?'klucz':n===1?'paczka':n%10===0?'leg':n%5===3?'rare':n%5===0?'epic':n%5===2?'diety':'paczka'};
+const kadProg=n=>{let s=0;for(let i=1;i<=n;i++)s+=KAD.koszt(i);return s};
 const dzis=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Warsaw'});
 const botDzis=k=>{if(!k.bot||k.bot.d!==dzis())k.bot={d:dzis(),diety:0,mandat:0};return k.bot};
 const RANGI=[[0,'Wyborca'],[950,'Radny'],[1050,'Poseł'],[1150,'Wiceminister'],[1250,'Minister'],[1350,'Wicemarszałek'],[1450,'Marszałek'],[1600,'Prezydent']];
@@ -49,27 +53,45 @@ const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''))
 const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k.r),w:k.w,l:k.l});
 function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}
 function ja(uid){const k=KONTA[uid];const brak=PULA.filter(d=>!k.karty.includes(d.id));
- return{...publiczne(uid,k),diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),bot:{...botDzis(k)},eko:{bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
-function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};let brak=PULA.filter(d=>!k.karty.includes(d.id));if(!brak.length)return{blad:'Masz już wszystkie karty z paczek.'};
- k.diety-=EKO.paczka;const out=[];
+ return{...publiczne(uid,k),diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
+function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};if(!PULA.some(d=>!k.karty.includes(d.id)))return{blad:'Masz już wszystkie karty z paczek.'};
+ k.diety-=EKO.paczka;const out=losuj(k);brudne=true;return{karty:out,ja:ja(uid)}}
+function losuj(k){let brak=PULA.filter(d=>!k.karty.includes(d.id));const out=[];
  for(let n=0;n<EKO.wPaczce&&brak.length;n++){const R=Object.entries(EKO.szanse).filter(([r])=>brak.some(d=>d.rar===r));let los=crypto.randomInt(R.reduce((a,x)=>a+x[1],0)),rar=R[0][0];for(const[r,w]of R){if(los<w){rar=r;break}los-=w}
   const P=brak.filter(d=>d.rar===rar),d=P[crypto.randomInt(P.length)];k.karty.push(d.id);out.push(d.id);brak=brak.filter(x=>x!==d)}
- brudne=true;return{karty:out,ja:ja(uid)}}
+ return out}
 function wezLegende(uid,id){const k=KONTA[uid],d=LEG.find(x=>x.id===id);if(!d)return{blad:'Nie ma takiej legendy.'};if(k.karty.includes(id))return{blad:'Tę legendę już masz.'};if(k.mandat<EKO.mandatLegenda)return{blad:'Za mało punktów mandatu.'};
  k.mandat-=EKO.mandatLegenda;const dost=[id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)];for(const x of dost)if(!k.karty.includes(x))k.karty.push(x);brudne=true;return{karty:dost,ja:ja(uid)}}
-const maKlub=(uid,c)=>!MALE.has(c)||!!(uid&&LEG.some(d=>d.c===c&&KONTO[uid].karty.includes(d.id)));
-const maKarty=(uid,t)=>typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu (mały klub odblokowuje się w Drodze do legendy)'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
+// kadencja: co dokładnie da krok n temu kontu (gdy nie ma już czego dać, nagroda zamienia się na diety albo punkty do legendy)
+const RZAD={rare:['rare','epic','legendary'],epic:['epic','legendary','rare'],leg:['legendary']};
+function kadKrok(k,n){const typ=KAD.typ(n),brak=PULA.filter(d=>!k.karty.includes(d.id));
+ if(typ==='klucz'){const kl=[...MALE].filter(c=>LEG.some(d=>d.c===c)&&!LEG.some(d=>d.c===c&&k.karty.includes(d.id)));return kl.length?{typ,kluby:kl}:{typ:'mandat',ile:KAD.mandat}}
+ if(typ==='paczka')return brak.length?{typ}:{typ:'diety',ile:KAD.diety};
+ if(typ==='diety')return{typ,ile:KAD.diety};
+ for(const r of RZAD[typ]){const P=brak.filter(d=>d.rar===r);if(P.length)return{typ:'wybor',rar:r,karty:P.map(d=>d.id)}}
+ return typ==='leg'?{typ:'mandat',ile:KAD.mandat}:{typ:'diety',ile:KAD.diety}}
+function kadStan(k){const s=k.ks||0,p=k.kp||0,n=s+1;return{p,s,n,od:kadProg(s),do:kadProg(n),gotowe:p>=kadProg(n),teraz:kadKrok(k,n),plan:Array.from({length:8},(_,i)=>({n:n+i,typ:KAD.typ(n+i),do:kadProg(n+i)})),pkt:KAD.pkt}}
+function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kadProg(n))return{blad:'Ten krok kadencji nie jest jeszcze gotowy.'};const x=kadKrok(k,n);let karty=[],info='';
+ if(x.typ==='paczka')karty=losuj(k);
+ else if(x.typ==='diety'){k.diety+=x.ile;info=`+${x.ile} diet`}
+ else if(x.typ==='mandat'){k.mandat+=x.ile;info=`+${x.ile} punktów do legendy`}
+ else if(x.typ==='wybor'){const id=x.karty.find(q=>String(q)===wybor);if(id==null)return{blad:'Wybierz kartę.'};k.karty.push(id);karty=[id]}
+ else if(x.typ==='klucz'){if(!x.kluby.includes(wybor))return{blad:'Wybierz klub.'};for(const d of LEG.filter(d=>d.c===wybor))for(const id of[d.id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)])if(!k.karty.includes(id)){k.karty.push(id);karty.push(id)}}
+ k.ks=n;brudne=true;return{karty:karty.length?karty:undefined,info,ja:ja(uid)}}
+const maKlub=(uid,c)=>!MALE.has(c)||!!(uid&&LEG.some(d=>d.c===c&&KONTA[uid].karty.includes(d.id)));
+const maKarty=(uid,t)=>typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu (mały klub odblokowuje klucz z Kadencji albo Droga do legendy)'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
 // rozliczenie meczu: raz, gdy jest wynik albo ktoś wyszedł po pierwszym głosowaniu
 function rozlicz(m,zwyc){if(m.rozl||!m.S)return;m.rozl=true;
  if(m.bot){const k=KONTA[m.uid.p];if(!k||!m.S.over)return;const E=EKO.bot[m.bot],b=botDzis(k),win=zwyc==='p';
   const diety=Math.max(0,Math.min(win?E.wygrana:E.przegrana,EKO.bot.dzienDiety-b.diety)),mandat=Math.max(0,Math.min(win?E.mandat:0,EKO.bot.dzienMandat-b.mandat));
-  b.diety+=diety;b.mandat+=mandat;k.diety+=diety;k.mandat+=mandat;k.bw=(k.bw||0)+(win?1:0);k.bl=(k.bl||0)+(win?0:1);brudne=true;
-  wyslij(m,'p',{nagroda:{diety,mandat,bot:true,limit:b.diety>=EKO.bot.dzienDiety}});return}const U=m.uid||{},grane=m.S.results&&m.S.results.length>0;
+  const kad=Math.max(0,Math.min(win&&m.bot==='trudny'?KAD.pkt.botTrudny:KAD.pkt.bot,KAD.pkt.botDzien-(b.kad||0)));b.kad=(b.kad||0)+kad;k.kp=(k.kp||0)+kad;
+   b.diety+=diety;b.mandat+=mandat;k.diety+=diety;k.mandat+=mandat;k.bw=(k.bw||0)+(win?1:0);k.bl=(k.bl||0)+(win?0:1);brudne=true;
+   wyslij(m,'p',{nagroda:{diety,mandat,kad,bot:true,limit:b.diety>=EKO.bot.dzienDiety}});return}const U=m.uid||{},grane=m.S.results&&m.S.results.length>0;
  const a=U.p&&KONTA[U.p],b=U.o&&KONTA[U.o];let dr={p:0,o:0};
  if(m.rank&&a&&b&&(zwyc==='p'||zwyc==='o')){const ea=1/(1+10**((b.r-a.r)/400)),sa=zwyc==='p'?1:0;dr.p=EKO.K*(sa-ea);dr.o=-dr.p;a.r+=dr.p;b.r+=dr.o}
  for(const s of['p','o']){const k=U[s]&&KONTA[U[s]];if(!k)continue;const win=zwyc===s,rem=zwyc!=='p'&&zwyc!=='o';if(m.rank){if(win)k.w++;else if(rem)k.d++;else k.l++}
-  const diety=grane?EKO.mecz+(win?EKO.wygrana:0):0,mandat=grane?EKO.mandatMecz+(win?EKO.mandatWygrana:0):0;k.diety+=diety;k.mandat+=mandat;
-  wyslij(m,s,{nagroda:{diety,mandat,r:Math.round(dr[s]),ranga:ranga(k.r),rank:!!m.rank}})}
+  const diety=grane?EKO.mecz+(win?EKO.wygrana:0):0,mandat=grane?EKO.mandatMecz+(win?EKO.mandatWygrana:0):0;const kad=grane?(win?KAD.pkt.wygrana:KAD.pkt.przegrana):0;k.kp=(k.kp||0)+kad;k.diety+=diety;k.mandat+=mandat;
+   wyslij(m,s,{nagroda:{diety,mandat,kad,r:Math.round(dr[s]),ranga:ranga(k.r),rank:!!m.rank}})}
  brudne=true}
 const KOLEJKA=[]; // mecze rankingowe czekające na drugiego gracza
 // zamiana stron: gość jest na serwerze „o”, ale gra liczy i rysuje wszystko z miejsca „p”
@@ -165,6 +187,7 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
   if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
    if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,paczka(UID))}
+  if(u.pathname==='/api/kadencja'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,kadOdbierz(UID,b.wybor==null?null:String(b.wybor)))}
   if(u.pathname==='/api/legenda'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,wezLegende(UID,String(b.id)))}
   if(u.pathname==='/api/nowy'||u.pathname==='/api/dolacz'||u.pathname==='/api/szukaj'){const t0=talia(b.talia);if(t0){const brak=maKarty(UID,t0);if(brak)return json(res,{blad:UID?`Nie masz jeszcze karty: ${brak.n}.`:'Tą talią zagrasz po zalogowaniu. Talie podstawowe są dla każdego.'})}}
   if(u.pathname==='/api/szukaj'){const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});
