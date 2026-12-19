@@ -1,0 +1,8 @@
+[Unit]
+Description=Sejmstone: dzienna kopia kont, sesji, zaproszeń i dziennika meczów
+
+[Service]
+Type=oneshot
+# Kopia do /var/backups/sejmstone/RRRR-MM-DD, trzymane 30 dni. Ten sam dysk: chroni przed zepsuciem pliku, nie przed utratą serwera
+# (na to jest serwer/deploy/kopia.sh, który ściąga kopie na komputer).
+ExecStart=/bin/sh -c 'set -e; d=/var/backups/sejmstone/$$(date +%%F); mkdir -p "$$d"; chmod 700 /var/backups/sejmstone "$$d"; cd /var/lib/sejmstone; cp -p konta.json sesje.json config.json "$$d"/; for f in zaproszenia.json mecze.jsonl opinie.jsonl; do [ -f "$$f" ] && cp -p "$$f" "$$d"/ || true; done; find /var/backups/sejmstone -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf {} +'

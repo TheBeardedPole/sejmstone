@@ -117,7 +117,7 @@ function talia(t){if(typeof t==='string')return DECKS.has(t)?t:null;
  return{ids,n:String(t.n||'Talia').slice(0,40),main:typeof t.main==='string'?t.main.slice(0,30):''}}
 function widok(m,side,fx,anim){const st=side==='p'?structuredClone(m.S):swap(m.S);
  st.hand.o=st.hand.o.map(()=>-1);st.deck.o=st.deck.o.map(()=>-1);st.deck.p=st.deck.p.slice().sort((a,b)=>a-b);st.sec.o=st.sec.o.map(()=>'?');if(st.hist)st.hist=st.hist.map(h=>h.o==='o'&&h.d!=null&&G.D[h.d]&&G.D[h.d].sec?{o:'o',d:null,s:'Utajnione'}:h);if(st.cdisc)st.cdisc.o={};
- st.spec=null;st.mull=[];if(st.cur!=='p'||st.screen!=='play')st.tm=null;st.sel=null;st.log=m.log[side].slice(0,40);
+ st.spec=null;st.mull=[];delete st.logo;if(st.cur!=='p'||st.screen!=='play')st.tm=null;st.sel=null;st.log=m.log[side].slice(0,40);
  if(anim&&st.screen==='vote')st.screen='voteanim';
  const czekam=m.S.screen==='mull'&&m.got[side]?'mull':(m.S.screen==='vote'||m.S.screen==='over')&&m.ack[side]&&m.S.screen==='vote'?'vote':'';
  if(m.S.screen==='mull'&&m.got[side])st.screen='mull';
@@ -129,10 +129,10 @@ function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();wyslij(m,'p',widok(m,'p',fxP,a
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
 function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];G.setS(st);G.takeFx();let blad=null;
  try{blad=f(G.S)||null}catch(e){console.error('błąd ruchu',e);G.setS(null);m.S=przed;return'Ten ruch się nie udał.'}
- const po=G.S,fx=G.takeFx(),nowe=po.log.slice().reverse();G.setS(null);
+ const po=G.S,fx=G.takeFx(),nowe=po.log.slice().reverse(),nowe2=(po.logo||[]).slice().reverse();G.setS(null);
  if(typeof blad==='string'){m.S=przed;return blad}
- for(const l of nowe){m.log[side].unshift(l);if(!m.bot)m.log[side==='p'?'o':'p'].unshift('Rywal · '+dlaRywala(l))}
- po.log=[];m.S=side==='p'?po:swap(po);const anim=m.S.screen==='voteanim';if(anim)m.S.screen='vote';if(m.S.screen==='vote'||m.S.screen==='over')m.ack={p:false,o:false};
+ nowe.forEach((l,i)=>{m.log[side].unshift(l);if(!m.bot)m.log[side==='p'?'o':'p'].unshift(dlaRywala(nowe2[i]??l))});
+ po.log=[];po.logo=[];m.S=side==='p'?po:swap(po);const anim=m.S.screen==='voteanim';if(anim)m.S.screen='vote';if(m.S.screen==='vote'||m.S.screen==='over')m.ack={p:false,o:false};
  rozeslij(m,side==='p'?fx:swap(fx),side==='p'?swap(fx):fx,anim);if(m.S.over)rozlicz(m,m.S.over);if(m.bot)botPobudka(m);return null}
 // komputer gra po stronie „o” na serwerze: po jednym ruchu naraz, z przerwą, żeby strona zdążyła pokazać animacje
 function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
@@ -146,7 +146,12 @@ function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=
   if(e)return e;m.got[side]=true;if(m.got.p&&m.got.o)return wGrze(m,'p',S=>{G.giveCoin();S.screen='play';G.startTurn(S.first)});rozeslij(m);return null}
  if(a==='closeVote'){if(S0.screen!=='vote'&&S0.screen!=='over')return null;if(S0.screen==='over')return null;m.ack[side]=true;
   if(m.bot)m.ack.o=true;if(m.ack.p&&m.ack.o)return dalej(m);if(!m.vt)m.vt=setTimeout(()=>{m.vt=null;if(M.get(m.kod)===m&&m.S.screen==='vote')dalej(m)},20000);rozeslij(m);return null}
- if(m.bot&&a==='bid'&&S0.screen==='play'&&S0.lic)return wGrze(m,'p',S=>{const n=Math.max(0,Math.min(5,args[0]|0));if(S.lic.pal)G.inwestuj('p',n);else G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'))});
+ // licytacja: w meczu z człowiekiem licytują obaj, także poza swoją turą; kto nie zdąży w 30 s, daje 0
+ if(a==='bid'&&S0.screen==='play'&&S0.lic){const n=Math.max(0,Math.min(5,S0.max[side]+(S0.max[side]<10?1:0)+S0.bonus[side],args[0]|0));
+  if(S0.lic.pal){if(S0.lic.by!==side)return'To nie twoja inwestycja.';return wGrze(m,side,S=>{G.inwestuj('p',n)})}
+  if(m.bot)return wGrze(m,'p',S=>{G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'))});
+  m.oferty=m.oferty||{};if(m.oferty[side]!=null)return'Oferta już złożona.';m.oferty[side]=n;if(m.oferty.p!=null&&m.oferty.o!=null)return licKoniec(m);
+  if(!m.lt)m.lt=setTimeout(()=>{m.lt=null;if(M.get(m.kod)===m&&m.S&&m.S.lic&&!m.S.lic.pal)licKoniec(m)},30000);return null}
  if(!moja)return'Teraz nie twoja tura.';
  return wGrze(m,side,S=>{const U=id=>Number.isInteger(id)?G.findU(id):null;
   if(a!=='resolveAb'&&S.tm&&S.tm.kind==='ab')S.tm=null;
@@ -156,9 +161,10 @@ function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=
    case'speech':{const x=U(args[0]);if(!x||!S.board.p.includes(x))return'Zły poseł.';return G.speech('p',x)}
    case'usePower':return G.usePower('p',Number.isInteger(args[0])?args[0]:undefined);
    case'resolveAb':{const tm=S.tm;if(!tm||tm.kind!=='ab'||tm.uid!==args[0]||!tm.valid.includes(args[1]))return'Zły cel.';S.tm=null;return G.resolveAb('p',U(args[0]),U(args[1]))}
-   case'bid':{if(!S.lic)return'Nie ma licytacji.';const n=Math.max(0,Math.min(5,args[0]|0));if(S.lic.pal)G.inwestuj('p',n);else G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'));return null}
-   case'endTurn':S.tm=null;G.endTurn();return null;
+   case'bid':return'Nie ma licytacji.';
+   case'endTurn':S.tm=null;if(S.lic&&!m.bot){const of=m.oferty||{},inny=side==='p'?'o':'p';m.oferty=null;if(m.lt){clearTimeout(m.lt);m.lt=null}if(S.lic.pal)S.lic=null;else G.rozstrzygnij(S.lic.by,of[side]??0,of[inny]??0)}G.endTurn();return null;
    default:return'Nieznany ruch.'}})}
+function licKoniec(m){if(m.lt){clearTimeout(m.lt);m.lt=null}const of=m.oferty||{};m.oferty=null;return wGrze(m,'p',S=>{if(S.lic&&!S.lic.pal)G.rozstrzygnij(S.lic.by,of.p??0,of.o??0)})}
 function wGrzeCicho(m,side,f){const st=side==='p'?structuredClone(m.S):swap(m.S);G.setS(st);let e=null;try{e=f(G.S)||null}catch(x){console.error(x);e='Ten ruch się nie udał.'}const po=G.S;G.takeFx();G.setS(null);if(!e)m.S=side==='p'?po:swap(po);return e}
 function dalej(m){if(m.vt){clearTimeout(m.vt);m.vt=null}const kto=m.S.cur;return wGrze(m,'p',S=>{if(S.over){S.screen='over';return}S.screen='play';G.startTurn(S.cur==='p'?'o':'p')})}
 function start(m){G.setS(null);G.PODST.p=true;G.PODST.o=m.bot!=='trudny';G.newGame(m.talie.p,m.talie.o);G.PODST.p=G.PODST.o=false;const S=G.S;S.gracze={p:m.uid.p&&KONTA[m.uid.p]?publiczne(m.uid.p,KONTA[m.uid.p]):null,o:m.uid.o&&KONTA[m.uid.o]?publiczne(m.uid.o,KONTA[m.uid.o]):null};S.tryb=m.bot?'bot':m.rank?'rank':m.szuka?'tow':'stol';G.takeFx();G.setS(null);S.log=[];m.S=S;m.log={p:[],o:[]};m.got={p:false,o:!!m.bot};m.ack={p:false,o:false};m.t0=Date.now();rozeslij(m)}
@@ -219,7 +225,7 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
   if(u.pathname==='/api/wyjdz'){koniec(g.m,g.side);return json(res,{ok:true})}
   json(res,{blad:'Nie ma takiego adresu.'},404)
  }catch(e){console.error(e);try{json(res,{blad:'Błąd serwera.'},500)}catch(x){}}}).listen(PORT,process.env.HOST||'127.0.0.1',()=>console.log('Sejmstone PvP: http://localhost:'+PORT));
-function koniec(m,side){const inny=side==='p'?'o':'p';const qi=KOLEJKA.indexOf(m);if(qi>=0)KOLEJKA.splice(qi,1);if(m.S&&!m.S.over){m.porzucil=side;rozlicz(m,inny)}wyslij(m,inny,{koniec:'Rywal wyszedł z gry.'});for(const s of['p','o']){if(m.es[s])try{m.es[s].end()}catch(e){}if(m.tok[s])T.delete(m.tok[s])}if(m.vt)clearTimeout(m.vt);if(m.bt)clearTimeout(m.bt);M.delete(m.kod)}
+function koniec(m,side){const inny=side==='p'?'o':'p';const qi=KOLEJKA.indexOf(m);if(qi>=0)KOLEJKA.splice(qi,1);if(m.S&&!m.S.over){m.porzucil=side;rozlicz(m,inny)}wyslij(m,inny,{koniec:'Rywal wyszedł z gry.'});for(const s of['p','o']){if(m.es[s])try{m.es[s].end()}catch(e){}if(m.tok[s])T.delete(m.tok[s])}if(m.vt)clearTimeout(m.vt);if(m.bt)clearTimeout(m.bt);if(m.lt)clearTimeout(m.lt);M.delete(m.kod)}
 function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join(ROOT,decodeURIComponent(p)));
  if(!f.startsWith(ROOT+path.sep)||/(^|\/)(\.|tools\/|serwer\/)/.test(path.relative(ROOT,f))||!MIME[path.extname(f)])return json(res,{blad:'Nie ma takiego pliku.'},404);
  fs.readFile(f,(e,d)=>{if(e)return json(res,{blad:'Nie ma takiego pliku.'},404);res.writeHead(200,{'Content-Type':MIME[path.extname(f)],'Cache-Control':'no-cache'});res.end(d)})}
