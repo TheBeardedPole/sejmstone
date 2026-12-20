@@ -20,6 +20,8 @@ Chcesz kod? Napisz do mnie na DM:
 - Instagram: [@adkoscielak](https://instagram.com/adkoscielak)
 - Discord: TheBeardedPole
 
+Albo wpadnij na kanał `#sejmstone` na [Discordzie Sejmomatu](https://discord.gg/nxQ8TcqKVQ).
+
 ## Licencja
 
 Kod: [GNU General Public License v3.0](LICENSE) lub nowsza.
