@@ -9,6 +9,10 @@ Inspiracją był Hearthstone i inne karcianki.
 *A card game about the Polish Sejm, built on [Sejmomat](https://sejmomat.pl)
 data and inspired by Hearthstone and other card games. Polish only.*
 
+> Dane z Sejmomatu są obiektywne. Ta gra nie jest, bo musiałaby przestać być
+> zabawna. Jak chcecie inny spin, to kod jest dostępny na githubie i możecie
+> przerabiać do woli.
+
 ## Zagraj
 
 **[sejmomat.pl/sejmstone](https://sejmomat.pl/sejmstone)**
