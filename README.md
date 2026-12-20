@@ -14,7 +14,11 @@ data and inspired by Hearthstone and other card games. Polish only.*
 **[sejmomat.pl/sejmstone](https://sejmomat.pl/sejmstone)**
 
 Trwają zamknięte testy (wczesny dostęp), więc gra pyta o kod zaproszenia.
-Chcesz kod? Napisz do mnie na DM.
+Chcesz kod? Napisz do mnie na DM:
+
+- Twitter: [@adamkoscielak](https://x.com/adamkoscielak)
+- Instagram: [@adkoscielak](https://instagram.com/adkoscielak)
+- Discord: TheBeardedPole
 
 ## Licencja
 
