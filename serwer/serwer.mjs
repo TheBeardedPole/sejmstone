@@ -125,7 +125,7 @@ function widok(m,side,fx,anim){const st=side==='p'?structuredClone(m.S):swap(m.S
  return{s:st,fx:fx||[],czekam,rywal:!!m.es[side==='p'?'o':'p']}}
 function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringify(o)+'\n\n')}
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
-const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wydarzenie$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
+const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wniosek formalny$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
 function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
 function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];G.setS(st);G.takeFx();let blad=null;
