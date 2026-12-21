@@ -18,7 +18,7 @@ const KONTA=czytaj('konta.json',{}),SESJE=czytaj('sesje.json',{});let brudne=fal
 const zapisz=()=>{if(!brudne)return;brudne=false;for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}};
 setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();zapiszMecze();process.exit(0)});process.on('SIGINT',()=>{zapisz();zapiszMecze();process.exit(0)});
 const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
- bot:{latwy:{wygrana:10,przegrana:5,mandat:0},trudny:{wygrana:20,przegrana:5,mandat:1},dzienDiety:100,dzienMandat:2}};
+ bot:{latwy:{wygrana:34,przegrana:17,mandat:0},trudny:{wygrana:34,przegrana:17,mandat:1},dzienDiety:100,dzienMandat:2}}; // paczka: z człowiekiem co 2 wygrane albo 4 mecze, z komputerem co 3 wygrane albo 6 meczów
 // Kadencja: jedna droga na konto. Każdy mecz daje punkty, każdy krok ma z góry znaną nagrodę; klucz do małego klubu jest już w kroku 2.
 const KAD={koszt:n=>n===1?1:n===2?2:5,klucze:[2,12,24],diety:50,mandat:10,pkt:{wygrana:3,przegrana:2,botTrudny:2,bot:1,botDzien:6},
  typ:n=>KAD.klucze.includes(n)?'klucz':n===1?'paczka':n%10===0?'leg':n%5===3?'rare':n%5===0?'epic':n%5===2?'diety':'paczka'};
@@ -116,11 +116,12 @@ function talia(t){if(typeof t==='string')return DECKS.has(t)?t:null;
  for(const i of t.ids){const d=G.D[i];if(!Number.isInteger(i)||!d||d.tok||d.hid)return null;const main=typeof t.main==='string'&&t.main?t.main:undefined;if(G.deckOk(ids,d,main))return null;ids.push(i)}
  return{ids,n:String(t.n||'Talia').slice(0,40),main:typeof t.main==='string'?t.main.slice(0,30):''}}
 function widok(m,side,fx,anim){const st=side==='p'?structuredClone(m.S):swap(m.S);
- st.hand.o=st.hand.o.map(()=>-1);st.deck.o=st.deck.o.map(()=>-1);st.deck.p=st.deck.p.slice().sort((a,b)=>a-b);st.sec.o=st.sec.o.map(()=>'?');if(st.hist)st.hist=st.hist.map(h=>h.o==='o'&&h.d!=null&&G.D[h.d]&&G.D[h.d].sec?{o:'o',d:null,s:'Utajnione'}:h);if(st.cdisc)st.cdisc.o={};
+ st.hand.o=st.hand.o.map(()=>-1);st.deck.o=st.deck.o.map(()=>-1);st.deck.p=st.deck.p.slice().sort((a,b)=>a-b);st.sec.o=st.sec.o.map(()=>'?');if(st.hist)st.hist=st.hist.map(h=>h.o==='o'&&h.d!=null&&G.D[h.d]&&G.D[h.d].sec?{o:'o',d:null,s:'Utajnione'}:h);if(st.cdisc)st.cdisc.o={};if(st.skal)st.skal.o={};
  st.spec=null;st.mull=[];delete st.logo;if(st.cur!=='p'||st.screen!=='play')st.tm=null;st.sel=null;st.log=m.log[side].slice(0,40);
  if(anim&&st.screen==='vote')st.screen='voteanim';
  const czekam=m.S.screen==='mull'&&m.got[side]?'mull':(m.S.screen==='vote'||m.S.screen==='over')&&m.ack[side]&&m.S.screen==='vote'?'vote':'';
  if(m.S.screen==='mull'&&m.got[side])st.screen='mull';
+ fx=(fx||[]).filter(e=>!(e&&e.t==='rosnie'&&e.o!=='p')); // rosnącą kartę z ręki albo talii widzi tylko jej właściciel
  return{s:st,fx:fx||[],czekam,rywal:!!m.es[side==='p'?'o':'p']}}
 function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringify(o)+'\n\n')}
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
