@@ -1273,6 +1273,7 @@ const FAMOUS={
  'Jarosław Sachajko':{t:['Okupant mównicy','Dopóki jest na sali: przeciwnik musi najpierw debatować z nim, a wydarzenia i zdolności przeciwnika go nie wskażą.'],cost:6,atk:3,hp:7,rar:'epic'},
  'Marek Sawicki':{t:['Zawsze wraca','Na początku twojej następnej tury na salę wchodzi kolejny Marek Sawicki, o kadencję młodszy. Każdy nowy robi to samo (najwyżej 4 razy). Młodsi nigdy się nie buntują.'],cost:5,atk:3,hp:3,rar:'epic'},
  'Dariusz Matecki':{t:['Farma trolli','Gdy przetrwa obrażenia: na salę wchodzi troll z jego farmy. Każdy troll robi to samo.'],cost:5,atk:3,hp:3,rar:'epic'},
+ 'Łukasz Mejza':{t:['Szarlatan','Przy zagraniu: gdy rywal ma posła z obrażeniami, sprzedaje mu cudowną terapię. Terapia nie działa, a rywal płaci: 2 kapitału zablokowane w jego następnej turze.'],cost:3,atk:2,hp:3,rar:'rare'},
  'Mariusz Gosek':{t:['Pozew Goskowy','Na koniec twojej tury: szansa 1 na 6, że losowy poseł rywala dostaje pozew i idzie do domu.'],cost:3,atk:2,hp:4,rar:'rare'},
  'Paweł Kukiz':{t:['JOW-y','Przy zagraniu: po obu stronach zostaje najwyżej jeden poseł z każdego klubu (najsilniejszy). Reszta idzie do domu.'],cost:8,atk:4,hp:5,rar:'legendary'},
  'Sławomir Mentzen':{t:['Rolki','Na koniec twojej tury: losowe wydarzenie na rękę albo −1/−1 dla losowego posła rywala.'],cost:5,atk:3,hp:4,rar:'epic'},
@@ -1875,6 +1876,7 @@ function play0(o,hi,{repl=null,tgt=null}={}){
     if(d.ab==='tbsik'){const W=allU().filter(x=>x!==u&&!x.imm&&inG(D[x.d],'world'));for(const x of W){withSrc({u:u.u,k:'gwiazda'},()=>shot(x));sendHome(x,'Thank you, USA')};log(`Sikorski: Thank you, USA. Z sali wychodzi ${W.length} ${W.length===1?'poseł':'posłów'} z grupy Świat.`)}
     if(d.ab==='tbtusk'){for(const x of allU().filter(x=>x!==u&&['pm','minister','deputy'].includes(D[x.d].pw))){withSrc({u:u.u,k:'glos'},()=>shot(x));sendHome(x,'Policzmy głosy')};log('Tusk: policzmy głosy.')}
     if(d.ab==='tbkacz'){const P=units(o).filter(x=>cOf(x)==='PiS');for(const x of P){x.tot=true;fx({t:'txt',u:x.u,s:'Nietykalny'})}log(`Kaczyński: nie przekonają nas (${P.length} posłów PiS nietykalnych).`)}
+    if(isN(u,'Łukasz Mejza')){const w=other(o),R=units(w).filter(x=>x.hp<x.mhp);if(R.length){const x=R.reduce((a,b)=>b.mhp-b.hp>a.mhp-a.hp?b:a);S.zad[w]+=2;fx({t:'txt',u:u.u,s:'Szarlatan'});fx({t:'txt',u:x.u,s:'Cudowna terapia! +0'});log(()=>`Szarlatan: cudowna terapia dla ${nm(x)} nie działa. ${ja(o)?'Rywal ma':'Masz'} 2 kapitału zablokowane w następnej turze.`)}else{fx({t:'txt',u:u.u,s:'Brak pacjentów'});log('Szarlatan: nikt na sali rywala nie jest poturbowany, nie ma komu sprzedać terapii.')}}
     if(d.loko==='lok'){S.cap[o]=Math.min(12,S.cap[o]+2);S.zad[o]+=2;fx({t:'txt',u:u.u,s:'Lokomotywa: +2 teraz'});log(`Lokomotywa: +2 kapitału teraz, Zadyszka 2 w następnej turze.`)}
     if(d.loko==='wlok'){log(`Wielka lokomotywa: +1 kapitału w każdej turze, póki jest na sali.`)}
     if(d.ab==='treasury')S.disc[o]=1;
