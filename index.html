@@ -7,7 +7,7 @@
 <title>Sejmstone prototyp</title>
 <meta name="claude:search" content="Grywalny prototyp karcianki parlamentarnej po polsku, gra z komputerem na prawdziwych danych z Sejmu: każdy urzędujący poseł to karta ze zdjęciem, a koszt, ryzyko nieobecności i buntu wynikają z jego głosowań. Przeglądasz wszystkie 460 kart, budujesz i zapisujesz własną talię 20 kart, potem w dziesięciu rundach walczysz o trzy prawdziwe ustawy, z ukrytymi kartami utajnionymi i podglądem efektu przed zagraniem. Na karcie posła widać jego szansę na nieobecność albo bunt, a panel głosowania liczy szansę na wygraną. Ozdobne karty w ramkach według rzadkości, w stylu cyfrowych gier karcianych, na sali plenarnej z tablicą wyników.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Brygada+1918:wght@400..700&family=Mrs+Saint+Delafield&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Brygada+1918:wght@400..700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#2a1d16;--bg2:#3a2a20;--felt:#33241b;--ink:#f6efe6;--mute:#c9b8a6;--card:#fff;--cink:#1b1512;--for:#22a45d;--ag:#e0413f;--grey:#6d5d52;--acc:#4cc9f0;--line:#5a4334}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -1363,6 +1363,54 @@ html body .card.card.big:not(.tb) .rib.n4{font-size:15.5px}html body .card.card.
 html body .card.card.tb .rib.n5{font-size:17px}html body .card.card.tb.big .rib.n5{font-size:21px}
 /* hasła na kartach: podkreślone, wyjaśnienie w dymku */
 html body .card.card .ab b.kod{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-thickness:1px}
+/* plakaty ultralegend: przesunięcie i skala, żeby tytuł nie wchodził na twarz (wyliczone z wykrytych twarzy) */
+html body .card.lgk-marszalek{--ls:0.736;--lpy:-4.6%}
+html body .card.lgk-dziemianowicz{--ls:1.000;--lpy:-6.8%}
+html body .card.lgk-mon{--ls:1.000;--lpy:-11.1%}
+html body .card.lgk-kukiz{--ls:0.990;--lpy:-12.4%}
+html body .card.lgk-kulasek{--ls:1.000;--lpy:-5.3%}
+html body .card.lgk-rutnicki{--ls:1.000;--lpy:-1.7%}
+html body .card.lgk-siemoniak{--ls:1.000;--lpy:-13.2%}
+html body .card.lgk-ziobro{--ls:0.630;--lpy:4.0%}
+html body .card.lgk-holownia{--ls:1.000;--lpy:-7.2%}
+html body .card.lgk-morawiecki{--ls:0.939;--lpy:-1.7%}
+html body .card.lgk-czarzasty{--ls:0.923;--lpy:4.4%}
+html body .card.lgk-giertych{--ls:0.960;--lpy:-2.7%}
+html body .card.lgk-korwin{--ls:1.000;--lpy:-3.2%}
+html body .card.lgk-ikonowicz{--ls:1.000;--lpy:-7.7%}
+html body .card.lgk-miller{--ls:0.913;--lpy:-7.9%}
+html body .card.lgk-kwasniewski{--ls:0.997;--lpy:-0.5%}
+html body .card.lgk-walesa{--ls:0.869;--lpy:-3.4%}
+html body .card.lgk-braun{--ls:0.796;--lpy:-7.2%}
+html body .card.lgk-tusk{--ls:0.810;--lpy:-2.2%}
+html body .card.lgk-kacz{--ls:0.728;--lpy:6.3%}
+html body .card.lgk-zandberg{--ls:0.676;--lpy:8.0%}
+html body .card.lgk-sikorski{--ls:0.690;--lpy:4.9%}
+html body .card.lgk-gomola{--ls:0.962;--lpy:0.7%}
+html body .card.lgk-marszalek .ph.lgart,html body .card.lgk-dziemianowicz .ph.lgart,html body .card.lgk-mon .ph.lgart,html body .card.lgk-kukiz .ph.lgart,html body .card.lgk-kulasek .ph.lgart,html body .card.lgk-rutnicki .ph.lgart,html body .card.lgk-siemoniak .ph.lgart,html body .card.lgk-ziobro .ph.lgart,html body .card.lgk-holownia .ph.lgart,html body .card.lgk-morawiecki .ph.lgart,html body .card.lgk-czarzasty .ph.lgart,html body .card.lgk-giertych .ph.lgart,html body .card.lgk-korwin .ph.lgart,html body .card.lgk-ikonowicz .ph.lgart,html body .card.lgk-miller .ph.lgart,html body .card.lgk-kwasniewski .ph.lgart,html body .card.lgk-walesa .ph.lgart,html body .card.lgk-braun .ph.lgart,html body .card.lgk-tusk .ph.lgart,html body .card.lgk-kacz .ph.lgart,html body .card.lgk-zandberg .ph.lgart,html body .card.lgk-sikorski .ph.lgart,html body .card.lgk-gomola .ph.lgart{background-size:0 0!important;overflow:hidden}
+html body .card.lgk-marszalek .ph.lgart::before,html body .card.lgk-dziemianowicz .ph.lgart::before,html body .card.lgk-mon .ph.lgart::before,html body .card.lgk-kukiz .ph.lgart::before,html body .card.lgk-kulasek .ph.lgart::before,html body .card.lgk-rutnicki .ph.lgart::before,html body .card.lgk-siemoniak .ph.lgart::before,html body .card.lgk-ziobro .ph.lgart::before,html body .card.lgk-holownia .ph.lgart::before,html body .card.lgk-morawiecki .ph.lgart::before,html body .card.lgk-czarzasty .ph.lgart::before,html body .card.lgk-giertych .ph.lgart::before,html body .card.lgk-korwin .ph.lgart::before,html body .card.lgk-ikonowicz .ph.lgart::before,html body .card.lgk-miller .ph.lgart::before,html body .card.lgk-kwasniewski .ph.lgart::before,html body .card.lgk-walesa .ph.lgart::before,html body .card.lgk-braun .ph.lgart::before,html body .card.lgk-tusk .ph.lgart::before,html body .card.lgk-kacz .ph.lgart::before,html body .card.lgk-zandberg .ph.lgart::before,html body .card.lgk-sikorski .ph.lgart::before,html body .card.lgk-gomola .ph.lgart::before{content:"";position:absolute;inset:-10px;background-image:inherit;background-size:cover;background-position:50% 0;filter:blur(7px) brightness(.78)}
+html body .card.lgk-marszalek .ph.lgart::after,html body .card.lgk-dziemianowicz .ph.lgart::after,html body .card.lgk-mon .ph.lgart::after,html body .card.lgk-kukiz .ph.lgart::after,html body .card.lgk-kulasek .ph.lgart::after,html body .card.lgk-rutnicki .ph.lgart::after,html body .card.lgk-siemoniak .ph.lgart::after,html body .card.lgk-ziobro .ph.lgart::after,html body .card.lgk-holownia .ph.lgart::after,html body .card.lgk-morawiecki .ph.lgart::after,html body .card.lgk-czarzasty .ph.lgart::after,html body .card.lgk-giertych .ph.lgart::after,html body .card.lgk-korwin .ph.lgart::after,html body .card.lgk-ikonowicz .ph.lgart::after,html body .card.lgk-miller .ph.lgart::after,html body .card.lgk-kwasniewski .ph.lgart::after,html body .card.lgk-walesa .ph.lgart::after,html body .card.lgk-braun .ph.lgart::after,html body .card.lgk-tusk .ph.lgart::after,html body .card.lgk-kacz .ph.lgart::after,html body .card.lgk-zandberg .ph.lgart::after,html body .card.lgk-sikorski .ph.lgart::after,html body .card.lgk-gomola .ph.lgart::after{content:"";position:absolute;inset:0;background-image:inherit;background-repeat:no-repeat;background-size:auto calc(100% * var(--ls,1));background-position:50% 0;transform:translateY(var(--lpy,0%));-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+/* tytuły plakatów jednym krojem (zostaje tylko pisownia mObywatel) */
+html body .card.card.tb.lgk-petru .slg,html body .card.card.tb.lgk-holownia .slg,html body .card.card.tb.lgk-mentzen .slg,html body .card.card.tb.lgk-kosiniak .slg,html body .card.card.tb.lgk-sachajko .slg,html body .card.card.tb.lgk-duda .slg,html body .card.card.tb.lgk-grodzka .slg{font-family:Archivo,sans-serif;font-weight:900;font-style:normal;text-transform:uppercase;line-height:.95;letter-spacing:-.3px;transform:rotate(-3deg)}
+html body .card.card.tb.lgk-petru .slg,html body .card.card.tb.lgk-sachajko .slg,html body .card.card.tb.lgk-duda .slg,html body .card.card.tb.lgk-grodzka .slg{font-size:29px}
+html body .card.card.tb.big.lgk-petru .slg,html body .card.card.tb.big.lgk-sachajko .slg,html body .card.card.tb.big.lgk-duda .slg,html body .card.card.tb.big.lgk-grodzka .slg{font-size:35px}
+html body .card.card.tb.lgk-sachajko .slg,html body .card.card.tb.lgk-grodzka .slg{font-size:24.5px}html body .card.card.tb.big.lgk-sachajko .slg,html body .card.card.tb.big.lgk-grodzka .slg{font-size:30px}
+html body .card.card.tb.lgk-holownia .slg{font-size:24px}html body .card.card.tb.big.lgk-holownia .slg{font-size:29px}
+/* koszt na ultralegendach biały jak na innych kartach, żeby nie mylił się ze złotym Wpływem */
+html body .card.card.tb .cost{background:#f4f7ff}
+html body .card.card.tb .cost.down{background:#b9ffd2}
+/* podpis ultralegendy: czytelniejsze pismo odręczne */
+html body .card.card.tb .rib{font-family:"Dancing Script","Allura",cursive;font-weight:700;font-size:22px;line-height:1;padding:5px 6px 4px;-webkit-text-stroke:0;letter-spacing:0}
+html body .card.card.tb .rib.n2{font-size:20px}html body .card.card.tb .rib.n3{font-size:18.5px}html body .card.card.tb .rib.n4{font-size:17px;letter-spacing:0}html body .card.card.tb .rib.n5{font-size:15px}
+html body .card.card.tb.big .rib{font-size:27px}html body .card.card.tb.big .rib.n2{font-size:24px}html body .card.card.tb.big .rib.n3{font-size:22px}html body .card.card.tb.big .rib.n4{font-size:20.5px}html body .card.card.tb.big .rib.n5{font-size:18px}
+/* Kaczyński: bez ruchomego połysku, żaden inny plakat się nie rusza */
+html body .card.card.tb.lgk-kacz .fr::after{animation:none;background:none}
+/* znaczki przy liczbach: megafon = Wpływ, kciuk = Poparcie, zawsze te same */
+html body .card.card .atk::before,html body .card.card .hp::before{content:"";position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background-color:#0a1022;background-repeat:no-repeat;background-position:50% 50%;background-size:10px 10px;box-shadow:0 0 0 1.5px currentColor}
+html body .card.card .atk::before{left:-4px;color:#ffc63d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffc63d' d='M3 9v6h4l5 4V5L7 9H3zm11.5-.5v7a4 4 0 0 0 0-7z'/%3E%3C/svg%3E")}
+html body .card.card .hp::before{right:-4px;color:#6fd0ff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236fd0ff' d='M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z'/%3E%3C/svg%3E")}
+html body .card.card.big .atk::before,html body .card.card.big .hp::before{width:19px;height:19px;top:-10px;background-size:12px 12px}
+html body .card.card.big:not(.tb) .atk::after{left:18px}html body .card.card.big:not(.tb) .hp::after{right:18px}
 </style>
 </head>
 <body>
@@ -1565,7 +1613,7 @@ D.push({...(zb||{c:'PiS',g:'law',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1}),n:
  star('Anna Grodzka','grodzka','Pierwsza','Przetarty szlak: do końca meczu pierwszy poseł, którego zagrasz w każdej turze, kosztuje 1 mniej. Także wtedy, gdy Grodzka wyjdzie już z sali.',{c:'niez.',wild:true,cost:4,atk:4,hp:5,real:'Pierwsza otwarcie transpłciowa osoba w polskim parlamencie, posłanka VII kadencji. Współzałożycielka i pierwsza prezeska Fundacji Trans-Fuzja.'});
  star('Janusz Korwin-Mikke','korwin','Pod progiem','Jego głosy liczą się tylko wtedy, gdy masz na sali co najmniej 5 posłów.',{c:'niez.',wild:true,cost:4,atk:6,hp:6,real:'Poseł I i IX kadencji. W 2015 roku jego partii zabrakło do progu ćwierć punktu procentowego.'});
  star('Piotr Ikonowicz','ikonowicz','Blokada eksmisji','Dopóki jest na sali, wnioski formalne i zdolności rywala nie mogą odesłać do domu ani na rękę twoich posłów z kosztem 3 lub mniej.',{c:'niez.',wild:true,cost:3,atk:3,hp:6,real:'Poseł II i III kadencji. Od lat blokuje eksmisje, założył Kancelarię Sprawiedliwości Społecznej z darmowymi poradami prawnymi.'});
- star('Leszek Miller','miller','Nie do ruszenia','Przy zagraniu: wtasuj Celę do talii rywala. Dopóki rywal jej nie znajdzie, Miller nie opuści sali: nic go nie usunie ani nie przejmie. Osłabić go można.',{c:'niez.',wild:true,cost:7,atk:3,hp:6,real:'Premier 2001–2004, poseł kilku kadencji. W 2004 roku Sejm przyjął raport Zbigniewa Ziobry o aferze Rywina z postulatami Trybunału Stanu. Przed Trybunałem Miller nie stanął.'});
+ star('Leszek Miller','miller','Znajdzie się cela','Przy zagraniu: wtasuj Celę do talii rywala. Dopóki rywal jej nie znajdzie, Miller nie opuści sali: nic go nie usunie ani nie przejmie. Osłabić go można.',{c:'niez.',wild:true,cost:7,atk:3,hp:6,real:'Premier 2001–2004, poseł kilku kadencji. W 2004 roku Sejm przyjął raport Zbigniewa Ziobry o aferze Rywina z postulatami Trybunału Stanu. Przed Trybunałem Miller nie stanął.'});
  star('Aleksander Kwaśniewski','kwasniewski','Magisterka','Przy zagraniu: wtasuj do swojej talii Znalezioną magisterkę. Wzmacnia Kwaśniewskiego i Kotulę.',{c:'niez.',wild:true,cost:4,atk:5,hp:6,real:'Prezydent 1995–2005, wcześniej poseł. W kampanii 1995 roku zapewniał, że ma wyższe wykształcenie. Pracy magisterskiej nie złożył, co przyznał już jako prezydent elekt.'});
  star('Lech Wałęsa','walesa','Noc teczek','Przy zagraniu: wszyscy inni posłowie z obu stron idą do domu. Obaj gracze wymieniają całą rękę na karty z talii. Wałęsa nie głosuje, to prezydent. Dopóki jest na sali, tracisz 2 głosy.',{c:'niez.',wild:true,cost:8,atk:4,hp:5,real:'Prezydent 1990–1995. W nocy z 4 na 5 czerwca 1992 roku, po ujawnieniu tak zwanej listy Macierewicza, Sejm odwołał rząd Jana Olszewskiego na wniosek prezydenta Wałęsy.'});
  star('Janusz Palikot','palikot','Pewna inwestycja','Przy zagraniu: zainwestuj od 0 do 5 kapitału z następnej tury. Pół na pół: albo wraca podwojony razem z 2 kartami, albo przepada.',{c:'niez.',wild:true,cost:4,atk:5,hp:5,real:'Poseł w latach 2005–2015. Prokuratura zarzuca mu oszukanie inwestorów, on zaprzecza. Wyroku w tej sprawie nie ma (stan na grudzień 2026).'});
@@ -2717,6 +2765,8 @@ const SKR={
  mentzen:['**Nieuchwytny**, dopóki sam nie zadebatuje. Potem: **Hulajnoga**.',[['Nieuchwytny','Rywal nie może go wskazać.'],['Hulajnoga','Omija pierwszą debatę w każdej turze rywala.']]],
  tbkacz:['Przy zagraniu: do twojej następnej tury twoi posłowie PiS to **Oblężona twierdza**.',[['Oblężona twierdza','Nie ruszą ich obrażenia, zdolności ani wnioski formalne. Sami też nie debatują.']]],
  tbgom:['**Niezbędny**. Zawsze zostaje w Polsce 2050.',[['Niezbędny','Gdy wyrzuci go Marszałek, Wicemarszałek albo przewodniczący klubu: wraca na rękę i kosztuje 1 mniej (najmniej 1).']]]};
+// podpis na plakacie inny niż samo nazwisko
+const PODPIS={miller:'dla Leszka Millera'};
 const skrot=d=>d.tb?SKR[d.star]||SKR[d.ab]||null:null;
 function abText(d){
   if(d.spell)return d.t;
@@ -2743,7 +2793,7 @@ function kwOf(d){const k=[];if(d.spell)return k;if(d.c==='Razem'&&!d.tb)k.push('
 function typeOf(d){if(d.zest)return'Zestaw legendy';if(d.spell)return d.sec?'Utajnione':d.fin?'Finał klubu':d.cl?'Karta klubowa':'Wniosek formalny';if(d.tb)return d.rar==='legendary'?'Ultralegenda':'Karta ultralegendy';if(d.role||d.pw)return officeName(d).replace(/^Przewodnicząc[ay] /,'Przewodn. ');return d.g&&d.g!=='none'?GR[d.g][0]:'Poseł'+(fem(d.n)?'ka':'')}
 const RZD=Object.fromEntries([['common','Zwykła'],['rare','Rzadka'],['epic','Epicka'],['legendary','Legendarna']].map(([k,n])=>[k,`<span class="rzd" title="Rzadkość: ${n}"><i></i><i></i><i></i><i></i><b>${n}</b></span>`]));
 function cardHtml(i,{cls='',attr='',cost,info=true,atk,hp,mhp,por,nazwa,spok}={}){
-  const d=D[i],c=cost??d.cost,sn=nazwa||(d.spell?d.n:shortName(d.n)),ty=typeOf(d);
+  const d=D[i],c=cost??d.cost,sn=nazwa||(d.spell?d.n:shortName(d.n)),pod=PODPIS[d.star]||sn,ty=typeOf(d);
   const A=atk??d.atk,H=hp??d.hp;
   const tx=(skrot(d)||[abText(d)])[0],kw=kwOf(d).filter(k=>k!=='ochr'||officeName(d)).map(k=>KWD[k][0]),on=officeName(d),len=tx.length+on.length+kw.join('').length+(d.risk?12:0)+(d.klasa?d.klasa.length+2:0)+(reqOf(d)?reqOf(d).t.length:0);
   const inM=S&&S.screen!=='over'&&S.bn<3&&view!=='coll'&&!d.spell,hot=inM&&inG(d,bill().g),g=hot?bill().g:d.g;
@@ -2751,7 +2801,7 @@ function cardHtml(i,{cls='',attr='',cost,info=true,atk,hp,mhp,por,nazwa,spok}={}
   ${lgk(d)?herb(lgk(d)):RZD[d.rar]||''}<span class="cost${c<d.cost?' down':''}">${c}</span>${d.loko==='lok'?`<span class="zadc" title="Lokomotywa: +2 kapitału teraz. Zadyszka: 2 kapitału zablokowane w następnej turze.">${KLODKA}2</span>`:''}
   ${d.spell?'':`<span class="atk${A>d.atk?' up':A<d.atk?' dn':''}">${A}</span><span class="hp${(mhp!=null&&H<mhp)?' dmg':H>d.hp?' up':''}">${H}</span>`}
   ${d.zest?`<span class="need zn">Zestaw: ${esc(surname(D[d.leg].n))}</span>`:reqChip(d,/data-h=/.test(attr||''))}<div class="fr"><div class="artw">${por?`<span class="ph mpc" style="--mp:url(${por});--sps:100% 100%;background-position:50% 50%,50% 50%;--sc:${TLO[d.c]}"></span>`:art(d)}${lgk(d)?`<span class="clb">${esc(d.wild?'Dzika karta':d.c==='niez.'&&d.star?'Prezydent':{Konfederacja_KP:'KKP',Demokracja:'Demokracja'}[d.spell?d.cl:d.c]||CN[d.spell?d.cl:d.c]||'')}</span>`:TLO[d.spell?d.cl:d.c]?`<span class="znk" title="Klub: ${esc(CN[d.spell?d.cl:d.c])}" style="background-image:url(zn-${d.spell?d.cl:d.c}.webp)"></span>`:''}${info?`<button class="ib" data-i="${i}" title="Szczegóły karty" aria-label="Szczegóły: ${esc(d.n)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>`:''}</div>
-  ${lgk(d)?`<div class="slg">${esc(haslo(d))}</div>${d.ab==='tbzand'?tlum(A-d.atk):''}`:''}<div class="rib ${nameCls(sn)}">${esc(sn)}</div>
+  ${lgk(d)?`<div class="slg">${esc(haslo(d))}</div>${d.ab==='tbzand'?tlum(A-d.atk):''}`:''}<div class="rib ${nameCls(pod)}">${esc(pod)}</div>
   <div class="tx ${len>225?'t4 t5':len>165?'t4':len>120?'t3':len>80?'t2':''}"><span class="ab">${reqOf(d)?`<b class="req">${esc(reqOf(d).t)}</b> `:''}${kw.length?`<b>${esc(kw.join('. '))}.</b> `:''}${d.klasa?`<b class="kls">${esc(d.klasa)}.</b> `:''}${d.risk&&!spok?`<b class="rsk">${RISK[d.risk][0]}.</b> `:''}${on&&!lgk(d)?`<b>${esc(on)}.</b> `:''}${rich(tx).replace(/\*\*(.+?)\*\*/g,'<b class="kod">$1</b>')}</span></div></div>
   ${d.spell||lgk(d)||!g||g==='none'?ty?`<span class="tribe">${esc(ty)}</span>`:'':`<span class="tribe gr${hot?' hot':''}" title="Komisja: ${esc(GR[g][0])}${hot?'. Pasuje do obecnej ustawy: +2 głosy':''}">${gicon(g)}${esc(GR[g][0])}</span>`}</div>`}
 const HERB={karaluch:'<ellipse cx="98" cy="18" rx="26" ry="14" fill="#8a1260" stroke="#ffc7e4" stroke-width="4"/><circle cx="128" cy="18" r="9" fill="#8a1260" stroke="#ffc7e4" stroke-width="4"/><path d="M82 7L70 -6M98 4V-10M114 7l10-13M82 29L70 42M98 32v12M114 29l10 13M135 12l16-12M135 24l16 10" stroke="#ffc7e4" stroke-width="4" fill="none" stroke-linecap="round"/>',
