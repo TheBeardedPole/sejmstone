@@ -176,6 +176,16 @@ def teczki(d):
         d.polygon([P(0,0),P(56,0),P(68,16),P(160,16),P(160,124),P(0,124)],fill=(214,170,96,255),outline=(92,58,18,255),width=6);d.polygon([P(30,50),P(132,50),P(132,84),P(30,84)],outline=(176,24,38,255),width=7)
         d.line([P(44,67),P(118,67)],fill=(176,24,38,255),width=12)
 sklad('walesa','walesa',(230,30,900,1010),grad('#22406e','#080f22'),teczki,'#070d1c','#8aa0c0','#fffbe8',top=60,sk=1.0)
+def exitpoll(d):
+    for y in range(60,740,58):d.line(s(0,y,600,y),fill=(255,255,255,40),width=3)
+    import random;r=random.Random(7)
+    for _ in range(70):
+        x,y,a=r.randint(0,600),r.randint(0,560),r.random()*3;c,q=math.cos(a),math.sin(a);P=lambda u,v:((x+u*c-v*q)*X,(y+u*q+v*c)*X)
+        d.polygon([P(0,0),P(16,0),P(16,8),P(0,8)],fill=r.choice([(255,210,74,255),(255,255,255,255),(213,33,58,255),(120,180,255,255)]))
+    for x,y,c,t in((14,196,(255,255,255,235),'50,3'),(446,214,(213,33,58,255),'49,7')):
+        d.rectangle(s(x,y,x+140,760),fill=c);d.text(((x+70)*X,(y-44)*X),t,font=F(50),fill=(255,255,255,255),anchor='mm')
+    d.text((300*X,34*X),'21:00',font=F(44),fill=(191,224,255,255),anchor='mm')
+sklad('trzask','trzask',(0,60,1280,1900),grad('#2b6be0','#071a45'),exitpoll,'#06163a','#7fa6dc','#ffffff',top=84,sk=.92)
 def wykres(d):
     for y in range(40,740,58):d.line(s(0,y,600,y),fill=(255,255,255,44),width=3)
     P=[(0,520),(70,470),(130,490),(200,330),(262,352),(330,150),(392,178),(452,60),(492,96),(520,420),(548,400),(600,700)]
