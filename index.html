@@ -2004,6 +2004,7 @@ const SMALLT={Razem:'Wszyscy posłowie Razem, wnioski z celownikiem i karaluch n
 const DECKTYPES=[...BIG.map(c=>({id:c,n:CN[c],t:`${POWERS[powerOf(c)][0]}: ${POWERS[powerOf(c)][1]}`})),
   ...SMALL.map(c=>({id:c,n:CN[c],small:1,t:`${SMALLT[c]}${c==='Demokracja'?'':` Sojusznik: ${CN[allyOf(c)]}.`}`})),
   {id:'mix',n:'Losowa koalicja',t:'Posłowie dwóch lub trzech losowych klubów i 4 wnioski formalne. Spójna, krucha albo dziwna, zależnie od losu.'}];
+const LEGN=2,liczyLeg=d=>d.rar==='legendary'&&!d.fin&&d.star!=='braun'; // Braun i finisherzy nie zajmują miejsca legendy
 function deckOk(list,d,main){
   if(list.includes(d.i))return'Ta karta już jest w talii.';
   if(list.length>=DECKN)return`Talia ma ${DECKN} kart.`;
@@ -2012,7 +2013,7 @@ function deckOk(list,d,main){
   if(d.zest&&!list.includes(d.leg))return`Najpierw dodaj legendę: ${D[d.leg].n}.`;
   if(d.spell&&d.cl&&!ds.some(x=>x.c===d.cl&&!x.spell))return`Najpierw dodaj posła ${CN[d.cl]}: to wniosek klubowy.`;
   if(d.spell){const mc=main||mainClub(list),lim=evLimit(list,mc);if(ds.filter(x=>x.spell&&!x.tok).length>=lim)return`Najwyżej ${lim} wniosków formalnych w tej talii.`;if(d.fin&&d.cl!==mc)return`Finisher ${CN[d.cl]}: tylko w talii z głównym klubem ${CN[d.cl]}.`}
-  if(d.rar==='legendary'&&!d.fin&&d.star!=='braun'&&ds.some(x=>x.rar==='legendary'&&!x.fin&&x.star!=='braun'))return'Tylko 1 legendarna karta w talii (Braun się nie liczy, i tak zaraz wyjdzie).';
+  if(liczyLeg(d)&&ds.filter(liczyLeg).length>=LEGN)return`Najwyżej ${LEGN} legendarne karty w talii (Braun się nie liczy, i tak zaraz wyjdzie).`;
   if(d.rar==='epic'&&ds.filter(x=>x.rar==='epic').length>=3)return'Najwyżej 3 epickie karty w talii.';
   return''}
 // talia podstawowa: sami zwykli posłowie i wnioski formalne, dobrani losowo pod krzywą kosztów, bez legend. Ma dać się grać, nie wygrywać turnieje.
@@ -2064,7 +2065,7 @@ function kwota(l,id){const KWOTA=KWOTY[id]??5,mp=d=>!d.spell&&!d.tb&&!d.tok&&!d.
   for(let g=0;g<20&&nz().length<KWOTA;g++){const K=zw();if(!K.length||!zam(pick(K),x=>x.rar==='rare'||x.rar==='epic'))break}
   return l}
 function buildDeck1(id){const l=kwota(buildDeck0(id),id);const c=id==='mix'?mainClub(l):id,z=id==='mix'?(WILD?D.find(d=>d.star===WILD):pick(D.filter(d=>d.wild))):id!=='Demokracja'&&D.find(d=>d.star&&(c==='PiS'?d.star==='duda':d.c===c));if(!z||l.includes(z.i))return l;
-  const al=z.star==='braun'||z.star==='duda';let j=al?-1:l.findIndex(i=>D[i].rar==='legendary'&&!D[i].fin);if(j<0)j=l.reduce((b,i,k)=>(al?(D[i].c!==c||c==='PiS')&&D[i].rar==='common':D[i].c===c)&&!D[i].spell&&(b<0||Math.abs(D[i].cost-z.cost)<Math.abs(D[l[b]].cost-z.cost))?k:b,-1);if(j>=0)l[j]=z.i;
+  const al=z.star==='braun'||z.star==='duda';let j=z.star!=='braun'&&l.filter(i=>liczyLeg(D[i])).length>=LEGN?l.findIndex(i=>liczyLeg(D[i])):-1;if(j<0)j=l.reduce((b,i,k)=>(al?(D[i].c!==c||c==='PiS')&&D[i].rar==='common':D[i].c===c)&&!D[i].spell&&(b<0||Math.abs(D[i].cost-z.cost)<Math.abs(D[l[b]].cost-z.cost))?k:b,-1);if(j>=0)l[j]=z.i;
   return l}
 function buildDeck0(id){
   if(SMALL.includes(id)){
@@ -3412,6 +3413,7 @@ function startHtml(){
   <p class="note">Prototyp, gra z komputerem. ${SJ.meta.mps} posłów z danych Sejmomatu: ${nf(SJ.meta.votes)} głosowań, stan na ${fmtDate(SJ.meta.built)}. Ikony wniosków: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite, guard13007), CC BY 3.0. Młodsi Sawiccy: Adrian Grycuk (2015, CC BY-SA 3.0 pl), StagiaireMGIMO (2014, CC BY-SA 4.0), Radosław Drożdżewski (2010, CC BY-SA 3.0), Kancelaria Sejmu (2007), Wikimedia Commons. Głosy z sali i głosy posłów: transmisje obrad Sejmu, Kancelaria Sejmu. Zdjęcia i logotypy klubów: Sejm RP. Ultralegendy, zdjęcia przerobione: Radosław Sikorski, Ministerstwo Spraw Zagranicznych RP, <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>; Adrian Zandberg, zandberg2025.pl; Donald Tusk, Jarosław Kaczyński i Zbigniew Ziobro, Wikimedia Commons, domena publiczna; Adam Gomoła, Sejm RP.</p>`}
 // Co nowego: najnowsze na górze; `id` zmienia się z każdą aktualizacją i zapala kropkę przy przycisku
 const ZMIANY=[
+ {id:'2026-12-22c',d:'22 grudnia 2026',t:'Dwie legendy w talii',g:[['Najważniejsze',['Do talii możesz włożyć <b>2 legendarne karty</b> zamiast jednej. Ultralegendy też się liczą, Braun nadal nie.','Komputer także może mieć dwie legendy. Talie startowe dużych klubów zostają bez legend.']]]},
  {id:'2026-12-22b',d:'22 grudnia 2026',t:'Wymiana kart dla każdego i równiejsze talie',g:[
   ['Zasady',['Każda talia może teraz <b>raz wymienić karty</b> przed meczem. Wcześniej część talii w ogóle nie miała wymiany, a część miała dwie.','<b>Większość:</b> obrażenia zbijają najpierw dodatkowy punkt Poparcia. Gdy Większość się rozpadnie, nikt od tego nie idzie do domu.','<b>Polemika</b> i <b>Lokomotywa</b> są trochę słabsze: posłowie z Polemiką mają 1 Wpływu i 1 Poparcia mniej, a Zadyszka blokuje 3 kapitału.','Wnioski <b>KKP</b> nie palą już kart z talii. Rywal musi je dobrać, a przepadają dopiero przy pełnej ręce.']],
   ['Karty',['<b>Wałęsa:</b> Wojna na górze kosztuje 5 głosów zamiast 2.','<b>Grodzka:</b> obniża koszt najwyżej do 1.','<b>Nawrocki, Opóźniony pociąg, Tysiąc poprawek i Liberum veto</b> działają według nowej zasady dobierania.','Wielu posłów dostało poprawione liczby. Najtańsi zwykli są zwykle o 1 Poparcia mocniejsi.']],
@@ -3478,7 +3480,7 @@ const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selec
 function collHtml(){
   const clubs=Object.keys(CC).filter(c=>D.some(d=>d.c===c));
   return`<div class="row" style="justify-content:space-between;align-items:center"><h2>Wszystkie karty: ${D.filter(d=>!d.tok).length}</h2><button class="ghost" id="closeColl">${S?'Wróć do meczu':'Wróć'}</button></div>
-  <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej 1 legendarna i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. Kliknij kartę, żeby dodać ją do talii albo z niej wyjąć.</p>
+  <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej ${LEGN} legendarne i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. Kliknij kartę, żeby dodać ją do talii albo z niej wyjąć.</p>
   <div class="coll"><div><div class="filters">
    <input id="fq" type="search" placeholder="Szukaj nazwiska lub urzędu" value="${esc(C.q)}" aria-label="Szukaj">
    <select id="fclub" aria-label="Klub">${opt('','Wszystkie kluby i wnioski formalne',C.club)}${opt('spell','Tylko wnioski formalne',C.club)}${clubs.map(c=>opt(c,CN[c],C.club)).join('')}</select>
@@ -3502,13 +3504,13 @@ function renderDeck(){
   if(!document.getElementById('deckp'))return;
   const ds=deckIdx().map(i=>D[i]).sort((a,b)=>a.cost-b.cost||a.n.localeCompare(b.n,'pl'));
   const cur=[1,2,3,4,5,6,7,8].map(c=>ds.filter(d=>c===8?d.cost>=8:d.cost===c).length),mx=Math.max(3,...cur);
-  const leg=ds.filter(d=>d.rar==='legendary').length,epi=ds.filter(d=>d.rar==='epic').length,sps=ds.filter(d=>d.spell).length;
+  const leg=ds.filter(liczyLeg).length,epi=ds.filter(d=>d.rar==='epic').length,sps=ds.filter(d=>d.spell).length;
   const auto=mainClub(ds.map(d=>d.i)),mc=C.main||auto,saved=loadDecks(),dt=deckType(ds.map(d=>d.i),mc),nMain=ds.filter(d=>d.c===mc&&!d.spell).length,need=mainMin(mc),lim=evLimit(ds.map(d=>d.i),mc),okMain=nMain>=need;
   const clubsSel=Object.keys(SIZE).filter(c=>c!=='niez.').sort((a,b)=>CN[a].localeCompare(CN[b],'pl'));
   document.getElementById('deckp').innerHTML=`<h3>${C.editing!=null?'Edycja talii':'Nowa talia'}</h3>
   <input id="dName" value="${esc(C.name)}" aria-label="Nazwa talii" maxlength="40">
   <div class="dmeta">Główny klub <select id="dMain" aria-label="Główny klub"><option value="">auto (${esc(CN[auto]||'–')})</option>${clubsSel.map(c=>`<option value="${c}"${C.main===c?' selected':''}>${esc(CN[c])}</option>`).join('')}</select> · posłów klubu <b style="color:${okMain?'inherit':'#ff8a7a'}">${nMain}/${need}</b> · zgodność <b>${Math.round(dt.z*100)}%</b> → <b>${DTN[dt.k]}</b> <span title="Zwarta (75%+): bez dodatku. Szeroka (55–74%): +1 wniosek formalny. Szeroki front (poniżej 55%): +1 kapitału w pierwszej turze." style="text-decoration:underline dotted;cursor:help">co to?</span></div>
-  <div class="dmeta">Karty <b>${ds.length}/${DECKN}</b> · wnioski <b>${sps}/${lim}</b> · legendarne <b>${leg}/1</b> · epickie <b>${epi}/3</b>${ds.length?` · moc: <b>${POWERS[powerOf(mc)][0]}</b> (${esc(CN[mc]||'')})`:''}</div>
+  <div class="dmeta">Karty <b>${ds.length}/${DECKN}</b> · wnioski <b>${sps}/${lim}</b> · legendarne <b>${leg}/${LEGN}</b> · epickie <b>${epi}/3</b>${ds.length?` · moc: <b>${POWERS[powerOf(mc)][0]}</b> (${esc(CN[mc]||'')})`:''}</div>
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
   ${C.msg?`<div class="warn">${esc(C.msg)}</div>`:''}
   <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><span class="dn">${esc(d.n)}</span><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty po lewej, żeby je dodać.</p>'}</div>
