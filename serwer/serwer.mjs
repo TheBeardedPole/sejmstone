@@ -208,7 +208,9 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
   if(u.pathname==='/api/bot'){if(!UID)return json(res,{blad:'Mecze o nagrody są po zalogowaniu.'});const t=talia(b.talia);if(!t)return json(res,{blad:'Ta talia nie przechodzi zasad.'});const brak=maKarty(UID,t);if(brak)return json(res,{blad:`Nie masz jeszcze karty: ${brak.n}.`});
    for(const g of[...T.values()])if(g.m.bot&&g.m.uid.p===UID)koniec(g.m,'p');
    const poziom=b.poziom==='trudny'?'trudny':'latwy',inne=[...DECKS].filter(x=>x!=='mix'&&x!==t&&(poziom==='trudny'?!G.BLOKI[x]:!MALE.has(x))),tk=token();
-   const m={kod:kod(),bot:poziom,talie:{p:t,o:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
+   // tryb testowy: komputer gra jedną z wyrównanych talii testowych (inną niż talia gracza)
+   const tt=testuje(UID)?(G.TESTTALIE||[]).filter(x=>x.n!==(t&&t.n)).map(x=>({n:x.n,main:x.main,ids:x.ids.map(id=>G.byId.get(id))})).filter(x=>x.ids.every(i=>Number.isInteger(i))):[];
+   const m={kod:kod(),bot:poziom,talie:{p:t,o:tt.length?tt[crypto.randomInt(tt.length)]:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
   if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
    if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/test'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});if(!TESTOK())return json(res,{blad:'Tryb testowy jest wyłączony.'});KONTA[UID].test=!!b.on;brudne=true;return json(res,{ja:ja(UID)})}
