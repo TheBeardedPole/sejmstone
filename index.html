@@ -1983,20 +1983,20 @@ function deckOk(list,d,main){
 // talia podstawowa: sami zwykli posłowie i wnioski formalne, dobrani losowo pod krzywą kosztów, bez legend. Ma dać się grać, nie wygrywać turnieje.
 const PODST={p:false,o:false};
 // strojenie talii podstawowych: powyżej zera część zwykłych posłów to ci ze zdolnościami (niższe statystyki, ale mocniejsi w grze), poniżej zera ci bez zdolności
-const JAK={Lewica:-.8,KO:-1,PiS:0,koalicja:-1,Konfederacja:1,Centrum:1,Polska2050:-.5,'PSL-TD':.7,RozwojPlus:1,opozycja:.5,...(window.__jak||{})};
+const JAK={Lewica:0,KO:0,PiS:-1,koalicja:.5,Konfederacja:-.5,Centrum:-.5,Polska2050:-1,'PSL-TD':-1,RozwojPlus:1,opozycja:-1,...(window.__jak||{})};
 // drugie pokrętło: krzywa kosztów. Powyżej zera tyle najtańszych posłów zamienia się na drogich (talia mocniejsza, bo tani zwykli posłowie są słabi), poniżej zera odwrotnie
-const KRZ={KO:-3,PiS:0,koalicja:-2,Polska2050:0,RozwojPlus:3,Centrum:3,Konfederacja:2,'PSL-TD':1,...(window.__krz||{})};
+const KRZ={KO:0,PiS:-1,koalicja:0,Polska2050:0,RozwojPlus:3,Centrum:2,Konfederacja:-1,'PSL-TD':-2,opozycja:-2,...(window.__krz||{})};
 function krzywa(l,id,main){const n=KRZ[id]||0,ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common';
   for(let g=0;g<Math.abs(n);g++){const K=l.map((i,j)=>j).filter(j=>ok(D[l[j]])&&(n>0?D[l[j]].cost<=2:D[l[j]].cost>=4));if(!K.length)break;const j=K.reduce((a,b)=>(n>0?D[l[b]].cost<D[l[a]].cost:D[l[b]].cost>D[l[a]].cost)?b:a),d=D[l[j]],rest=l.filter((_,k)=>k!==j);
     const kl=new Set(l.filter(i=>!D[i].spell).map(i=>D[i].c));let P=D.filter(x=>ok(x)&&kl.has(x.c)&&(n>0?x.cost>=5&&x.cost<=6:x.cost<=2)&&!rest.includes(x.i)&&!deckOk(rest,x,main));const sw=P.filter(x=>x.c===d.c);if(sw.length)P=sw;if(!P.length)break;l[j]=pick(P).i}
   return l}
 // trzecie pokrętło: tylu własnych posłów zastępują posłowie najbliższych klubów (słabsza Większość)
-const ROZ={...(window.__roz||{})};
+const ROZ={'PSL-TD':3,...(window.__roz||{})};
 function rozrzedz(l,id,main){const n=ROZ[id]||0;if(!n||!BIG.includes(id))return l;const ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common',sj=BIG.filter(c=>c!==id).sort((a,b)=>coh(id,b)-coh(id,a)).slice(0,2);
   for(let g=0;g<n;g++){const K=l.map((i,j)=>j).filter(j=>ok(D[l[j]])&&D[l[j]].c===id);if(K.length<=5)break;const j=pick(K),d=D[l[j]],rest=l.filter((_,k)=>k!==j),P=D.filter(x=>ok(x)&&sj.includes(x.c)&&x.cost===d.cost&&!rest.includes(x.i)&&!deckOk(rest,x,main));if(P.length)l[j]=pick(P).i}
   return l}
 // czwarte pokrętło: tyle wydarzeń klubowych wypada z talii podstawowej (zastępują je wydarzenia ogólne)
-const BEZW={PiS:9,...(window.__bezw||{})};
+const BEZW={PiS:9,KO:9,...(window.__bezw||{})};
 function bezWyd(l,id,main){for(let g=0;g<(BEZW[id]||0);g++){const j=l.findIndex(i=>D[i].spell&&D[i].cl);if(j<0)break;const rest=l.filter((_,k)=>k!==j),P=SPI.filter(i=>D[i].spell!=='uchyl'&&!rest.includes(i)&&!deckOk(rest,D[i],main));if(!P.length)break;l[j]=pick(P)}return l}
 function jakosc(l,id,main){krzywa(l,id,main);rozrzedz(l,id,main);bezWyd(l,id,main);const q=JAK[id]||0;if(!q)return l;const ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common';
   for(let j=0;j<l.length;j++){const d=D[l[j]];if(!ok(d)||Math.random()>=Math.abs(q))continue;const rest=l.filter((_,k)=>k!==j),P=D.filter(x=>ok(x)&&x.c===d.c&&x.cost===d.cost&&!rest.includes(x.i)&&!deckOk(rest,x,main));if(!P.length)continue;
