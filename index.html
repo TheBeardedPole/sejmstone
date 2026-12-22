@@ -3509,6 +3509,9 @@ const LEKCJE=[
   u(){tReka();tTura(0,5);if(!S.board.o.length)tIch('Anita Czerwińska');while(tGotowi().length<2&&S.board.p.length<5)tMoj('Krzysztof Bojarski')},cel:S=>S.board.o.length===0,h:'#table [data-u]'},
  {t:'Przemówienie',x:'Gdy po stronie rywala nikogo nie ma, twój poseł wygłasza <b>przemówienie</b>. Rywal straci w najbliższym głosowaniu połowę jego Wpływu.',z:'Kliknij swojego posła, który w tej turze jeszcze nie debatował.',
   u(){if(!tGotowi().length&&S.board.p.length<6)tMoj('Krzysztof Bojarski')},cel:S=>S.mow.p>0,h:'#table [data-u]'},
+ {t:'Polemika',x:`Smoliński ma 5 Wpływu, więc odesłałby Czernow do domu. Ona ma jednak <b>Polemikę</b>: gdy zaczyna debatę z kimś, kto ma mniej wystąpień w Sejmie, nie dostaje obrażeń. Ona ma ich ${D[tN('Zofia Czernow')].sp}, on ${D[tN('Kazimierz Smoliński')].sp}.`,z:'Kliknij Zofię Czernow, a potem Smolińskiego z zielonym napisem „Bez kontry”.',
+  xm:`Czernow ma <b>Polemikę</b>: gdy zaczyna debatę z kimś, kto ma mniej wystąpień w Sejmie, nie dostaje obrażeń. Ona ma ich ${D[tN('Zofia Czernow')].sp}, Smoliński ${D[tN('Kazimierz Smoliński')].sp}.`,
+  u(){tReka();tTura(0,5);S.board.o=[];if(S.board.p.length>=4)S.board.p.shift();const c=tMoj('Zofia Czernow');for(const u of S.board.p)u.can=u===c;TUT.x=tIch('Kazimierz Smoliński').u},cel:S=>!S.board.o.some(u=>u.u===TUT.x),h:'#rowp .mp.can,#rowo .mp',czek:2600},
  {t:'Moc klubu',x:'Okrągły przycisk przy twoim liderze to <b>moc klubu</b>, raz na turę. Moc KO kosztuje 2 kapitału i wystawia na salę posła z Milczkiem.',z:'Kliknij okrągły przycisk mocy obok portretu lidera.',
   u(){tReka();tTura(2)},cel:S=>S.pused,h:'#powerBtn'},
  {t:'Wniosek formalny',x:'Nie każda karta to poseł. <b>Wniosek formalny</b> działa raz i znika. Komisja śledcza zadaje 3 obrażenia wybranemu posłowi rywala.',z:'Kliknij kartę Komisji śledczej, a potem nowego posła rywala.',
@@ -3578,7 +3581,7 @@ function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900;const kom
   p.style.left=Math.max(m,K[b][0])+'px';p.style.top=Math.max(m,K[b][1])+'px'}
 // pojęcia z tekstu lekcji (pogrubione) dostają podpis ze strzałką przy tym, o czym mowa
 const TW=[[/^ręk/i,['#hand .card'],'t','Ręka'],[/^sal/i,['#rowp'],'t','Sala'],[/^tur/i,['#endBtn'],'l','Koniec tury'],[/^koszt/i,['#hand .card .cost'],'l','Koszt'],[/^kapita/i,['.hbar.p .capx'],'t','Kapitał'],[/^wpływ/i,['#rowp .mp .a','#hand .card .atk'],'l','Wpływ'],[/^poparci/i,['#rowp .mp .h','#hand .card .hp'],'r','Poparcie'],
- [/^milcz/i,['#rowo .mp.taunt','.mp.taunt'],'t','Milczek'],[/^ad vocem/i,['#rowp .mp .slw.k-adv','#rowp .mp .k-adv','#hand .card .tx b'],'r','Ad vocem'],[/^polemik/i,['#rowp .mp .slw.k-pol','#rowp .mp .k-pol','#hand .card .tx b'],'r','Polemika'],[/^moc/i,['#powerBtn'],'t','Moc klubu'],[/^ustaw/i,['.agenda .druk.cur h3'],'t','Ustawa'],[/^efekt/i,['#tally .tt em'],'t','Efekt'],[/^komisj/i,['.agenda .druk.cur .dk2 b'],'t','Komisja'],
+ [/^milcz/i,['#rowo .mp.taunt','.mp.taunt'],'t','Milczek'],[/^ad vocem/i,['#rowp .mp .slw.k-adv','#rowp .mp .k-adv','#hand .card .tx b'],'r','Ad vocem'],[/^moc/i,['#powerBtn'],'t','Moc klubu'],[/^ustaw/i,['.agenda .druk.cur h3'],'t','Ustawa'],[/^efekt/i,['#tally .tt em'],'t','Efekt'],[/^komisj/i,['.agenda .druk.cur .dk2 b'],'t','Komisja'],
  [/^utajnion/i,['.hbar.p .secs','.hbar.p .seals'],'t','Utajnione'],[/^większo/i,['.hbar.p .hn small'],'t','Większość'],[/^wnios/i,['#hand .card'],'l','Wniosek formalny'],[/^zdolno/i,['#hand .card .tx'],'r','Zdolność'],[/^zadyszk/i,['.hbar.p .capx'],'b','Zadyszka'],[/^wagarowicz/i,['#rowp .mp .rk','.mp .rk'],'t','Wagarowicz'],[/^lokomotyw/i,['#hand .card'],'l','Lokomotywa']];
 let TWP=[];
 function tutPojecia(p){TWP=[];if(!TUT||!S||S.screen!=='play')return;const bylo=new Set();
