@@ -1579,6 +1579,11 @@ html body .dr.zla{outline:2px solid #ff5a5f;outline-offset:-2px}
 html body .dr button.dn{flex:1;min-width:0;min-height:36px;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-weight:700;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 html body button.coto{display:inline;min-height:0;padding:6px 4px;border:0;background:none;box-shadow:none;color:#6fd0ff;font:inherit;text-decoration:underline;cursor:pointer}
 html body .tbl.info{border-color:#6fd0ff;background:#0c1c33;color:#e6f0ff}
+.fxust{position:fixed;inset:0;width:100vw;height:100vh;z-index:64;pointer-events:none}
+.fxust path{fill:none;stroke:#ffc247;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;filter:drop-shadow(0 0 6px #ffc247)}
+.fxustl{position:fixed;z-index:72;pointer-events:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:#ffc247;color:#141006;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.6);font:700 15px/1.25 Archivo,sans-serif;white-space:nowrap}
+.fxustl b{display:block;font-weight:900;font-size:16px}.fxustl .eic{width:34px;height:34px;padding:6px;border-radius:7px;background:#141006;color:#ffc247;margin:0;flex:none}
+html body .mp .vlab.ust{background:#ffc247;color:#141006}
 </style>
 </head>
 <body>
@@ -2358,7 +2363,7 @@ function play0(o,hi,{repl=null,tgt=null}={}){
   if(d.spell){
     const k=spellKind(d);let t=null;
     if(k){t=findU(tgt);if(!t||!targets(k,o).includes(t))return'Wybierz cel.'}
-    S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;
+    S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;if(effOn('tanie')&&c<D[i].cost)fx({t:'ust',k:'tanie',o});
     if(S.cdisc[o][i])delete S.cdisc[o][i];
     hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Utajnione':`${d.n}${t?` (cel: ${nm(t)})`:''}`,null,null,t&&!(d.sec&&o==='o')?t.d:null);
     if(d.sec){S.sec[o].push(d.spell);if(o==='p'){fx({t:'card',d:i,label:'Utajnione',ms:900});log(()=>`${ja(o)?`Utajnione: ${d.n} czeka w ukryciu.`:'Przeciwnik zagrywa utajnione.'}`)}else{fx({t:'sec'});log('Przeciwnik zagrywa utajnione.')}S.ev[o]++;afterEvent(o);return''}
@@ -2370,7 +2375,7 @@ function play0(o,hi,{repl=null,tgt=null}={}){
     if(!d.tok){S.ev[o]++;afterEvent(o)}
     return''}
   if(units(o).length>=SEATS&&d.star!=='petru'){const r=findU(repl);if(!r||ownerOf(r)!==o)return'Sala pełna: wybierz posła, którego zastąpi.';if(twardy(r))return'Millera nie da się teraz zastąpić.';sendHome(r,'ustępuje miejsca')}
-  S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;if(S.cdisc[o][i])delete S.cdisc[o][i];
+  S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;if(effOn('tanie')&&c<D[i].cost)fx({t:'ust',k:'tanie',o});if(S.cdisc[o][i])delete S.cdisc[o][i];
   const u=mkUnit(i,o);S.board[o].push(u);
   if(d.tb)S.zag[o][lgk(d)]=true;S.szlU[o]=1;
   if(d.ab==='tbzand'){const g=Math.ceil(S.zgrow[o]/2);u.zbb=g;u.hp+=g;u.mhp+=g}else if(d.c==='Razem')S.zgrow[o]++;
@@ -2378,7 +2383,7 @@ function play0(o,hi,{repl=null,tgt=null}={}){
   log(()=>`${ja(o)?'Zagrywasz':'Przeciwnik zagrywa'}: ${d.n}.`);hist(o,i,`${d.n} wchodzi na salę`);
   {const m=units(o).find(x=>x!==u&&isStar(x,'morawiecki')&&(x.xl||0)<3);if(m){m.xl=(m.xl||0)+1;u.grow+=m.xl;fx({t:'txt',u:u.u,s:`=A${m.xl}: +${m.xl} Wpływu`});log(`Tabelka w Excelu: ${d.n} +${m.xl} Wpływu.`)}}
   if(secHit(other(o),'s_prz')){spotlight(u);draw(other(o))}
-  if(effOn('czyt'))draw(o);
+  if(effOn('czyt')){fx({t:'ust',k:'czyt',u:u.u,o});log(()=>`Efekt ustawy „Pierwsze czytanie”: ${ja(o)?'dobierasz':'przeciwnik dobiera'} kartę za zagranego posła.`);draw(o)}
   if(!u.sil&&!S.mute[o]){
     if(d.ab==='tbzand'){let n=atkOf(u,o),hit=0;fx({t:'txt',u:u.u,s:'Nasz moment!'});while(n-->0){const T=units(other(o)).filter(x=>!x.imm&&x.hp>0);if(!T.length)break;withSrc({u:u.u,k:'wykrzyknik'},()=>hurt(pick(T),1));hit++}log(`Adrian Zandberg doczekał się swojego momentu: ${hit} obrażeń rozdzielonych po sali.`)}
     if(d.ab==='tbsik'){const W=allU().filter(x=>x!==u&&!x.imm&&inG(D[x.d],'world'));for(const x of W){withSrc({u:u.u,k:'gwiazda'},()=>shot(x));sendHome(x,'Thank you, USA')};log(`Sikorski: Thank you, USA. Z sali wychodzi ${W.length} ${W.length===1?'poseł':'posłów'} z grupy Świat.`)}
@@ -2592,7 +2597,7 @@ function debate0(o,a,t){
   if(hulaj(t)){t.hul=S.turn;a.can=false;a.hid=false;fx({t:'atk',a:a.u,b:t.u});fx({t:'unik',u:t.u});fx({t:'txt',u:t.u,s:'Kukiriniarz!'});hist(o,a.d,`${nm(t)} odjeżdża na hulajnodze`,'atk',null,t.d);log(`${nm(t)} odjeżdża na hulajnodze: debata z ${nm(a)} nie doszła do skutku.`);return''}
   const x=effOn('gorac')?1:0,da=atkOf(a,o)+x,dt=atkOf(t,other(o))+x;
   const shield=hasPol(a)&&(D[t.d].sp||0)<(D[a.d].sp||0);
-  a.hid=false;fx({t:'atk',a:a.u,b:t.u});hurt(t,da);if(!shield)hurt(a,dt);else fx({t:'txt',u:a.u,s:`Polemika: bez kontry (${D[a.d].sp||0} wystąpień > ${D[t.d].sp||0})`});a.can=false;
+  a.hid=false;if(x)fx({t:'ust',k:'gorac',u:t.u,o});fx({t:'atk',a:a.u,b:t.u});hurt(t,da);if(!shield)hurt(a,dt);else fx({t:'txt',u:a.u,s:`Polemika: bez kontry (${D[a.d].sp||0} wystąpień > ${D[t.d].sp||0})`});a.can=false;
   hist(o,a.d,`Debata: ${nm(a)} (${da}) i ${nm(t)} (${shield?'0, Polemika':dt})`,'atk',null,t.d);
   log(`Debata: ${nm(a)} (${da}) z ${nm(t)} (${shield?'0, Polemika':dt}).`);
   const zas=!a.sil&&cab(D[a.d],'Konfederacja')&&hpOf(t)<=0&&hpOf(a)>0&&(a.zas||0)<2;
@@ -2884,6 +2889,16 @@ function wejscieLegendy(i,o){const d=D[i],w=document.createElement('div');w.clas
   A('.lgpor',[{transform:`translateX(${-70*dir}vw)`},{transform:'translateX(0)',offset:.28},{transform:`translateX(${2*dir}vw)`}],1700);
   A('.lgtx b',[{transform:'scale(3)',opacity:0},{transform:'scale(3)',opacity:0,offset:.24},{transform:'scale(1)',opacity:1,offset:.36},{transform:'scale(1.04)',opacity:1}],1700);
   w.animate([{opacity:1},{opacity:1,offset:.84},{opacity:0}],{duration:1700}).onfinish=()=>w.remove();setTimeout(()=>{snd('slamL');shake(8)},560)}
+// efekt ustawy zadziałał: linia od posła do nazwy efektu na tablicy, efekt się zapala i mówi, co dał
+const USTT={czyt:o=>o==='p'?'+1 karta':'rywal dobiera kartę',gorac:()=>'+1 obrażenie',tanie:()=>'−1 kapitału'};
+const ustEl=()=>[document.querySelector('#tally .tt em'),document.querySelector('.agenda .druk.cur .de .eic'),document.getElementById('tally')].find(x=>x&&x.getClientRects().length);
+function ustFx(e,snap){const b=ustEl();if(!b)return;const r=b.getBoundingClientRect(),m=rectU(e.u,snap),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(!RM&&m){const g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('class','fxust');const x=m.left+m.width/2,y=m.top+(m.top>cy?0:m.height);g.innerHTML=`<path pathLength="1" d="M${x} ${y}Q${(x+cx)/2} ${y} ${cx} ${cy}"/>`;document.body.appendChild(g);
+    g.firstChild.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:320,easing:'ease-out',fill:'both'});g.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:1500,fill:'both'}).onfinish=()=>g.remove()}
+  setTimeout(()=>{snd('tick');if(!RM&&b.isConnected)b.animate([{scale:1,boxShadow:'0 0 0 0 #ffc247'},{scale:b.id==='tally'?1.02:1.25,boxShadow:'0 0 0 5px #ffc247',offset:.2},{scale:1,boxShadow:'0 0 0 3px #ffc247',offset:.75},{scale:1,boxShadow:'0 0 0 0 transparent'}],{duration:1500});
+    for(const q of document.querySelectorAll('.fxustl'))q.remove();const l=document.createElement('div');l.className='fxustl';l.innerHTML=`${eic(e.k)}<span><b>${esc(EFF[e.k][0])}</b>${esc(USTT[e.k](e.o))}</span>`;document.body.appendChild(l);
+    l.style.left=Math.min(Math.max(8,cx-l.offsetWidth/2),innerWidth-l.offsetWidth-8)+'px';l.style.top=r.bottom+10+'px';
+    l.animate([{opacity:0,translate:'0 -8px'},{opacity:1,translate:'0 0',offset:.1},{opacity:1,translate:'0 0',offset:.85},{opacity:0,translate:'0 0'}],{duration:1900,fill:'both'}).onfinish=()=>l.remove()},RM||!m?0:260)}
 function playFx(snap){
   const ev=FX;FX=[];FXDUR=0;const from=FROM;FROM=null;if(!ev.length||!document.getElementById('rowp'))return;
   let t=0,dieEnd=0;const later=(ms,f)=>setTimeout(f,ms),lunged=new Set(),held=new Set();
@@ -2892,12 +2907,13 @@ function playFx(snap){
   const hold=(u,at,dn)=>{const el=elU(u),o=snap.get(u);if(!el||!o||o.hp==null)return;const h=el.querySelector('.h');if(!held.has(u)){held.add(u);hv[u]=h.textContent;if(hv[u]!==o.hp)h.textContent=o.hp}
     const k=seen[u]=(seen[u]||0)+1;later(at,()=>{h.textContent=k>=tot[u]?hv[u]:String((parseInt(h.textContent)||0)+dn);h.animate([{scale:1.7},{scale:1}],{duration:300})})};
   let land=0,lastA=null;const sal={};
-  const nd=ev.filter(e=>e.t==='draw').length;let di=0;
+  const nd=ev.filter(e=>e.t==='draw').length;let di=0,zUst=null;
   for(const e of ev){
     if(e.t!=='shot'&&!e.l&&e.t!=='die'&&e.t!=='bounce'&&land>t)t=land;
     if((e.t==='die'||e.t==='bounce')&&land-420>t)t=land-420;
     const at=t;
     if(e.t==='shot'){const a=()=>skad(e.from,snap);if(!snap.get(e.to)&&!elU(e.to))continue;const step=e.k==='wykrzyknik'?170:120;later(at,()=>{snd('shot');pocisk(a(),rectU(e.to,snap),e.k);const z=e.from.u!=null&&elU(e.from.u);if(z&&!RM)z.animate([{scale:1},{scale:1.1},{scale:1}],{duration:200})});land=at+(RM?60:LOT);t+=step;continue}
+    if(e.t==='ust'){later(at,()=>ustFx(e,snap));if(e.k==='czyt'){if(e.o==='p'&&(ev[ev.indexOf(e)+1]||{}).t==='draw')zUst=ev[ev.indexOf(e)+1];t+=RM?0:650}continue}
     if(e.t==='weto'){later(at,()=>{snd('card');if(!e.s)glos('wznawiam');const w=document.createElement('div');w.className='wetom';w.className='wetom'+(e.ok?' ok':'');w.innerHTML=e.s?`<b>${e.s}</b>`:'<b>WETO</b><b>WETO</b><b>WETO</b>';document.body.appendChild(w);[...w.children].forEach((b,i)=>b.animate([{opacity:0,transform:`rotate(${-14+i*9}deg) scale(3)`},{opacity:1,transform:`rotate(${-14+i*9}deg) scale(1)`,offset:.16},{opacity:1,transform:`rotate(${-14+i*9}deg) scale(1)`,offset:.8},{opacity:0,transform:`rotate(${-14+i*9}deg) scale(1)`}],{duration:1500,delay:i*230,fill:'both',easing:'cubic-bezier(.3,0,.2,1)'}));setTimeout(()=>w.remove(),2100)});t=at+1700;continue}
     if(e.t==='lic'){later(at,()=>{snd('card');turnSign(e.s||`Ty ${e.p} : ${e.o} Rywal`,e.w==='p'?'p':'sec',1500)});t+=1300;continue}
     if(e.t==='loty'){if(!RM)later(at,()=>{snd('shot');const y=(document.getElementById(e.o==='p'?'rowp':'rowo')||document.body).getBoundingClientRect();for(const[k,dy,z]of[[0,0,1],[1,-.34,.72],[2,.34,.72]]){const j=document.createElement('div');j.className='jet';j.innerHTML=JET;const w=150*z;j.style.cssText=`width:${w}px;top:${y.top+y.height/2+dy*y.height-w*.3}px;left:0`;document.body.appendChild(j);j.animate([{transform:`translateX(${-w*2.2}px)`},{transform:`translateX(${innerWidth+w*2.2}px)`}],{duration:1050,delay:k?140:0,easing:'cubic-bezier(.4,.1,.7,.9)',fill:'both'}).onfinish=()=>j.remove()}});t=at+520;continue}
@@ -2925,7 +2941,7 @@ function playFx(snap){
     if(e.t==='speech'){later(at,()=>{const n=document.querySelector(`#tally .tn.${other(e.o)}`);snd('hit');if(n)pop(n.getBoundingClientRect(),`Przemówienie −${e.n}`,'txt')});t+=500;continue}
     if(e.t==='sec'){later(at,()=>{snd('card');turnSign('Rywal zagrywa utajnione','sec',1100)});t+=900;continue}
     if(e.t==='kar'){later(at,()=>{if(RM)return;const k=document.createElement('div');k.className='fxkar';document.body.appendChild(k);const W=innerWidth;k.animate([{transform:`translate(-160px,0) rotate(90deg)`},{transform:`translate(${W*.35}px,-18px) rotate(86deg)`,offset:.4},{transform:`translate(${W*.6}px,10px) rotate(96deg)`,offset:.7},{transform:`translate(${W+160}px,0) rotate(90deg)`}],{duration:1500,easing:'linear'}).onfinish=()=>k.remove()});t+=300;continue}
-    if(e.t==='draw'){const cs=document.querySelectorAll('#hand .card'),el=cs[cs.length-nd+di],k=di++;if(el){el.style.opacity=0;later(at+k*180,()=>{el.style.opacity='';snd('draw');if(RM)return;const p=document.querySelector('.pile.p'),a=p?p.getBoundingClientRect():{left:innerWidth,top:innerHeight/2},r=el.getBoundingClientRect();el.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,rotate:'y 180deg',opacity:.4},{translate:`${(a.left-r.left)*.45}px ${(a.top-r.top)*.5-70}px`,rotate:'y 60deg',opacity:1,offset:.5},{translate:'0 0',rotate:'y 0deg'}],{duration:560,easing:'ease-out'})})}continue}
+    if(e.t==='draw'){const cs=document.querySelectorAll('#hand .card'),el=cs[cs.length-nd+di],k=di++;if(el){el.style.opacity=0;later(at+k*180,()=>{el.style.opacity='';snd('draw');if(RM)return;const p=e===zUst&&ustEl()||document.querySelector('.pile.p'),a=p?p.getBoundingClientRect():{left:innerWidth,top:innerHeight/2},r=el.getBoundingClientRect();el.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,rotate:'y 180deg',opacity:.4},{translate:`${(a.left-r.left)*.45}px ${(a.top-r.top)*.5-70}px`,rotate:'y 60deg',opacity:1,offset:.5},{translate:'0 0',rotate:'y 0deg'}],{duration:560,easing:'ease-out'})})}continue}
   }
   // pozostali posłowie czekają, aż odchodzący zniknie, i dopiero wtedy przesuwają się na wolne miejsce
   if(snap&&!RM)for(const[uid,sn]of snap){const el=elU(uid);if(!el||lunged.has(uid)||ev.some(e=>e.t==='atk'&&e.a===uid))continue;const r=el.getBoundingClientRect(),dx=sn.r.left-r.left,dy=sn.r.top-r.top;
@@ -3410,7 +3426,7 @@ function playVote(R,done){
     f.animate([{transform:'translate(-50%,-50%) scale(1.3)'},{transform:`translate(calc(-50% + ${t.left+t.width/2-r.left-r.width/2}px),calc(-50% + ${t.top+t.height/2-r.top-r.height*.35}px)) scale(.7)`}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).onfinish=()=>{f.remove();if(!stop){cur[to]+=n;show(to);snd('tick')}}};
   const A=[];for(let k=0;k<SEATS;k++)for(const o of['p','o'])if(R.rows[o][k])A.push({o,r:R.rows[o][k]});
   const sure=A.filter(x=>!x.r.rk&&x.r.st==='ok'),risk=A.filter(x=>x.r.rk||x.r.st!=='ok');let t=650;
-  for(const{o,r}of sure){at(t,()=>{const el=elU(r.u);if(!el)return;el.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:300});fly(el,o,r.val,o)});t+=260}
+  for(const{o,r}of sure){at(t,()=>{const el=elU(r.u);if(!el)return;const ef=R.eff&&(r.parts||[]).find(q=>q[0].startsWith(EFF[R.eff][0])&&q[1]);if(ef){const l=lab(el,`${EFF[R.eff][0]} ${sg(ef[1])}`,'ust');setTimeout(()=>l.remove(),900)}el.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:300});fly(el,o,r.val,o)});t+=260}
   for(const{o,r}of risk){
     at(t,()=>{const el=elU(r.u);if(!el)return;snd('roll');el.style.zIndex=9;const l=lab(el,r.k==='bunt'?'Buntuje się?':r.k==='waga'?'Przyjdzie?':'?',r.k==='bunt'?'reb':'abs');el.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:260,iterations:2});setTimeout(()=>l.remove(),540)});
     at(t+550,()=>{const el=elU(r.u);if(!el)return;
@@ -3486,6 +3502,7 @@ function startHtml(){
   <p class="note">Prototyp, gra z komputerem. ${SJ.meta.mps} posłów z danych Sejmomatu: ${nf(SJ.meta.votes)} głosowań, stan na ${fmtDate(SJ.meta.built)}. Ikony wniosków: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite, guard13007), CC BY 3.0. Młodsi Sawiccy: Adrian Grycuk (2015, CC BY-SA 3.0 pl), StagiaireMGIMO (2014, CC BY-SA 4.0), Radosław Drożdżewski (2010, CC BY-SA 3.0), Kancelaria Sejmu (2007), Wikimedia Commons. Głosy z sali i głosy posłów: transmisje obrad Sejmu, Kancelaria Sejmu. Zdjęcia i logotypy klubów: Sejm RP. Ultralegendy, zdjęcia przerobione: Radosław Sikorski, Ministerstwo Spraw Zagranicznych RP, <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>; Adrian Zandberg, zandberg2025.pl; Donald Tusk, Jarosław Kaczyński i Zbigniew Ziobro, Wikimedia Commons, domena publiczna; Adam Gomoła, Sejm RP.</p>`}
 // Co nowego: najnowsze na górze; `id` zmienia się z każdą aktualizacją i zapala kropkę przy przycisku
 const ZMIANY=[
+ {id:'2026-12-23b',d:'23 grudnia 2026',t:'Widać, kiedy działa efekt ustawy',g:[['Najważniejsze',['Gdy efekt ustawy coś ci daje, na przykład kartę za posła przy <b>Pierwszym czytaniu</b>, zapala się jego nazwa i widać, co z niego masz. Przy głosowaniu podpis na pośle pokazuje premię od efektu.']]]},
  {id:'2026-12-23',d:'23 grudnia 2026',t:'Nowa ultralegenda: Terlecki',g:[['Najważniejsze',['<b>Ryszard Terlecki: „Czas minął”.</b> Dopóki jest na sali, każda tura trwa najwyżej 15 sekund, twoja też.','<b>Braun</b> ma teraz 1 Wpływu i 1 Poparcia zamiast 9 i 9. Niczego to nie zmienia, bo i tak od razu wychodzi.']],['Zasady',['<b>Dogrywka:</b> mecz nie kończy się już wynikiem 1:1. Przy remisie wchodzi jeszcze jedna ustawa, a głosowanie jest za 3 rundy. Do tego czasu obaj gracze dobierają po 2 karty na turę, żeby zagrać resztę talii.']],['Talie',['Gdy talia łamie zasady, gra pisze dokładnie, co poprawić, i zaznacza te karty.','W kreatorze działa podpowiedź „co to?”, a karty na liście talii możesz podejrzeć: najedź na nazwę albo ją kliknij.','Naprawiony błąd: serwer odrzucał czasem poprawne talie, zależnie od kolejności dodawania kart.','Głównym klubem może być mały klub (Razem, KKP, Demokracja) już przy 2 jego posłach. Większe kluby nadal potrzebują 5.']]]},
  {id:'2026-12-22d',d:'23 grudnia 2026',t:'Nowa ultralegenda: Trzaskowski',g:[['Najważniejsze',['<b>Rafał Trzaskowski: „Wygraliśmy!”</b> Rywal ma jeszcze jedną turę i zaraz potem jest głosowanie. Każdy twój poseł daje w nim 1 głos więcej.','Jeśli je przegrasz, dobierasz kartę, ale nie dostajesz kapitału, który zwykle należy się po porażce.','Karta pasuje do każdego klubu. Najwięcej daje tanim taliom, które szybko zapełniają salę.']]]},
  {id:'2026-12-22c',d:'22 grudnia 2026',t:'Dwie legendy w talii i słabszy Wałęsa',g:[['Najważniejsze',['<b>Wałęsa:</b> po Nocy teczek na sali zostaje najsilniejszy poseł rywala. Jego teczka gdzieś się zapodziała.','Do talii możesz włożyć <b>2 legendarne karty</b> zamiast jednej. Ultralegendy też się liczą, Braun nadal nie.','Komputer także może mieć dwie legendy. Talie startowe dużych klubów zostają bez legend.']]]},

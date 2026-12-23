@@ -118,7 +118,7 @@ const mainT=t=>typeof t.main==='string'&&t.main?t.main.slice(0,30):'';
 // '' gdy talia jest dobra, inaczej dokładny powód dla gracza
 function taliaBlad(t){if(typeof t==='string')return DECKS.has(t)?'':'Nie ma takiej talii.';
  if(!t||!Array.isArray(t.ids)||t.ids.length>60)return'Nie udało się odczytać talii.';
- if(t.w&&t.w!==G.graWer()||!t.ids.every(i=>Number.isInteger(i)&&G.D[i]))return'Gra została zaktualizowana. Odśwież stronę i spróbuj jeszcze raz.';
+ if(t.w!==G.graWer()||!t.ids.every(i=>Number.isInteger(i)&&G.D[i]))return'Gra została zaktualizowana. Odśwież stronę i spróbuj jeszcze raz.';
  if(mainT(t)&&!DECKS.has(mainT(t))&&!G.D.some(d=>d.c===mainT(t)))return'Nie ma takiego klubu.';
  return G.deckBledy(t.ids,mainT(t)||undefined).map(b=>b.s).join(' ')}
 const talia=t=>taliaBlad(t)?null:typeof t==='string'?t:{ids:[...t.ids],n:String(t.n||'Talia').slice(0,40),main:mainT(t)};
