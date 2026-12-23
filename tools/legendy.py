@@ -317,3 +317,21 @@ for n,p,bg,fn,lo,mid,hi in(('marszalek','58',('#c9962e','#4a2c08'),laska,'#2a180
  ('nowacka','263',('#2f6f52','#12301f'),zeszyt,'#0c2014','#6fa080','#fbfff0'),('rutnicki','317',('#35a84a','#0f4a22'),boisko,'#082a12','#6fb878','#f4fff0'),
  ('siemoniak','337',('#3a4658','#0a0e16'),zaluzje,'#070a10','#7a8698','#f0f4fa'),('premier','400',('#f58220','#7a2a08'),konkrety,'#3a1404','#d08a50','#fff4e0')):
     sklad(n,p+'.webp',(0,0,9999,9999),grad(*bg),fn,lo,mid,hi,top=96,sk=.84)
+# --- Dynamic Gduo: dwóch posłów na jednym plakacie, a na sali każdy osobno ---
+def komiks(d,t=((92,96,'ŁUP!',-1),(508,82,'BUM!',1))):
+    for k in range(20):a=math.radians(k*18);d.polygon(s(300,360,300+900*math.cos(a-.08),360+900*math.sin(a-.08),300+900*math.cos(a+.08),360+900*math.sin(a+.08)),fill=(255,232,92,130))
+    for y in range(0,750,26):
+        for x in range((y//26%2)*13,600,26):r=2+5*y/750;d.ellipse(s(x-r,y-r,x+r,y+r),fill=(122,24,150,150))
+    for x,y,n,_ in t:
+        P=[]
+        for k in range(24):a=math.radians(k*15);r=104 if k%2 else 66;P+=[(x+r*1.05*math.cos(a))*X,(y+r*.8*math.sin(a))*X]
+        d.polygon(P,fill=(255,255,255,255));d.line(P+P[:2],fill=(40,8,56,255),width=12,joint='curve');d.text((x*X,y*X),n,font=F(44),fill=(214,30,70,255),anchor='mm')
+def duo():
+    if TYLKO and 'gduo' not in TYLKO:return
+    G,W2=('gdula',(0,40,1280,1775)),('wieczorek',(0,30,1280,1827));im=grad('#ff9a2e','#a3187a').convert('RGBA');ov=Image.new('RGBA',(W*X,H*X),(0,0,0,0));komiks(ImageDraw.Draw(ov));im.alpha_composite(ov.resize((W,H),Image.LANCZOS))
+    for (p,k),x,top,sk in((W2,214,96,.74),(G,-62,110,.74)):
+        o=osoba(p,k,'#2a0838','#c2557e','#fff6d8');o=o.resize((int(o.width*sk),int(o.height*sk)),Image.LANCZOS);l=Image.new('RGBA',(W,H),(0,0,0,0));m=Image.new('RGBA',o.size,(255,255,255,255));m.putalpha(o.getchannel('A').filter(ImageFilter.MaxFilter(9)));l.paste(m,(x,top),m);im.alpha_composite(l);l=Image.new('RGBA',(W,H),(0,0,0,0));l.paste(o,(x,top),o);im.alpha_composite(l)
+    im.convert('RGB').save(f'{out}/leg-gduo.webp',quality=86,method=6)
+duo()
+sklad('gdula','gdula',(0,40,1280,1775),grad('#ff9a2e','#a3187a'),lambda d:komiks(d,((92,96,'ŁUP!',-1),)),'#2a0838','#c2557e','#fff6d8',top=14,sk=1.04)
+sklad('wieczorek','wieczorek',(0,30,1280,1827),grad('#ff9a2e','#a3187a'),lambda d:komiks(d,((508,96,'BUM!',1),)),'#2a0838','#c2557e','#fff6d8',top=14,sk=1.04)
