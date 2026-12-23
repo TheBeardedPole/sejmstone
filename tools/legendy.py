@@ -8,12 +8,15 @@ hx=lambda c:tuple(int(c[i:i+2],16) for i in(1,3,5))
 def grad(a,b):
     m=Image.linear_gradient('L').resize((W,H));return Image.composite(Image.new('RGB',(W,H),hx(b)),Image.new('RGB',(W,H),hx(a)),m)
 SES=None;BLASK=False
+ZASLON={'terlecki':[[(840,0),(1280,0),(1280,835),(1030,735),(930,690),(955,597),(958,395),(925,283),(850,150)],[(0,0),(300,0),(250,300),(255,560),(370,730),(400,790),(0,940)]]}
 def osoba(plik,kadr,lo,mid,hi,step=5,tekst=.26,og=0):
     """kadr: (x0,y0,x1,y1) w pikselach zdjęcia; wynik ma szerokość W"""
     global SES
     from rembg import new_session,remove
     SES=SES or new_session('birefnet-general-lite')
-    t=Image.open(f'{src}/{plik}').convert('RGB');t=t.crop((kadr[0],kadr[1],min(kadr[2],t.width),min(kadr[3],t.height)));al=remove(t,session=SES,only_mask=True).convert('L');z=W*2/t.width;sz=(W*2,int(t.height*z))
+    t=Image.open(f'{src}/{plik}').convert('RGB');
+    for w in ZASLON.get(plik,[]):ImageDraw.Draw(t).polygon(w,fill=(120,120,120)) # osoby w tle, przed wycięciem
+    t=t.crop((kadr[0],kadr[1],min(kadr[2],t.width),min(kadr[3],t.height)));al=remove(t,session=SES,only_mask=True).convert('L');z=W*2/t.width;sz=(W*2,int(t.height*z))
     g=ImageOps.autocontrast(t.convert('L'),cutoff=1,mask=al.point(lambda v:255 if v>200 else 0)).resize(sz,Image.LANCZOS)
     if og:g=g.point(lambda v:int(255*(v/255)**og))
     al=al.resize(sz,Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.5)).point(lambda v:max(0,min(255,int((v-60)*1.5))))
@@ -186,6 +189,12 @@ def exitpoll(d):
         d.rectangle(s(x,y,x+140,760),fill=c);d.text(((x+70)*X,(y-44)*X),t,font=F(50),fill=(255,255,255,255),anchor='mm')
     d.text((300*X,34*X),'21:00',font=F(44),fill=(191,224,255,255),anchor='mm')
 sklad('trzask','trzask',(0,60,1280,1900),grad('#2b6be0','#071a45'),exitpoll,'#06163a','#7fa6dc','#ffffff',top=84,sk=.92)
+def stoper(d):
+    d.ellipse(s(20,20,580,580),fill=(255,214,140,40),outline=(240,190,100,255),width=22)
+    for k in range(60):
+        a=math.radians(k*6-90);z=(224,248) if k%5 else (200,250);d.line([(300+z[0]*math.cos(a))*X,(300+z[0]*math.sin(a))*X,(300+z[1]*math.cos(a))*X,(300+z[1]*math.sin(a))*X],fill=(255,226,170,255),width=(4 if k%5 else 11)*X)
+    d.pieslice(s(60,60,540,540),-90,0,fill=(214,60,30,190))
+sklad('terlecki','terlecki',(0,40,1280,1640),grad('#a86a22','#1c0f04'),stoper,'#1c0f04','#b98a52','#fff6e2',top=92,sk=.95)
 def wykres(d):
     for y in range(40,740,58):d.line(s(0,y,600,y),fill=(255,255,255,44),width=3)
     P=[(0,520),(70,470),(130,490),(200,330),(262,352),(330,150),(392,178),(452,60),(492,96),(520,420),(548,400),(600,700)]
