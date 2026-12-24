@@ -5,6 +5,8 @@ import sys, json, glob, re, subprocess, os, unicodedata, collections
 WD = collections.namedtuple('WD', 'word start end')
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
+import numpy as np
+from glosy_poziom import CEL, MARG, probki, pasmo, poczatek, niepewne, glosnosc, popraw_klip
 W = ZoneInfo('Europe/Warsaw')
 ZAKAZ = re.compile(r'gwałt|aborc|in vitro|azyl|ukrai|partnersk|pedof|zabi|śmier|mord|samobój|żyd|gaśnic', re.I)
 ADR = re.compile(r'^(pan|pani|panie|panowie|marszalku|marszalek|wysoka|wysoki|izbo|sejmie|szanowny|szanowna|szanowni|szanowne|panstwo|poslowie|poslanki|ministrze|minister|premierze|premier|prezydencie|i|oraz|drodzy|rodacy|kolezanki|koledzy|nieobecny|ponownie)$')
@@ -30,8 +32,15 @@ def fetch(sp, path):
     return r.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 20000
 
 def cut(src, a, b, dst):
-    d = b - a
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0,a-.08):.2f}', '-t', f'{d+.2:.2f}', '-i', src, '-af', f'afade=t=in:d=0.04,afade=t=out:st={d+.08:.2f}:d=0.12,loudnorm=I=-16:TP=-1.5', '-ac', '1', '-ar', '44100', '-b:a', '64k', dst], check=True)
+    """Wycina słowa od a do b: początek w najcichszym miejscu do 0,2 s przed słowem, bez długiej ciszy z przodu, głośność -17 LUFS."""
+    x = probki(src); d = pasmo(x, 0); k0, k1 = max(0, int((a - .2) * 100)), max(1, int((a - .02) * 100))
+    s = (k0 + int(np.argmin(d[k0:k1]))) / 100 if k1 > k0 else 0.
+    slowa = np.percentile(d[int(a * 100):max(int(b * 100), int(a * 100) + 1)], 90); luka = d[int(s * 100)] < slowa - 20
+    if not luka: s = max(0., a - .08)          # mówi bez przerwy: nie ma gdzie ciąć, więc dłuższe wejście z ciszy
+    dl = b + .12 - s; surowy = dst + '.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s:.2f}', '-t', f'{dl:.2f}', '-i', src, surowy], check=True)
+    y = probki(surowy); p = max(0., poczatek(y) - MARG); p = 0. if p < .15 or niepewne(y, p) else p
+    popraw_klip(surowy, dst, p, dl - p, CEL - glosnosc(surowy, dl=dl), .04 if luka else .1); os.remove(surowy)
 
 def find(words, phrase):
     p = norm(phrase).split(); nw = [norm(w.word).strip() for w in words]
