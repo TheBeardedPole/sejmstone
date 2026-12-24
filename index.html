@@ -3784,14 +3784,22 @@ function cofnijPasek(txt,fn){cofnijZamknij();const p=document.createElement('div
 function usunTalie(k){const a=loadDecks(),s=a[k];if(!s)return;a.splice(k,1);if(!saveDecks(a))return;setPick(NETOK?'koalicja':'KO');dragJust=Date.now()+300;render();
   cofnijPasek(`Usunięto talię „${s.n}”.`,()=>{const b=loadDecks(),j=Math.min(k,b.length);b.splice(j,0,s);if(saveDecks(b)){setPick('s:'+j);render()}})}
 let C={main:'',tb:false,q:'',club:'',rar:'',cost:'',kw:'',sort:'cost',name:'Moja talia',ids:[],editing:null,org:null,msg:''};
+const MARTWE='Z talii zniknęły karty, których nie ma już w grze. Dobierz inne.';
 // szkic talii: zapisuje się przy każdej zmianie, żeby odświeżenie strony niczego nie skasowało
 const SZK='sejmstone.szkic';
 function szkicZapisz(){try{localStorage.setItem(SZK,JSON.stringify({ids:C.ids,name:C.name,main:C.main,editing:C.editing,org:C.org}))}catch(e){}}
-try{const z=JSON.parse(localStorage.getItem(SZK)||'null');if(z&&Array.isArray(z.ids))C={...C,ids:z.ids.filter(id=>byId.has(id)),name:String(z.name||C.name).slice(0,40),main:CN[z.main]?z.main:'',editing:Number.isInteger(z.editing)?z.editing:null,org:typeof z.org==='string'?z.org:null}}catch(e){}
+try{const z=JSON.parse(localStorage.getItem(SZK)||'null');if(z&&Array.isArray(z.ids))C={...C,ids:z.ids.filter(id=>byId.has(id)),msg:z.ids.every(id=>byId.has(id))?'':MARTWE,name:String(z.name||C.name).slice(0,40),main:CN[z.main]?z.main:'',editing:Number.isInteger(z.editing)?z.editing:null,org:typeof z.org==='string'?z.org:null}}catch(e){}
 // która zapisana talia jest teraz edytowana: poznajemy ją po treści, bo numery przesuwają się po usunięciu albo zapisie w drugiej karcie
 const talSyg=s=>JSON.stringify([s.n,s.main||'',s.ids.map(String).sort()]),taliaTeraz=()=>({n:C.name.trim()||'Moja talia',ids:[...C.ids],main:C.main||''});
 const edytK=a=>!C.org?-1:a[C.editing]&&talSyg(a[C.editing])===C.org?C.editing:a.findIndex(s=>talSyg(s)===C.org);
 const niezapisana=()=>edytK(loadDecks())<0?C.ids.length>0:talSyg(taliaTeraz())!==C.org;
+const wolnaNazwa=(n,a)=>{const z=new Set(a.map(s=>s.n));if(!z.has(n))return n;const r=n.replace(/ \d{1,2}$/,'').slice(0,36);let k=2;while(z.has(r+' '+k))k++;return r+' '+k};
+// zanim kreator zajmie się inną talią: gdy obecna ma niezapisane zmiany, da się do niej wrócić
+function zostawTalie(txt){if(!niezapisana())return;const b={ids:[...C.ids],name:C.name,main:C.main,editing:C.editing,org:C.org};
+  cofnijPasek(txt||`Zamknięto talię „${taliaTeraz().n}” bez zapisywania.`,()=>{Object.assign(C,b,{msg:'',ok:''});if(view!=='coll'&&!S){view='coll';render()}else{renderDeck();markGrid()}})}
+// zapisana talia do kreatora: karty, których nie ma już w grze, wypadają od razu
+function wezTalie(k){const s=loadDecks()[k];if(!s)return;zostawTalie();const ids=s.ids.filter(id=>byId.has(id)),n=s.ids.length-ids.length;
+  Object.assign(C,{ids,name:s.n,main:s.main||'',editing:k,org:talSyg(s),ok:'',msg:!n?'':n===1?'Z talii zniknęła karta, której nie ma już w grze. Dobierz inną.':MARTWE})}
 let view='start',rulesOpen=false,inspect=null;
 const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
 function toggleCard(i){
@@ -3851,16 +3859,17 @@ function renderDeck(){
   const cur=[1,2,3,4,5,6,7,8].map(c=>ds.filter(d=>c===8?d.cost>=8:d.cost===c).length),mx=Math.max(3,...cur);
   const leg=ds.filter(liczyLeg).length,epi=ds.filter(d=>d.rar==='epic').length,sps=ds.filter(d=>d.spell).length;
   const auto=mainClub(ds.map(d=>d.i)),mc=C.main||auto,saved=loadDecks(),dt=deckType(ds.map(d=>d.i),mc),nMain=ds.filter(d=>d.c===mc&&!d.spell).length,need=mainMin(mc),lim=evLimit(ds.map(d=>d.i),mc),okMain=nMain>=need,bl=ds.length?taliaBledy(C.ids,C.main):[],zle=new Set(bl.flatMap(b=>b.z));
+  const zap=C.ok||'',ed=edytK(saved);C.ok='';
   const clubsSel=Object.keys(SIZE).filter(c=>c!=='niez.').sort((a,b)=>CN[a].localeCompare(CN[b],'pl'));
-  document.getElementById('deckp').innerHTML=`<h3>${edytK(saved)>=0?'Edycja talii':'Nowa talia'}<small class="nzap" ${niezapisana()?'':'hidden'}>niezapisane zmiany</small></h3>
+  document.getElementById('deckp').innerHTML=`<h3>${ed>=0?'Edycja talii':'Nowa talia'}<small class="nzap" ${niezapisana()?'':'hidden'}>${ed>=0?'niezapisane zmiany':'niezapisana'}</small></h3>
   <input id="dName" value="${esc(C.name)}" aria-label="Nazwa talii" maxlength="40">
   <div class="dmeta">Główny klub <select id="dMain" aria-label="Główny klub"><option value="">auto (${esc(CN[auto]||'–')})</option>${clubsSel.map(c=>`<option value="${c}"${C.main===c?' selected':''}>${esc(CN[c])}</option>`).join('')}</select> · posłów klubu <b style="color:${okMain?'inherit':'#ff8a7a'}">${nMain}/${need}</b> · zgodność <b>${Math.round(dt.z*100)}%</b> → <b>${DTN[dt.k]}</b> <button type="button" class="coto" id="dCo" aria-expanded="${!!C.co}">co to?</button></div>${C.co?`<div class="tbl info"><b>Zgodność klubów</b>Jak często posłowie z innych klubów głosowali w Sejmie tak jak główny klub talii, przez ostatnie 6 miesięcy.<ul><li><strong>Zwarta</strong> (75% i więcej): bez dodatku.</li><li><strong>Szeroka</strong> (55–74%): możesz mieć 1 wniosek formalny więcej.</li><li><strong>Szeroki front</strong> (poniżej 55%): +1 kapitału w pierwszej turze.</li></ul></div>`:''}
   <div class="dmeta">Karty <b>${ds.length}/${DECKN}</b> · wnioski <b>${sps}/${lim}</b> · legendarne <b>${leg}/${LEGN}</b> · epickie <b>${epi}/3</b>${ds.length?` · moc: <b>${POWERS[powerOf(mc)][0]}</b> (${esc(CN[mc]||'')})`:''}</div>
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
-  ${C.msg?`<div class="warn">${esc(C.msg)}</div>`:''}${ds.length&&!bl.length?'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
+  ${C.msg?`<div class="warn" role="status">${esc(C.msg)}</div>`:''}${ds.length&&!bl.length?`<div class="tbl ok" role="status"><b>Talia gotowa do gry</b>${esc(zap)}</div>`:(zap?`<div class="tbl ok" role="status">${esc(zap)}</div>`:'')+bledyHtml(bl)}
   <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty po lewej, żeby je dodać.</p>'}</div>
   <div class="row"><button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button><button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
-  <div class="row"><button class="ghost" id="dFill">Uzupełnij resztę</button><button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button></div>
+  <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}<button class="ghost" id="dClear" ${ds.length||ed>=0?'':'disabled'}>${ed>=0?'Nowa talia':'Wyczyść'}</button></div>
   ${saved.length?`<div class="dmeta">Zapisane talie: ${saved.map((s,k)=>`<button class="ghost" data-load="${k}" style="min-height:36px;margin:4px 4px 0 0">${esc(s.n)}</button>`).join('')}</div>`:''}`}
 function renderColl(){document.getElementById('ovp').innerHTML=collHtml();renderGrid();renderDeck()}
 function inspectHtml(i){
@@ -4261,16 +4270,18 @@ document.addEventListener('click',e=>{
   if(q('#dCo')){C.co=!C.co;renderDeck();document.getElementById('dCo').focus();return}
   if(el=q('[data-dinfo]')){showInspect(+el.dataset.dinfo);return}
   if(q('#dFill')){fillDeck();return}
-  if(q('#dClear')){C.ids=[];C.msg='';C.editing=C.org=null;renderDeck();markGrid();return}
-  if(q('#dSave')||q('#dPlay')){
-    const a=loadDecks(),rec={n:C.name.trim()||'Moja talia',ids:[...C.ids],main:C.main||''};
-    const k=edytK(a);if(k>=0)a[k]=rec;else a.push(rec);
-    const ok=saveDecks(a);if(ok){C.editing=k>=0?k:a.length-1;C.org=talSyg(rec)}C.msg=ok?'Zapisano w tej przeglądarce.':'Ta przeglądarka nie zapisuje talii, ale można nią grać.';
+  if(q('#dClear')){const a=loadDecks(),k=edytK(a);zostawTalie(k<0?'Wyczyszczono talię.':'');Object.assign(C,{ids:[],msg:'',ok:'',editing:null,org:null},k<0?{}:{name:wolnaNazwa('Moja talia',a),main:''});renderDeck();markGrid();return}
+  if(q('#dSave')||q('#dPlay')||q('#dKopia')){
+    const a=loadDecks(),rec=taliaTeraz(),k=q('#dKopia')?-1:edytK(a);
+    if(q('#dPlay')&&k>=0){playIds(rec.n,rec.ids,rec.main);return} // granie nie nadpisuje zapisanej talii; zmiany czekają w szkicu
+    rec.n=wolnaNazwa(rec.n,a.filter((_,j)=>j!==k));if(k>=0)a[k]=rec;else a.push(rec);
+    const ok=saveDecks(a);if(ok){C.name=rec.n;C.editing=k>=0?k:a.length-1;C.org=talSyg(rec)}
+    C.ok=ok?`Zapisano talię „${rec.n}” w tej przeglądarce.`:'';C.msg=ok?'':'Ta przeglądarka nie zapisuje talii, ale można nią grać.';
     if(q('#dPlay')){playIds(rec.n,rec.ids,rec.main);return}
     renderDeck();return}
-  if(el=q('[data-load]')){const s=loadDecks()[+el.dataset.load];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=+el.dataset.load;C.org=talSyg(s);C.msg=''}renderDeck();markGrid();return}
+  if(el=q('[data-load]')){wezTalie(+el.dataset.load);renderDeck();markGrid();return}
   if(el=q('[data-play-saved]')){const s=loadDecks()[+el.dataset.playSaved];if(s)playIds(s.n,s.ids,s.main);return}
-  if(el=q('[data-edit-saved]')){const k=+el.dataset.editSaved,s=loadDecks()[k];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=k;C.org=talSyg(s);C.msg=''}view='coll';render();return}
+  if(el=q('[data-edit-saved]')){wezTalie(+el.dataset.editSaved);view='coll';render();return}
   if(el=q('[data-del-saved]')){usunTalie(+el.dataset.delSaved);return}
   if(el=q('[data-pick]')){const o=document.getElementById('ov'),y=o.scrollTop;setPick(el.dataset.pick);render();o.scrollTop=y;const f=document.querySelector('.dt.on');if(f)f.focus({preventScroll:true});return}
   if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
