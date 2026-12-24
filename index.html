@@ -2037,6 +2037,12 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
 @media (min-width:601px) and (min-height:521px){
  html body.dotyk.ingame .top .ghost,html body.dotyk.ingame #logBtn,html body.dotyk.ingame #tmCancel{min-height:44px}
 }
+/* audyt2: mecz2 */
+#pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
+#pytg h2{margin:0 0 6px;font:850 24px/1.1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;color:#0a1022}#pytg p{margin:0 0 14px}
+#pytg .prow{display:flex;gap:10px;margin:0}#pytg button{flex:1;min-height:46px;border:0;border-radius:8px;font:700 16px Archivo,sans-serif;background:#d9e0f0;color:#0a1022;cursor:pointer}#pytg .gl{background:#0a1022;color:#f4f7ff}
+#pytg button:focus-visible{outline:3px solid #1f5fb8;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3309,7 +3315,7 @@ function aiAct(o){ // jeden ruch; zwraca false, gdy nic do zrobienia
 function aiTurn(){
   if(SRV||NET||TUT)return;
   if(FAST){let n=0;while(aiAct('o')&&n++<60);if(S.screen==='play'&&S.cur==='o')endTurn();return}
-  const step=()=>{if(!S||S.screen!=='play'||S.cur!=='o')return;if(aiAct('o')){render();setTimeout(step,Math.max(700,FXDUR+250))}else{endTurn()}};
+  const me=S,step=()=>{if(!S||S!==me||S.screen!=='play'||S.cur!=='o')return;if(aiAct('o')){render();setTimeout(step,Math.max(700,FXDUR+250))}else{endTurn()}};
   setTimeout(step,Math.max(900,FXDUR+200))}
 
 // ---------- animacje ----------
@@ -4094,7 +4100,7 @@ function railHtml(){setTimeout(zegarTyk,0);
   const play=S.screen==='play',mine=S.cur==='p'&&play&&!S.wait,pile=o=>`<div class="pile ${o}${S.deck[o].length?'':' emp'}"><span class="cback"></span>Talia: ${S.deck[o].length}</div>`;
   return`<aside class="rail">${pile('o')}<div class="eot"><button class="endb${mine&&!S.tm&&!movesLeft()?' done':''}" id="endBtn" ${mine?'':'disabled'}>${S.cur==='p'?'Koniec tury':'Tura rywala'}</button><b class="czas" id="czas" role="timer" hidden></b><small>Runda ${S.round} z ${Math.max(10,...S.votes)}</small></div>${pile('p')}</aside>`}
 // podpowiedzi: każda pokazuje się przez jedną turę, potem znika na zawsze w tej przeglądarce
-let TIPS={};try{TIPS=JSON.parse(localStorage.getItem('sejmstone.tips')||'{}')}catch(e){}
+let TIPS={};try{TIPS=JSON.parse(localStorage.getItem('sejmstone.tips')||'{}')||{}}catch(e){}
 let tipNow=null;
 function tip(){
   if(TUT||S.cur!=='p'||S.screen!=='play'||terlNaSali())return''; // przy zegarze Terleckiego nie ma czasu na podpowiedzi
@@ -4114,9 +4120,10 @@ function tip(){
 const GRAK='sejmstone.gra',graWer=()=>SJ.meta.built+'|'+D.length;
 function graZapisz(){if(SRV||NET||TUT||FAST||!S)return;try{if(S.screen==='over'||S.over)localStorage.removeItem(GRAK);else localStorage.setItem(GRAK,JSON.stringify({w:graWer(),ts:Date.now(),S}))}catch(e){}}
 function graZapis(){try{const z=JSON.parse(localStorage.getItem(GRAK)||'null');if(z&&z.w===graWer()&&Date.now()-z.ts<7*864e5&&z.S&&z.S.board&&z.S.screen)return z;if(z)localStorage.removeItem(GRAK)}catch(e){}return null}
-function graWroc(){const z=graZapis();if(!z||NET)return;S=z.S;S.tm=null;S.sel=null;AISK.o=(POZIOMY[S.poz]||[0,1])[1];for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;view='start';
-  if(S.wait){S.wait=false;if(S.screen==='play')setTimeout(doVote,300)}else if(S.screen==='voteanim')S.screen=S.over?'over':'vote';if(S.cur==='o'&&S.screen==='play')aiTurn();render()}
-function graBaner(){const z=!NET&&!TUT&&graZapis();if(!z)return'';const s=z.S,r=s.results||[];
+function graWroc(){try{graWroc0()}catch(e){console.warn(e);S=null;view='start';try{localStorage.removeItem(GRAK)}catch(x){}graWroc.zle=true;render();graWroc.zle=false}}
+function graWroc0(){const z=graZapis();if(!z||NET)return;S=z.S;if(!(S.tm&&S.tm.kind==='ab'&&findU(S.tm.uid)&&S.tm.valid.some(findU)))S.tm=null;S.sel=null;AISK.o=(POZIOMY[S.poz]||[0,1])[1];for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;view='start';
+  if(S.wait){S.wait=false;if(S.screen==='play'){const me=S;setTimeout(()=>{if(S===me)doVote()},300)}}else if(S.screen==='voteanim')S.screen=S.over?'over':'vote';if(S.cur==='o'&&S.screen==='play')aiTurn();render()}
+function graBaner(){if(graWroc.zle)return'<div class="wznow"><span><b>Tego meczu nie da się wznowić.</b> Zapis nie pasuje do obecnej wersji gry.</span></div>';const z=!NET&&!TUT&&graZapis();if(!z)return'';const s=z.S,r=s.results||[];
   return`<div class="wznow"><span><b>Masz niedokończony mecz z komputerem.</b> Runda ${s.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}.</span><button class="go" id="graWroc">Wróć do meczu</button><button class="ghost" id="graPorzuc">Porzuć</button></div>`}
 function render(){
   if(PV||window.__norender)return;graZapisz();clearPV();hideHov();const snap=snapUnits(),B=document.body;netBar();
@@ -4178,10 +4185,10 @@ function playVote(R,done){
   const T=document.getElementById('tally');if(RM||!T){done();return}
   document.body.classList.add('voting');snd('gong');glos('glosowanie','przeciw');
   const N={p:T.querySelector('.tn.p b'),o:T.querySelector('.tn.o b')},bar=T.querySelector('.tbar');bar.innerHTML='<i class="ps" style="flex:0"></i><i class="os" style="flex:0"></i>';
-  const cur={p:0,o:0},tm=[];let stop=false;
+  const cur={p:0,o:0},tm=[],me=S,trwa=()=>NET||S===me;let stop=false;
   const show=o=>{N[o].textContent=cur[o];bar.children[0].style.flexGrow=cur.p;bar.children[1].style.flexGrow=cur.o;N[o].animate([{scale:1.5},{scale:1}],{duration:260,easing:'ease-out'})};
   const podN=o=>{const r=N[o].getBoundingClientRect();return new DOMRect(r.left,r.top+(innerWidth>860?70:46),r.width,r.height)}; // pod wynikiem, żeby było widać, jak się zmienia
-  const at=(ms,f)=>tm.push(setTimeout(()=>{if(!stop)f()},ms));
+  const at=(ms,f)=>tm.push(setTimeout(()=>{if(!stop&&trwa())f()},ms));
   const lab=(el,t,c)=>{const l=document.createElement('span');l.className='vlab '+c;l.textContent=t;el.appendChild(l);l.animate([{scale:1.8,opacity:0},{scale:1,opacity:1}],{duration:200});return l};
   const fly=(el,to,n,c)=>{const r=el.getBoundingClientRect(),t=N[to].getBoundingClientRect(),f=document.createElement('span');f.className='vfly '+c;f.textContent=n<0?'−'+-n:'+'+n;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*.35)+'px';document.body.appendChild(f);
     f.animate([{transform:'translate(-50%,-50%) scale(1.3)'},{transform:`translate(calc(-50% + ${t.left+t.width/2-r.left-r.width/2}px),calc(-50% + ${t.top+t.height/2-r.top-r.height*.35}px)) scale(.7)`}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).onfinish=()=>{f.remove();if(!stop){cur[to]+=n;show(to);snd('tick')}}};
@@ -4197,7 +4204,7 @@ function playVote(R,done){
   t+=350;for(const o of['p','o']){if(R.koh&&R.koh[o]){at(t,()=>{cur[o]+=R.koh[o];show(o);snd('tick');pop(podN(o),`Szorstka przyjaźń +${R.koh[o]}`,'txt')});t+=800}
     if(R.swing&&R.swing[o]){at(t,()=>{cur[o]+=R.swing[o];show(o);pop(podN(o),`Języczek u wagi +${R.swing[o]}`,'txt')});t+=800}
     if(R.press&&R.press[o]){at(t,()=>{cur[o]-=R.press[o];show(o);snd('hit');pop(podN(o),`Stracone głosy −${R.press[o]}`,'txt')});t+=800}}
-  const end=()=>{if(stop)return;stop=true;tm.forEach(clearTimeout);for(const f of document.querySelectorAll('.vfly'))f.remove();cur.p=R.sum.p;cur.o=R.sum.o;show('p');show('o');const w=R.win&&N[R.win];if(w)w.animate([{scale:1},{scale:1.5},{scale:1.2}],{duration:450,fill:'forwards'});snd('gong');setTimeout(()=>{document.body.classList.remove('voting');done()},950)};
+  const end=()=>{if(stop||!trwa())return;stop=true;tm.forEach(clearTimeout);for(const f of document.querySelectorAll('.vfly'))f.remove();cur.p=R.sum.p;cur.o=R.sum.o;show('p');show('o');const w=R.win&&N[R.win];if(w)w.animate([{scale:1},{scale:1.5},{scale:1.2}],{duration:450,fill:'forwards'});snd('gong');setTimeout(()=>{document.body.classList.remove('voting');if(trwa())done()},950)};
   T.querySelector('#vSkip').onclick=end;tm.push(setTimeout(end,t))}
 
 // ---------- strzałka celowania ----------
@@ -4306,7 +4313,7 @@ function rulesHtml(){
 // tryb testowy: 7 talii własnych wyrównanych między sobą (komputer–komputer każda z każdą, 1024 mecze na parę, 2026-12-22: 49–52% wygranych). Gra nimi też komputer, gdy konto ma włączony tryb testowy.
 const TESTTALIE=[{"n":"Test: Razem + Rozwój Plus, Grodzka","main":"Razem","ids":["tb-grodzka",484,366,137,442,463,445,42,48,246,99,318,205,330,167,"s-z_kon","s-z_afe","s-z_ser","s-z_ksr",378]},{"n":"Test: Polska 2050 + Lewica, Czarzasty","main":"Polska2050","ids":["tb-czarzasty",36,358,106,430,59,391,312,417,382,117,460,133,389,402,"s-h_gu","s-h_flx","s-h_now","s-l_obi",470]},{"n":"Test: PiS + PSL, Nawrocki","main":"PiS","ids":["tb-nawrocki",199,13,22,119,15,480,210,283,230,204,229,362,4,120,"s-p_min","s-weto","s-p_kup",325,"s-z_ks"]},{"n":"Test: KO + Centrum, Wałęsa","main":"KO","ids":["tb-walesa",212,53,47,396,271,124,97,272,231,178,158,220,302,23,"s-uchyl",173,"s-wf","s-pyt","s-dysc"]},{"n":"Test: PSL + Centrum, Kosiniak-Kamysz","main":"PSL-TD","ids":["tb-kosiniak",320,53,13,159,211,15,164,158,283,282,341,229,120,359,"s-p_awa",286,"s-p_kup","s-s_prz","s-c_roz"]},{"n":"Test: Polska 2050 + Centrum, Palikot","main":"Polska2050","ids":["tb-palikot",219,53,106,327,158,112,312,341,382,117,39,276,133,359,"s-h_gu","s-h_flx","s-h_now",23,"s-zamk"]},{"n":"Test: PiS + Razem, Zandberg","main":"PiS","ids":["tb-zandberg",199,484,325,28,130,22,234,45,476,210,445,387,"s-z_ser",64,"s-z_kon","s-z_afe",362,236,311]}];
 const DKEY='sejmstone.decks.v3';
-function loadDecks(){try{return JSON.parse(localStorage.getItem(DKEY)||'[]').filter(x=>x&&Array.isArray(x.ids))}catch(e){return[]}}
+function loadDecks(){try{return JSON.parse(localStorage.getItem(DKEY)||'[]').filter(x=>x&&Array.isArray(x.ids)).map(x=>typeof x.n==='string'&&x.n?x:{...x,n:'Moja talia'})}catch(e){return[]}}
 function saveDecks(a){try{localStorage.setItem(DKEY,JSON.stringify(a));return true}catch(e){return false}}
 // pasek „Cofnij”: 10 sekund na odkręcenie czegoś, co przed chwilą zniknęło
 let COFT=0;
@@ -4541,7 +4548,7 @@ function tutUstaw(){const L=LEKCJE[TUT.i];TUT.ok=false;TUT.auto=false;TUT.zn=fal
 const ost0=i=>!!LEKCJE[i].kon;
 function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=true;for(const el of document.querySelectorAll('.tuth'))el.classList.remove('tuth');TWP=[];tutStrzalki();return}if(TUT.ust)return;
   if(!p){p=document.createElement('div');p.id='tut';document.body.appendChild(p);p.addEventListener('click',e=>{const b=e.target.closest('[data-tut]');if(!b)return;const k=b.dataset.tut;
-    if(k==='dalej')tutDalej();else if(k==='znowu'){if(TUT.zn)tutStart(TUT.i>LEK1?LEK1+1:0);else{TUT.zn=true;tutTick()}}else if(k==='graj'){tutKoniec();setPick(b.dataset.d);newGame(b.dataset.d)}else tutKoniec()})}
+    if(k==='dalej')tutDalej();else if(k==='znowu'){if(TUT.zn)tutStart(TUT.i>LEK1?LEK1+1:0);else{TUT.zn=true;tutTick()}}else if(k==='graj'){tutKoniec();setPick(b.dataset.d);nowyMecz(()=>newGame(b.dataset.d))}else tutKoniec()})}
   const L=LEKCJE[TUT.i],ost=!!L.kon,nr=tutNr(TUT.i),l0=TUT.i>LEK1?LEK1+1:0;if(L.u&&!S){TUT=null;p.hidden=true;return}
   if(!TUT.ok&&(!L.u||S&&L.cel(S))){TUT.ok=true;const i=TUT.i,czyn=L.u&&!L.info&&Date.now()-TUT.t0>400;if(czyn)snd('stamp');
     // krok zaliczony ruchem gracza: rywal ewentualnie odpowiada, a mecz sam idzie dalej
@@ -4644,6 +4651,13 @@ function wyjdzPytaj(){if(!NET||!S||S.screen==='over'){netLeave();S=null;NAGR=nul
     p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();p.hidden=true}})}
   const mull=S.screen==='mull',[h,t,b]=NET.bot?['Zakończyć mecz?','Mecz z komputerem przepadnie, bez nagrody.','Kończę']:mull?['Wyjść z meczu?','Mecz jeszcze się nie zaczął, więc nic nie tracisz.','Wychodzę']:['Poddać mecz?','To będzie przegrana.'+(!NET.rywal&&NET.brak?' Rywal jest rozłączony: jeśli nie wróci na czas, wygrywasz bez wychodzenia.':''),'Poddaję mecz'];
   p.innerHTML=`<div class="kp" role="alertdialog" aria-label="${h}"><h2>${h}</h2><p>${t}</p><p class="prow"><button class="gl" data-p="nie">Gram dalej</button><button data-p="tak">${b}</button></p></div>`;p.hidden=false;p.querySelector('.gl').focus()}
+// pytanie z dwoma przyciskami, także bez serwera; f rusza dopiero po potwierdzeniu
+function zapytaj(h,t,tak,nie,f){document.getElementById('pytg')?.remove();const p=document.createElement('div');p.id='pytg';p.innerHTML=`<div class="kp" role="alertdialog" aria-label="${h}"><h2>${h}</h2><p>${t}</p><p class="prow"><button class="gl" data-p="nie">${nie}</button><button data-p="tak">${tak}</button></p></div>`;
+  p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(e.target!==p&&!b)return;e.stopPropagation();p.remove();if(b&&b.dataset.p==='tak')f()});p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();p.remove()}});document.body.appendChild(p);p.querySelector('.gl').focus()}
+WARSTWY.unshift(['pytanie',()=>!!document.getElementById('pytg'),()=>document.getElementById('pytg').remove()]);
+// nowy mecz kasuje niedokończony, więc najpierw pytamy. Zapis z przeglądarki przepada tylko wtedy, gdy nowy mecz też liczy przeglądarka
+function nowyMecz(f){const z=!NETARM&&(NET?S&&!S.over&&S.screen!=='over'&&{S}:!(NETOK&&KONTO)&&graZapis());if(!z){f();return}const r=z.S.results||[];
+  zapytaj('Porzucić niedokończony mecz?',NET&&!NET.bot?'Trwa mecz z człowiekiem. Porzucony to przegrana.':`Runda ${z.S.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}. Nowy mecz go zastąpi.`,'Nowy mecz','Zostaw',f)}
 // zegar meczu z człowiekiem: serwer liczy, strona tylko odlicza do podanej chwili
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},nzg=end=>end?` <time class="nzg" data-do="${end}">${mmss(end-Date.now())}</time>`:'';
 function netStatus(){const L=NET&&NET.limit,z=co=>L&&L.co===co?nzg(L.end):'';if(!S||!NET)return'';if(S.screen==='over')return NET.bot?'':NET.wyszedl?'Rywal wyszedł.':!NET.rywal?'Rywal rozłączony.':NET.rew==='rywal'?'Rywal proponuje rewanż.':'';
@@ -4682,6 +4696,7 @@ let USTOPEN=false;
 function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElementById('ustp');if(!p){if(!USTOPEN)return;p=document.createElement('div');p.id='ustp';document.body.appendChild(p);
     p.addEventListener('click',e=>{if(e.target===p){ustOkno(false);return}const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;
       if(k==='zamknij'){ustOkno(false);return}if(k==='wyjdz'){ustOkno(false);wyjdzPytaj();return}
+      if(k==='graWyj'||k==='graPod'){ustOkno(false);const wyj=()=>{S=null;view='start';render()};if(k==='graWyj'&&graZapis())wyj();else zapytaj('Poddać mecz?','Mecz z komputerem przepadnie.','Poddaję mecz','Gram dalej',()=>{try{localStorage.removeItem(GRAK)}catch(x){}wyj()});return}
       if(k==='dzw1'||k==='dzw0'){MUTE=k==='dzw0';try{localStorage.setItem('sejmstone.mute',MUTE?'1':'0')}catch(x){}if(!MUTE)snd('turn');else if(GL){GL.pause();GL=null}}
       else if(POZIOMY[k])setPoziom(k);
       else if(k==='tut'||k==='tut2'){ustOkno(false);tutStart(k==='tut2'?LEK1+1:0);return}else if(k==='zasady'){ustOkno(false);rulesOpen=true;render();return}
@@ -4693,6 +4708,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
   p.hidden=!USTOPEN;if(!USTOPEN)return;const seg=(a,an,b,bn,on)=>`<span class="seg"><button data-u="${a}" class="${on?'on':''}" aria-pressed="${on}">${an}</button><button data-u="${b}" class="${on?'':'on'}" aria-pressed="${!on}">${bn}</button></span>`;
   p.innerHTML=`<div class="kp" role="dialog" aria-label="Ustawienia"><button class="kx" data-u="zamknij" aria-label="Zamknij">×</button><h2>Ustawienia</h2>
    ${NET&&S&&S.screen!=='over'?`<div class="ur"><span><b>Mecz</b><small>${NET.bot?'Mecz z komputerem':'Mecz z człowiekiem. Rozłączonemu graczowi zostaje półtorej minuty na powrót.'}</small></span><button data-u="wyjdz">${NET.bot?'Zakończ':'Wyjdź'}</button></div>`:''}
+   ${S&&!NET&&!TUT&&!S.over&&S.screen!=='over'?`<div class="ur"><span><b>Mecz</b><small>Gdy wyjdziesz, mecz z komputerem poczeka w tej przeglądarce.</small></span><span style="flex-direction:row;gap:8px;flex:none"><button data-u="graWyj" style="min-width:0">Wyjdź</button><button data-u="graPod" style="min-width:0">Poddaj</button></span></div>`:''}
    <div class="ur"><span><b>Dźwięk</b><small>Efekty, głosy z sali i głosy posłów.</small></span>${seg('dzw1','Włączony','dzw0','Wyłączony',!MUTE)}</div>
    <div class="ur"><span><b>Komputer</b><small>Zaspany często gra byle co${KONTO?' i daje mniejszą nagrodę. Trudny gra pełną talią i daje większą':NETOK?'. Trudny jest dostępny po zalogowaniu':''}.</small></span><span class="seg">${pozSeg('data-u')}</span></div>
    ${KONTO&&KONTO.testOk?`<div class="ur"><span><b>Tryb testowy</b><small>${KONTO.test?'Włączony: masz wszystkie karty i kluby. Mecze z ludźmi nie liczą się do rankingu.':'Odblokowuje wszystkie karty i kluby na czas testów. Mecze z ludźmi nie liczą się wtedy do rankingu.'}</small></span><button data-u="test">${KONTO.test?'Wyłącz':'Włącz'}</button></div>${KONTO.test&&!S?`<div class="ur"><span><b>Talie testowe</b><small>${TESTTALIE.length} mocnych talii własnych, wyrównanych między sobą w symulacji. W trybie testowym gra nimi też komputer.</small></span><button data-u="testtalie">Dodaj do moich talii</button></div>`:''}`:''}
@@ -4868,7 +4884,7 @@ document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest
 document.addEventListener('pointermove',e=>{if(kl&&dalej(e))kl=null;if(drag||!mysz())return;const h=document.querySelector('.hand'),m=document.getElementById('powerBtn');if(h)document.body.classList.toggle('poza-reka',e.clientY<Math.min(h.getBoundingClientRect().top-4,m?m.getBoundingClientRect().bottom+4:1e4))})}
 document.addEventListener('dragstart',e=>{if(drag||e.target.closest&&e.target.closest('.card,.mp'))e.preventDefault()});
 
-function playIds(name,ids,main){const b=taliaBledy(ids,main);if(b.length){NETARM=null;NETMSG=b.map(x=>x.s).join(' ');netBar();return}view='start';newGame({id:'custom',n:name,main:main||'',ids:ids.map(id=>byId.get(id)).filter(i=>i!==undefined)})}
+function playIds(name,ids,main){const b=taliaBledy(ids,main);if(b.length){NETARM=null;NETMSG=b.map(x=>x.s).join(' ');netBar();return}nowyMecz(()=>{view='start';newGame({id:'custom',n:name,main:main||'',ids:ids.map(id=>byId.get(id)).filter(i=>i!==undefined)})})}
 document.addEventListener('change',e=>{if(e.target.id==='dMain'){C.main=e.target.value;C.msg='';renderDeck()}});
 document.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);let el;
@@ -4897,7 +4913,7 @@ document.addEventListener('click',e=>{
   if(el=q('[data-edit-saved]')){wezTalie(+el.dataset.editSaved);view='coll';render();return}
   if(el=q('[data-del-saved]')){usunTalie(+el.dataset.delSaved);return}
   if(el=q('[data-pick]')){const o=document.getElementById('ov'),y=o.scrollTop;setPick(el.dataset.pick);render();o.scrollTop=y;const f=document.querySelector('.dt.on');if(f)f.focus({preventScroll:true});return}
-  if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
+  if(el=q('[data-deck]')){const k=el.dataset.deck;nowyMecz(()=>newGame(k));return}
   if(q('[data-nowe]')){try{localStorage.setItem('sejmstone.nowe',ZMIANY[0].id)}catch(x){}rulesOpen='nowe';render();document.getElementById('ov').scrollTop=0;return}
   if(q('[data-rules]')||q('#rulesBtn')){rulesOpen=true;render();return}
   if(q('[data-close]')){rulesOpen=false;render();return}
