@@ -102,7 +102,7 @@ h1,h2,h3{font-family:Archivo,sans-serif;margin:0;line-height:1.05}
 .u{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;min-height:0;display:flex;flex-direction:column;align-items:center;color:var(--ink);font-weight:400;border-radius:9px}
 /* ---- collection ---- */
 .coll{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
-@media(max-width:900px){.coll{grid-template-columns:minmax(0,1fr)}.deckp{order:-1;position:static!important}}
+@media(max-width:900px),(max-height:520px){.coll{grid-template-columns:minmax(0,1fr)}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;align-items:center}
 .filters input,.filters select,.deckp input{font:16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 10px}
 .filters input{flex:1 1 200px}
@@ -924,7 +924,7 @@ body.voting .tab{box-shadow:0 0 0 1px #1d0904,0 0 50px rgba(255,190,90,.45)}
 .wr .pw{display:flex;gap:14px;align-items:center;text-align:left;margin-top:4px}.wr .pw .hpow{--hh:86px}.wr .pw p,.wr .ex{margin:0;font-size:14.5px;line-height:1.35;color:#f1e6d4}.wr .ex{color:var(--mute);font-size:13.5px}
 .wr .gra{font-size:26px;min-height:60px;width:220px;margin:8px 0 2px}.wr .row{justify-content:center}
 .lgs{display:flex;flex-wrap:wrap;gap:26px 22px;padding:16px 8px 26px;justify-content:center}
-@media(max-width:860px){.wyb{grid-template-columns:minmax(0,1fr)}.wr{position:static}.dts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.dt{height:92px}.dt .dp .ph.mpc{width:76px}.dt b{left:2px;right:2px;font-size:12px}}
+@media(max-width:700px),(max-height:520px) and (max-width:860px){.wyb{grid-template-columns:minmax(0,1fr)}.wr{position:static}.dts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.dt{height:92px}.dt .dp .ph.mpc{width:76px}.dt b{left:2px;right:2px;font-size:12px}}
 
 /* fotel: większa postać, godło na szczycie oparcia */
 .ldr .lp{inset:8% 8% 9%}.ldr .lp .ph.mpc{width:100%}
@@ -937,8 +937,7 @@ body.voting .tab{box-shadow:0 0 0 1px #1d0904,0 0 50px rgba(255,190,90,.45)}
 .wr .ldr{--hh:200px;margin-top:26px}.wr .ldr .lp{inset:15% 15% 9%}.wr .ldr .godlo{width:22%;top:-9%}
 .flaga{width:calc(var(--hh)*1.24)}
 .arena{background:linear-gradient(rgba(8,34,27,.36),rgba(8,34,27,.36)),radial-gradient(ellipse 70% 66% at 50% 50%,transparent 40%,rgba(6,20,15,.42) 100%),url(m-sala.webp) 50%/cover}
-@media(max-height:820px) and (min-width:821px){.tab{padding:6px}.tab .tw br,.tab .te br{display:none}.tab .tw span{line-height:1.1}.tab .tw b{font-size:calc(var(--th)*.3)}.tab .pips{margin-top:3px}.tab .tnote{margin-top:-1px}}
-@media(max-width:860px){.wr .gra{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;box-shadow:0 6px 24px #000}.ov:has(.wyb){padding-bottom:96px}}
+@media(max-height:820px) and (min-width:601px){.tab{padding:6px}.tab .tw br,.tab .te br{display:none}.tab .tw span{line-height:1.1}.tab .tw b{font-size:calc(var(--th)*.3)}.tab .pips{margin-top:3px}.tab .tnote{margin-top:-1px}}
 
 /* legendy klubów */
 .lgk-czarzasty{--l1:#f0c26a;--l2:#2c050c;--l3:#8d1226;--lt:#fff0d2}.lgk-morawiecki{--l1:#7fe0aa;--l2:#05301b;--l3:#107c41;--lt:#f2fff6}.lgk-mentzen{--l1:#ffe23c;--l2:#080c1e;--l3:#24346e;--lt:#fff6c2}.lgk-holownia{--l1:#ffdf8a;--l2:#0d0a26;--l3:#3d2f8a;--lt:#ffeec2}.lgk-petru{--l1:#ffb46a;--l2:#4a1730;--l3:#e4546a;--lt:#fff3cf}
@@ -1095,7 +1094,7 @@ body.nastart .wyb{padding-top:44px}
 #mmp .krec{width:34px;height:34px;margin:14px auto 8px;border-radius:50%;border:4px solid #cdb27a;border-top-color:#5a1e1e;animation:mmk 1s linear infinite}@keyframes mmk{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#mmp .krec{animation-duration:4s}}
 .wr .gra#grajBtn,.wr .gra.czl{width:270px;font-size:22px;white-space:nowrap}.wr .gra.czl{font-size:19px;min-height:48px;margin-top:0}#mmp .lnk{background:none;border:0;color:#7a1818;padding:0;min-height:0;text-decoration:underline;font-weight:700}#mmp .lnk:hover{background:none;color:#2a1a10}
-@media(max-width:860px){#topr{top:6px;right:6px;gap:5px;font-size:13px}#topr button{padding:5px 9px}body.nastart .wyb{padding-top:40px}.wr .gra.czl{position:static;transform:none;box-shadow:none;width:min(270px,80vw)}}
+@media(max-width:860px){#topr{top:6px;right:6px;gap:5px;font-size:13px}#topr button{padding:5px 9px}body.nastart .wyb{padding-top:40px}}
 #tut{position:fixed;left:8px;bottom:8px;z-index:75;width:330px;background:#f3e7c8;color:#2a1a10;border:2px solid #e3b95c;border-radius:10px;padding:9px 16px 10px;font:14px/1.4 var(--pismo,Georgia,serif);box-shadow:0 10px 30px rgba(0,0,0,.6)}#tut[hidden]{display:none}
 #tut.kon{left:50%;bottom:auto;top:22vh;transform:translateX(-50%);width:min(640px,92vw);padding:18px 24px;font-size:16px}#tut .tk{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}#tut .tk span{font-size:12px;color:#7a5a2a;text-transform:uppercase;letter-spacing:.06em}#tut .tk b{font-size:18px}#tut .tk i{margin-left:auto;font-style:normal;font-weight:700;color:#1f6b2c}
 #tut p{margin:5px 0 8px}#tut .tb{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}#tut .tb button:not(.go){padding:3px 9px}#tut button{font:inherit;font-size:13px;padding:3px 12px;border-radius:6px;border:1px solid #7a2828;background:#f3e7c8;color:#5a1e1e;cursor:pointer}#tut button.go{background:#5a1e1e;color:#f3e7c8;font-weight:700;box-shadow:0 0 0 3px rgba(227,185,92,.7)}
@@ -1723,6 +1722,26 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
  html body.ingame #netbar [data-net=opinia]{display:none}
  html body.ingame:not(.nohand) #netbar :is(span,em){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}html body.ingame #netbar span:not(:last-of-type){display:none!important}}
 @media (max-height:345px) and (orientation:landscape){html body.ingame .top #rulesBtn{display:none}html body.ingame #netbar:not([hidden]){top:76px}}
+/* ekran startowy na telefonie: pasek na dole zamiast przycisku na kaflach */
+.graj{display:contents}.graj>b{display:none}
+@media(max-width:700px),(max-height:520px) and (max-width:1000px){
+ html body .graj{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#0a1022;border-top:1px solid rgba(150,180,255,.35);box-shadow:0 -8px 24px rgba(0,0,0,.6)}
+ html body .graj>b{display:block;grid-column:1/-1;font:800 14px/1.2 Archivo,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .graj .go.go.gra{grid-row:2;width:auto!important;min-height:50px;margin:0;padding:4px 8px;font-size:16px!important;line-height:1.05;white-space:normal!important;box-shadow:none}
+ html body .graj .go.gra:disabled{opacity:1;background:#5b6278;color:#dfe4f2}
+ html body .ov:has(.wyb){padding-bottom:110px}}
+@media (max-height:520px) and (min-width:701px) and (max-width:1000px){html body .graj{grid-template-columns:minmax(0,.7fr) repeat(2,minmax(0,1fr))}html body .graj>b{grid-column:auto;grid-row:2;align-self:center;font-size:17px}html body .graj .go.go.gra{min-height:44px}html body .ov:has(.wyb){padding-bottom:78px}}
+@media(max-width:860px){html body #topr button:not(.kch){background:#121b31}}
+/* budowanie talii na telefonie: talia to pasek na dole, rozwijany */
+.deckp .dpas{display:none}
+@media(max-width:900px),(max-height:520px){
+ html body #deckp{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:20;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;background:#0f1830;box-shadow:0 -10px 30px rgba(0,0,0,.65)}
+ html body #deckp .dpas{display:flex;align-items:center;gap:8px;position:sticky;top:-8px;z-index:2;margin:-8px -12px 0;padding:8px 12px;background:#0f1830}
+ html body #deckp .dpas span{flex:1;min-width:0}html body #deckp .dpas b{display:block;font-size:17px}html body #deckp .dpas small{display:block;color:#c3cde6;font-size:12.5px}
+ html body #deckp .dpas button{min-height:44px;padding:0 14px;font-size:14px;flex:none}
+ html body #deckp:not(.otw)>:not(.dpas):not(.warn){display:none}html body #deckp>.warn{order:-1;margin:0}
+ html body #deckp .dl{max-height:none}
+ html body .ov:has(.coll){padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -3876,8 +3895,8 @@ function startHtml(){
   <h3 class="sec">Kluby</h3><div class="dts">${[...DECKTYPES.filter(t=>!t.small&&t.id!=='mix'),...DECKTYPES.filter(t=>t.small),...DECKTYPES.filter(t=>t.id==='mix')].map(t=>tile(t.id,t.id,t.small?CN[t.id]:t.n,t.small&&!maKlub(t.id),t.small)).join('')}</div></div>
   <div class="wr">${c==='mix'?`<div class="ldr" style="--sc:#6f745f">${FOTEL}<span class="lp"></span><span class="pulpit"></span></div>`:ldr(c)}<h3>${esc(sd?sd.n:t.n)}</h3>${c==='mix'?'':`<small>${sd?`${esc(CN[c]||'')}, karty ${ids(sd).length}/${DECKN}`:`Lider: ${esc(leaderOf(c).n)}`}</small>`}
   ${pk?`<div class="pw"><span class="hpow"><b>${powerCost(c)}</b>${picon(pk)}</span><p><strong>${esc(POWERS[pk][0])}.</strong> ${esc(POWERS[pk][1])}</p></div>`:''}${extra?`<p class="ex">${esc(extra)}</p>`:''}${bledyHtml(bl)}
-  <button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
-  ${NETOK?`<button class="go gra czl" data-mm="1" ${zamk||sd&&!full?'disabled':''}>Graj z człowiekiem</button>`:''}
+  <div class="graj"><b>${esc(sd?sd.n:t.n)}</b><button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
+  ${NETOK?`<button class="go gra czl" data-mm="1" ${zamk||sd&&!full?'disabled':''}>Graj z człowiekiem</button>`:''}</div>
   ${sd?`<div class="row"><button class="ghost" data-edit-saved="${sv}">${full?'Edytuj':'Popraw talię'}</button><button class="ghost" data-del-saved="${sv}">Usuń</button></div>`:''}
   <div class="row"><button class="ghost" id="openColl">Karty i własna talia</button>${tutBylo()?'<button class="ghost" id="openTut">Samouczek</button>':''}<button class="ghost" data-rules="1">Jak grać</button><button class="ghost nwb${noweCzyt()?'':' kropka'}" data-nowe="1">Co nowego</button></div></div></div>
   <h3 class="sec">Ultralegendy</h3><div class="lgs" aria-hidden="true">${leg.map(i=>cardHtml(i,{info:false})).join('')}</div>
@@ -3982,13 +4001,14 @@ function renderDeck(){
   const leg=ds.filter(liczyLeg).length,epi=ds.filter(d=>d.rar==='epic').length,sps=ds.filter(d=>d.spell).length;
   const auto=mainClub(ds.map(d=>d.i)),mc=C.main||auto,saved=loadDecks(),dt=deckType(ds.map(d=>d.i),mc),nMain=ds.filter(d=>d.c===mc&&!d.spell).length,need=mainMin(mc),lim=evLimit(ds.map(d=>d.i),mc),okMain=nMain>=need,bl=ds.length?taliaBledy(C.ids,C.main):[],zle=new Set(bl.flatMap(b=>b.z));
   const clubsSel=Object.keys(SIZE).filter(c=>c!=='niez.').sort((a,b)=>CN[a].localeCompare(CN[b],'pl'));
-  document.getElementById('deckp').innerHTML=`<h3>${C.editing!=null?'Edycja talii':'Nowa talia'}</h3>
+  document.getElementById('deckp').classList.toggle('otw',!!C.otw);
+  document.getElementById('deckp').innerHTML=`<div class="dpas"><span><b>Talia ${ds.length}/${DECKN}</b><small>${ds.length&&!bl.length?'gotowa do gry':`wnioski ${sps}/${lim} · legendarne ${leg}/${LEGN}`}</small></span><button type="button" class="ghost" id="dOtw" aria-expanded="${!!C.otw}">${C.otw?'Schowaj':'Pokaż talię'}</button><button type="button" class="go" data-dsave="1" ${ds.length?'':'disabled'}>Zapisz</button></div><h3>${C.editing!=null?'Edycja talii':'Nowa talia'}</h3>
   <input id="dName" value="${esc(C.name)}" aria-label="Nazwa talii" maxlength="40">
   <div class="dmeta">Główny klub <select id="dMain" aria-label="Główny klub"><option value="">auto (${esc(CN[auto]||'–')})</option>${clubsSel.map(c=>`<option value="${c}"${C.main===c?' selected':''}>${esc(CN[c])}</option>`).join('')}</select> · posłów klubu <b style="color:${okMain?'inherit':'#ff8a7a'}">${nMain}/${need}</b> · zgodność <b>${Math.round(dt.z*100)}%</b> → <b>${DTN[dt.k]}</b> <button type="button" class="coto" id="dCo" aria-expanded="${!!C.co}">co to?</button></div>${C.co?`<div class="tbl info"><b>Zgodność klubów</b>Jak często posłowie z innych klubów głosowali w Sejmie tak jak główny klub talii, przez ostatnie 6 miesięcy.<ul><li><strong>Zwarta</strong> (75% i więcej): bez dodatku.</li><li><strong>Szeroka</strong> (55–74%): możesz mieć 1 wniosek formalny więcej.</li><li><strong>Szeroki front</strong> (poniżej 55%): +1 kapitału w pierwszej turze.</li></ul></div>`:''}
   <div class="dmeta">Karty <b>${ds.length}/${DECKN}</b> · wnioski <b>${sps}/${lim}</b> · legendarne <b>${leg}/${LEGN}</b> · epickie <b>${epi}/3</b>${ds.length?` · moc: <b>${POWERS[powerOf(mc)][0]}</b> (${esc(CN[mc]||'')})`:''}</div>
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
   ${C.msg?`<div class="warn">${esc(C.msg)}</div>`:''}${ds.length&&!bl.length?'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
-  <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty po lewej, żeby je dodać.</p>'}</div>
+  <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty, żeby je dodać.</p>'}</div>
   <div class="row"><button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button><button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
   <div class="row"><button class="ghost" id="dFill">Uzupełnij resztę</button><button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button></div>
   ${saved.length?`<div class="dmeta">Zapisane talie: ${saved.map((s,k)=>`<button class="ghost" data-load="${k}" style="min-height:36px;margin:4px 4px 0 0">${esc(s.n)}</button>`).join('')}</div>`:''}`}
@@ -4388,7 +4408,8 @@ document.addEventListener('click',e=>{
   if(el=q('[data-dinfo]')){showInspect(+el.dataset.dinfo);return}
   if(q('#dFill')){fillDeck();return}
   if(q('#dClear')){C.ids=[];C.msg='';C.editing=null;renderDeck();markGrid();return}
-  if(q('#dSave')||q('#dPlay')){
+  if(q('#dOtw')){C.otw=!C.otw;renderDeck();document.getElementById('deckp').scrollTop=0;return}
+  if(q('#dSave,[data-dsave]')||q('#dPlay')){
     const a=loadDecks(),rec={n:C.name.trim()||'Moja talia',ids:[...C.ids],main:C.main||''};
     if(C.editing!=null&&a[C.editing])a[C.editing]=rec;else{a.push(rec);C.editing=a.length-1}
     const ok=saveDecks(a);C.msg=ok?'Zapisano w tej przeglądarce.':'Ta przeglądarka nie zapisuje talii, ale można nią grać.';
