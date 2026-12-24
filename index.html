@@ -1079,10 +1079,9 @@ body.ingame #netbar{left:auto;right:12px;top:56%;transform:none;flex-direction:c
 #kontop table{border-collapse:collapse;width:100%}#kontop td{padding:3px 8px;border-bottom:1px solid #dcc89a}#kontop tr.ja td{background:#ead9a8;font-weight:700}
 #kontop .kok{color:#1f6b2c;font-weight:700}.gwz{color:#e3a52c;letter-spacing:1px;white-space:nowrap}.gwz i{font-style:normal;opacity:.28}
 #kontop .krg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}#kontop .krg span{padding:3px 8px;border-radius:6px;background:#e6d3a2;border:1px solid #cdb27a;font-size:12.5px;opacity:.6}#kontop .krg .byl{opacity:1}#kontop .krg .jest{opacity:1;background:#5a1e1e;color:#f3e7c8;border-color:#7a2828;font-weight:700}#kontop .kdr{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}#kontop .kc{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:86px;padding:6px 8px;border-radius:8px;background:#e6d3a2;border:1px solid #cdb27a;font-size:12.5px;text-align:center;line-height:1.2}#kontop .kc b{font-size:17px}#kontop .kc.now{background:#5a1e1e;color:#f3e7c8;border-color:#7a2828}#kontop .kc.klucz{border-color:#b3862a;box-shadow:inset 0 0 0 2px #e3b95c}
-#kontop .kl{position:relative;display:block}#kontop .kwyb{max-height:430px;overflow:auto;border:1px solid #cdb27a;border-radius:8px;background:#ead9a8}#kontop .kkn{display:block;text-align:center;margin-top:6px;color:#2a1a10;font-size:16px}
 #topr .kdot{width:9px;height:9px;border-radius:50%;background:#ffd76a;box-shadow:0 0 0 2px #5a1e1e,0 0 8px #ffd76a}
 #kontop .kbar{height:14px;border-radius:7px;background:#d8c595;overflow:hidden;border:1px solid #b38a4a}#kontop .kbar i{display:block;height:100%;background:linear-gradient(90deg,#b3862a,#e3b95c)}
-#kontop .kk{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:10px 0}#kontop .kl{background:none;border:0;padding:0;border-radius:10px}#kontop .kl:hover{outline:3px solid #e3b95c}
+#kontop .kk{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:10px 0}
 #bramka,#opiniap{position:fixed;inset:0;z-index:90;background:rgba(15,7,4,.82);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:12vh 10px}#opiniap[hidden]{display:none}#bramka{background:#1c0c07}
 #bramka .kp,#opiniap .kp{position:relative;width:min(560px,96vw);background:#f3e7c8;color:#2a1a10;border:2px solid #b38a4a;border-radius:10px;padding:18px 24px 22px;font:15px/1.45 var(--pismo,Georgia,serif);box-shadow:0 18px 50px rgba(0,0,0,.6)}
 #bramka h2,#opiniap h2{margin:0 0 6px;font-size:24px}#bramka p,#opiniap p{margin:8px 0}#bramka .kerr,#opiniap .kerr{color:#a01818;font-weight:700}
@@ -1746,8 +1745,7 @@ html body #kontop :is(.krg span,.kc){background:#e4eaf8;color:#0a1022;border-col
 html body #kontop :is(.krg .jest,.kc.now){background:#0a1022;color:#f4f7ff;border-color:#0a1022}html body #kontop .kc.klucz{border-color:var(--t-wp);box-shadow:inset 0 0 0 2px var(--t-wp)}
 html body #kontop .kdr{scrollbar-width:thin;scrollbar-color:#b9c3dc transparent}
 html body #kontop .kbar{background:#dfe6f7;border-color:#b9c3dc}html body #kontop .kbar i{background:var(--t-wp)}
-html body #kontop .kwyb{background:#e4eaf8;border-color:#cfd8ec}html body #kontop .kok{color:#0f6b3a}
-html body #kontop .kl.kl{width:190px;padding:0;background:none;color:#0a1022;border-radius:12px;cursor:pointer}html body #kontop .kl.kl:is(:hover,:focus-visible){background:none;outline:4px solid #0a1022;outline-offset:4px}html body #kontop .kl .kkn{color:#0a1022;font-weight:800;line-height:1.2;margin-top:18px}html body #kontop .kk:not(.kwyb){padding-top:26px;row-gap:34px}
+html body #kontop .kok{color:#0f6b3a}
 html body :is(#kontop,#bramka,#opiniap,#ustp,#mmp) .kp{color-scheme:light}
 html body :is(#kontop,#topr) .gwz{color:#b87400}
 html body #mmp .kod{color:#0a1022}html body #mmp .krec{border-color:#cfd8ec;border-top-color:#0a1022}
@@ -2077,12 +2075,13 @@ html body .grid .gkon{grid-column:1/-1;height:1px}.fwy{min-height:44px}
 html body :is(.tbl,.warn) .zdb{display:block;margin-top:8px;min-height:40px;padding:6px 14px;border:0;border-radius:8px;background:#0a1022;color:#f4f7ff;font:750 14px Archivo,sans-serif;cursor:pointer}
 .dkod{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:#f4f7ff;color:#0a1022;font:600 14px Archivo,sans-serif}.dkod textarea{width:100%;box-sizing:border-box;resize:vertical;font:500 16px/1.35 Archivo,sans-serif;overflow-wrap:anywhere;padding:8px;border:1px solid #b9c3dc;border-radius:8px;background:#fff;color:#0a1022}.dkod p{margin:0;color:#7a0f1a}html body .dkod .ghost{color:#0a1022;border-color:#b9c3dc;background:none}
 /* Jak grać */
-.zas{max-width:1040px;margin:0 auto}.zgl{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;background:#0a1226;box-shadow:0 0 0 100vmax #0a1226;clip-path:inset(0 -100vmax)}.zgl h2{margin:0}html body .zgl .go{margin:0;min-height:44px}
+.zas{max-width:1040px;margin:0 auto}.zgl{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-24px;padding:14px 0 10px;background:#0a1226;box-shadow:0 0 0 100vmax #0a1226;clip-path:inset(0 -100vmax)}.zgl h2{margin:0}html body .zgl .go{margin:0;min-height:44px}
 .zsk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin:10px 0 20px}.zsk ul{margin:0;padding-left:20px;font-size:18px;line-height:1.45;color:var(--ink)}.zsk li{margin:0 0 10px}
 .zka{display:flex;align-items:center;gap:18px}.zka .card{width:190px;margin:0;flex:none;pointer-events:none}.zka dl{display:grid;grid-template-columns:34px minmax(0,170px);gap:12px 10px;align-items:center;margin:0;font-size:15px}.zka dd{margin:0}.zka dt{display:grid;place-items:center;height:34px;border-radius:7px;background:#f4f7ff;color:#0a1022;font-weight:850;font-size:19px}.zka .w{background:#ffc247}.zka .p{background:#6fd0ff}
 .zdz{border-top:1px solid #33436b}.zdz>summary{cursor:pointer;padding:13px 4px;font:800 18px Archivo,sans-serif;color:var(--ink)}.zdz>summary:hover{color:#ffd76a}.zdz .rules{padding:0 4px 16px;font-size:15px;line-height:1.5}.zdz .rules li{break-inside:avoid;margin-bottom:5px}
 .zsl{margin:0}.zsl div{break-inside:avoid;margin-bottom:10px}.zsl dt{font-weight:800;color:var(--ink)}.zsl dd{margin:0}
 @media(max-width:860px){.zsk{grid-template-columns:minmax(0,1fr);gap:14px}.zsk ul{font-size:16px}.zka{justify-content:center}.zka .card{zoom:.8}}
+@media(max-width:600px){html body #topr{max-width:calc(100vw - 12px)}html body #topr button{flex:none}html body #topr .kch{flex:0 1 auto;min-width:0;overflow:hidden}html body #topr .kch small{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 /* komunikat na telefonie nie zasłania przycisku konta: leży nad dolnym paskiem startu */
 @media(max-width:860px){html body.nastart #netbar:not([hidden]){top:auto;bottom:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:nowrap}}
 @media(max-width:700px){html body.nastart #netbar:not([hidden]){bottom:var(--gph,150px)}}

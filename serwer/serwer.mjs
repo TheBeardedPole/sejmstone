@@ -95,7 +95,7 @@ function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kad
 const TESTOK=()=>CFG.test_karty??!!CFG.biala_lista;
 const testuje=uid=>!!(uid&&KONTA[uid]&&KONTA[uid].test&&TESTOK());
 const maKlub=(uid,c)=>!MALE.has(c)||testuje(uid)||!!(uid&&LEG.some(d=>d.c===c&&KONTA[uid].karty.includes(d.id)));
-const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu. Mały klub odblokujesz na 2. posiedzeniu Kadencji'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
+const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'ultralegenda tego klubu. Jego gotową talię odblokujesz na 2. posiedzeniu Kadencji'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
 // rozliczenie meczu: raz, gdy jest wynik albo ktoś wyszedł po pierwszym głosowaniu
 // dziennik meczów: jedna linia na mecz, czyta go serwer/deploy/porzucenia.sh (wzorce wychodzenia z meczów z tym samym rywalem)
 const DZIENNIK=path.join(DANE,'mecze.jsonl');
