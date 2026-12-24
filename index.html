@@ -4242,7 +4242,7 @@ function drawArrow(){
   const r=src.getBoundingClientRect(),x0=r.left+r.width/2,y0=src.matches('.mp')?r.top+4:r.top+Math.min(r.height/2,80),x1=mouse.x,y1=mouse.y,cx=(x0+x1)/2+(x1-x0)*.05,cy=Math.min(y0,y1)-Math.min(90,Math.hypot(x1-x0,y1-y0)*.25),g=Math.atan2(y1-cy,x1-cx),bx=x1-24*Math.cos(g),by=y1-24*Math.sin(g);
   a.innerHTML=`<path class="l" d="M${x0} ${y0}Q${cx} ${cy} ${bx} ${by}"/><path class="h" transform="translate(${x1} ${y1}) rotate(${g*180/Math.PI})" d="M0 0L-32 -20L-24 0L-32 20Z"/>`}
 addEventListener('pointermove',e=>{mouse={x:e.clientX,y:e.clientY};if(S&&(S.tm||drag&&drag.arrow))drawArrow()});
-document.addEventListener('contextmenu',e=>{if(S&&S.tm&&S.tm.kind!=='ab'){e.preventDefault();S.tm=null;render()}});
+document.addEventListener('contextmenu',e=>{if(drag&&drag.on&&!DOT){e.preventDefault();dragStop();return}if(S&&S.tm&&S.tm.kind!=='ab'){e.preventDefault();S.tm=null;render()}});
 
 // ---------- dźwięk: syntezowany, bez plików ----------
 // głosy z sali: prawdziwe nagrania z transmisji obrad (pliki d-*.mp3), jeden naraz
@@ -4891,13 +4891,15 @@ document.addEventListener('pointerup',e=>{
   d0.g.remove();clearPV();dragJust=Date.now();FROM={x:e.clientX,y:e.clientY};
   const el=document.elementFromPoint(e.clientX,e.clientY),uel=el&&el.closest('[data-u]'),uid=uel?+uel.dataset.u:null;
   if(d0.uid!=null){if(uid!=null&&d0.valid.includes(uid)){const r=debate('p',findU(d0.uid),findU(uid));if(r)log(r)}else if(!d0.valid.length&&el&&el.closest('#rowo,.hbar.o')){const r=speech('p',findU(d0.uid));if(r)log(r)}}
-  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);S.sel=null;if(NET)NET.ord=S.hand.p.slice()}}
+  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);if(S.tm&&S.tm.hi!=null){const o=S.hand.p.map((_,k)=>k);o.splice(d0.slot,0,o.splice(d0.hi,1)[0]);S.tm.hi=o.indexOf(S.tm.hi)}S.sel=null;if(NET)NET.ord=S.hand.p.slice()}}
   else{const d=D[S.hand.p[d0.hi]];
     if(d.spell){if(d.tg){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{tgt:uid});if(r)log(r)}}else if(el&&el.closest('#table')){const r=play('p',d0.hi);if(r)log(r)}}
     else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{repl:uid});if(r)log(r)}}
     else if(el&&el.closest('#rowp,.arena')){const r=play('p',d0.hi);if(r)log(r)}}
   render()});
-document.addEventListener('pointercancel',()=>{if(!drag)return;const d0=drag;drag=null;document.body.classList.remove('dragon');if(!d0.on)return;d0.g.remove();clearPV();if(S)render()});
+// przerwane przeciąganie (Escape, prawy przycisk, palec zabrany przez system): nic nie zagrywa
+function dragStop(){if(!drag)return;const d0=drag;drag=null;document.body.classList.remove('dragon');if(!d0.on)return;d0.g.remove();dragJust=Date.now();clearPV();if(S)render()}
+document.addEventListener('pointercancel',dragStop);
 addEventListener('resize',()=>{if(S&&S.screen)fanHand()});
 document.addEventListener('click',e=>{if(Date.now()-dragJust<300){e.stopPropagation();e.preventDefault()}},true);
 // mysz: nad ręką karta opada, zanim zasłoni moc klubu albo posłów; drugie kliknięcie w to samo miejsce nie zagrywa karty, która się tam właśnie wsunęła
@@ -4970,7 +4972,7 @@ document.addEventListener('input',e=>{
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
   if(t.id==='dName'){C.name=t.value;szkicZapisz();const z=document.querySelector('#deckp .nzap');if(z)z.hidden=!niezapisana()}});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel('#banner');return}S.tm=null;render()}}
+  if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(drag&&drag.on){dragStop();return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel('#banner');return}S.tm=null;render()}}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[role=button],.mp[role=button]')){e.preventDefault();e.target.click()}});
 
 
