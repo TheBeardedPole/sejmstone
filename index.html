@@ -3804,9 +3804,9 @@ const ROSTRUM='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M41 22C41 15
 let FAN={cx:0,sp:0,n:0};
 // dotyk: komunikat w lewym dolnym rogu nie leży na kartach, ręka układa się obok niego (przy wyborze celu zostaje tam, gdzie była)
 let REKAL=0;
-function rekaObok(sp,cw,n){if(!S||!S.tm){const b=DOT&&document.getElementById('banner'),q=b&&b.textContent&&b.getBoundingClientRect();REKAL=q&&q.bottom>innerHeight-60?q.right+18:0}
+function rekaObok(sp,cw,n){if(!S||!S.tm){const b=DOT&&document.getElementById('banner'),q=b&&b.textContent&&b.getBoundingClientRect();REKAL=q&&q.bottom>innerHeight-60?q.right+14+cw*.14:0}
   const W=innerWidth,w=cw+sp*(n-1);if(!REKAL||(W-w)/2>=REKAL)return[sp,0];
-  const m=gdzie('#rulesBtn'),P=m&&m.bottom>innerHeight-90?m.left-6:W-16,s=n>1?Math.min(sp,(P-REKAL-cw)/(n-1)):sp;return[s,REKAL+(cw+s*(n-1))/2-W/2]}
+  const m=gdzie('#rulesBtn'),P=m&&m.bottom>innerHeight-90?m.left-6:W-16,s=n>1?Math.min(sp,(P-REKAL-cw*1.16)/(n-1)):sp;return[s,REKAL+(cw+s*(n-1))/2-W/2]}
 function fanHand(order){const h=document.getElementById('hand');if(!h)return;const C=order||[...h.children],n=C.length;if(!n)return;
   const hv=document.querySelector('.hand').offsetHeight,hs=hv/236,hgt=356,cw=190*hs,W=innerWidth,st0=document.documentElement.style;
   st0.setProperty('--hs',hs.toFixed(3));st0.setProperty('--hb',(hv-hgt*hs).toFixed(0)+'px');
@@ -3958,7 +3958,7 @@ const HOVSEL='[data-koal],[data-u],.card[data-c],.card[data-h],.card[data-m],.hi
 // zagrywa dopiero zielony przycisk, wskazany cel albo przeciągnięcie. Dotknięcie obok odkłada. Przytrzymanie zawsze pokazuje opis.
 // DOT mówi, czym gracz ostatnio dotknął ekranu, więc na laptopie z ekranem dotykowym mysz działa po staremu.
 let DOT=false,PODG=null,PTRZ=0,PTRZX=0,PTRZY=0,PTRZON=false;
-function ustawDot(v){if(DOT===v)return;DOT=v;document.body.classList.toggle('dotyk',v)}
+function ustawDot(v){if(DOT===v)return;DOT=v;document.body.classList.toggle('dotyk',v);if(!v&&PODG)odlozPod()}
 if(!SRV&&!matchMedia('(hover:hover)').matches)ustawDot(true);
 // co leży pod palcem: karta, poseł, moc, pasek ustawy, koalicja, ruch albo cokolwiek z podpowiedzią
 function podPalcem(e){
@@ -4042,7 +4042,7 @@ function dotknij(el){const u=el.dataset.u!=null?findU(+el.dataset.u):null;
 const ptrzStop=()=>{clearTimeout(PTRZ);PTRZ=0};
 addEventListener('pointerdown',e=>{ustawDot(e.pointerType!=='mouse');ptrzStop();PTRZON=false;if(!DOT||!S||S.lic||S.screen!=='play'&&S.screen!=='mull')return;
   const el=podPalcem(e);if(!el)return;PTRZX=e.clientX;PTRZY=e.clientY;PTRZ=setTimeout(()=>{if(!S||drag&&drag.on||!el.isConnected)return;PTRZON=true;if(!PODG||PODG.el!==el)pokazPod(el)},380)},true);
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ustawDot(false);return}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(matchMedia('(any-hover:hover)').matches)ustawDot(false);return} // przeglądarka na telefonie wysyła po wczytaniu udawany ruch myszy
   if(Math.hypot(e.clientX-PTRZX,e.clientY-PTRZY)<8)return;ptrzStop();if(PODG&&drag&&!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=8)odlozPod()},true);
 for(const k of['pointerup','pointercancel'])addEventListener(k,ptrzStop,true);
 addEventListener('click',dotklick,true);
