@@ -1665,6 +1665,8 @@ html body .mp .krotki{display:none}
 @media (max-height:520px) and (orientation:landscape),(max-width:900px) and (orientation:portrait){html body .mp .dlugi{display:none}html body .mp .krotki{display:inline}html body .mp .bojk{top:calc(var(--mpw)*.16);padding:2px 5px;white-space:nowrap;max-width:none}}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
+/* audyt: mecz */
+@media (hover:hover){body.poza-reka #hand .card,body:has(#table.aim) #hand .card{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -4205,6 +4207,11 @@ document.addEventListener('pointerup',e=>{
   render()});
 addEventListener('resize',()=>{if(S&&S.screen)fanHand()});
 document.addEventListener('click',e=>{if(Date.now()-dragJust<300){e.stopPropagation();e.preventDefault()}},true);
+// mysz: nad ręką karta opada, zanim zasłoni moc klubu albo posłów; drugie kliknięcie w to samo miejsce nie zagrywa karty, która się tam właśnie wsunęła
+{let kl=null;const mysz=()=>matchMedia('(hover:hover)').matches,dalej=e=>Math.hypot(e.clientX-kl.x,e.clientY-kl.y)>=14||Date.now()-kl.t>1200;
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hand [data-h]');if(!c||!mysz()||!e.detail)return;if(kl&&!dalej(e)){e.stopPropagation();e.preventDefault();return}
+  kl=S&&S.screen==='play'&&S.cur==='p'&&c.classList.contains('ok')?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+document.addEventListener('pointermove',e=>{if(kl&&dalej(e))kl=null;if(drag||!mysz())return;const h=document.querySelector('.hand');if(h)document.body.classList.toggle('poza-reka',e.clientY<h.getBoundingClientRect().top-4)})}
 document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.card,.mp'))e.preventDefault()});
 
 function playIds(name,ids,main){const b=taliaBledy(ids,main);if(b.length){NETARM=null;NETMSG=b.map(x=>x.s).join(' ');netBar();return}view='start';newGame({id:'custom',n:name,main:main||'',ids:ids.map(id=>byId.get(id)).filter(i=>i!==undefined)})}
