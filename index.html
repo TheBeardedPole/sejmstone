@@ -2272,8 +2272,10 @@ const mainClub=list=>{const n={};for(const i of list){const c=D[i].c;if(c&&!D[i]
 
 // ---------- mecz ----------
 function newGame(spec,ospec){
-  if(!SRV&&!TUT&&!NETARM&&NETOK&&KONTO)NETARM={bot:POZIOM}; // zalogowany gra z komputerem przez serwer: wynik jest sprawdzony, więc liczą się nagrody
+  if(!SRV&&!TUT&&!NETARM&&NETOK&&KONTO)NETARM={bot:poziom()}; // zalogowany gra z komputerem przez serwer: wynik jest sprawdzony, więc liczą się nagrody
   if(!SRV&&NETARM&&!TUT){netStart(spec);return}
+  // mecz liczony w przeglądarce (gość): ten sam poziom i te same talie rywala co na serwerze. Symulacje z tools/ tu nie wchodzą, więc komputer gra w nich na 1
+  const poz=SRV||TUT||FAST||window.__norender?null:poziom();if(poz){AISK.o=POZIOMY[poz][1];if(!ospec&&poz!=='trudny')ospec=pick([...DECKTYPES.filter(t=>!t.small&&t.id!=='mix').map(t=>t.id),...Object.keys(BLOKI)].filter(k=>k!==spec))}
   if(typeof spec==='string'&&BLOKI[spec])spec=blokSpec(spec);if(typeof ospec==='string'&&BLOKI[ospec])ospec=blokSpec(ospec);
   const pIds=typeof spec==='string'?(PODST.p&&!SMALL.includes(spec)?buildBasic(spec):buildDeck(spec)):spec.ids;
   const oType=ospec||pick(DECKTYPES.filter(t=>t.id!==(typeof spec==='string'?spec:'')).map(t=>t.id));
@@ -2283,7 +2285,7 @@ function newGame(spec,ospec){
   S={turn:0,round:0,cur:null,first:rnd(2)?'p':'o',max:{p:0,o:0},cap:{p:0,o:0},bonus:{p:0,o:0},zad:{p:0,o:0},zak:{p:0,o:0},disc:{p:0,o:0},
     gduo:{p:pIds.includes(GDUO),o:oIds.includes(GDUO)},deck:{p:shuf(rozdziel(pIds)),o:shuf(rozdziel(oIds))},hand:{p:[],o:[]},board:{p:[],o:[]},
     bills:bl.map((k,j)=>({k,g:SJ.bills[k].g,eff:effs[j],off:false})),bn:0,score:{p:0,o:0},tot:{p:0,o:0},results:[],
-    log:[],hist:[],spec,uid0:Math.random(),screen:'mull',mull:[],pused:false,ponad:{p:false,o:false},dysc:{p:false,o:false},wyg:{p:-1,o:-1},rap:{p:0,o:0},block:{p:false,o:false},mute:{p:false,o:false},grave:{p:[],o:[]},dom:{p:[],o:[]},trup:{p:[],o:[]},szlak:{p:0,o:0},szlU:{p:0,o:0},trw:{p:0,o:0},mgr:{p:0,o:0},blok:{p:0,o:0},lic:null,zag:{p:{},o:{}},back:{},cdisc:{p:{},o:{}},ndzUsed:{p:false,o:false},chaosUsed:{p:false,o:false},mill:{p:0,o:0},pusta:{p:0,o:0},ev:{p:0,o:0},wnp:{p:0,o:0},gu:{p:false,o:false},rep:null,votes:VOTES.slice(),uid:1,tm:null,sec:{p:[],o:[]},press:{p:0,o:0},mow:{p:0,o:0},zgrow:{p:0,o:0},
+    log:[],hist:[],spec,poz,uid0:Math.random(),screen:'mull',mull:[],pused:false,ponad:{p:false,o:false},dysc:{p:false,o:false},wyg:{p:-1,o:-1},rap:{p:0,o:0},block:{p:false,o:false},mute:{p:false,o:false},grave:{p:[],o:[]},dom:{p:[],o:[]},trup:{p:[],o:[]},szlak:{p:0,o:0},szlU:{p:0,o:0},trw:{p:0,o:0},mgr:{p:0,o:0},blok:{p:0,o:0},lic:null,zag:{p:{},o:{}},back:{},cdisc:{p:{},o:{}},ndzUsed:{p:false,o:false},chaosUsed:{p:false,o:false},mill:{p:0,o:0},pusta:{p:0,o:0},ev:{p:0,o:0},wnp:{p:0,o:0},gu:{p:false,o:false},rep:null,votes:VOTES.slice(),uid:1,tm:null,sec:{p:[],o:[]},press:{p:0,o:0},mow:{p:0,o:0},zgrow:{p:0,o:0},
     names:{p:typeof spec==='string'?(DECKTYPES.find(t=>t.id===spec)||{}).n:spec.n,o:typeof oType==='string'?(DECKTYPES.find(t=>t.id===oType)||{}).n:oType.n},
     club:{p:(typeof spec==='string'?(spec==='mix'?mainClub(pIds):spec):(spec.main||mainClub(pIds))),o:typeof oType!=='string'?(oType.main||mainClub(oIds)):oType==='mix'?mainClub(oIds):oType},voteView:null,over:null};
   S.power={p:powerOf(S.club.p),o:powerOf(S.club.o)};
@@ -2892,7 +2894,9 @@ function aiCardScore(o,hi){
     case's_prz':sc=S.hand[o].length<8?2:.5;break}
   if(sc>0&&!d.tok&&vetoer(o))sc=Math.max(.1,2-c);
   return sc>0?{sc,hi,tgt:t&&t.u}:null}
-const AISK={p:1,o:1}; // tylko do symulacji: poniżej 1 komputer czasem gra byle co
+const AISK={p:1,o:1}; // poniżej 1 komputer czasem gra byle co
+// poziomy komputera: nazwa i AISK. Nowicjusz wygrywa z Zaspanym mniej więcej co drugi mecz, serwer bierze liczby stąd
+const POZIOMY={zaspany:['Zaspany',.25],latwy:['Zwykły',.8],trudny:['Trudny',1]};
 function aiAct(o){ // jeden ruch; zwraca false, gdy nic do zrobienia
   if(S.screen!=='play'||S.cur!==o)return false;const byle=Math.random()>AISK[o];
   const C=S.hand[o].map((_,hi)=>aiCardScore(o,hi)).filter(Boolean).sort((a,b)=>b.sc-a.sc);
@@ -3582,7 +3586,7 @@ function tip(){
 const GRAK='sejmstone.gra',graWer=()=>SJ.meta.built+'|'+D.length;
 function graZapisz(){if(SRV||NET||TUT||FAST||!S)return;try{if(S.screen==='over'||S.over)localStorage.removeItem(GRAK);else localStorage.setItem(GRAK,JSON.stringify({w:graWer(),ts:Date.now(),S}))}catch(e){}}
 function graZapis(){try{const z=JSON.parse(localStorage.getItem(GRAK)||'null');if(z&&z.w===graWer()&&Date.now()-z.ts<7*864e5&&z.S&&z.S.board&&z.S.screen)return z;if(z)localStorage.removeItem(GRAK)}catch(e){}return null}
-function graWroc(){const z=graZapis();if(!z||NET)return;S=z.S;S.tm=null;S.sel=null;for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;view='start';
+function graWroc(){const z=graZapis();if(!z||NET)return;S=z.S;S.tm=null;S.sel=null;AISK.o=(POZIOMY[S.poz]||[0,1])[1];for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;view='start';
   if(S.wait){S.wait=false;if(S.screen==='play')setTimeout(doVote,300)}else if(S.screen==='voteanim')S.screen=S.over?'over':'vote';if(S.cur==='o'&&S.screen==='play')aiTurn();render()}
 function graBaner(){const z=!NET&&!TUT&&graZapis();if(!z)return'';const s=z.S,r=s.results||[];
   return`<div class="wznow"><span><b>Masz niedokończony mecz z komputerem.</b> Runda ${s.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}.</span><button class="go" id="graWroc">Wróć do meczu</button><button class="ghost" id="graPorzuc">Porzuć</button></div>`}
@@ -3723,6 +3727,7 @@ function startHtml(){
   <div class="wr">${c==='mix'?`<div class="ldr" style="--sc:#6f745f">${FOTEL}<span class="lp"></span><span class="pulpit"></span></div>`:ldr(c)}<h3>${esc(sd?sd.n:t.n)}</h3>${c==='mix'?'':`<small>${sd?`${esc(CN[c]||'')}, karty ${ids(sd).length}/${DECKN}`:`Lider: ${esc(leaderOf(c).n)}`}</small>`}
   ${pk?`<div class="pw"><span class="hpow"><b>${powerCost(c)}</b>${picon(pk)}</span><p><strong>${esc(POWERS[pk][0])}.</strong> ${esc(POWERS[pk][1])}</p></div>`:''}${extra?`<p class="ex">${esc(extra)}</p>`:''}${bledyHtml(bl)}
   <button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
+  <div class="pozw"><small>Komputer:</small>${pozSeg('data-poz')}</div>
   ${NETOK?`<button class="go gra czl" data-mm="1" ${zamk||sd&&!full?'disabled':''}>Graj z człowiekiem</button>`:''}
   ${sd?`<div class="row"><button class="ghost" data-edit-saved="${sv}">${full?'Edytuj':'Popraw talię'}</button><button class="ghost" data-del-saved="${sv}">Usuń</button></div>`:''}
   <div class="row"><button class="ghost" id="openColl">Karty i własna talia</button>${tutBylo()?'<button class="ghost" id="openTut">Samouczek</button>':''}<button class="ghost" data-rules="1">Jak grać</button><button class="ghost nwb${noweCzyt()?'':' kropka'}" data-nowe="1">Co nowego</button></div></div></div>
@@ -4043,7 +4048,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
     p.addEventListener('click',e=>{if(e.target===p){ustOkno(false);return}const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;
       if(k==='zamknij'){ustOkno(false);return}
       if(k==='dzw1'||k==='dzw0'){MUTE=k==='dzw0';try{localStorage.setItem('sejmstone.mute',MUTE?'1':'0')}catch(x){}if(!MUTE)snd('turn');else if(GL){GL.pause();GL=null}}
-      else if(k==='latwy'||k==='trudny'){POZIOM=k;try{localStorage.setItem('sejmstone.poziom',POZIOM)}catch(x){}}
+      else if(POZIOMY[k])setPoziom(k);
       else if(k==='tut'){ustOkno(false);tutStart();return}else if(k==='zasady'){ustOkno(false);rulesOpen=true;render();return}
       else if(k==='test'){netPost('test',{on:!(KONTO&&KONTO.test)}).then(j=>{if(j.ja)KONTO=j.ja;else if(j.blad)NETMSG=j.blad;ustOkno();if(!S)render()}).catch(()=>{});return}
       else if(k==='testtalie'){const a=loadDecks().filter(x=>!/^Test \d+%: /.test(x.n));let n=0;for(const t of TESTTALIE)if(!a.some(x=>x.n===t.n)){a.push({n:t.n,ids:[...t.ids],main:t.main});n++}saveDecks(a);b.textContent=n?`Dodano ${n}`:'Już są na liście';b.disabled=true;if(!S)render();return}
@@ -4053,7 +4058,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
   p.hidden=!USTOPEN;if(!USTOPEN)return;const seg=(a,an,b,bn,on)=>`<span class="seg"><button data-u="${a}" class="${on?'on':''}" aria-pressed="${on}">${an}</button><button data-u="${b}" class="${on?'':'on'}" aria-pressed="${!on}">${bn}</button></span>`;
   p.innerHTML=`<div class="kp" role="dialog" aria-label="Ustawienia"><button class="kx" data-u="zamknij" aria-label="Zamknij">×</button><h2>Ustawienia</h2>
    <div class="ur"><span><b>Dźwięk</b><small>Efekty, głosy z sali i głosy posłów.</small></span>${seg('dzw1','Włączony','dzw0','Wyłączony',!MUTE)}</div>
-   ${NETOK?`<div class="ur"><span><b>Komputer</b><small>${KONTO?'Trudny rywal gra pełną talią i daje większą nagrodę.':'Trudny rywal jest dostępny po zalogowaniu.'}</small></span>${KONTO?seg('latwy','Zwykły','trudny','Trudny',POZIOM!=='trudny'):''}</div>`:''}
+   <div class="ur"><span><b>Komputer</b><small>Zaspany często gra byle co${KONTO?' i daje mniejszą nagrodę. Trudny gra pełną talią i daje większą':NETOK?'. Trudny jest dostępny po zalogowaniu':''}.</small></span><span class="seg">${pozSeg('data-u')}</span></div>
    ${KONTO&&KONTO.testOk?`<div class="ur"><span><b>Tryb testowy</b><small>${KONTO.test?'Włączony: masz wszystkie karty i kluby. Mecze z ludźmi nie liczą się do rankingu.':'Odblokowuje wszystkie karty i kluby na czas testów. Mecze z ludźmi nie liczą się wtedy do rankingu.'}</small></span><button data-u="test">${KONTO.test?'Wyłącz':'Włącz'}</button></div>${KONTO.test&&!S?`<div class="ur"><span><b>Talie testowe</b><small>${TESTTALIE.length} mocnych talii własnych, wyrównanych między sobą w symulacji. W trybie testowym gra nimi też komputer.</small></span><button data-u="testtalie">Dodaj do moich talii</button></div>`:''}`:''}
    ${S?'':`<div class="ur"><span><b>Samouczek</b><small>Jeden mecz treningowy, ${LEKCJE.length} kroków.</small></span><button data-u="tut">Uruchom</button></div>`}
    <div class="ur"><span><b>Zasady</b><small>Pełny opis tury, kart i słów kluczowych.</small></span><button data-u="zasady">Jak grać</button></div>
@@ -4078,7 +4083,13 @@ function mmRender(){let p=document.getElementById('mmp');if(!p){if(!mmWidac())re
     <div class="mmk"><input id="mmkod" maxlength="6" placeholder="KOD" aria-label="Kod stołu" autocomplete="off"><button>Dołącz</button></div></div>${msg}</form>`;
   if(p.dataset.h!==html){const v=(document.getElementById('mmkod')||{}).value;p.dataset.h=html;p.innerHTML=html;const i=document.getElementById('mmkod');if(i&&v)i.value=v}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mm]')){MMOPEN=true;NETMSG='';netBar()}});
-let POZIOM='latwy';try{POZIOM=localStorage.getItem('sejmstone.poziom')==='trudny'?'trudny':'latwy'}catch(e){}
+// poziom komputera: dopóki nikt nie wybierze, na pierwsze mecze i dla gości Zaspany, a po pierwszej wygranej na koncie Zwykły
+let POZIOM='';try{const p=localStorage.getItem('sejmstone.poziom');if(POZIOMY[p])POZIOM=p}catch(e){}
+const setPoziom=k=>{POZIOM=k;try{localStorage.setItem('sejmstone.poziom',k)}catch(e){}};
+const poziomyDla=()=>Object.keys(POZIOMY).filter(k=>k!=='trudny'||KONTO||!NETOK); // Trudny jest o nagrody, więc na stronie z serwerem dopiero po zalogowaniu
+function poziom(){const p=POZIOM||(KONTO&&(KONTO.bw||KONTO.w)?'latwy':'zaspany');return poziomyDla().includes(p)?p:'latwy'}
+const pozSeg=a=>poziomyDla().map(k=>`<button type="button" ${a}="${k}" class="${k===poziom()?'on':''}" aria-pressed="${k===poziom()}">${POZIOMY[k][0]}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-poz]');if(!b)return;setPoziom(b.dataset.poz);const w=b.parentElement;w.innerHTML='<small>Komputer:</small>'+pozSeg('data-poz');w.querySelector('.on').focus({preventScroll:true})});
 // karty do zdobycia: rzadcy, epiccy i legendarni posłowie z paczek, legendy i ich towarzysze z Drogi do legendy. Reszta jest u każdego od początku.
 const doZdobycia=d=>!!(d.tb||d.zest||(!d.spell&&['rare','epic','legendary'].includes(d.rar)));
 const mam=d=>!NETOK||!doZdobycia(d)||!!(KONTO&&(KONTO.test||KONTO.karty.includes(d.id)));
@@ -4126,7 +4137,7 @@ function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document
   p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>${esc(K.nick)}</h2>
    <p><b>${esc(K.ranga)}</b> ${gwz(K)}${K.rangi&&K.ri<K.rangi.length-1?` · do rangi ${esc(K.rangi[K.ri+1])}: ${K.gwMax-K.gw} ★`:` · ranking ${K.r}`} · bilans ${K.w}:${K.l}</p>${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}
    ${KNOWE?`<h3>Nowe karty</h3><div class="kk">${KNOWE.map(karta).join('')}</div><p><button data-k="ok">Gotowe</button></p>`:`${kad}
-   <h3>Diety: ${K.diety}</h3><p class="km">Paczka z ludźmi: co ${Math.ceil(E.paczka/(E.mecz+E.wygrana))} wygrane albo ${Math.ceil(E.paczka/E.mecz)} mecze (${E.mecz+E.wygrana} diet za wygraną, ${E.mecz} za przegraną). Z komputerem: co ${Math.ceil(E.paczka/E.bot.trudny.wygrana)} wygrane albo ${Math.ceil(E.paczka/E.bot.trudny.przegrana)} meczów (${E.bot.trudny.wygrana} i ${E.bot.trudny.przegrana} diet), do ${E.bot.dzienDiety} diet dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
+   <h3>Diety: ${K.diety}</h3><p class="km">Paczka z ludźmi: co ${Math.ceil(E.paczka/(E.mecz+E.wygrana))} wygrane albo ${Math.ceil(E.paczka/E.mecz)} mecze (${E.mecz+E.wygrana} diet za wygraną, ${E.mecz} za przegraną). Z komputerem: co ${Math.ceil(E.paczka/E.bot.trudny.wygrana)} wygrane albo ${Math.ceil(E.paczka/E.bot.trudny.przegrana)} meczów (${E.bot.trudny.wygrana} i ${E.bot.trudny.przegrana} diet${E.bot.zaspany?`, z Zaspanym ${E.bot.zaspany.wygrana} i ${E.bot.zaspany.przegrana}`:''}), do ${E.bot.dzienDiety} diet dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
    <p><button data-k="paczka" ${K.diety<E.paczka||!K.doPaczek?'disabled':''}>Otwórz paczkę · ${E.paczka} diet</button> ${K.doPaczek?`${E.wPaczce} nowe karty, bez powtórek. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>
    <p class="km">Szanse: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%.</p>
    <h3>Legenda: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>${K.mandat>=E.mandatLegenda&&K.legendy.length?'<b>Wybierz legendę.</b> Towarzysz przychodzi razem z nią.':`Za ${E.mandatLegenda} pkt wybierasz legendę z towarzyszem.`}</p>
@@ -4280,7 +4291,7 @@ window.claude?.hot?.snapshot?.(()=>({S,C,view,lang:'v5'}));
 window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.lang==='v5'?d:null)):start(null);
 // do testów bez przeglądarki: mecz komputer kontra komputer
 if(!SRV&&!window.__norender)setInterval(zegarTyk,200);
-window.__sim=()=>({deckBledy,taliaBledy,graWer,czasMinal,CZAS,TESTTALIE,byId,BLOKI,buildBlok,SMALL,PODST,buildBasic,buildDeck,buildDeck0,buildDeck1,setS:s=>{S=s},takeFx:()=>{const f=FX;FX=[];return f},draw,shuf,giveCoin,startTurn,findU,deckOk,mainClub,speech,resolveAb,rozstrzygnij,inwestuj,ofertaAI,DECKN,setSkill:(p,o)=>{AISK.p=p;AISK.o=o},RULE,cardHtml,mkUnit,get S(){return S},D,DECKTYPES,CLUBSTAT,tierOf,atkOf,voteOf,newGame,keepHand,render,endTurn,play,debate,usePower,targets,clickTarget,selectHand,clickOwn,
+window.__sim=()=>({POZIOMY,deckBledy,taliaBledy,graWer,czasMinal,CZAS,TESTTALIE,byId,BLOKI,buildBlok,SMALL,PODST,buildBasic,buildDeck,buildDeck0,buildDeck1,setS:s=>{S=s},takeFx:()=>{const f=FX;FX=[];return f},draw,shuf,giveCoin,startTurn,findU,deckOk,mainClub,speech,resolveAb,rozstrzygnij,inwestuj,ofertaAI,DECKN,setSkill:(p,o)=>{AISK.p=p;AISK.o=o},RULE,cardHtml,mkUnit,get S(){return S},D,DECKTYPES,CLUBSTAT,tierOf,atkOf,voteOf,newGame,keepHand,render,endTurn,play,debate,usePower,targets,clickTarget,selectHand,clickOwn,
   hover:el=>showHov(el),setView:v=>{view=v;render()},get C(){return C},fillDeck,showInspect,
   auto(spec,ospec){FAST=true;newGame(spec,ospec);S.mull=S.hand.p.map((i,k)=>k).filter(k=>D[S.hand.p[k]].cost>4);keepHand();let g=0;while(S.screen!=='over'&&g++<400){if(S.screen==='vote'){closeVote();continue}
       const o=S.cur;let n=0;while(aiAct(o)&&n++<60);if(S.screen==='play'&&S.cur===o)endTurn()}FAST=false;return S},
