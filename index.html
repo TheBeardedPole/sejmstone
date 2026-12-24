@@ -2065,6 +2065,7 @@ html body .mp.mp.tgt .pvb{top:0}
  /* głosowanie: podpis pod oczami, nie na nich */
  html body .mp.mp .vlab{top:auto;bottom:calc(var(--mpw)*.36);left:4px;right:4px;transform:none;padding:4px 5px;font-stretch:75%;white-space:normal;text-align:center;line-height:1.1}
 }
+#powerBtn.tuth{border-radius:50%}
 #pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
 #pytg h2{margin:0 0 6px;font:850 24px/1.1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;color:#0a1022}#pytg p{margin:0 0 14px}
@@ -4598,18 +4599,18 @@ function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900||innerHei
   p.style.left=Math.max(m,K[b][0])+'px';p.style.top=Math.max(m,K[b][1])+'px'}
 // pojęcia z tekstu lekcji (pogrubione) dostają podpis ze strzałką przy tym, o czym mowa
 const TW=[[/^ręk/i,['#hand .card'],'t','Ręka'],[/^sal/i,['#rowp'],'t','Sala'],[/^tur/i,['#endBtn'],'l','Koniec tury'],[/^koszt/i,['#hand .card .cost'],'l','Koszt'],[/^kapita/i,['.hbar.p .capx'],'t','Kapitał'],[/^wpływ/i,['#rowp .mp .a','#hand .card .atk'],'l','Wpływ'],[/^poparci/i,['#rowp .mp .h','#hand .card .hp'],'r','Poparcie'],
- [/^milcz/i,['#rowo .mp.taunt','.mp.taunt'],'t','Milczek'],[/^ad vocem/i,['#rowp .mp .slw.k-adv','#rowp .mp .k-adv','#hand .card .tx b'],'r','Ad vocem'],[/^moc/i,['#powerBtn'],'t','Moc klubu'],[/^ustaw/i,['.agenda .druk.cur h3'],'t','Ustawa'],[/^efekt/i,['#tally .tt em'],'t','Efekt'],[/^komisj/i,['.agenda .druk.cur .dk2 b'],'t','Komisja'],
+ [/^milcz/i,['#rowo .mp.taunt','.mp.taunt'],'t','Milczek'],[/^ad vocem/i,['#hand .card','#rowp .mp .slw.k-adv','#rowp .mp .k-adv'],'r','Ad vocem','t'],[/^moc/i,['#powerBtn'],'t','Moc klubu'],[/^ustaw/i,['.agenda .druk.cur h3'],'t','Ustawa'],[/^efekt/i,['#tally .tt em'],'t','Efekt'],[/^komisj/i,['.agenda .druk.cur .dk2 b'],'t','Komisja'],
  [/^utajnion/i,['.hbar.p .secs','.hbar.p .seals'],'t','Utajnione'],[/^większo/i,['.hbar.p .hn small'],'t','Większość'],[/^wnios/i,['#hand .card'],'l','Wniosek formalny'],[/^zdolno/i,['#hand .card .tx'],'r','Zdolność'],[/^zadyszk/i,['.hbar.p .capx'],'b','Zadyszka'],[/^wagarowicz/i,['#rowp .mp .rk.waga'],'b','Wagarowicz'],[/^buntownik/i,['#rowp .mp .rk.bunt'],'b','Buntownik'],[/^lokomotyw/i,['#hand .card'],'l','Lokomotywa']];
 let TWP=[];
 function tutPojecia(p){TWP=[];if(!TUT||!S||S.screen!=='play')return;const bylo=new Set();
   for(const b of p.querySelectorAll('p b')){const w=TW.find(x=>x[0].test(b.textContent.trim()));if(!w||bylo.has(w))continue;
     let el=null;for(const q of w[1]){el=[...document.querySelectorAll(q)].find(e=>!e.closest('#tut')&&e.getBoundingClientRect().width>0);if(el)break}
-    if(!el)continue;bylo.add(w);b.classList.add('tw');TWP.push({el,side:w[2],txt:w[3]})}}
+    if(!el)continue;bylo.add(w);b.classList.add('tw');TWP.push({el,side:w[4]&&el.closest('#hand')?w[4]:w[2],txt:w[3]})}}
 let TSI=null;function tutStrzalki(){
   {const P=TUT?TWP.filter(x=>x.el.isConnected):[];let c=[...document.querySelectorAll('.tutw')];while(c.length>P.length)c.pop().remove();while(c.length<P.length){const d=document.createElement('div');d.className='tutw';d.setAttribute('aria-hidden','true');document.body.appendChild(d);c.push(d)}
    P.forEach((x,k)=>{const r=x.el.getBoundingClientRect(),d=c[k];d.textContent=x.txt;d.dataset.s=x.side;const w=d.offsetWidth,h=d.offsetHeight;
      const L=x.side==='l'?r.left-w-12:x.side==='r'?r.right+12:r.left+r.width/2-w/2,T=x.side==='t'?r.top-h-12:x.side==='b'?r.bottom+12:r.top+r.height/2-h/2;d.style.left=Math.max(4,Math.min(innerWidth-w-4,L))+'px';d.style.top=Math.max(4,T)+'px'})}
-const els=TUT?[...document.querySelectorAll('.tuth')]:[];let a=[...document.querySelectorAll('.tutar')];
+const els=TUT?[...document.querySelectorAll('.tuth')].filter(e=>e.getBoundingClientRect().width>0&&!TWP.some(x=>x.side==='t'&&e.contains(x.el))):[];let a=[...document.querySelectorAll('.tutar')];
   while(a.length>els.length)a.pop().remove();while(a.length<els.length){const d=document.createElement('div');d.className='tutar';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 40 46"><path d="M12 2h16v20h10L20 44 2 22h10z" fill="#ffd76a" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"/></svg>';document.body.appendChild(d);a.push(d)}
   els.forEach((el,k)=>{const r=el.getBoundingClientRect();a[k].style.left=(r.left+r.width/2)+'px';a[k].style.top=Math.max(4,r.top-54)+'px'});
   const jest=els.length||document.querySelector('.tutw');if(jest&&!TSI)TSI=setInterval(tutStrzalki,250);else if(!jest&&TSI){clearInterval(TSI);TSI=null}}
