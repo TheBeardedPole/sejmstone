@@ -2165,6 +2165,7 @@ html body :is(#bramka .bpole button,#opiniap form p:last-child button,#kontop .k
   <button class="ghost" id="ustBtn">Ustawienia</button>
 </header>
 <div class="banner" id="banner"></div>
+<div class="vis" id="czyt" aria-live="polite"></div>
 <main class="table" id="table"></main>
 <section class="hand"><div class="hrow" id="hand"></div></section>
 
@@ -3718,8 +3719,8 @@ function abText(d){
   if(d.ab==='tbgom')return'Gdy wyrzuci go Marszałek, Wicemarszałek albo przewodniczący klubu: wraca na rękę i kosztuje 1 mniej (najmniej 1). Zawsze zostaje w Polsce 2050.';
   if(d.pers)return d.pers[1];
   if(d.ab==='club')return CLUBAB[d.c][1];
-  const a=d.pa?GR[d.pa][0]:null;
   if(String(d.id).startsWith('tok-'))return'Bez zdolności. Wszedł z listy.';
+  const a=d.pa?GR[d.pa][0]:null;
   switch(d.ab){
     case'pros':return'Przy zagraniu: wyślij do domu najsilniejszego posła przeciwnika.';
     case'marshal':return`Przy zagraniu: wyślij do domu posła przeciwnika spoza klubu ${CN[d.c]}. Co turę dostajesz formułę: trzecia wyklucza posła.`;
@@ -3742,7 +3743,7 @@ function cardHtml(i,{cls='',attr='',cost,info=true,atk,hp,mhp,por,nazwa,spok}={}
   return`<div class="card r-${d.rar}${d.spell?' spell':''}${d.sec?' sec':''}${lgk(d)?' tb lgk-'+lgk(d):''}${d.tb&&d.rar==='legendary'?' ultra':''} ${cls}" ${attr} tabindex="0" role="button" style="--club:${d.spell?(d.cl?CC[d.cl]:'#b38a4a'):CC[d.c]};--sc:${TLO[d.spell?d.cl:d.c]||'#7d8076'}${d.spell&&!d.cl?';--evk:'+(EVC[evCat(d)]||'#c2761c'):''}" aria-label="${esc(d.n)}${d.spell?'':', '+esc(CN[d.c]||'')}, koszt ${c}${d.spell?'':`, Wpływ ${A}, Poparcie ${H}`}. ${esc(tx.replace(/\*\*/g,''))}">
   ${lgk(d)?herb(lgk(d)):RZD[d.rar]||''}<span class="cost${c<d.cost?' down':''}">${c}</span>${d.loko==='lok'?`<span class="zadc" title="Lokomotywa: +2 kapitału teraz. Zadyszka: 3 kapitału zablokowane w następnej turze.">${KLODKA}3</span>`:''}
   ${d.spell?'':`<span class="atk${A>d.atk?' up':A<d.atk?' dn':''}">${A}</span><span class="hp${(mhp!=null&&H<mhp)?' dmg':H>d.hp?' up':''}">${H}</span>`}
-  ${d.zest?`<span class="need zn">Zestaw: ${esc(d.zest==='gduo'?'Dynamic Gduo':surname(D[d.leg].n))}</span>`:reqChip(d,/data-h=/.test(attr||''))}<div class="fr"><div class="artw">${por?`<span class="ph mpc" style="--mp:url(${por});--sps:100% 100%;background-position:50% 50%,50% 50%;--sc:${TLO[d.c]}"></span>`:art(d)}${lgk(d)?`<span class="clb">${esc(d.wild?'Dzika karta':d.c==='niez.'&&d.star?'Prezydent':{Konfederacja_KP:'KKP',Demokracja:'Demokracja'}[d.spell?d.cl:d.c]||CN[d.spell?d.cl:d.c]||'')}</span>`:TLO[d.spell?d.cl:d.c]?`<span class="znk" title="Klub: ${esc(CN[d.spell?d.cl:d.c])}" style="background-image:url(zn-${d.spell?d.cl:d.c}.webp)"></span>`:''}${info?`<button class="ib" data-i="${i}" title="Szczegóły karty" aria-label="Szczegóły: ${esc(d.n)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>`:''}</div>
+  ${d.zest?`<span class="need zn">Zestaw: ${esc(d.zest==='gduo'?'Dynamic Gduo':surname(D[d.leg].n))}</span>`:reqChip(d,/data-h=/.test(attr||''))}<div class="fr"><div class="artw">${por?`<span class="ph mpc" style="--mp:url(${por});--sps:100% 100%;background-position:50% 50%,50% 50%;--sc:${TLO[d.c]}"></span>`:art(d)}${lgk(d)?`<span class="clb">${esc(d.wild?'Dzika karta':d.c==='niez.'&&d.star?'Prezydent':{Konfederacja_KP:'KKP',Demokracja:'Demokracja'}[d.spell?d.cl:d.c]||CN[d.spell?d.cl:d.c]||'')}</span>`:TLO[d.spell?d.cl:d.c]?`<span class="znk" title="Klub: ${esc(CN[d.spell?d.cl:d.c])}" style="background-image:url(zn-${d.spell?d.cl:d.c}.webp)"></span>`:''}${info?`<button class="ib" data-i="${i}"${/data-c=/.test(attr||'')?' tabindex="-1"':''} title="Szczegóły karty" aria-label="Szczegóły: ${esc(d.n)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>`:''}</div>
   ${lgk(d)?`<div class="slg">${esc(haslo(d))}</div>${d.ab==='tbzand'?tlum(A-d.atk):''}`:''}<div class="rib ${nameCls(pod)}">${esc(pod)}</div>
   <div class="tx ${len>225?'t4 t5':len>165?'t4':len>120?'t3':len>80?'t2':''}"><span class="ab">${reqOf(d)?`<b class="req">${esc(reqOf(d).t)}</b> `:''}${kw.length?`<b>${esc(kw.join('. '))}.</b> `:''}${d.klasa?`<b class="kls">${esc(d.klasa)}.</b> `:''}${d.risk&&!spok?`<b class="rsk">${RISK[d.risk][0]}.</b> `:''}${on&&!lgk(d)?`<b>${esc(on)}.</b> `:''}${rich(tx).replace(/\*\*(.+?)\*\*/g,'<b class="kod">$1</b>')}</span></div></div>
   ${d.spell||lgk(d)||!g||g==='none'?ty?`<span class="tribe">${esc(ty)}</span>`:'':`<span class="tribe gr${hot?' hot':''}" title="Komisja: ${esc(GR[g][0])}${hot?'. Pasuje do obecnej ustawy: +2 głosy':''}">${gicon(g)}${esc(GR[g][0])}</span>`}</div>`}
@@ -3807,6 +3808,9 @@ const kic=k=>`<svg viewBox="0 0 16 16" aria-hidden="true">${KICON[k]}</svg>`;
 // ile użyć mocy zostało legendzie klubu
 function licz(u){if(u.sil)return'';const k=D[u.d].star,n=k==='czarzasty'?`Weto ×${u.weto||0}`:k==='morawiecki'?`Formuła ${u.xl||0}/3`:k==='holownia'?`Spotkania ×${2-(u.noc||0)}`:k==='mentzen'&&hulajGot(u)?'Hulajnoga':k==='miller'?(twardy(u)?'Nie do ruszenia':'Cela znaleziona'):u.tar?'Tarcza':k==='korwin'?(podProg(u)?`Próg ${units(ownerOf(u)).length}/5`:'Nad progiem'):k==='sachajko'?(u.bat?'Prompter 100%':'Prompter'):k==='nawrocki'?(u.weto?`Weto ×${u.weto}`:'Nie głosuje'):'';return n?`<span class="licz">${n}</span>`:''}
 const hulajGot=u=>ownerOf(u)===S.cur||u.hul!==S.turn;
+// co czytnik ekranu mówi o pośle na sali: czyj, liczby, stan, słowa, ryzyko, zdolność
+function opisLawy(u,o,A,H,rkT,cls){const d=D[u.d],ma=k=>cls.includes(k);return[`${o==='p'?'Twój':'Rywal'}: ${d.n}`,`Wpływ ${A}, Poparcie ${H}${ranny(u)?' z '+u.mhp:''}`,ma('tgt')?'Możesz go wskazać':ma('can')?'Może teraz działać':ma('zz')?'Dopiero wszedł':'',
+  u.sil?'Uciszony':'',u.hid?'Ukryty':'',taunt(u)?'Milczek':'',hasAdv(u)?'Ad vocem':'',hasPol(u)?'Polemika':'',elusive(u)?'Ochrona':'',u.imm?'Immunitet':'',rkT.replace(/\.$/,''),u.sil||d.tok&&!d.star?'':abText(d).replace(/\*\*/g,'').replace(/\.$/,'')].filter(Boolean).join('. ')+'.'}
 function unitHtml(u,o){
   const d=D[u.d],tm=S.tm,cls=['mp','r-'+d.rar];if(lgk(d))cls.push('lgu','lgk-'+lgk(d));
   const tgt=tm&&tm.valid.includes(u.u),mine=o==='p';
@@ -3822,7 +3826,7 @@ function unitHtml(u,o){
   // Polemika: przy wyborze celu widać od razu, kto nie odda, i dlaczego
   const pa=tgt&&!mine&&tm.kind==='atk'?findU(tm.uid):null,pAtk=pa&&hasPol(pa)?pa:null,pOk=pAtk&&(d.sp||0)<(D[pAtk.d].sp||0);
   
-  return`<div class="${cls.join(' ')}" data-u="${u.u}" data-hp="${H}" ${attr} tabindex="0" role="button" style="--club:${CC[d.c]||'#999'}" aria-label="${esc(d.n)}: Wpływ ${A}, Poparcie ${H}${rkT?'. '+esc(rkT):''}">
+  return`<div class="${cls.join(' ')}" data-u="${u.u}" data-hp="${H}" ${attr} tabindex="0" role="button" style="--club:${CC[d.c]||'#999'}" aria-label="${esc(opisLawy(u,o,A,H,rkT,cls))}">
   ${vote!==A?`<span class="vc${vote<A?' dn':''}" title="Przy tej ustawie daje ${vote} zamiast ${A}: ${esc(voteParts(u,o).slice(atkParts(u,o).length).map(x=>x[0]+' '+(x[1]>0?'+':'−')+Math.abs(x[1])).join(', '))}">${BALLOT}${vote<0?'−'+-vote:vote}</span>`:''}
   <span class="por">${u.mlod||u.trl?`<span class="ph mpc" style="--mp:url(${u.trl?'troll-'+u.trl:'sawicki-'+u.mlod}.webp);--sps:100% 100%;background-position:50% 50%,50% 50%;--sc:${TLO[d.c]}"></span>`:art(d)}</span>${(k=>k!=='niez.'&&CC[k]?`<span class="cbg" title="Klub: ${esc(CN[k])}" style="background-image:url(zn-${k}.webp)"></span>`:'')(cOf(u))}<span class="cn">${!u.nick&&d.star==='gduo'?'<span class="dlugi">Dynamic </span>Gduo':esc(u.nick||(d.tok&&!d.star?d.n:d.n.split(' ').pop()))}${u.mlod?" ’"+SAWROK[u.mlod].slice(2):''}</span>
   ${slw?`<span class="slw k-${slw}" title="${esc(KWD[slw][0]+': '+KWD[slw][1])}">${kic(slw)}${KWD[slw][0]}</span>`:''}${ic.length?`<span class="ics">${ic.map(k=>`<i class="k-${k}" title="${KWD[k][0]}">${kic(k)}</i>`).join('')}</span>`:''}
@@ -3978,7 +3982,9 @@ function showHov(el){
   const y=Math.min(Math.max(8,r.top+r.height/2-hh/2),Math.max(8,innerHeight-hh-8));
   hv.style.left=x+'px';hv.style.top=y+'px'}
 function hideHov(){hovEl=null;clearTimeout(hovT);const hv=document.getElementById('hov');if(hv)hv.hidden=true}
-const HOVSEL='[data-koal],[data-u],.card[data-c],.card[data-h],.card[data-m],.hist [data-hh],.dr[data-dk]';
+const HOVSEL='[data-koal],[data-u],.card[data-c],.card[data-h],.card[data-m],.hist [data-hh],.dr[data-dk],.lgs .card[data-i]';
+if(!SRV)document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('.mp[data-u],.hist [data-hh],[data-koal]')&&t.matches(':focus-visible')){hideHov();showHov(t)}});
+if(!SRV)document.addEventListener('focusout',e=>{if(hovEl&&hovEl===e.target)hideHov()});
 // ---------- dotyk: jedna zasada dla ręki, wymiany kart, posłów, mocy i znaczków ----------
 // Dotknięcie pokazuje to, czego dotykasz (a twojego gotowego posła wybiera do debaty). Niczego nie wydaje:
 // zagrywa dopiero zielony przycisk, wskazany cel albo przeciągnięcie. Dotknięcie obok odkłada. Przytrzymanie zawsze pokazuje opis.
@@ -4128,7 +4134,7 @@ function stanGlosu(P,O,w,l,n){if(!(P+O))return{te:'<span>Sala jest jeszcze pusta
   if(n===1&&S.sec.p.includes('s_form')&&mozeOdr()&&glosy('p')<glosy('o'))return{te:'<b class="stan">Przegrywasz</b><span>ale kworum odroczy głosowanie</span>',tc:'bad'};
   if(!w&&!l)return{te:`<b class="stan">Remis</b>${teraz}`,tc:''};
   return{te:`<b>${w}%</b><span class="dlg">szans na wygraną, <br>${n===2?'rywal ma jeszcze turę':'gdyby głosowano teraz'}</span><span class="krt">${n===2?'szans, rywal ma turę':'szans na teraz'}</span>`,tc:w>=60?'good':l>=60?'bad':''}}
-function tabShell(x){return`<div class="tab${x.soon?' soon':''}" id="tally"><div class="tw" role="status">${x.tw}</div><div><div class="tt"><strong>${esc(x.title)}</strong>${x.ef?`<em title="${esc(x.eft||'')}">${x.ei?eic(x.ei):''}${esc(x.ef)}</em>`:''}</div>
+function tabShell(x){return`<div class="tab${x.soon?' soon':''}" id="tally"><div class="tw">${x.tw}</div><div><div class="tt"><strong>${esc(x.title)}</strong>${x.ef?`<em title="${esc(x.eft||'')}">${x.ei?eic(x.ei):''}${esc(x.ef)}</em>`:''}</div>
   <div class="ts"><div class="tn p"><small>Ty</small><b>${x.p}</b></div><div class="tbar">${x.seg}</div><div class="tn o"><b>${x.o}</b><small>Rywal</small></div></div><div class="tnote">${x.note}</div></div><div class="te ${x.tc||''}">${x.te}</div></div>`}
 function agendaHtml(){
   const cur=S.screen==='voteanim'?S.voteView:S.bn;
@@ -4148,7 +4154,9 @@ const hist=(o,d,s,k,pk,t)=>{if(!S||PV)return;(S.hist=S.hist||[]).unshift({o,d,s,
 const CZAS=15,terlNaSali=()=>units('p').concat(units('o')).some(u=>isStar(u,'terlecki'));let ZG=null;
 const zgK=()=>S.uid0+':'+S.turn;
 function czasMinal(){S.tm=null;fx({t:'weto',s:'CZAS MINĄŁ'});log('Terlecki: czas minął, koniec tury.')}
-function zegarTyk(){const el=document.getElementById('czas');if(!S||S.screen!=='play'||S.wait||S.over||TUT||view!=='start'||!terlNaSali()){if(!S||S.screen!=='play'||!terlNaSali())ZG=null;if(el)el.hidden=!(NET&&S&&netCzas(el));return}
+// bez sieci zegar stoi, gdy salę zasłania okno, zasady albo karty
+let ZGT=0;const oknoNaSali=()=>WARSTWY.some(w=>w[1]());
+function zegarTyk(){const el=document.getElementById('czas'),ter=Date.now();if(ZG&&!NET&&S&&S.cur==='p'&&oknoNaSali())ZG.end+=ter-ZGT;ZGT=ter;if(!S||S.screen!=='play'||S.wait||S.over||TUT||view!=='start'||!terlNaSali()){if(!S||S.screen!=='play'||!terlNaSali())ZG=null;if(el)el.hidden=!(NET&&S&&netCzas(el));return}
   const k=zgK(),t=Date.now();if(!ZG||ZG.k!==k){if(NET)return;ZG={k,end:t+CZAS*1000+FXDUR,bip:9}}
   const ile=Math.max(0,Math.min(CZAS,Math.ceil((ZG.end-t)/1000)));if(el){el.hidden=false;el.textContent='0:'+String(ile).padStart(2,'0');el.classList.toggle('kon',ile<=5)}
   if(S.cur!=='p')return;if(ile<=5&&ile<ZG.bip){ZG.bip=ile;snd('tik')}
@@ -4194,7 +4202,7 @@ function render(){
   tb.className='table'+(S.tm?' aim':'');
   tb.innerHTML=`${agendaHtml()}<section class="arena"><i class="flaga" aria-hidden="true"></i>${heroBar('o')}<div class="row6 opp${turn==='o'?' turn':''}" id="rowo">${rowHtml('o')}</div>${tabHtml()}<div class="row6 me${turn==='p'?' turn':''}" id="rowp">${rowHtml('p')}</div>${heroBar('p')}</section>${railHtml()}`;
   const bg=bill()&&bill().g;
-  document.getElementById('hand').innerHTML=S.hand.p.map((i,hi)=>{const ok=!canPlay('p',hi)&&!S.tm;return cardHtml(i,{info:false,cls:`${S.tm&&S.tm.hi===hi?'aims':''} ${ok?'ok':'no'}`,attr:`data-h="${hi}"`,cost:costOf('p',i),...(D[i].ab==='tbzand'?{atk:D[i].atk+Math.ceil(S.zgrow.p/2),hp:D[i].hp+Math.ceil(S.zgrow.p/2)}:{})})}).join('');
+  document.getElementById('hand').innerHTML=S.hand.p.map((i,hi)=>{const ok=!canPlay('p',hi)&&!S.tm;return cardHtml(i,{info:false,cls:`${S.tm&&S.tm.hi===hi?'aims':''} ${ok?'ok':'no'}`,attr:`data-h="${hi}" aria-disabled="${!ok}"`,cost:costOf('p',i),...(D[i].ab==='tbzand'?{atk:D[i].atk+Math.ceil(S.zgrow.p/2),hp:D[i].hp+Math.ceil(S.zgrow.p/2)}:{})})}).join('');
   {let l=document.getElementById('licyt');if(!l){l=document.createElement('div');l.id='licyt';document.body.appendChild(l)}l.innerHTML=FXDUR&&S.lic?'':licHtml();if(FXDUR&&S.lic){const me=S;setTimeout(()=>{if(S===me)l.innerHTML=licHtml()},FXDUR)}}
   const bn=document.getElementById('banner'),tp=S.tm?'':tip();
   bn.innerHTML=S.tm?`<span>${esc(S.tm.msg)}.</span><button class="ghost" id="tmCancel">${S.tm.kind==='ab'?'Pomiń zdolność':'Anuluj'}</button>`:tp?`<span>${esc(tp)}</span>`:'';
@@ -4435,7 +4443,7 @@ function collHtml(){
   const clubs=Object.keys(CC).filter(c=>D.some(d=>d.c===c));
   return`<div class="row" style="justify-content:space-between;align-items:center"><h2>Wszystkie karty: ${D.filter(d=>!d.tok).length}</h2><button class="ghost" id="closeColl">${S?'Wróć do meczu':'Wróć'}</button></div>
   <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb&&!d.tok).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej ${LEGN} legendarne i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. Kliknij kartę, żeby dodać ją do talii albo z niej wyjąć.</p>
-  <div class="coll"><div><div class="filters">
+  <div class="coll"><div><button type="button" class="skok" id="doTalii">Przejdź do talii</button><p class="vis" id="kolP">Enter dodaje kartę do talii albo ją wyjmuje. Klawisz I pokazuje szczegóły.</p><div class="filters">
    <input id="fq" type="search" placeholder="Szukaj nazwiska lub urzędu" value="${esc(C.q)}" aria-label="Szukaj">
    <select id="fclub" aria-label="Klub">${opt('','Wszystkie kluby i wnioski formalne',C.club)}${opt('spell','Tylko wnioski formalne',C.club)}${clubs.map(c=>opt(c,CN[c],C.club)).join('')}</select>
    <select id="fcost" aria-label="Koszt">${opt('','Każdy koszt',C.cost)}${[1,2,3,4,5,6,7,8,9].map(c=>opt(c,'Koszt '+c,C.cost)).join('')}</select>
@@ -4444,16 +4452,16 @@ function collHtml(){
    <select id="fsort" aria-label="Sortowanie">${[['cost','Sortuj: koszt'],['atk','Sortuj: Wpływ'],['hp','Sortuj: Poparcie'],['name','Sortuj: nazwisko'],['rar','Sortuj: rzadkość'],['club','Sortuj: klub']].map(([v,l])=>opt(v,l,C.sort)).join('')}</select>
    <button type="button" id="ftb" class="ftb" aria-pressed="${C.tb}">Ultralegendy <b>${D.filter(d=>d.tb&&!d.tok||d.zest).length}</b></button>
    <span class="cnt" id="fcnt"></span></div>
-   <div class="grid" id="grid"></div></div>
+   <div class="grid" id="grid" role="group" aria-label="Karty" aria-describedby="kolP"></div></div>
   <aside class="deckp" id="deckp"></aside></div>`}
 function renderGrid(){
   if(!document.getElementById('grid'))return;
   const list=filtered(),MX=C.sort==='club'?600:240;
   let gr=null;const ile={};if(C.sort==='club')for(const d of list)ile[grupaK(d)]=(ile[grupaK(d)]||0)+1;
   const nag=d=>{if(C.sort!=='club')return'';const k=grupaK(d);if(k===gr)return'';gr=k;return`<h3 class="gh">${esc(grupaN(k))} <small>${ile[k]}</small></h3>`};
-  document.getElementById('grid').innerHTML=list.slice(0,MX).map(d=>nag(d)+cardHtml(d.i,{cls:(C.ids.includes(d.id)?'in':'')+(mam(d)?'':' brak'),attr:`data-c="${d.i}"`})).join('')||'<p>Żadna karta nie pasuje do tych filtrów.</p>';
+  document.getElementById('grid').innerHTML=list.slice(0,MX).map(d=>nag(d)+cardHtml(d.i,{cls:(C.ids.includes(d.id)?'in':'')+(mam(d)?'':' brak'),attr:`data-c="${d.i}" aria-pressed="${C.ids.includes(d.id)}"`})).join('')||'<p>Żadna karta nie pasuje do tych filtrów.</p>';
   document.getElementById('fcnt').textContent=`kart: ${list.length}${list.length>MX?` (pokazuję ${MX}, zawęź filtry)`:''}`}
-function markGrid(){for(const el of document.querySelectorAll('#grid [data-c]'))el.classList.toggle('in',C.ids.includes(D[+el.dataset.c].id))}
+function markGrid(){for(const el of document.querySelectorAll('#grid [data-c]')){const w=C.ids.includes(D[+el.dataset.c].id);el.classList.toggle('in',w);el.setAttribute('aria-pressed',w)}}
 function renderDeck(){
   szkicZapisz();if(!document.getElementById('deckp'))return;
   const ds=deckIdx().map(i=>D[i]).sort((a,b)=>a.cost-b.cost||a.n.localeCompare(b.n,'pl'));
@@ -4661,6 +4669,49 @@ if(!window.__norender&&typeof history!=='undefined'){
   addEventListener('popstate',e=>{ile=e.state&&e.state.sejm||0;if(czek){clearTimeout(czek);czek=0}else for(let g=0,W;(W=otw()).length>ile&&g<9;g++)W[0][2]();wyrownaj()});
   for(const t of['click','keydown','submit'])addEventListener(t,potem,true);
   const r0=render;render=function(){r0.apply(this,arguments);potem()}}
+// ---------- klawiatura i czytnik ekranu ----------
+if(!SRV&&!window.__norender){
+  const ID=x=>document.getElementById(x),FOK='button:not(:disabled),a[href],input:not(:disabled),select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  // po czym poznać ten sam przycisk po przerysowaniu: id albo pierwszy atrybut data-
+  const klucz=el=>{if(!el||el===document.body||!el.getAttributeNames)return'';if(el.id)return'#'+CSS.escape(el.id);const L=el.getAttributeNames().filter(n=>/^data-(?!hp|f$)/.test(n));return L.length?L.map(n=>`[${n}="${CSS.escape(el.getAttribute(n))}"]`).join(''):''};
+  const widac=e=>!!e&&e.isConnected&&e.getClientRects().length>0,zgubiony=()=>{const a=document.activeElement;return a===document.body||!widac(a)};
+  const szuk=(k,w)=>{if(!k)return null;try{return[...(w||document).querySelectorAll(k)].find(e=>!e.disabled&&widac(e)&&!(e.matches('.mp[data-u]')&&!(S&&findU(+e.dataset.u))))||null}catch(e){return null}};
+  let KLAW=false;addEventListener('keydown',e=>{if(/^(Tab|Enter| |Arrow.*|Escape)$/.test(e.key))KLAW=true},true);addEventListener('pointerdown',()=>{KLAW=false},true);
+  // okna: tylko jedno na wierzchu, reszta strony czeka (inert), fokus wchodzi do okna i wraca tam, skąd przyszedł
+  const OKNA=['pytp','bramka','opiniap','ustp','mmp','kontop','insp'];let okno=null,skad=null,wOknie=null,sala=null;
+  const wierzch=()=>OKNA.map(ID).find(p=>p&&!p.hidden&&p.firstElementChild)||(rulesOpen&&view!=='coll'?ID('ov'):null);
+  function oknoStan(){const p=wierzch();
+    if(p!==okno){if(!okno)skad=sala;okno=p;wOknie=null;
+      if(!p){ID('ovp').removeAttribute('role');ID('ovp').removeAttribute('aria-modal');ID('ovp').removeAttribute('aria-label')}}
+    for(const e of document.body.children)if(!/^(SCRIPT|STYLE)$/.test(e.tagName)&&e.id!=='czyt'){const z=!!p&&e!==p;if(e.inert!==z)e.inert=z}
+    if(p){const k=p.querySelector('.kp')||p.querySelector('.in')||ID('ovp');if(!k.getAttribute('role'))k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');const h=k.querySelector('h2');if(h&&!k.getAttribute('aria-label'))k.setAttribute('aria-label',h.textContent);
+      if(!p.contains(document.activeElement)){const F=[...p.querySelectorAll(FOK)].filter(widac);let c=wOknie&&(szuk(wOknie.k,p)||F[Math.min(wOknie.i,F.length-1)]);
+        if(!c)if(p.id==='ov'){c=h;if(h)h.tabIndex=-1}else c=F[0];if(c)c.focus({preventScroll:true})}}
+    else if(skad&&zgubiony()){const c=widac(skad.el)&&!skad.el.disabled?skad.el:szuk(skad.k);if(c)c.focus({preventScroll:true})}
+    if(!p)skad=null}
+  addEventListener('focus',e=>{const t=e.target;if(!t.closest)return;if(okno){if(okno.contains(t))wOknie={k:klucz(t),i:[...okno.querySelectorAll(FOK)].filter(widac).indexOf(t)}}else if(!OKNA.some(o=>t.closest('#'+o)))sala={el:t,k:klucz(t)}},true);
+  const widz=new WeakSet(),MO=new MutationObserver(oknoStan),patrz=()=>{for(const o of OKNA){const p=ID(o);if(p&&!widz.has(p)){widz.add(p);MO.observe(p,{attributes:true,attributeFilter:['hidden'],childList:true})}}};
+  new MutationObserver(()=>{patrz();oknoStan()}).observe(document.body,{childList:true});patrz();
+  // przebieg meczu na głos: nowe wpisy dziennika od najstarszego, prośba o cel, wynik
+  let LOG=[],mecz=null,ost='';
+  function czytaj(){const c=ID('czyt');if(!c)return;if(!S){if(mecz!=null){c.innerHTML='';mecz=null;LOG=[]}return}
+    const N=[];if(mecz!==S.uid0){mecz=S.uid0;LOG=[];c.innerHTML='';ost=''}
+    const L=S.log||[];let k=0;while(k<L.length&&!L.slice(k).every((x,i)=>i>=LOG.length||LOG[i]===x))k++;if(!LOG.length)k=L.length;N.push(...L.slice(0,k).reverse());LOG=L.slice();
+    const m=S.tm?S.tm.msg+'.':S.screen==='over'?(S.over==='p'?'Zwycięstwo.':S.over==='o'?'Porażka.':'Remis.'):'';if(m&&m!==ost)N.push(m);ost=m;
+    for(const x of N){const p=document.createElement('p');p.textContent=x;c.appendChild(p)}while(c.children.length>12)c.firstChild.remove()}
+  // nazwiska na ławach: dwoje posłów o tym samym nazwisku dostaje początek imienia, a za długie zwężają się, aż się zmieszczą
+  function nazwiska(){const M=[...document.querySelectorAll('.mp[data-u]')].map(e=>{const u=findU(+e.dataset.u),d=u&&D[u.d];return d&&!u.nick&&!u.mlod&&!d.tok&&!d.star?{c:e.querySelector('.cn'),n:d.n,z:d.n.split(' ').pop()}:{c:e.querySelector('.cn')}});
+    for(const a of M)if(a.n&&M.some(b=>b.z===a.z&&b.n!==a.n)){let k=1;const I=M.filter(b=>b.z===a.z&&b.n!==a.n).map(b=>b.n);while(k<a.n.indexOf(' ')&&I.some(n=>n.slice(0,k)===a.n.slice(0,k)))k++;a.c.textContent=a.n.slice(0,k)+(k<a.n.indexOf(' ')?'. ':' ')+a.z}
+    const W=M.map(a=>a.c).filter(c=>c&&c.scrollWidth>c.clientWidth);for(const c of W){c.classList.add('ciasno');const f0=parseFloat(getComputedStyle(c).fontSize),st=(x,f)=>{c.textContent=x;for(;c.scrollWidth>c.clientWidth&&f>8;)c.style.setProperty('font-size',(f-=.5)+'px','important')},n=c.textContent;
+      if(c.scrollWidth<=c.clientWidth)continue;st(n,f0);if(c.scrollWidth>c.clientWidth&&n.includes('-')){c.title=n;st(n.split('-')[0],f0)}}}
+  const r0=render;render=function(){const a=document.activeElement,k0=klucz(a),bylo=a&&a!==document.body&&!!a.closest('#table,#hand,#banner,#ov,#licyt');r0.apply(this,arguments);if(PV)return;
+    try{if(S&&view!=='coll')nazwiska();czytaj();oknoStan();
+      if(!KLAW||okno||!zgubiony()||!bylo&&!(S&&S.cur==='p'))return;
+      const ten=szuk(k0),K=view==='coll'?['#closeColl']:k0==='#closeColl'?[S?'#collBtn':'#openColl']:S?S.screen==='vote'?['#voteOk']:S.screen==='over'?['#rematch']:S.screen==='mull'?['.mull [data-m]']:S.screen==='play'&&S.tm?['[data-t]','#tmCancel']:S.screen==='play'&&S.cur==='p'?['#licyt button','#hand .card.ok','#rowp .can','#endBtn']:[]:['#grajBtn'];
+      const c=ten&&!(S&&S.screen==='play'&&view!=='coll'&&(S.tm&&!ten.matches('[data-t]')||ten.matches('.card.no,.mp:not(.can):not([data-t])')))?ten:K.map(x=>szuk(x)).find(Boolean);if(c)c.focus({preventScroll:true})}catch(e){console.error(e)}};
+  // panel talii: po dodaniu, wyjęciu albo zapisie fokus zostaje na tym samym przycisku albo na następnym w kolejce
+  const rd=renderDeck;renderDeck=function(){const a=document.activeElement,w=a&&a.closest&&a.closest('#deckp'),k=w&&klucz(a),i=w&&a.dataset.dr!=null?[...w.querySelectorAll('[data-dr]')].indexOf(a):-1;rd.apply(this,arguments);if(!w||!zgubiony())return;
+    const p=ID('deckp');if(!p)return;const R=[...p.querySelectorAll('[data-dr]')],c=szuk(k,p)||(i>=0?R[Math.min(i,R.length-1)]:null)||szuk('#dSave',p)||szuk('#dName',p)||szuk('#dOtw',p);if(c)c.focus({preventScroll:true})}}
 // ---------- gra z człowiekiem: stan trzyma serwer, strona tylko wysyła ruchy i rysuje to, co dostała ----------
 let NET=null,NETARM=null,NETOK=false,NETMSG='',NETDOB=false;
 const NETBASE=(window.SEJMSTONE_SERWER||'').replace(/\/$/,'');
@@ -4796,7 +4847,7 @@ const mam=d=>!NETOK||!doZdobycia(d)||!!(KONTO&&(KONTO.test||KONTO.karty.includes
 // zamknięte testy: bez kodu zaproszenia strona nie wpuszcza dalej
 function bramka(zle){let p=document.getElementById('bramka');if(!p){p=document.createElement('div');p.id='bramka';document.body.appendChild(p);
     p.addEventListener('submit',e=>{e.preventDefault();ZK=document.getElementById('bkod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j.wstep){try{localStorage.setItem('sejmstone.zk',ZK)}catch(x){}p.remove();netBar();kontoLoad();if(!S)render()}else bramka(true)}).catch(()=>bramka(true))})}
-  p.innerHTML=`<div class="bzn"><strong>Sejmstone</strong><span>Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami.</span></div><form class="kp"><h2>Zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod, który dostałeś od autora.</p><p class="bpole"><input id="bkod" maxlength="16" placeholder="KOD ZAPROSZENIA" aria-label="Kod zaproszenia" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form><div class="bkr" aria-hidden="true">${D.filter(d=>d.tb&&d.star&&!d.tok).slice(0,innerWidth<700?3:5).map(d=>cardHtml(d.i,{info:false}).replace('tabindex="0" role="button"','')).join('')}</div>`}
+  p.innerHTML=`<div class="bzn"><strong>Sejmstone</strong><span>Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami.</span></div><form class="kp"><h2>Zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod, który dostałeś od autora.</p><p class="bpole"><input id="bkod" value="${zle?esc(ZK):''}" maxlength="16" placeholder="KOD ZAPROSZENIA" aria-label="Kod zaproszenia" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form><div class="bkr" aria-hidden="true">${D.filter(d=>d.tb&&d.star&&!d.tok).slice(0,innerWidth<700?3:5).map(d=>cardHtml(d.i,{info:false}).replace('tabindex="0" role="button"','')).join('')}</div>`}
 // opinia: trafia prosto na serwer gry, do skrzynki autora
 function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=document.createElement('div');p.id='opiniap';document.body.appendChild(p);
     p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-k="zamknij"]'))p.hidden=true});
@@ -4946,6 +4997,8 @@ document.addEventListener('click',e=>{
   if(el=q('[data-dinfo]')){showInspect(+el.dataset.dinfo);return}
   if(q('#dFill')){fillDeck();return}
   if(q('#dClear')){const a=loadDecks(),k=edytK(a);zostawTalie(k<0?'Wyczyszczono talię.':'');Object.assign(C,{ids:[],msg:'',ok:'',editing:null,org:null},k<0?{}:{name:wolnaNazwa('Moja talia',a),main:''});renderDeck();markGrid();return}
+  if(q('#doTalii')){const n=document.getElementById('dName');(n.offsetParent?n:document.getElementById('dOtw')).focus();return}
+  if(el=q('[data-idod]')){toggleCard(+el.dataset.idod);const k=el.dataset.idod;showInspect(+k);const b=document.querySelector(`#insp [data-idod="${k}"]`);if(b)b.focus();return}
   if(q('#dOtw')){C.otw=!C.otw;renderDeck();document.getElementById('deckp').scrollTop=0;return}
   if(q('#dSave,[data-dsave]')||q('#dPlay')||q('#dKopia')){
     const a=loadDecks(),rec=taliaTeraz(),k=q('#dKopia')?-1:edytK(a);
@@ -4994,11 +5047,10 @@ document.addEventListener('input',e=>{
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
   if(t.id==='dName'){C.name=t.value;szkicZapisz();const z=document.querySelector('#deckp .nzap');if(z)z.hidden=!niezapisana()}});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel('#banner');return}S.tm=null;render()}}
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[role=button],.mp[role=button]')){e.preventDefault();e.target.click()}});
+  if(e.key==='i'&&e.target.matches('#grid .card[data-c]')){showInspect(+e.target.dataset.c);return}
+  if(e.key==='Escape'){if(e.defaultPrevented)return;const w=WARSTWY.find(w=>w[1]());if(w){if(w[0]!=='coll'&&!(w[0]==='mm'&&NET&&NET.czeka)){e.preventDefault();w[2]()}return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel('#banner');return}S.tm=null;render()}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[role=button],.mp[role=button],.hist [role=button],[data-koal]')){e.preventDefault();e.target.click()}});
 
-  if(q('#doTalii')){const n=document.getElementById('dName');(n.offsetParent?n:document.getElementById('dOtw')).focus();return}
-  if(el=q('[data-idod]')){toggleCard(+el.dataset.idod);const k=el.dataset.idod;showInspect(+k);const b=document.querySelector(`#insp [data-idod="${k}"]`);if(b)b.focus();return}
 
 const start=d=>{
   if(d&&d.C)C={...C,...d.C};
