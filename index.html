@@ -2062,6 +2062,8 @@ html body .mp.mp.tgt .pvb{top:0}
  html body.ingame #banner:has(#tmCancel){left:calc(50% + var(--os));right:auto;top:auto;bottom:calc(var(--hv) + 10px);transform:translateX(-50%);width:max-content;max-width:calc(var(--s,1px)*560);display:flex;flex-wrap:nowrap;align-items:center;gap:14px;z-index:61}
  html body.ingame #banner:has(#tmCancel[data-k=power]){left:auto;right:calc(50% - var(--os) - var(--hh)*.5 - 2px);transform:none}
  html body.ingame #banner #tmCancel{flex:none;margin:0}
+ /* głosowanie: podpis pod oczami, nie na nich */
+ html body .mp.mp .vlab{top:auto;bottom:calc(var(--mpw)*.36);left:4px;right:4px;transform:none;padding:4px 5px;font-stretch:75%;white-space:normal;text-align:center;line-height:1.1}
 }
 #pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
@@ -4212,21 +4214,21 @@ function playVote(R,done){
   document.body.classList.add('voting');snd('gong');glos('glosowanie','przeciw');
   const N={p:T.querySelector('.tn.p b'),o:T.querySelector('.tn.o b')},bar=T.querySelector('.tbar');bar.innerHTML='<i class="ps" style="flex:0"></i><i class="os" style="flex:0"></i>';
   const cur={p:0,o:0},tm=[],me=S,trwa=()=>NET||S===me;let stop=false;
-  const show=o=>{N[o].textContent=cur[o];bar.children[0].style.flexGrow=cur.p;bar.children[1].style.flexGrow=cur.o;N[o].animate([{scale:1.5},{scale:1}],{duration:260,easing:'ease-out'})};
+  const show=o=>{N[o].textContent=cur[o];bar.children[0].style.flexGrow=cur.p;bar.children[1].style.flexGrow=cur.o;N[o].animate([{scale:1.2},{scale:1}],{duration:260,easing:'ease-out'})};
   const podN=o=>{const r=N[o].getBoundingClientRect();return new DOMRect(r.left,r.top+(innerWidth>860?70:46),r.width,r.height)}; // pod wynikiem, żeby było widać, jak się zmienia
   const at=(ms,f)=>tm.push(setTimeout(()=>{if(!stop&&trwa())f()},ms));
-  const lab=(el,t,c)=>{const l=document.createElement('span');l.className='vlab '+c;l.textContent=t;el.appendChild(l);l.animate([{scale:1.8,opacity:0},{scale:1,opacity:1}],{duration:200});return l};
-  const fly=(el,to,n,c)=>{const r=el.getBoundingClientRect(),t=N[to].getBoundingClientRect(),f=document.createElement('span');f.className='vfly '+c;f.textContent=n<0?'−'+-n:'+'+n;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*.35)+'px';document.body.appendChild(f);
-    f.animate([{transform:'translate(-50%,-50%) scale(1.3)'},{transform:`translate(calc(-50% + ${t.left+t.width/2-r.left-r.width/2}px),calc(-50% + ${t.top+t.height/2-r.top-r.height*.35}px)) scale(.7)`}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).onfinish=()=>{f.remove();if(!stop){cur[to]+=n;show(to);snd('tick')}}};
+  const lab=(el,t,c)=>{const l=document.createElement('span');l.className='vlab '+c;l.textContent=t;el.appendChild(l);l.animate([{scale:1.15,opacity:0},{scale:1,opacity:1}],{duration:200});return l};
+  const fly=(el,to,n,c)=>{const r=el.getBoundingClientRect(),t=N[to].getBoundingClientRect(),f=document.createElement('span');f.className='vfly '+c;f.textContent=n<0?'−'+-n:'+'+n;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*.62)+'px';document.body.appendChild(f);
+    f.animate([{transform:'translate(-50%,-50%) scale(1.3)'},{transform:`translate(calc(-50% + ${t.left+t.width/2-r.left-r.width/2}px),calc(-50% + ${t.top+t.height/2-r.top-r.height*.62}px)) scale(.7)`}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'}).onfinish=()=>{f.remove();if(!stop){cur[to]+=n;show(to);snd('tick')}}};
   const A=[];for(let k=0;k<SEATS;k++)for(const o of['p','o'])if(R.rows[o][k])A.push({o,r:R.rows[o][k]});
   const sure=A.filter(x=>!x.r.rk&&x.r.st==='ok'),risk=A.filter(x=>x.r.rk||x.r.st!=='ok');let t=650;
   for(const{o,r}of sure){at(t,()=>{const el=elU(r.u);if(!el)return;const ef=R.eff&&(r.parts||[]).find(q=>q[0].startsWith(EFF[R.eff][0])&&q[1]);if(ef){const l=lab(el,`${EFF[R.eff][0]} ${sg(ef[1])}`,'ust');setTimeout(()=>l.remove(),900)}el.animate([{translate:'0 0'},{translate:'0 -14px'},{translate:'0 0'}],{duration:300});fly(el,o,r.val,o)});t+=260}
   for(const{o,r}of risk){
     at(t,()=>{const el=elU(r.u);if(!el)return;snd('roll');el.style.zIndex=9;const l=lab(el,r.k==='bunt'?'Buntuje się?':r.k==='waga'?'Przyjdzie?':'?','abs pyt');el.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'3deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:260,iterations:2});setTimeout(()=>l.remove(),540)});
-    at(t+550,()=>{const el=elU(r.u);if(!el)return;
-      if(r.st==='ok'){lab(el,'Głosuje z tobą'.replace('z tobą',o==='p'?'z tobą':'z klubem'),'okv');fly(el,o,r.val,o)}
-      else if(r.st==='reb'){lab(el,r.flip?'Zmienia barwy!':'Bunt!','reb');snd('hit');fly(el,other(o),r.val,'x')}
-      else{lab(el,r.st==='imie'?'Niewyczytany':r.st==='kibel'?'Zatrzaśnięty w kiblu!':'Nie przyszedł','abs');snd('miss');el.animate([{translate:'0 0',opacity:1,filter:'none'},{translate:`0 ${o==='p'?20:-20}px`,opacity:.3,filter:'grayscale(1)'}],{duration:450,fill:'forwards'})}});t+=1050}
+    at(t+550,()=>{const el=elU(r.u);if(!el)return;const lab1=(...a)=>{const l=lab(...a);setTimeout(()=>l.remove(),1000)};
+      if(r.st==='ok'){lab1(el,'Głosuje z tobą'.replace('z tobą',o==='p'?'z tobą':'z klubem'),'okv');fly(el,o,r.val,o)}
+      else if(r.st==='reb'){lab1(el,r.flip?'Zmienia barwy!':'Bunt!','reb');snd('hit');fly(el,other(o),r.val,'x')}
+      else{lab1(el,r.st==='imie'?'Niewyczytany':r.st==='kibel'?'Zatrzaśnięty w kiblu!':'Nie przyszedł','abs');snd('miss');el.animate([{translate:'0 0',opacity:1,filter:'none'},{translate:`0 ${o==='p'?20:-20}px`,opacity:.3,filter:'grayscale(1)'}],{duration:450,fill:'forwards'})}});t+=1050}
   t+=350;for(const o of['p','o']){if(R.koh&&R.koh[o]){at(t,()=>{cur[o]+=R.koh[o];show(o);snd('tick');pop(podN(o),`Szorstka przyjaźń +${R.koh[o]}`,'txt')});t+=800}
     if(R.swing&&R.swing[o]){at(t,()=>{cur[o]+=R.swing[o];show(o);pop(podN(o),`Języczek u wagi +${R.swing[o]}`,'txt')});t+=800}
     if(R.press&&R.press[o]){at(t,()=>{cur[o]-=R.press[o];show(o);snd('hit');pop(podN(o),`Stracone głosy −${R.press[o]}`,'txt')});t+=800}}
