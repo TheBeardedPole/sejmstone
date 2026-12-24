@@ -1665,6 +1665,24 @@ html body .mp .krotki{display:none}
 @media (max-height:520px) and (orientation:landscape),(max-width:900px) and (orientation:portrait){html body .mp .dlugi{display:none}html body .mp .krotki{display:inline}html body .mp .bojk{top:calc(var(--mpw)*.16);padding:2px 5px;white-space:nowrap;max-width:none}}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
+/* audyt: online */
+#pytp{position:fixed;inset:0;z-index:90;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}#pytp[hidden]{display:none}
+#pytp .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
+#pytp h2{margin:0 0 6px;font:850 24px/1.1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;color:#0a1022}#pytp p{margin:0 0 14px}
+#pytp .prow{display:flex;gap:10px;margin:0}#pytp button{flex:1;min-height:46px;border:0;border-radius:8px;font:700 16px Archivo,sans-serif;background:#d9e0f0;color:#0a1022;cursor:pointer}#pytp .gl{background:#0a1022;color:#f4f7ff}
+#pytp button:focus-visible{outline:3px solid #1f5fb8;outline-offset:2px}
+html body #ustp{align-items:safe center}
+@media (min-width:861px) and (min-height:521px){html body.ingame:has(.vr) #netbar{top:auto;bottom:12px}}
+html body #netbar.dobra{--n:var(--n-plus)}
+.nzg{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.nzg.kon{color:#b3202c}
+.vr .nagr{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:10px auto 14px;font-family:Archivo,sans-serif;color:#f4f7ff}
+.vr .nagr p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0}.vr .nagr p b{padding:5px 11px;border-radius:8px;background:#1b2542;color:#f4f7ff;font-weight:750;font-size:15px}.vr .nagr p b.min{background:#4a1620}
+.vr .nagr .nst{font-size:16px;font-weight:650}.vr .nagr .nst strong{color:#ffd76a;font-weight:850}.vr .nagr .gwz{font-style:normal;color:#ffd76a}.vr .nagr .gwz i{font-style:normal;color:#53608a}
+.vr .nagr small{flex-basis:100%;text-align:center;font-size:14px;color:#c5cfe8}
+html body #rematch:disabled{opacity:.6;cursor:default}
+@media (max-width:860px),(max-height:520px){html body.ingame #netbar.cicho:not([hidden]){display:none}}
+@media (max-height:520px) and (orientation:landscape){html body.ingame #netbar:not([hidden]) button{display:none}html body.ingame:has(.vr) #netbar:not([hidden]){top:auto;bottom:6px;left:6px;right:auto;width:auto;max-width:150px}
+ .vr .nagr{margin:4px auto 6px;gap:4px 10px}.vr .nagr p b{font-size:13px;padding:3px 8px}.vr .nagr .nst{font-size:13px}.vr .nagr small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -2283,7 +2301,7 @@ function newGame(spec,ospec){
   S={turn:0,round:0,cur:null,first:rnd(2)?'p':'o',max:{p:0,o:0},cap:{p:0,o:0},bonus:{p:0,o:0},zad:{p:0,o:0},zak:{p:0,o:0},disc:{p:0,o:0},
     gduo:{p:pIds.includes(GDUO),o:oIds.includes(GDUO)},deck:{p:shuf(rozdziel(pIds)),o:shuf(rozdziel(oIds))},hand:{p:[],o:[]},board:{p:[],o:[]},
     bills:bl.map((k,j)=>({k,g:SJ.bills[k].g,eff:effs[j],off:false})),bn:0,score:{p:0,o:0},tot:{p:0,o:0},results:[],
-    log:[],hist:[],spec,uid0:Math.random(),screen:'mull',mull:[],pused:false,ponad:{p:false,o:false},dysc:{p:false,o:false},wyg:{p:-1,o:-1},rap:{p:0,o:0},block:{p:false,o:false},mute:{p:false,o:false},grave:{p:[],o:[]},dom:{p:[],o:[]},trup:{p:[],o:[]},szlak:{p:0,o:0},szlU:{p:0,o:0},trw:{p:0,o:0},mgr:{p:0,o:0},blok:{p:0,o:0},lic:null,zag:{p:{},o:{}},back:{},cdisc:{p:{},o:{}},ndzUsed:{p:false,o:false},chaosUsed:{p:false,o:false},mill:{p:0,o:0},pusta:{p:0,o:0},ev:{p:0,o:0},wnp:{p:0,o:0},gu:{p:false,o:false},rep:null,votes:VOTES.slice(),uid:1,tm:null,sec:{p:[],o:[]},press:{p:0,o:0},mow:{p:0,o:0},zgrow:{p:0,o:0},
+    log:[],hist:[],spec,uid0:Math.random(),screen:'mull',mull:[],pused:false,ponad:{p:false,o:false},dysc:{p:false,o:false},wyg:{p:-1,o:-1},rap:{p:0,o:0},block:{p:false,o:false},mute:{p:false,o:false},grave:{p:[],o:[]},dom:{p:[],o:[]},trup:{p:[],o:[]},szlak:{p:0,o:0},szlU:{p:0,o:0},trw:{p:0,o:0},mgr:{p:0,o:0},blok:{p:0,o:0},lic:null,zag:{p:{},o:{}},back:{p:{},o:{}},otwT:{p:-9,o:-9},trwN:{p:0,o:0},cdisc:{p:{},o:{}},ndzUsed:{p:false,o:false},chaosUsed:{p:false,o:false},mill:{p:0,o:0},pusta:{p:0,o:0},ev:{p:0,o:0},wnp:{p:0,o:0},gu:{p:false,o:false},rep:null,votes:VOTES.slice(),uid:1,tm:null,sec:{p:[],o:[]},press:{p:0,o:0},mow:{p:0,o:0},zgrow:{p:0,o:0},
     names:{p:typeof spec==='string'?(DECKTYPES.find(t=>t.id===spec)||{}).n:spec.n,o:typeof oType==='string'?(DECKTYPES.find(t=>t.id===oType)||{}).n:oType.n},
     club:{p:(typeof spec==='string'?(spec==='mix'?mainClub(pIds):spec):(spec.main||mainClub(pIds))),o:typeof oType!=='string'?(oType.main||mainClub(oIds)):oType==='mix'?mainClub(oIds):oType},voteView:null,over:null};
   S.power={p:powerOf(S.club.p),o:powerOf(S.club.o)};
@@ -2295,6 +2313,9 @@ function newGame(spec,ospec){
   log(()=>`Mecz: ${S.names.p} przeciw ${S.names.o}. ${ja(S.first)?'Zaczynasz.':'Zaczyna przeciwnik; masz kartę więcej.'}`);
   log(`Główne kluby: ty ${CN[S.club.p]} (${DTN[S.dtype.p.k]}, zgodność ${Math.round(S.dtype.p.z*100)}%), przeciwnik ${CN[S.club.o]} (${DTN[S.dtype.o.k]}).`);
   render()}
+// ile ustaw każda strona ma już nieodwołalnie (mecze zapisane przed zmianą trzymały to w S.trw.pn i S.trw.on). Wszystko, co należy do jednej strony,
+// musi siedzieć w parze {p,o}: serwer zamienia strony, zamieniając te dwa klucze.
+const trwN=()=>S.trwN??={p:S.trw.pn||0,o:S.trw.on||0};
 function giveCoin(){if(RULE.coin)S.hand[other(S.first)].push(KULUARY)}
 // Cela: gdy wyjdzie z talii gracza o, Miller po drugiej stronie wychodzi
 const wtasuj=(o,i)=>{const L=S.deck[o];L.splice(Math.min(L.length,2+rnd(Math.max(1,L.length-1))),0,i)};
@@ -2479,7 +2500,7 @@ function canPlay(o,hi){
   if(d.spell){const k=spellKind(d);if(k&&!targets(k,o).length)return KHINT[String(k).split(':')[0]]||'Nie ma odpowiedniego celu.';if(d.spell==='red'&&S.bn>=S.bills.length-1)return'Nie ma już następnej ustawy.';}
   return''}
 // zagranie karty; repl: posłanie do domu przy pełnej sali; tgt: cel zdolności lub wydarzenia
-function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{repl,tgt}]);const r=play0(o,hi,{repl,tgt});if(r==='')skalFx();return r}
+function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{repl,tgt,d:S.hand.p[hi]}]);const r=play0(o,hi,{repl,tgt});if(r==='')skalFx();return r}
 function play0(o,hi,{repl=null,tgt=null}={}){
   const why=canPlay(o,hi);if(why)return why;
   const i=S.hand[o][hi],d=D[i],c=costOf(o,i);
@@ -2526,8 +2547,8 @@ function play0(o,hi,{repl=null,tgt=null}={}){
     if(d.star==='mentzen'){u.hid=true;fx({t:'txt',u:u.u,s:'Już go nie ma'})}
     if(d.star==='nawrocki')u.weto=1;
     if(d.star==='nawrocki'&&!S.wetomat&&S.bn<3&&S.score[o]<=S.score[other(o)]){S.wetomat=true;const nv=S.votes.find(r=>r>=S.round)||S.round+1,byl=new Set(S.bills.map(b=>b.k)),bl=shuf(SJ.bills.map((b,k)=>k).filter(k=>!byl.has(k))).slice(0,3),ef=shuf(EK.slice());
-      mlyn(other(o),2*S.score[other(o)]);fx({t:'weto'});log(`Wetomat: ${S.score.p+S.score.o?S.trw.pn||S.trw.on?'ustawy zawetowane poza jedną, której cofnąć się nie da':'przyjęte ustawy zawetowane, wynik 0:0':'cały porządek obrad zawetowany'}. Na stole 3 nowe ustawy.`);
-      S.score={p:Math.min(1,S.trw.pn||0),o:Math.min(1,S.trw.on||0)};S.bn=0;S.odr=null;S.wyg={p:-1,o:-1};S.results=[];S.voteView=null;S.bills=bl.map((k,j)=>({k,g:SJ.bills[k].g,eff:ef[j],off:false}));S.votes=[nv,nv+3,nv+6]}
+      mlyn(other(o),2*S.score[other(o)]);fx({t:'weto'});log(`Wetomat: ${S.score.p+S.score.o?trwN().p||trwN().o?'ustawy zawetowane poza jedną, której cofnąć się nie da':'przyjęte ustawy zawetowane, wynik 0:0':'cały porządek obrad zawetowany'}. Na stole 3 nowe ustawy.`);
+      S.score={p:Math.min(1,trwN().p),o:Math.min(1,trwN().o)};S.bn=0;S.odr=null;S.wyg={p:-1,o:-1};S.results=[];S.voteView=null;S.bills=bl.map((k,j)=>({k,g:SJ.bills[k].g,eff:ef[j],off:false}));S.votes=[nv,nv+3,nv+6]}
     if(d.star==='duda'&&S.bn<2&&!S.score[o]){const b=bill(),nv=S.votes.find(r=>r>=S.round);fx({t:'weto',s:'PODPISANO',ok:1});S.votes=S.votes.filter(r=>r!==nv);S.score[o]++;
       S.results.push({k:b.k,eff:null,g:b.g,rows:{p:[],o:[]},sum:{p:0,o:0},swing:{p:0,o:0},win:o,pen:true});S.press={p:0,o:0};S.mow={p:0,o:0};S.bn++;
       log(()=>`Długopis: ustawa „${SJ.bills[b.k].t}” podpisana bez głosowania. ${ja(o)?'Twoi posłowie':'Posłowie przeciwnika'} idą do domu.`);const ile=Math.min(3,units(o).length);for(const x of units(o).slice()){x.tot=false;sendHome(x,'ustawa podpisana, można iść')}for(let k=0;k<ile;k++)draw(o)}
@@ -2579,7 +2600,7 @@ function resolveAb0(o,u,t){
   cleanup()}
 function afterEvent(o){
   // Nie do zdarcia
-  if(!S.ndzUsed[o]&&S.grave[o].length&&S.hand[o].length<HANDMAX){const j=S.grave[o].findIndex(i=>(S.back[o+i]||0)<2);if(j>=0){const i=S.grave[o].splice(j,1)[0];S.back[o+i]=(S.back[o+i]||0)+1;S.hand[o].push(i);S.cdisc[o][i]=(S.cdisc[o][i]||0)+1;S.ndzUsed[o]=true;log(`Nie do zdarcia: ${D[i].n} wraca na rękę.`);fx({t:'kar'});if(o==='p')fx({t:'draw'})}}
+  if(!S.ndzUsed[o]&&S.grave[o].length&&S.hand[o].length<HANDMAX){const B=(S.back[o]??={}),j=S.grave[o].findIndex(i=>(B[i]||0)<2);if(j>=0){const i=S.grave[o].splice(j,1)[0];B[i]=(B[i]||0)+1;S.hand[o].push(i);S.cdisc[o][i]=(S.cdisc[o][i]||0)+1;S.ndzUsed[o]=true;log(`Nie do zdarcia: ${D[i].n} wraca na rękę.`);fx({t:'kar'});if(o==='p')fx({t:'draw'})}}
   // Chaos
   if(!S.chaosUsed[o]&&units(o).some(u=>cOf(u)==='Konfederacja_KP'&&!u.sil)){S.chaosUsed[o]=true;log('Obstrukcja!');fx({t:'chaos'});mlyn(other(o),1)}}
 function randomEvent(o,maxCost,mine){
@@ -2698,7 +2719,7 @@ function usePower0(o,tgt){
   if(k==='pol')hurt(t,1);
   if(k==='lista')draw(o);
   if(k==='kamp')S.bonus[o]+=3;
-  if(k==='otw'){S.bonus[o]+=OTWN;(S.otwT??={})[o]=S.turn}
+  if(k==='otw'){S.bonus[o]+=OTWN;(S.otwT??={p:-9,o:-9})[o]=S.turn}
   if(k==='mown'){const n=isSach(t)?5:4;t.occ=true;t.hp+=n;t.mhp=Math.max(t.mhp,t.hp);fx({t:'heal',u:t.u,n});fx({t:'txt',u:t.u,s:'Mównica zajęta!'});log(isSach(t)?`${nm(t)} zajmuje mównicę i nie zamierza z niej zejść.`:`${nm(t)} zajmuje mównicę.`)}
   if(k==='temat'){spotlight(t);const zb=units(o).some(u=>isN(u,'Adrian Zandberg')&&!u.sil);hurt(t,TEMD)}
   if(k==='rap'){if(S.hand[o].length<HANDMAX)S.hand[o].push(RAPORT);if(o==='p')fx({t:'draw'})}
@@ -2757,11 +2778,11 @@ function doVote(){
       if(rep&&st==='ok'&&rnd(2))st='abs';
       R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st,rk:!!(risk&&!u.safe&&!S.dysc[o]||rep),k:risk,swing:d.swing&&!u.sil,parts:voteParts(u,o)});
       if(st==='ok')R.sum[o]+=val;else if(st==='reb')R.sum[other(o)]+=val}
-    const kn=kohN(o);if(kn){R.sum[o]+=kn;R.koh=R.koh||{};R.koh[o]=kn;log(()=>`Szorstka przyjaźń: ${ja(o)?'dostajesz':'przeciwnik dostaje'} +${kn} głosy.`)}}
+    const kn=kohN(o);if(kn){R.sum[o]+=kn;R.koh=R.koh||{p:0,o:0};R.koh[o]=kn;log(()=>`Szorstka przyjaźń: ${ja(o)?'dostajesz':'przeciwnik dostaje'} +${kn} głosy.`)}}
   for(const o of['p','o'])R.rows[o].forEach((r,j)=>{const u=units(o)[j];if(!u||!isN(u,'Monika Pawłowska')||r.st!=='ok')return;const w=other(o),without=R.sum[o]-r.val;if(R.sum[w]>without){R.sum[o]-=r.val;R.sum[w]+=r.val;r.st='reb';r.flip=true;log('Pawłowska zmienia barwy i głosuje z prowadzącymi.')}});
   for(const o of['p','o'])R.sum[o]=Math.max(0,R.sum[o]);
   const netto={p:R.sum.p-S.press.p,o:R.sum.o-S.press.o};
-  for(const o of['p','o'])if(S.press[o]){const n=Math.min(S.press[o],R.sum[o]);R.press=R.press||{};R.press[o]=n;R.sum[o]-=n}
+  for(const o of['p','o'])if(S.press[o]){const n=Math.min(S.press[o],R.sum[o]);R.press=R.press||{p:0,o:0};R.press[o]=n;R.sum[o]-=n}
   S.blok={p:0,o:0};
   S.press={p:0,o:0};S.mow={p:0,o:0};
   const diff=Math.abs(R.sum.p-R.sum.o);
@@ -2770,13 +2791,13 @@ function doVote(){
   // dogrywka: gdy straty zjadły głosy obu stronom, bierze ją ten, kto jest mniej na minusie (inaczej puste talie dawałyby 0:0 bez końca)
   if(!R.win&&S.dogr&&netto.p!==netto.o){R.win=netto.p>netto.o?'p':'o';R.minus=netto;log(()=>`Dogrywka, remis ${R.sum.p}:${R.sum.o}. Po odjęciu wszystkich strat: ty ${ja('p')?netto.p:netto.o}, rywal ${ja('p')?netto.o:netto.p}. Ustawę bierze wyższy wynik.`)}
   const wasRep=!!S.rep;
-  if(R.win&&S.trw[R.win]){S.trw[R.win]=0;S.trw[R.win+'n']=(S.trw[R.win+'n']||0)+1;S.gu[other(R.win)]=false;R.trw=true;log('Tej ustawy nic już nie cofnie.')}
+  if(R.win&&S.trw[R.win]){S.trw[R.win]=0;trwN()[R.win]++;S.gu[other(R.win)]=false;R.trw=true;log('Tej ustawy nic już nie cofnie.')}
   for(const w of['p','o'])if(S.gu[w]&&!wasRep&&R.win===other(w)){S.gu[w]=false;R.void=w;S.rep={by:w};S.votes=S.votes.filter(r=>r>S.round).concat(S.round+1).sort((a,b)=>a-b);if(S.votes.length<3-S.bn&&S.round<10)S.votes.push(Math.max(...S.votes)+3);log(`Głosowanie unieważnione: powtórka po rundzie ${S.round+1}.`)}
   if(R.void){S.results.push(R);S.ponad={p:false,o:false};S.dysc={p:false,o:false};for(const u of allU()){u.safe=false;u.spot=false}S.voteView=S.results.length-1;if(FAST){S.screen='vote';closeVote();return}S.screen='voteanim';render();playVote(R,()=>{S.screen='vote';render()});return}
   if(wasRep){const w=S.rep.by;S.rep=null;R.rep=true;const P=units(w).filter(u=>cOf(u)==='Polska2050'&&D[u.d].id!=='tb-gomola');for(const u of P.slice(0,Math.ceil(P.length/2))){u.cc='Centrum';fx({t:'txt',u:u.u,s:'→ Centrum'})}if(P.length)log(`Po powtórce ${Math.ceil(P.length/2)} posłów Polski 2050 przechodzi do Centrum.`)}
   for(const w of['p','o'])S.gu[w]=false;
   if(R.win){S.score[R.win]++;const l=other(R.win);if(S.score[R.win]<2&&(S.bn<2||S.score.p===S.score.o)){const kara=S.wyg?.[l]===S.bn&&!S.late?.[l];if(kara)R.jednak=l;else{S.bonus[l]+=RULE.oppCap}for(let k=0;k<RULE.oppDraw;k++)draw(l);R.opp=l;log(()=>kara?`Jednak nie: ${ja(l)?'dobierasz kartę, ale nie masz':'przeciwnik dobiera kartę, ale nie ma'} kapitału od Głosu opozycji.`:`Głos opozycji: ${ja(l)?'dobierasz kartę i masz':'przeciwnik dobiera kartę i ma'} +${RULE.oppCap} kapitału w następnej turze.`)}if(S.late)S.late[l]=false}S.tot.p+=R.sum.p;S.tot.o+=R.sum.o;
-  for(const o of['p','o']){const t=tierOf(o);const n=t.k==='robocza'?1:t.k==='krucha'?2:0;for(let k=0;k<n;k++)draw(o);R['draw'+o]=n}
+  for(const o of['p','o']){const t=tierOf(o);const n=t.k==='robocza'?1:t.k==='krucha'?2:0;for(let k=0;k<n;k++)draw(o);(R.dob=R.dob||{p:0,o:0})[o]=n}
   S.results.push(R);
   log(()=>`Głosowanie ${S.bn+1}: ${ja('p')?R.sum.p:R.sum.o} do ${ja('p')?R.sum.o:R.sum.p}. ${ja(R.win)?'Wygrywasz ustawę.':nieja(R.win)?'Ustawę wygrywa przeciwnik.':'Remis: nikt nie zdobywa ustawy.'}`);
   S.ponad={p:false,o:false};S.dysc={p:false,o:false};for(const u of allU()){u.safe=false;u.spot=false}
@@ -3159,6 +3180,14 @@ function playFx(snap){
   if(snap&&!RM)for(const[uid,sn]of snap){const el=elU(uid);if(!el||lunged.has(uid)||ev.some(e=>e.t==='atk'&&e.a===uid))continue;const r=el.getBoundingClientRect(),dx=sn.r.left-r.left,dy=sn.r.top-r.top;
     if(Math.abs(dx)>2||Math.abs(dy)>2){const hold=dieEnd,d=hold+300;el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx}px,${dy}px)`,offset:hold/d},{transform:'none'}],{duration:d,easing:'ease-in-out'})}}
   t=Math.max(t,land);FXDUR=t+(ev.every(e=>e.t==='turn'||e.t==='draw')?100:800)}
+
+// ile trwa pokazanie zdarzeń, bez dotykania strony: z tego serwer wie, kiedy komputer może ruszyć dalej. Kroki muszą być te same co w playFx.
+const FXMS={lic:1300,loty:520,unik:700,legenda:1480,podzial:3300,duet:1500,play:560,atk:430,txt:120,die:200,bounce:200,chaos:500,speech:500,sec:900,kar:300,weto:1700};
+function czasFx(ev){let t=0,land=0,lastA=null;if(!ev||!ev.length)return 0;for(const e of ev){const pad=e.t==='die'||e.t==='bounce';
+   if(e.t!=='shot'&&!e.l&&!pad&&land>t)t=land;if(pad&&land-420>t)t=land-420;
+   if(e.t==='shot'){land=t+LOT;t+=e.k==='wykrzyknik'?170:120}else if(e.t==='card')t+=e.ms-200;else if(e.t==='turn')t+=e.o==='p'?850:0;else if(e.t==='ust')t+=e.k==='czyt'?650:0;else if(e.t==='bojka')t+=bojT(e.A.length).koniec;
+   else if(e.t==='dmg'){if(!e.l&&e.u===lastA){t+=340;lastA=null}}else if(e.t!=='play'||!ev.some(q=>q.t==='duet'&&q.u===e.u))t+=FXMS[e.t]||0;if(e.t==='atk')lastA=e.a}
+  return Math.max(t,land)+(ev.every(e=>e.t==='turn'||e.t==='draw')?100:800)}
 
 // ---------- wygląd ----------
 document.documentElement.style.setProperty('--sps','800% 600%');
@@ -3556,7 +3585,7 @@ const hist=(o,d,s,k,pk,t)=>{if(!S||PV)return;(S.hist=S.hist||[]).unshift({o,d,s,
 const CZAS=15,terlNaSali=()=>units('p').concat(units('o')).some(u=>isStar(u,'terlecki'));let ZG=null;
 const zgK=()=>S.uid0+':'+S.turn;
 function czasMinal(){S.tm=null;fx({t:'weto',s:'CZAS MINĄŁ'});log('Terlecki: czas minął, koniec tury.')}
-function zegarTyk(){const el=document.getElementById('czas');if(!S||S.screen!=='play'||S.wait||S.over||TUT||view!=='start'||!terlNaSali()){if(!S||S.screen!=='play'||!terlNaSali())ZG=null;if(el)el.hidden=true;return}
+function zegarTyk(){const el=document.getElementById('czas');if(!S||S.screen!=='play'||S.wait||S.over||TUT||view!=='start'||!terlNaSali()){if(!S||S.screen!=='play'||!terlNaSali())ZG=null;if(el)el.hidden=!(NET&&S&&netCzas(el));return}
   const k=zgK(),t=Date.now();if(!ZG||ZG.k!==k){if(NET)return;ZG={k,end:t+CZAS*1000+FXDUR,bip:9}}
   const ile=Math.max(0,Math.min(CZAS,Math.ceil((ZG.end-t)/1000)));if(el){el.hidden=false;el.textContent='0:'+String(ile).padStart(2,'0');el.classList.toggle('kon',ile<=5)}
   if(S.cur!=='p')return;if(ile<=5&&ile<ZG.bip){ZG.bip=ile;snd('tik')}
@@ -3629,10 +3658,10 @@ function voteHtml(){
   const R=S.results[S.voteView],x=SJ.bills[R.k],M=mandates(R),over=S.screen==='over';
   const st={abs:'nie przyszedł',reb:'zagłosował z rywalem',imie:'niewyczytany',kibel:'zatrzaśnięty w kiblu'};
   const why=r=>(r.parts||[]).map((q,k)=>k?`${q[0]} ${q[1]>0?'+':'−'}${Math.abs(q[1])}`:`${q[0]} ${q[1]}`).join(', ');
-  const col=o=>`<div class="${o==='p'?'P':'O'}"><h3>${o==='p'?'Ty':'Rywal'}<b>${R.sum[o]}</b></h3><ul>${R.rows[o].map(r=>`<li class="${r.st}" title="${esc(why(r))}"><span>${esc(shortName(r.n))}${st[r.st]?` <em class="chip ${r.st}">${st[r.st]}</em>`:''}</span><b>${r.val}</b></li>`).join('')||'<li><span>Pusta sala</span></li>'}${R.rows[other(o)].filter(r=>r.st==='reb').map(r=>`<li class="sw"><span>Bunt: ${esc(shortName(r.n))}</span><b>+${r.val}</b></li>`).join('')}${R.koh&&R.koh[o]?`<li class="sw"><span>Szorstka przyjaźń</span><b>+${R.koh[o]}</b></li>`:''}${R.swing&&R.swing[o]?`<li class="sw"><span>Języczek u wagi</span><b>+${R.swing[o]}</b></li>`:''}${R.press&&R.press[o]?`<li class="sw"><span>Przemówienia rywala</span><b>−${R.press[o]}</b></li>`:''}${R['draw'+o]?`<li class="sw"><span>Koalicja: nowe karty</span><b>${R['draw'+o]}</b></li>`:''}</ul></div>`;
+  const col=o=>`<div class="${o==='p'?'P':'O'}"><h3>${o==='p'?'Ty':'Rywal'}<b>${R.sum[o]}</b></h3><ul>${R.rows[o].map(r=>`<li class="${r.st}" title="${esc(why(r))}"><span>${esc(shortName(r.n))}${st[r.st]?` <em class="chip ${r.st}">${st[r.st]}</em>`:''}</span><b>${r.val}</b></li>`).join('')||'<li><span>Pusta sala</span></li>'}${R.rows[other(o)].filter(r=>r.st==='reb').map(r=>`<li class="sw"><span>Bunt: ${esc(shortName(r.n))}</span><b>+${r.val}</b></li>`).join('')}${R.koh&&R.koh[o]?`<li class="sw"><span>Szorstka przyjaźń</span><b>+${R.koh[o]}</b></li>`:''}${R.swing&&R.swing[o]?`<li class="sw"><span>Języczek u wagi</span><b>+${R.swing[o]}</b></li>`:''}${R.press&&R.press[o]?`<li class="sw"><span>Przemówienia rywala</span><b>−${R.press[o]}</b></li>`:''}${R.dob&&R.dob[o]?`<li class="sw"><span>Koalicja: nowe karty</span><b>${R.dob[o]}</b></li>`:''}</ul></div>`;
   const stamp=R.void?['d','Nieważne']:R.win==='p'?['w','Wygrywasz']:R.win==='o'?['l','Przegrywasz']:['d','Remis'];
   const fin=over?`<div class="fin ${S.over==='p'?'w':'l'}">${ldr(S.club.p)}<div><strong>${S.over==='p'?'Zwycięstwo':S.over==='o'?'Porażka':'Remis'}</strong><p>Ustawy ${S.score.p}:${S.score.o}, wszystkie głosy ${S.tot.p}:${S.tot.o}</p></div>${ldr(S.club.o)}</div>`:'';
-  return`<div class="vr">${fin}<p class="sub">${over?'Ostatnie głosowanie':`Głosowanie ${S.voteView+1}`}, ${GR[R.g][0]}${R.eff?`, efekt: ${EFF[R.eff][0]}`:''}</p><h2>${esc(x.t)}</h2>
+  return`<div class="vr">${fin}${over?nagrHtml():''}<p class="sub">${over?'Ostatnie głosowanie':`Głosowanie ${S.voteView+1}`}, ${GR[R.g][0]}${R.eff?`, efekt: ${EFF[R.eff][0]}`:''}</p><h2>${esc(x.t)}</h2>
   <div class="vrg">${col('p')}<div class="vh"><svg viewBox="-1.1 -1.1 2.2 1.16" role="img" aria-label="Za ${M.F}, przeciw ${M.A}">${(()=>{const n=M.side.p==='F'?M.F:M.A,m=M.side.p==='F'?M.A:M.F,arc=(a,b,c)=>b-a<.02?'':`<path class="sarc ${c}" d="M${(-1.065*Math.cos(a)).toFixed(3)} ${(-1.065*Math.sin(a)).toFixed(3)}A1.065 1.065 0 0 1 ${(-1.065*Math.cos(b)).toFixed(3)} ${(-1.065*Math.sin(b)).toFixed(3)}"/>`;return arc(0,Math.PI*n/460-.012,'p')+arc(Math.PI-Math.PI*m/460+.012,Math.PI,'o')})()}${M.P.map((q,k)=>{const z=M.col[k],d=`animation-delay:${k<230?k*3:(459-k)*3}ms`;return`<circle cx="${q.x.toFixed(3)}" cy="${q.y.toFixed(3)}" r="${z&&z.o==='o'?'.0205':'.027'}"${z?` class="s ${z.o}" style="${z.o==='o'?'stroke':'fill'}:${z.c};${d}"`:''}/>`}).join('')}</svg><span class="stamp ${stamp[0]}">${stamp[1]}</span>
   <div class="vcap vleg"><span><i class="sw p" style="background:${M.pc}"></i><b>Ty</b> ${M.side.p==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span><span>Nie głosowało: ${M.X}</span><span><i class="sw o" style="border-color:${M.oc}"></i><b>Rywal</b> ${M.side.o==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span></div><div class="vcap"><span>W prawdziwym Sejmie ${x.yes>x.no?'przyjęta':'odrzucona'} ${x.yes} do ${x.no}, ${fmtDate(x.date)}</span></div></div>${col('o')}</div>
   ${!over&&R.opp?`<p class="oppv"><b>${R.jednak?'Jednak nie:':'Głos opozycji:'}</b> ${R.jednak?(R.opp==='p'?'Trzaskowski cieszył się za wcześnie. Dobierasz kartę, ale nie dostajesz kapitału.':'Trzaskowski rywala cieszył się za wcześnie. Rywal dobiera kartę, ale nie dostaje kapitału.'):R.opp==='p'?`przegrywasz ustawę, więc dobierasz kartę i masz +${RULE.oppCap} kapitału w następnej turze.`:`rywal przegrał ustawę, więc dobiera kartę i ma +${RULE.oppCap} kapitału w następnej turze.`}</p>`:''}
@@ -3835,7 +3864,7 @@ function renderDeck(){
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
   ${C.msg?`<div class="warn">${esc(C.msg)}</div>`:''}${ds.length&&!bl.length?'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
   <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty po lewej, żeby je dodać.</p>'}</div>
-  <div class="row"><button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button><button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
+  <div class="row">${S&&S.screen!=='over'?'':`<button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button>`}<button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
   <div class="row"><button class="ghost" id="dFill">Uzupełnij resztę</button><button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button></div>
   ${saved.length?`<div class="dmeta">Zapisane talie: ${saved.map((s,k)=>`<button class="ghost" data-load="${k}" style="min-height:36px;margin:4px 4px 0 0">${esc(s.n)}</button>`).join('')}</div>`:''}`}
 function renderColl(){document.getElementById('ovp').innerHTML=collHtml();renderGrid();renderDeck()}
@@ -3994,40 +4023,75 @@ const els=TUT?[...document.querySelectorAll('.tuth')]:[];let a=[...document.quer
  document.addEventListener('click',e=>{if(TUT&&TUT.i>=LEKCJE.length-1&&!e.target.closest('#tut')){TUT=null;try{localStorage.setItem('sejmstone.tut','1')}catch(x){}const p=document.getElementById('tut');if(p)p.hidden=true}},true);
  document.addEventListener('click',e=>{if(TUT&&S&&!LEKCJE[TUT.i].glos&&e.target.closest('#endBtn')){e.stopImmediatePropagation();e.preventDefault();if(LEKCJE[TUT.i].kt&&!TUT.ok){try{LEKCJE[TUT.i].kt()}catch(x){console.error(x)}return}const z=document.querySelector('#tut .tz');if(z)z.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:350})}},true);document.addEventListener('click',e=>{const z=e.target.closest('[data-tutz]');if(z&&z.dataset.tutz==='nie'){try{localStorage.setItem('sejmstone.tut','1')}catch(x){}render();return}if(z||e.target.closest('#openTut'))tutStart()});if(typeof location!=='undefined'&&location.hash&&/^#samouczek/.test(location.hash))setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);if(!S)tutStart()},0)}
 // ---------- gra z człowiekiem: stan trzyma serwer, strona tylko wysyła ruchy i rysuje to, co dostała ----------
-let NET=null,NETARM=null,NETOK=false,NETMSG='';
+let NET=null,NETARM=null,NETOK=false,NETMSG='',NETDOB=false;
 const NETBASE=(window.SEJMSTONE_SERWER||'').replace(/\/$/,'');
 let ZK='';try{ZK=localStorage.getItem('sejmstone.zk')||''}catch(e){}
 let SS='';try{const m=/[#&]ss=([\w-]+)/.exec(location.hash);if(m){localStorage.setItem('sejmstone.ss',m[1]);history.replaceState(null,'',location.pathname+location.search)}SS=localStorage.getItem('sejmstone.ss')||''}catch(e){}
 const netHdr=j=>({...(j?{'Content-Type':'application/json'}:{}),...(SS?{Authorization:'Bearer '+SS}:{}),...(ZK?{'X-Zaproszenie':ZK}:{})});
 const netPost=(p,b)=>fetch(NETBASE+'/api/'+p,{method:'POST',headers:netHdr(1),body:JSON.stringify(b)}).then(r=>r.json());
-function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
+function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;if(NETMSG&&a!=='closeVote'){NETMSG='';netBar()}netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
 function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='string'?spec:{ids:spec.ids,n:spec.n,main:spec.main||'',w:graWer()};NETMSG='Łączenie…';netBar();
-  netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
-function netSluchaj(){const es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?t='+encodeURIComponent(NET.t));
-  es.onmessage=e=>{if(!NET)return;const m=JSON.parse(e.data);if(m.rywal!=null)NET.rywal=m.rywal;if(m.nagroda){const g=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Legenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
-      NETMSG=g.bot?(co?`Za mecz: ${co}.`:'Kilometrówka na dziś wyjeżdżona: z komputera nic więcej nie wpadnie. Z ludźmi grasz bez limitu.')+(g.limit&&g.diety?' Kilometrówka na dziś wyjeżdżona: to limit diet z komputera.':''):co?`Za mecz: ${co}.`:'Mecz przerwany przed pierwszym głosowaniem. Bez nagrody.';kontoLoad()}
-    if(m.koniec){NETMSG=m.koniec+(NETMSG?' '+NETMSG:'');netLeave();S=null;render();return}
-    if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;if(S.czas!=null)ZG={k:zgK(),end:Date.now()+S.czas,bip:ZG&&ZG.k===zgK()?ZG.bip:9};if(!S.lic)NET.bid=false;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
-      if(S.screen==='voteanim'){render();playVote(S.results[S.voteView],()=>{if(S&&S.screen==='voteanim'){S.screen=S.over?'over':'vote';render()}})}else render()}
+  netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}if(NET)netLeave();NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true,kol:[],spec};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
+// ręka ułożona przez gracza zostaje ułożona: serwer zna własną kolejność, a nowe karty dochodzą na końcu
+function netReka(){if(!NET.ord||S.screen==='mull'){NET.ord=null;return}const H=S.hand.p.slice(),L=[];for(const i of NET.ord){const k=H.indexOf(i);if(k>=0){H.splice(k,1);L.push(i)}}S.hand.p=NET.ord=[...L,...H]}
+// nagroda za ostatni mecz: na ekranie wyniku osobno, a gdy mecz urwał się wcześniej, w komunikacie na starcie
+let NAGR=null;
+function nagrHtml(){const g=NAGR;if(!g)return'';const L=[g.diety?`<b>+${g.diety} diet</b>`:'',g.kad?`<b>Kadencja +${g.kad}</b>`:'',g.mandat?`<b>Legenda +${g.mandat}</b>`:'',g.rank&&g.gw?`<b class="${g.gw>0?'':'min'}">${g.gw>0?'+1':'−1'} ★</b>`:'',g.rank&&g.szczyt&&g.r?`<b class="${g.r>0?'':'min'}">Ranking ${g.r>0?'+':'−'}${Math.abs(g.r)}</b>`:''].filter(Boolean).join('');
+  const st=g.rank?`<span class="nst">${g.awans?'<strong>Awans!</strong> ':''}${esc(g.ranga)}${g.szczyt?'':` <i class="gwz" aria-label="${g.st} z ${g.gwMax} gwiazdek">${'★'.repeat(g.st)}<i>${'★'.repeat(Math.max(0,g.gwMax-g.st))}</i></i>`}</span>`:'',ex=g.bot?(g.limit?'Kilometrówka na dziś wyjeżdżona: to limit diet z komputera. Z ludźmi grasz dalej o nagrody.':''):g.bez||'';
+  return L||st||ex?`<div class="nagr" role="status">${L?`<p>${L}</p>`:''}${st}${ex?`<small>${esc(ex)}</small>`:''}</div>`:''}
+function netSluchaj(){const ja=NET,es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?v=2&t='+encodeURIComponent(NET.t));
+  es.onmessage=e=>{if(NET!==ja){es.close();return}const m=JSON.parse(e.data),teraz=Date.now();if(m.rywal!=null){NET.rywal=m.rywal;NET.brak=m.brak!=null?teraz+m.brak:0}if(m.wyszedl)NET.wyszedl=true;if(m.rewanz)NET.rew=m.rewanz;if(m.info)NETMSG=m.info;if(m.nagroda){const g=NAGR=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Legenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
+      g.txt=[co?`Za mecz: ${co}.`:'',g.bez||''].filter(Boolean).join(' ');kontoLoad();const f=S&&S.screen==='over'&&document.querySelector('.vr .fin');if(f&&!document.querySelector('.vr .nagr'))f.insertAdjacentHTML('afterend',nagrHtml())}
+    if(m.koniec){if(S&&S.over)NET.wyszedl=true;else{NETMSG=m.koniec+(NAGR&&NAGR.txt?' '+NAGR.txt:'');NETDOB=!!m.wygrana;NAGR=null;netLeave();S=null;render();return}}
+    if(m.szukaj){NET.kol=[];NET.czeka=true;NET.wait='';FX=[];S=null;view='start';render()}
+    if(m.s){m.teraz=teraz;NET.kol.push(m);netKolej()}else netBar()};
+  // ruchy rywala przychodzą szybciej, niż da się je pokazać: następny stan czeka, aż skończą się animacje poprzedniego
+  const czekac=()=>document.hidden||!S||S.screen!=='play'||S.cur!=='o'?0:Math.max(0,(NET.fxEnd||0)-Date.now());
+  const netKolej=()=>{if(NET!==ja||NET.kt||!NET.kol.length)return;const w=NET.kol.length>3?Math.min(250,czekac()):czekac();if(w>30){NET.kt=setTimeout(()=>{if(NET!==ja)return;NET.kt=0;if(NET.kol.length)netStan(NET.kol.shift());netKolej()},w);return}netStan(NET.kol.shift());netKolej()};
+  const netStan=m=>{const nowy=!S||S.uid0!==m.s.uid0;if(nowy){NAGR=null;NETMSG='';NET.ord=null;NET.rew=null;NET.wyszedl=false;netPamietaj();if(document.hidden&&!NET.bot&&m.s.screen==='mull')snd('turn')}
+    NET.czeka=false;NET.wait=m.czekam||'';NET.limit=m.limit?{co:m.limit.co,end:m.teraz+m.limit.ms}:null;
+    if(!nowy&&S.screen==='voteanim'&&/^(vote|over)$/.test(m.s.screen)&&S.results.length===m.s.results.length){netBar();return} // liczenie głosów trwa: nie ucinamy go
+    {S=m.s;netReka();if(S.czas!=null)ZG={k:zgK(),end:m.teraz+S.czas,bip:ZG&&ZG.k===zgK()?ZG.bip:9};if(!S.lic)NET.bid=false;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
+      if(S.screen==='voteanim'){render();playVote(S.results[S.voteView],()=>{if(S&&S.screen==='voteanim'){S.screen=S.over?'over':'vote';render()}})}else render();if(NET)NET.fxEnd=Date.now()+FXDUR}
     netBar()};
-  es.onerror=()=>{if(!NET)return;NETMSG='Połączenie przerwane, łączę ponownie…';netBar();const t=NET.t;
-    fetch(NETBASE+'/api/stol?t='+encodeURIComponent(t),{headers:netHdr()}).then(r=>r.status===404?r.json():null).then(j=>{if(j&&j.brak&&NET&&NET.t===t){try{NET.es.close()}catch(e){}NET=null;netZapomnij();NETMSG='Ten mecz już się skończył na serwerze.';if(S&&S.screen!=='over'){S=null;render()}netBar()}}).catch(()=>{})};es.onopen=()=>{if(NET&&/przerwane/.test(NETMSG)){NETMSG='';netBar()}}}
-const netPamietaj=()=>{try{localStorage.setItem('sejmstone.net',JSON.stringify({t:NET.t,kod:NET.kod,rank:NET.rank,bot:NET.bot,ts:Date.now()}))}catch(e){}},netZapomnij=()=>{try{localStorage.removeItem('sejmstone.net')}catch(e){}};
+  es.onerror=()=>{if(NET!==ja){es.close();return}NETMSG='Połączenie przerwane, łączę ponownie…';netBar();const t=NET.t;
+    fetch(NETBASE+'/api/stol?t='+encodeURIComponent(t),{headers:netHdr()}).then(r=>r.status===404?r.json():null).then(j=>{if(j&&j.brak&&NET&&NET.t===t){try{NET.es.close()}catch(e){}NET=null;netZapomnij();NETMSG=j.czemu||'Ten mecz już się skończył na serwerze.';if(S&&S.screen!=='over'){S=null;render()}netBar()}}).catch(()=>{})};es.onopen=()=>{if(NET===ja&&/przerwane/.test(NETMSG)){NETMSG='';netBar()}}}
+const netPamietaj=()=>{try{localStorage.setItem('sejmstone.net',JSON.stringify({t:NET.t,kod:NET.kod,rank:NET.rank,bot:NET.bot,spec:NET.spec,ts:Date.now()}))}catch(e){}},netZapomnij=()=>{try{localStorage.removeItem('sejmstone.net')}catch(e){}};
 // po odświeżeniu strony albo zamknięciu karty: mecz na serwerze trwa dalej, więc wracamy do niego od razu
 function netWroc(){if(NET||S)return;let z=null;try{z=JSON.parse(localStorage.getItem('sejmstone.net')||'null')}catch(e){}if(!z||!z.t||Date.now()-z.ts>3*3600e3){netZapomnij();return}
-  fetch(NETBASE+'/api/stol?t='+encodeURIComponent(z.t),{headers:netHdr()}).then(r=>r.json()).then(j=>{if(NET||S)return;if(!j||!j.ok||!j.gra||j.over){netZapomnij();if(j&&j.ok&&!j.gra)netPost('wyjdz',{t:z.t}).catch(()=>{});return}
-    NET={t:z.t,kod:z.kod,rank:!!z.rank,bot:z.bot||'',busy:false,czeka:true,rywal:true};NETMSG='Wracasz do przerwanego meczu…';netSluchaj();netBar()}).catch(()=>{})}
-function netLeave(){if(!NET)return;netZapomnij();try{NET.es&&NET.es.close()}catch(e){}netPost('wyjdz',{t:NET.t}).catch(()=>{});NET=null;netBar()}
+  fetch(NETBASE+'/api/stol?t='+encodeURIComponent(z.t),{headers:netHdr()}).then(r=>r.json()).then(j=>{if(NET||S)return;if(!j||!j.ok||!j.gra||j.over){netZapomnij();if(j&&j.czemu){NETMSG=j.czemu;netBar()}if(j&&j.ok&&!j.gra)netPost('wyjdz',{t:z.t}).catch(()=>{});return}
+    NET={t:z.t,kod:z.kod,rank:!!z.rank,bot:z.bot||'',busy:false,czeka:true,rywal:true,kol:[],spec:z.spec};NETMSG='Wracasz do przerwanego meczu…';netSluchaj();netBar()}).catch(()=>{})}
+function netLeave(){if(!NET)return Promise.resolve();netZapomnij();try{NET.es&&NET.es.close()}catch(e){}const r=netPost('wyjdz',{t:NET.t}).catch(()=>{});NET=null;netBar();return r}
+// „Wyjdź” w trakcie meczu najpierw pyta: jedno muśnięcie nie może oddać meczu
+function wyjdzPytaj(){if(!NET||!S||S.screen==='over'){netLeave();S=null;NAGR=null;render();return}let p=document.getElementById('pytp');if(!p){p=document.createElement('div');p.id='pytp';document.body.appendChild(p);
+    p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(e.target===p||b&&b.dataset.p==='nie'){p.hidden=true;return}if(!b||!NET)return;p.hidden=true;const mull=S&&S.screen==='mull';NETMSG=NET.bot?'':mull?'Mecz się nie zaczął. Bez wyniku.':'Mecz poddany. To przegrana.';netLeave().then(kontoLoad);S=null;render()});
+    p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();p.hidden=true}})}
+  const mull=S.screen==='mull',[h,t,b]=NET.bot?['Zakończyć mecz?','Mecz z komputerem przepadnie, bez nagrody.','Kończę']:mull?['Wyjść z meczu?','Mecz jeszcze się nie zaczął, więc nic nie tracisz.','Wychodzę']:['Poddać mecz?','To będzie przegrana.'+(!NET.rywal&&NET.brak?' Rywal jest rozłączony: jeśli nie wróci na czas, wygrywasz bez wychodzenia.':''),'Poddaję mecz'];
+  p.innerHTML=`<div class="kp" role="alertdialog" aria-label="${h}"><h2>${h}</h2><p>${t}</p><p class="prow"><button class="gl" data-p="nie">Gram dalej</button><button data-p="tak">${b}</button></p></div>`;p.hidden=false;p.querySelector('.gl').focus()}
+// zegar meczu z człowiekiem: serwer liczy, strona tylko odlicza do podanej chwili
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},nzg=end=>end?` <time class="nzg" data-do="${end}">${mmss(end-Date.now())}</time>`:'';
+function netStatus(){const L=NET&&NET.limit,z=co=>L&&L.co===co?nzg(L.end):'';if(!S||!NET)return'';if(S.screen==='over')return NET.bot?'':NET.wyszedl?'Rywal wyszedł.':!NET.rywal?'Rywal rozłączony.':NET.rew==='rywal'?'Rywal proponuje rewanż.':'';
+  if(NET.bot)return S.screen==='play'?(S.cur==='p'?'Twoja tura':'Tura rywala'):'';if(!NET.rywal)return'Rywal rozłączony. Czekamy'+(NET.brak?nzg(NET.brak):'…');
+  if(NET.wait==='mull')return'Czekamy, aż rywal wybierze karty'+(z('mull')||'…');if(S.screen==='mull')return'Wybierz karty'+z('mull');if(NET.wait==='vote')return'Czekamy na rywala…'+z('glos');
+  return S.screen!=='play'?'':S.lic?(S.lic.pal?'Inwestycja':'Licytacja')+z('lic'):(S.cur==='p'?'Twoja tura':'Tura rywala')+z('tura')}
+// ostatnie pół minuty własnej tury widać też przy przycisku końca tury
+function netCzas(el){const L=NET&&!NET.bot&&NET.limit,ms=L&&L.co==='tura'&&S.cur==='p'&&S.screen==='play'?L.end-Date.now():1e9;if(ms>30e3)return false;el.textContent=mmss(ms);el.classList.toggle('kon',ms<=10e3);return true}
+if(!SRV&&!window.__norender)setInterval(()=>{for(const t of document.querySelectorAll('.nzg')){const ms=t.dataset.do-Date.now(),x=mmss(ms);if(t.textContent!==x)t.textContent=x;t.classList.toggle('kon',ms<=30e3)}},250);
+function rewBtn(){const b=document.getElementById('rematch');if(!b||!NET||NET.bot)return;const nie=!NET.rywal||NET.wyszedl;b.disabled=nie||NET.rew==='ja';b.textContent=nie?(NET.wyszedl?'Rywal wyszedł':'Rywal rozłączony'):NET.rew==='ja'?'Czekamy na rywala…':NET.rew==='rywal'?'Przyjmij rewanż':'Rewanż';b.classList.toggle('prosi',!nie&&NET.rew==='rywal')}
+// karta w tle: tytuł mówi, że jest na co wrócić
+const TYT=typeof document.title==='string'?document.title:'Sejmstone';
+function tytul(){const co=!document.hidden||!NET||NET.bot||!S?'':S.screen==='mull'?(NET.wait?'':'Rywal znaleziony'):S.screen==='over'?(NET.rew==='rywal'?'Rywal chce rewanżu':''):S.screen==='vote'?(NET.wait?'':'Wynik głosowania'):S.lic?(NET.bid||S.lic.pal&&S.lic.by!=='p'?'':'Licytacja'):S.cur==='p'?'Twoja tura':'';const t=co?`● ${co} | ${TYT}`:TYT;if(document.title!==t)document.title=t}
+if(!SRV&&!window.__norender)document.addEventListener('visibilitychange',tytul);
 function netBar(){let b=document.getElementById('netbar');if(!b){b=document.createElement('div');b.id='netbar';document.body.appendChild(b);
     b.addEventListener('click',e=>{const t=e.target.closest('[data-net]');if(!t)return;e.stopPropagation();const k=t.dataset.net;
       if(k==='opinia'){opiniaOkno();return}if(k==='msgx'){NETMSG=''}
-      else if(k==='anuluj'){NETARM=null;NETMSG='';if(NET&&NET.czeka)netLeave()}else if(k==='wyjdz'){if(NET){netLeave();S=null;render()}}netBar()})}
-  toprRender();mmRender();if(USTOPEN)ustOkno();
+      else if(k==='anuluj'){NETARM=null;NETMSG='';if(NET&&NET.czeka)netLeave()}else if(k==='wyjdz'){if(NET)wyjdzPytaj()}netBar()})}
+  toprRender();mmRender();if(USTOPEN)ustOkno();tytul();rewBtn();{const p=document.getElementById('pytp');if(p&&(!NET||!S||S.screen==='over'))p.hidden=true}if(!NETMSG)NETDOB=false;b.classList.toggle('dobra',NETDOB);b.classList.toggle('cicho',!!S&&S.screen==='over'&&!NETMSG&&!netStatus());
   if(!NETOK&&!NET){b.hidden=true;return}b.hidden=false;const msg=NETMSG?`<em>${esc(NETMSG)}</em>`:'';
   const ryw=S&&S.gracze&&S.gracze.o?`<span>Rywal: ${esc(S.gracze.o.nick)} (${esc(S.gracze.o.ranga)})</span>`:'';
   if(NET&&NET.czeka&&!NET.bot)b.hidden=true;
   else if(NET&&NET.czeka)b.innerHTML=`<b>Mecz z komputerem</b><span>Łączenie…</span><button data-net="anuluj">Anuluj</button>${msg}`;
-  else if(NET)b.innerHTML=`<b>${NET.bot?'Mecz z komputerem':S&&S.tryb==='rank'?'Mecz rankingowy':NET.rank?'Mecz towarzyski':'Stół '+esc(NET.kod)}</b>${ryw}<span>${NET.bot?(S&&S.screen==='play'?(S.cur==='p'?'Twoja tura':'Tura rywala'):''):!NET.rywal?'Rywal rozłączony, czekamy na powrót…':NET.wait==='mull'?'Czekamy, aż rywal wybierze karty…':NET.wait==='vote'?'Czekamy na rywala…':S&&S.screen==='play'?(S.cur==='p'?'Twoja tura':'Tura rywala'):''}</span><button data-net="wyjdz">Wyjdź</button><button data-net="opinia">Opinia</button>${msg}`;
+  else if(NET)b.innerHTML=`<b>${NET.bot?'Mecz z komputerem':S&&S.tryb==='rank'?'Mecz rankingowy':NET.rank?'Mecz towarzyski':'Stół '+esc(NET.kod)}</b>${ryw}<span class="nst">${netStatus()}</span>${S&&S.screen==='over'?'':'<button data-net="wyjdz">Wyjdź</button>'}<button data-net="opinia">Opinia</button>${msg}`;
   else if(S)b.hidden=true;
   else if(NETARM)b.innerHTML=`<b>Gra z człowiekiem</b><span>${NETARM.rank?'Wybierz talię, a znajdziemy ci rywala.':NETARM.kod?`Wybierz talię, żeby dołączyć do stołu ${esc(NETARM.kod)}.`:'Wybierz talię, żeby założyć stół.'}</span><button data-net="anuluj">Anuluj</button>${msg}`;
   else if(NETMSG&&!mmWidac())b.innerHTML=`${msg}<button data-net="msgx" aria-label="Zamknij komunikat">×</button>`;
@@ -4041,7 +4105,7 @@ function toprRender(){let t=document.getElementById('topr');if(!t){t=document.cr
 let USTOPEN=false;
 function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElementById('ustp');if(!p){if(!USTOPEN)return;p=document.createElement('div');p.id='ustp';document.body.appendChild(p);
     p.addEventListener('click',e=>{if(e.target===p){ustOkno(false);return}const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;
-      if(k==='zamknij'){ustOkno(false);return}
+      if(k==='zamknij'){ustOkno(false);return}if(k==='wyjdz'){ustOkno(false);wyjdzPytaj();return}
       if(k==='dzw1'||k==='dzw0'){MUTE=k==='dzw0';try{localStorage.setItem('sejmstone.mute',MUTE?'1':'0')}catch(x){}if(!MUTE)snd('turn');else if(GL){GL.pause();GL=null}}
       else if(k==='latwy'||k==='trudny'){POZIOM=k;try{localStorage.setItem('sejmstone.poziom',POZIOM)}catch(x){}}
       else if(k==='tut'){ustOkno(false);tutStart();return}else if(k==='zasady'){ustOkno(false);rulesOpen=true;render();return}
@@ -4052,6 +4116,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
       ustOkno()})}
   p.hidden=!USTOPEN;if(!USTOPEN)return;const seg=(a,an,b,bn,on)=>`<span class="seg"><button data-u="${a}" class="${on?'on':''}" aria-pressed="${on}">${an}</button><button data-u="${b}" class="${on?'':'on'}" aria-pressed="${!on}">${bn}</button></span>`;
   p.innerHTML=`<div class="kp" role="dialog" aria-label="Ustawienia"><button class="kx" data-u="zamknij" aria-label="Zamknij">×</button><h2>Ustawienia</h2>
+   ${NET&&S&&S.screen!=='over'?`<div class="ur"><span><b>Mecz</b><small>${NET.bot?'Mecz z komputerem':'Mecz z człowiekiem. Rozłączonemu graczowi zostaje półtorej minuty na powrót.'}</small></span><button data-u="wyjdz">${NET.bot?'Zakończ':'Wyjdź'}</button></div>`:''}
    <div class="ur"><span><b>Dźwięk</b><small>Efekty, głosy z sali i głosy posłów.</small></span>${seg('dzw1','Włączony','dzw0','Wyłączony',!MUTE)}</div>
    ${NETOK?`<div class="ur"><span><b>Komputer</b><small>${KONTO?'Trudny rywal gra pełną talią i daje większą nagrodę.':'Trudny rywal jest dostępny po zalogowaniu.'}</small></span>${KONTO?seg('latwy','Zwykły','trudny','Trudny',POZIOM!=='trudny'):''}</div>`:''}
    ${KONTO&&KONTO.testOk?`<div class="ur"><span><b>Tryb testowy</b><small>${KONTO.test?'Włączony: masz wszystkie karty i kluby. Mecze z ludźmi nie liczą się do rankingu.':'Odblokowuje wszystkie karty i kluby na czas testów. Mecze z ludźmi nie liczą się wtedy do rankingu.'}</small></span><button data-u="test">${KONTO.test?'Wyłącz':'Włącz'}</button></div>${KONTO.test&&!S?`<div class="ur"><span><b>Talie testowe</b><small>${TESTTALIE.length} mocnych talii własnych, wyrównanych między sobą w symulacji. W trybie testowym gra nimi też komputer.</small></span><button data-u="testtalie">Dodaj do moich talii</button></div>`:''}`:''}
@@ -4063,19 +4128,20 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
 let MMOPEN=false;
 const mmWidac=()=>!S&&(MMOPEN||!!(NET&&NET.czeka&&!NET.bot));
 function mmGraj(arm){const g=document.getElementById('grajBtn');if(!g||g.disabled){NETMSG='Tej talii nie można teraz użyć. Wybierz inną.';netBar();return}
-  NETMSG='';NETARM=arm;g.click();if(NETARM){NETARM=null;netBar()}}
+  NETMSG='';NETARM=arm;try{AC=AC||new AudioContext();AC.resume()}catch(e){}g.click(); // dźwięk trzeba odblokować teraz, żeby zagrał, gdy rywal znajdzie się przy karcie w tle
+  if(NETARM){NETARM=null;netBar()}}
 function mmRender(){let p=document.getElementById('mmp');if(!p){if(!mmWidac())return;p=document.createElement('div');p.id='mmp';document.body.appendChild(p);
     p.addEventListener('submit',e=>{e.preventDefault();const v=(document.getElementById('mmkod').value||'').trim().toUpperCase();if(v.length<4){NETMSG='Wpisz kod stołu.';netBar()}else mmGraj({kod:v})});
     p.addEventListener('click',e=>{const cz=NET&&NET.czeka;if(e.target===p&&!cz){MMOPEN=false;NETMSG='';netBar();return}const b=e.target.closest('[data-mmk]');if(!b)return;const k=b.dataset.mmk;
       if(k==='zamknij'){MMOPEN=false;NETMSG='';netBar()}else if(k==='anuluj'){NETMSG='';if(NET&&NET.czeka)netLeave();else netBar()}else if(k==='szukaj')mmGraj({rank:true});else if(k==='nowy')mmGraj({});else if(k==='konto'){MMOPEN=false;KOPEN=true;netBar();kontoRender()}})}
   if(NET&&!NET.czeka)MMOPEN=false;const w=mmWidac();p.hidden=!w;if(!w)return;
-  const msg=NETMSG?`<p class="${/Łączenie/.test(NETMSG)?'km':'kerr'}">${esc(NETMSG)}</p>`:'',h=document.querySelector('.wr h3'),talia=h?h.textContent:'';
+  const msg=NETMSG?`<p class="${/Łączenie|Szukamy dalej/.test(NETMSG)?'km':'kerr'}">${esc(NETMSG)}</p>`:'',h=document.querySelector('.wr h3'),talia=h?h.textContent:'';
   const html=NET&&NET.czeka&&NET.rank?`<div class="kp" role="dialog" aria-label="Szukanie rywala"><h2>Szukanie rywala</h2><div class="krec" aria-hidden="true"></div><p>Czekamy, aż ktoś dołączy.</p><p class="km">${KONTO?'Z zalogowanym rywalem mecz liczy się do rankingu.':'Zaloguj się, żeby grać o ranking.'}</p>${msg}<p><button data-mmk="anuluj">Anuluj</button></p></div>`
    :NET&&NET.czeka?`<div class="kp" role="dialog" aria-label="Stół"><h2>Twój stół</h2><p class="kod">${esc(NET.kod||'')}</p><p>Podaj ten kod rywalowi. Czekamy, aż dołączy…</p><div class="krec" aria-hidden="true"></div>${msg}<p><button data-mmk="anuluj">Anuluj</button></p></div>`
    :`<form class="kp" role="dialog" aria-label="Gra z człowiekiem"><button class="kx" type="button" data-mmk="zamknij" aria-label="Zamknij">×</button><h2>Gra z człowiekiem</h2>${talia?`<p class="km">Talia: <b>${esc(talia)}</b></p>`:''}
     <div class="mmg"><button type="button" class="gl" data-mmk="szukaj">Szukaj rywala</button><p class="km">${KONTO?'Losowy rywal. Mecz liczy się do rankingu.':'Losowy rywal. <button type="button" class="lnk" data-mmk="konto">Zaloguj się</button>, żeby grać o ranking.'}</p>
     <span class="albo">albo ze znajomym</span><button type="button" data-mmk="nowy">Załóż stół</button>
-    <div class="mmk"><input id="mmkod" maxlength="6" placeholder="KOD" aria-label="Kod stołu" autocomplete="off"><button>Dołącz</button></div></div>${msg}</form>`;
+    <div class="mmk"><input id="mmkod" maxlength="6" placeholder="KOD" aria-label="Kod stołu" autocomplete="off"><button>Dołącz</button></div></div><p class="km">Tura trwa do 3 minut. Kto się rozłączy, ma 90 sekund na powrót.</p>${msg}</form>`;
   if(p.dataset.h!==html){const v=(document.getElementById('mmkod')||{}).value;p.dataset.h=html;p.innerHTML=html;const i=document.getElementById('mmkod');if(i&&v)i.value=v}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mm]')){MMOPEN=true;NETMSG='';netBar()}});
 let POZIOM='latwy';try{POZIOM=localStorage.getItem('sejmstone.poziom')==='trudny'?'trudny':'latwy'}catch(e){}
@@ -4126,7 +4192,7 @@ function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document
   p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>${esc(K.nick)}</h2>
    <p><b>${esc(K.ranga)}</b> ${gwz(K)}${K.rangi&&K.ri<K.rangi.length-1?` · do rangi ${esc(K.rangi[K.ri+1])}: ${K.gwMax-K.gw} ★`:` · ranking ${K.r}`} · bilans ${K.w}:${K.l}</p>${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}
    ${KNOWE?`<h3>Nowe karty</h3><div class="kk">${KNOWE.map(karta).join('')}</div><p><button data-k="ok">Gotowe</button></p>`:`${kad}
-   <h3>Diety: ${K.diety}</h3><p class="km">Paczka z ludźmi: co ${Math.ceil(E.paczka/(E.mecz+E.wygrana))} wygrane albo ${Math.ceil(E.paczka/E.mecz)} mecze (${E.mecz+E.wygrana} diet za wygraną, ${E.mecz} za przegraną). Z komputerem: co ${Math.ceil(E.paczka/E.bot.trudny.wygrana)} wygrane albo ${Math.ceil(E.paczka/E.bot.trudny.przegrana)} meczów (${E.bot.trudny.wygrana} i ${E.bot.trudny.przegrana} diet), do ${E.bot.dzienDiety} diet dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
+   <h3>Diety: ${K.diety}</h3><p class="km">Paczka z ludźmi: co ${Math.ceil(E.paczka/(E.mecz+E.wygrana))} wygrane albo ${Math.ceil(E.paczka/E.mecz)} mecze (${E.mecz+E.wygrana} diet za wygraną, ${E.mecz} za przegraną)${E.para?`; liczą się mecze od ${E.minMecz} minut, w których zagrasz ${E.minKart} karty, do ${E.para} dziennie z tym samym rywalem`:''}. Z komputerem: co ${Math.ceil(E.paczka/E.bot.trudny.wygrana)} wygrane albo ${Math.ceil(E.paczka/E.bot.trudny.przegrana)} meczów (${E.bot.trudny.wygrana} i ${E.bot.trudny.przegrana} diet), do ${E.bot.dzienDiety} diet dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
    <p><button data-k="paczka" ${K.diety<E.paczka||!K.doPaczek?'disabled':''}>Otwórz paczkę · ${E.paczka} diet</button> ${K.doPaczek?`${E.wPaczce} nowe karty, bez powtórek. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>
    <p class="km">Szanse: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%.</p>
    <h3>Legenda: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>${K.mandat>=E.mandatLegenda&&K.legendy.length?'<b>Wybierz legendę.</b> Towarzysz przychodzi razem z nią.':`Za ${E.mandatLegenda} pkt wybierasz legendę z towarzyszem.`}</p>
@@ -4197,7 +4263,7 @@ document.addEventListener('pointerup',e=>{
   d0.g.remove();clearPV();dragJust=Date.now();FROM={x:e.clientX,y:e.clientY};
   const el=document.elementFromPoint(e.clientX,e.clientY),uel=el&&el.closest('[data-u]'),uid=uel?+uel.dataset.u:null;
   if(d0.uid!=null){if(uid!=null&&d0.valid.includes(uid)){const r=debate('p',findU(d0.uid),findU(uid));if(r)log(r)}else if(!d0.valid.length&&el&&el.closest('#rowo,.hbar.o')){const r=speech('p',findU(d0.uid));if(r)log(r)}}
-  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);S.sel=null}}
+  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);S.sel=null;if(NET)NET.ord=S.hand.p.slice()}}
   else{const d=D[S.hand.p[d0.hi]];
     if(d.spell){if(d.tg){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{tgt:uid});if(r)log(r)}}else if(el&&el.closest('#table')){const r=play('p',d0.hi);if(r)log(r)}}
     else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{repl:uid});if(r)log(r)}}
@@ -4244,8 +4310,9 @@ document.addEventListener('click',e=>{
   if(el=q('[data-m]')){const i=+el.dataset.m;S.mull=S.mull.includes(i)?S.mull.filter(x=>x!==i):[...S.mull,i];render();return}
   if(q('#keep')){keepHand();return}
   if(q('#voteOk')){closeVote();return}
-  if(q('#again')){if(NET)netLeave();S=null;render();return}
-  if(q('#rematch')){if(NET){netLeave();S=null;render();return}newGame(S.spec);return}
+  if(q('#again')){if(NET)netLeave();S=null;NAGR=null;render();return}
+  if(q('#rematch')){if(NET&&!NET.bot){netPost('rewanz',{t:NET.t}).then(r=>{if(r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{NETMSG='Brak połączenia z serwerem.';netBar()});return}
+    if(NET){const sp=NET.spec||S.spec,bot=NET.bot;netLeave();S=null;NAGR=null;render();NETARM={bot};newGame(sp);return}if(S.tryb&&S.tryb!=='bot'){S=null;render();return}newGame(S.spec);return}
   if(q('#logBtn')||q('#logBtn2')){logOpen=!logOpen;render();return}
   if(el=q('.hist [data-hh],[data-koal]')){if(hovEl===el&&!document.getElementById('hov').hidden)hideHov();else{hideHov();showHov(el)}return}
   if(hovEl&&(hovEl.dataset.hh!=null||hovEl.dataset.koal))hideHov();
@@ -4280,7 +4347,7 @@ window.claude?.hot?.snapshot?.(()=>({S,C,view,lang:'v5'}));
 window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d&&d.lang==='v5'?d:null)):start(null);
 // do testów bez przeglądarki: mecz komputer kontra komputer
 if(!SRV&&!window.__norender)setInterval(zegarTyk,200);
-window.__sim=()=>({deckBledy,taliaBledy,graWer,czasMinal,CZAS,TESTTALIE,byId,BLOKI,buildBlok,SMALL,PODST,buildBasic,buildDeck,buildDeck0,buildDeck1,setS:s=>{S=s},takeFx:()=>{const f=FX;FX=[];return f},draw,shuf,giveCoin,startTurn,findU,deckOk,mainClub,speech,resolveAb,rozstrzygnij,inwestuj,ofertaAI,DECKN,setSkill:(p,o)=>{AISK.p=p;AISK.o=o},RULE,cardHtml,mkUnit,get S(){return S},D,DECKTYPES,CLUBSTAT,tierOf,atkOf,voteOf,newGame,keepHand,render,endTurn,play,debate,usePower,targets,clickTarget,selectHand,clickOwn,
+window.__sim=()=>({czasFx,get FXDUR(){return FXDUR},deckBledy,taliaBledy,graWer,czasMinal,CZAS,TESTTALIE,byId,BLOKI,buildBlok,SMALL,PODST,buildBasic,buildDeck,buildDeck0,buildDeck1,setS:s=>{S=s},takeFx:()=>{const f=FX;FX=[];return f},draw,shuf,giveCoin,startTurn,findU,deckOk,mainClub,speech,resolveAb,rozstrzygnij,inwestuj,ofertaAI,DECKN,setSkill:(p,o)=>{AISK.p=p;AISK.o=o},RULE,cardHtml,mkUnit,get S(){return S},D,DECKTYPES,CLUBSTAT,tierOf,atkOf,voteOf,newGame,keepHand,render,endTurn,play,debate,usePower,targets,clickTarget,selectHand,clickOwn,
   hover:el=>showHov(el),setView:v=>{view=v;render()},get C(){return C},fillDeck,showInspect,
   auto(spec,ospec){FAST=true;newGame(spec,ospec);S.mull=S.hand.p.map((i,k)=>k).filter(k=>D[S.hand.p[k]].cost>4);keepHand();let g=0;while(S.screen!=='over'&&g++<400){if(S.screen==='vote'){closeVote();continue}
       const o=S.cur;let n=0;while(aiAct(o)&&n++<60);if(S.screen==='play'&&S.cur===o)endTurn()}FAST=false;return S},
