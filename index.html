@@ -613,7 +613,7 @@ body.voting .tab{animation:none;border-color:var(--led);box-shadow:0 0 0 2px #2a
 .vr{text-align:center}.panel .vr h2{font-size:clamp(22px,3vw,34px);text-wrap:balance;margin:4px auto 0;max-width:24em}
 .vr .sub{margin:6px auto;max-width:none}
 .vrg{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.5fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:10px;text-align:left}
-@media(max-width:820px){.vrg{grid-template-columns:1fr 1fr}.vrg .vh{grid-column:1/-1;grid-row:1}}
+@media(max-width:600px){.vrg{grid-template-columns:1fr 1fr}.vrg .vh{grid-column:1/-1;grid-row:1}}
 .vrg h3{font-size:16px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.vrg h3 b{font-size:38px}.vrg .P h3 b{color:#63e597}.vrg .O h3 b{color:#ff7d80}
 .vrg ul{list-style:none;margin:0;padding:0;font-size:14px}.vrg li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,240,205,.16)}
 .vrg li.abs,.vrg li.reb,.vrg li.imie{color:var(--mute)}.vrg li.abs b,.vrg li.reb b,.vrg li.imie b{text-decoration:line-through}.vrg li.sw{color:#ffd98a}
@@ -694,7 +694,7 @@ body.aiming,body.aiming *{cursor:crosshair!important}
 @media (max-height:700px){#hov .hcard{display:block}}
 .card.big .rib.n2{font-size:17px}.card.big .rib.n3{font-size:15.5px}.card.big .rib.n4{font-size:14px}
 .card:has(.t5) .artw{height:132px}.card .tx.t5{font-size:10.4px;line-height:1.17}.card.big .tx.t5{font-size:12.3px}.card.big:has(.t5) .artw{height:160px}
-@media(max-width:820px){.mp .a,.mp .h{width:23px;height:23px;font-size:14px;border-width:2px;bottom:-8px}.mp .a{left:-4px}.mp .h{right:-4px}.mp .cn{bottom:13px;font-size:9px!important;left:-2px;right:-2px}.mp .rk{bottom:30px}.mp .vc{font-size:10px;left:-4px;top:-4px;padding:2px 4px}.tab .te b{font-size:19px}.mp .ics i{width:17px;height:17px}.vrg{gap:12px}.hbar .ldr{width:50px}.row6{gap:9px}.mp{width:calc((100% - 5*9px)/6)}}
+@media(max-width:600px),(max-height:520px) and (max-width:820px){.mp .a,.mp .h{width:23px;height:23px;font-size:14px;border-width:2px;bottom:-8px}.mp .a{left:-4px}.mp .h{right:-4px}.mp .cn{bottom:13px;font-size:9px!important;left:-2px;right:-2px}.mp .rk{bottom:30px}.mp .vc{font-size:10px;left:-4px;top:-4px;padding:2px 4px}.tab .te b{font-size:19px}.mp .ics i{width:17px;height:17px}.vrg{gap:12px}.hbar .ldr{width:50px}.row6{gap:9px}.mp{width:calc((100% - 5*9px)/6)}}
 
 .hand .hrow .card.peek{transform:translate(-50%,calc(var(--hb,-200px) - 8px)) scale(1)!important;transform-origin:50% 100%;z-index:60!important;filter:none!important}
 .hand .hrow .card.peek .atk,.hand .hrow .card.peek .hp{top:320px}.hand .hrow .card.peek .hp{left:auto;right:-7px}
@@ -1671,11 +1671,12 @@ html body.dotyk :is(#table,.hand,.mull,#hov){-webkit-user-select:none;user-selec
 html body.dotyk .hbar .hpow[disabled]{pointer-events:none}
 html body.dotyk:not(.dragon) #arrow{display:none}
 html body.dotyk .mp:hover{transform:none}
-html body.podglad :is(.banner,.tutar,.tutw){visibility:hidden}
+html body.podglad :is(.banner,.tutar,.tutw,.fxustl){visibility:hidden}
 html body #hov.dot{z-index:62;gap:12px;align-items:stretch;pointer-events:auto}
 html body #hov.dot :is(.kws,.dkol){width:var(--dkw,250px)}
 html body #hov.dot .dkol{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-height:0;max-height:calc(100dvh - 16px)}
 html body #hov.dot .kws{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px}
+html body #hov.dot .kws.dluga{padding-bottom:16px;-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),transparent);mask-image:linear-gradient(#000 calc(100% - 20px),transparent)}
 html body #hov.dot .kwp{flex:none;padding:6px 10px;color:#0a1022}
 html body #hov.dot .kwp p{color:#2c3650}html body #hov.dot .kwp p+p{margin-top:4px}
 html body #hov.dot .kwp.nie{border-left:6px solid var(--n-minus)}html body #hov.dot .kwp.pro{border-left:6px solid var(--n-plus)}
@@ -1686,6 +1687,42 @@ html body #hov.dot .dzial{flex:none;min-height:48px;border:0;border-radius:10px;
 html body #hov.dot .odl{flex:none;align-self:center;padding:2px 9px;border-radius:6px;background:rgba(5,8,15,.8);color:#d5ddf2;font:600 11.5px/1.3 Archivo,sans-serif}
 html body .hand .hrow .card.card.peek{transform:translate(calc(-50% + var(--pkx,0px)),calc(var(--hb,-200px) - var(--pky,8px))) scale(var(--pks,1))!important}
 @media (max-height:520px){html body #hov.dot .kwp{font-size:12.5px;line-height:1.3;padding:5px 9px}html body #hov.dot .kwp h4{font-size:13.5px}html body #hov.dot .dzial{min-height:44px;font-size:17px}}
+html body.podglad .mull{filter:brightness(.4)}
+/* wymiana kart na telefonie poziomo: duże karty, podpowiedź i przycisk w jednym rzędzie */
+@media (max-height:520px) and (orientation:landscape){
+ html body .ov:has(.mull,.vr){padding-top:6px;padding-bottom:0}
+ html body .mull{height:calc(100dvh - 12px);min-height:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;max-width:760px;margin:0 auto;padding:0 0 4px}
+ html body .mull .versus{grid-column:1/-1;zoom:.7;margin:0}html body .mull .versus .ldr{display:none}
+ html body .mull .hrow{grid-column:1/-1}html body .mull .hrow .card{zoom:.74}
+ html body .mull>p{margin:0;text-align:left;font-size:13px}
+ html body .mull .row{position:static;margin:0}}
+@media (max-height:370px) and (orientation:landscape){html body .mull .hrow .card{zoom:.64}}
+/* zagrana karta rywala mieści się na ekranie telefonu */
+@media (max-height:520px){html body .fxcard{zoom:.72}}
+@media (max-height:360px){html body .fxcard{zoom:.64}}
+@media (max-height:325px){html body .fxcard{zoom:.6}}
+/* wynik głosowania i koniec meczu na telefonie poziomo: wyniki i przycisk widać bez przewijania */
+@media (max-height:520px) and (orientation:landscape){
+ html body .vr{min-height:calc(100dvh - 8px);justify-content:flex-start;padding-bottom:4px}
+ html body .vr .sub{margin:2px auto;font-size:12.5px}html body .panel .vr h2{font-size:18px;margin:0 auto}
+ html body .vrg{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:4px}
+ html body .vrg h3 b{font-size:30px}html body .vrg li{padding:3px 0;font-size:13px}
+ html body .vrg .vh{max-width:44vw}html body .vrg .vleg{display:none}html body .vrg .vh svg{max-height:calc(100dvh - 190px)}html body .fin~.vrg .vh svg{max-height:calc(100dvh - 238px)}
+ html body .vr>.row{position:sticky;bottom:0;z-index:3;flex-wrap:nowrap;align-self:stretch;justify-content:center;margin:auto 0 0;padding:8px 0 6px;background:linear-gradient(180deg,transparent,#060a13 30%)}
+ html body .vr>.row button{min-height:44px}html body .vr>.row .ghost{background:#18223f;color:#f4f7ff}
+ html body .vrg .vh .stamp{font-size:19px;border-width:3px}html body .vrg .vcap{margin-top:9px;font-size:11.5px}
+ html body .vr .fin{gap:12px!important;margin:8px auto 0}html body .vr .fin .ldr{--hh:54px;margin:0}html body .vr .fin strong{font-size:24px!important}html body .vr .fin p{margin:0;font-size:12.5px}
+ html body .vr .oppv{margin-top:6px;padding:6px 12px;font-size:12.5px}}
+@media (max-height:380px) and (orientation:landscape){html body .vrg .vh .stamp{font-size:16px}html body .vrg .vcap{margin-top:17px}html body .fin~.vrg .vcap{margin-top:27px}}
+@media (max-height:520px),(max-width:600px){html body #tut.wyn:not(.kon) :is(.tk,p),html body.podglad #tut:not(.kon) :is(.tk,p){display:none}html body #tut.wyn:not(.kon){width:196px!important}}
+/* słowo i ryzyko na bardzo małym kaflu wchodzą nad nazwisko, żeby nie zasłaniać liczb */
+html body .mp.mp .rk{bottom:clamp(calc(var(--mpw)*-.085),calc((72.5px - var(--mpw))*999),calc(var(--mpw)*.2 + 15px))}
+html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6px,calc((72.5px - var(--mpw))*999),calc(var(--mpw)*.2 + 15px))}
+/* panel meczu w sieci na niskim telefonie nie wchodzi na „Koniec tury” */
+@media (max-height:520px) and (orientation:landscape){
+ html body.ingame #netbar [data-net=opinia]{display:none}
+ html body.ingame:not(.nohand) #netbar :is(span,em){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}html body.ingame #netbar span:not(:last-of-type){display:none!important}}
+@media (max-height:345px) and (orientation:landscape){html body.ingame .top #rulesBtn{display:none}html body.ingame #netbar:not([hidden]){top:76px}}
 </style>
 </head>
 <body>
@@ -3572,6 +3609,7 @@ function pokazPod(el){
     const q=el.getBoundingClientRect(),w=hv.offsetWidth,h=hv.offsetHeight;let x=q.right+12,y=q.top+q.height/2-h/2;
     if(x+w>W-8)x=q.left-12-w;if(x<8){x=Math.max(8,Math.min(W-w-8,q.left+q.width/2-w/2));y=q.bottom+10+h<H?q.bottom+10:q.top-10-h}
     hv.style.left=x+'px';hv.style.top=Math.max(8,Math.min(H-h-8,y))+'px'}
+  if(kws)kws.classList.toggle('dluga',kws.scrollHeight>kws.clientHeight+4);
   podTut()}
 function odlozPod(){if(!PODG)return;PODG=null;document.body.classList.remove('podglad');for(const c of document.querySelectorAll('#hand .peek'))c.classList.remove('peek');const hv=document.getElementById('hov');hv.className='';hv.style.cssText='';hideHov();clearPV();podTut()}
 // okienko samouczka odsuwa się od podglądu
@@ -4085,7 +4123,7 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
   if(!TUT.ok&&(!L.u||S&&L.cel(S))){TUT.ok=true;const i=TUT.i,czyn=L.u&&!L.info&&Date.now()-TUT.t0>400;if(czyn)snd('stamp');
     // krok zaliczony ruchem gracza: rywal ewentualnie odpowiada, a mecz sam idzie dalej
     if(czyn&&!ost0(i)){TUT.auto=true;if(L.po)setTimeout(()=>{if(TUT&&TUT.i===i&&S)L.po()},800);setTimeout(()=>{if(TUT&&TUT.i===i&&TUT.ok)tutDalej()},L.czek||1700)}}
-  p.hidden=false;p.className=ost?'kon':'';
+  p.hidden=false;p.className=ost?'kon':S&&S.screen==='vote'?'wyn':'';
   p.innerHTML=`<div class="tk"><span>Samouczek · mecz treningowy ${TUT.i+1}/${LEKCJE.length}</span><b>${L.t}</b></div><div class="tpas" aria-hidden="true">${LEKCJE.map((_,k)=>`<i class="${k<TUT.i?'b':k===TUT.i?'n':''}"></i>`).join('')}</div><p>${(x=>DOT?xDot(L,x):x)((innerHeight<=520||innerWidth<=900)&&L.xm||L.x).replace('{TH}',th('KO'))}</p>${ost?'':TUT.ok?(TUT.auto?'<div class="tz ok"><b>✓ Dobrze!</b> Gramy dalej…</div>':L.z?'<div class="tz ok"><b>✓ Zrobione.</b> Kliknij „Dalej”.</div>':''):`<div class="tz"><small>Twój ruch</small><b>${(L.z2&&S&&S.screen!=='play'?L.z2:DOT?zDot(L):L.z)}</b></div>`}<div class="tb">${L.u&&TUT.i?'<button data-tut="znowu">Od początku</button>':''}${ost?'':'<button data-tut="koniec">Zakończ</button>'}<button data-tut="dalej" class="${TUT.ok&&!TUT.auto?'go':''}">${ost?'Koniec, gramy':TUT.ok?'Dalej':'Pomiń krok'}</button></div>`;
   // okno lekcji stoi na sali, przy lewej krawędzi: na dole, a gdy twoja ława jest szeroka, u góry
   const sala=document.querySelector('#table .arena'),sr=sala&&sala.getBoundingClientRect();
@@ -4095,7 +4133,7 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
 function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900;const kom=!mob&&S&&S.screen==='play'&&innerWidth>860,sala=kom&&document.querySelector('#table .arena');if(!(mob||sala)||ost||!S){if(TUT)TUT.rog=null;return}
   p.style.right='auto';p.style.bottom='auto';const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight,m=4;
   const R=[];for(const e of document.querySelectorAll('.tuth'))R.push([e.getBoundingClientRect(),80]);for(const x of TWP)if(x.el.isConnected){const q=x.el.getBoundingClientRect(),d=x.side,b=100,v=34;R.push([{left:q.left-(d==='l'?b:0),right:q.right+(d==='r'?b:0),top:q.top-(d==='t'?v:0),bottom:q.bottom+(d==='b'?v:0)},80])}
-  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote','#hov.dot','#hand .peek'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),/voteOk|hov|peek/.test(q)?80:1]);
+  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote','.vrg .P','.vrg .O','.vr h2','#hov.dot','#hand .peek'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),/voteOk|hov|peek/.test(q)?80:1]);
   const a=sala&&sala.getBoundingClientRect(),K=a?[[a.left+16,H-h-10],[a.left+16,a.top+8],[a.right-w-16,a.top+8],[a.right-w-16,H-h-10],[8,H-h-10]]:[[m,m],[W-w-m,m],[m,H-h-m],[W-w-m,H-h-m],[(W-w)/2,m],[(W-w)/2,H-h-m]];
   const kara=([x,y])=>R.reduce((a,[r,g])=>{const ox=Math.min(x+w,r.right)-Math.max(x,r.left),oy=Math.min(y+h,r.bottom)-Math.max(y,r.top);return a+(ox>0&&oy>0?ox*oy*g:0)},0);
   const k=K.map(kara);let b=0;for(let i=1;i<K.length;i++)if(k[i]<k[b])b=i;if(TUT.rog!=null&&TUT.rogI===TUT.i&&k[TUT.rog]<=k[b]*1.25+200)b=TUT.rog;TUT.rog=b;TUT.rogI=TUT.i;
