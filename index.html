@@ -2443,7 +2443,7 @@ const polGduo=o=>{const jest=i=>S.hand[o].includes(i)||units(o).some(u=>u.d===i&
 // gdy obie połówki trafią na tę samą salę, łączą się w jednego posła: liczby się sumują, zwalnia się miejsce
 const druga=i=>i===GDU?WIE:i===WIE?GDU:-1,polowka=(o,i)=>S.board[o].find(u=>u.d===druga(i)&&!u.sil)||null;
 // nie potrzebują wolnego miejsca: Petru od razu wylatuje, a połówka Gduo łączy się z tą, która już siedzi
-const bezMiejsca=(o,i)=>i!=null&&!!D[i]&&(D[i].star==='petru'||!!polowka(o,i));
+const bezMiejsca=(o,i)=>i!=null&&!!D[i]&&(D[i].star==='petru'&&!S.mute[o]||!!polowka(o,i));
 function zlacz(){for(const o of['p','o']){const u=S.board[o].findLast(x=>!x.sil&&polowka(o,x.d));if(!u)continue;const v=polowka(o,u.d),k=S.board[o].indexOf(v);
   S.board[o]=S.board[o].filter(x=>x!==u);S.board[o][S.board[o].indexOf(v)]=u;const lewy=u.d===GDU;u.d=GDUO;UD[u.u]=GDUO;u.hp+=v.hp;u.mhp+=v.mhp;u.grow=(u.grow||0)+(v.grow||0);u.spot=u.spot||v.spot;u.can=false;u.ent=v.ent;
   fx({t:'duet',u:u.u,v:v.u,o,lewy});log(()=>`Gdula i Wieczorek sczepiają się w Dynamic Gduo ${atkOf(u,o)}/${hpOf(u,o)}! Jeśli przetrwa, wybuchnie na początku ${ja(o)?'twojej następnej tury':'następnej tury rywala'}.`)}}
@@ -2890,7 +2890,7 @@ function play0(o,hi,{repl=null,tgt=null}={}){
     if(d.cl==='Razem')S.zgrow[o]++;
     if(!d.tok){S.ev[o]++;afterEvent(o)}
     return''}
-  if(units(o).length>=SEATS&&!bezMiejsca(o,i)){const r=findU(repl);if(!r||ownerOf(r)!==o)return'Sala pełna: wybierz posła, którego zastąpi.';if(twardy(r))return'Millera nie da się teraz zastąpić.';sendHome(r,'ustępuje miejsca')}
+  if(units(o).length>=SEATS&&!bezMiejsca(o,i)){const r=findU(repl);if(!r||ownerOf(r)!==o)return'Sala pełna: wybierz posła, którego zastąpi.';if(twardy(r))return'Millera nie da się teraz zastąpić.';r.tot=false;sendHome(r,'ustępuje miejsca')}
   S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;if(effOn('tanie')&&c<D[i].cost)fx({t:'ust',k:'tanie',o});if(S.cdisc[o][i])delete S.cdisc[o][i];
   const u=mkUnit(i,o);S.board[o].push(u);let u2=null;
   if(d.star==='gduo'){u.d=GDU;u.hp=u.mhp=D[GDU].hp;UD[u.u]=GDU;u2=mkUnit(WIE,o);S.board[o].push(u2)} // tylko w meczu zapisanym przed rozdzieleniem kart
