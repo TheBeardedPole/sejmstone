@@ -65,7 +65,8 @@ function konto(uid,nick){if(!KONTA[uid]){let n=(nick||'Poseł').slice(0,20),k=1;
 function sesja(uid){const t=token();SESJE[t]={uid,do:Date.now()+90*864e5};brudne=true;return t}
 // strony, z których wolno grać na tym serwerze (i na które wraca logowanie)
 const FRONTY=()=>[CFG.baza,...(CFG.fronty||[])].filter(Boolean);
-const powrot=z=>{const F=FRONTY();return z&&F.some(f=>z===f||z.startsWith(f.replace(/\/$/,'')+'/')||z.startsWith(f+'?'))?z:(F[0]||'')+'/'};
+const powrot=z=>{const F=FRONTY();if(!F.length)try{const a=new URL(z);return a.pathname.replace(/^\/+/,'/')+a.search}catch(e){return'/'} // bez „baza” w configu (lokalnie) wracamy na ten sam serwer
+ return z&&F.some(f=>z===f||z.startsWith(f.replace(/\/$/,'')+'/')||z.startsWith(f+'?'))?z:(F[0]||'')+'/'};
 const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''));res.writeHead(302,{Location:z+'#ss='+t});res.end()};
 const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k),ri:rangaI(k),gw:wRandze(k),gwMax:GW,w:k.w,l:k.l});
 function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>gwiazdki(b[1])-gwiazdki(a[1])||b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}

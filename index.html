@@ -2044,13 +2044,16 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
 #netok .prow{display:flex;gap:10px;margin:0}#netok button{flex:1;min-height:46px;border:0;border-radius:8px;font:700 16px Archivo,sans-serif;background:#d9e0f0;color:#0a1022;cursor:pointer}#netok .gl{background:#0a1022;color:#f4f7ff}#netok button:focus-visible{outline:3px solid #1f5fb8;outline-offset:2px}
 #netok .wo{width:min(520px,94vw);background:#0f1730;color:#f4f7ff;text-align:center}#netok .wo h2{font-size:clamp(30px,7vw,46px);font-weight:900;font-stretch:110%;color:#f4f7ff}#netok .wo.w h2{color:var(--t-wp)}
 #netok .wow{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:650}#netok .wow span{flex:1;text-align:right}#netok .wow span:last-child{text-align:left}#netok .wow b{font:900 44px/1 Archivo,sans-serif}
-#netok .wo button{background:#26335c;color:#f4f7ff}#netok .wo .gl{background:#f4f7ff;color:#0a1022}#netok .vr{max-width:none;padding:0;margin:0}
+#netok .wo button{background:#26335c;color:#f4f7ff}#netok .wo .gl{background:#f4f7ff;color:#0a1022}#netok .vr{display:block;width:auto;max-width:none;min-height:0!important;height:auto!important;padding:0;margin:0 0 4px}#netok .wo small.wok{display:block;margin:-6px 0 2px;color:#b4c0dc;font-size:14px}
 body:has(#netok:not([hidden]) .wo) #netbar{opacity:0}
 html body .hbar .nk{font-style:normal;display:inline-block;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
-.vr .gcz{margin:8px 0 0;text-align:center;font:600 15px/1.35 Archivo,sans-serif;color:#c5cfe8}.vr .sub .stm{display:inline-block;margin-left:.7em;font-weight:750;color:#f4f7ff}.vr .row button:disabled,.mull #keep:disabled{opacity:.75;cursor:default}
-.licyt .lnota{margin:14px 0 0;font-weight:650}.licyt.mini{top:auto;bottom:calc(var(--hv,230px) + 24px);transform:translateX(-50%);width:min(380px,80vw);padding:12px 18px;border-width:4px;pointer-events:none}.licyt.mini h3{font-size:20px}.licyt.mini p{margin:0}
+.vr .gcz{width:100%;max-width:none!important;margin:8px 0 0;text-align:center;font:600 15px/1.35 Archivo,sans-serif;color:#c5cfe8}.vr .sub .stm{display:inline-block;margin-left:.7em;font-weight:750;color:#f4f7ff}.vr .row button:disabled,.mull #keep:disabled{opacity:.75;cursor:default}
+.licyt .lnota{margin:14px 0 0;font-weight:650}.licyt.mini{width:min(380px,80vw);padding:12px 18px;border-width:4px;pointer-events:none}.licyt.mini h3{font-size:20px}.licyt.mini p{margin:0}
 html body #mmp .mmd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}html body #mmp .mmd .gl{background:var(--t-wp);color:#0a1022;font-weight:850}html body #mmp .kod.kryty{font-size:0;letter-spacing:0}html body #mmp .kod.kryty::after{content:"•••••";font-size:44px;letter-spacing:8px}
+html body #mmp div.kp:has(.kx) h2{padding:0 40px}
 html body #bramka input.kryty:not(:placeholder-shown){-webkit-text-security:disc}#bramka .bkon{font-size:14px}#bramka .bkon a{color:#1f5fb8;font-weight:700}
+html body #netbar.neutr.neutr{--n:var(--n-info)}html body #netbar.dobra.dobra{--n:var(--n-plus)}@media (min-width:861px) and (min-height:521px){html body:not(.ingame) #netbar.wkartach{top:auto;bottom:12px}}
+@media (max-height:520px) and (orientation:landscape){html body.ingame .hbar .hn b{text-align:left}html body.ingame .hbar .hn b:has(.nk) .dwk{display:none}html body .hbar .nk{display:block;max-width:88px}html body.ingame .hbar .hl{flex-wrap:wrap;row-gap:3px}html body.ingame .hbar .seals{display:flex;gap:3px;flex-basis:100%}html body.ingame .hbar .seals i{width:15px;height:15px;font-size:9px}}
 html body #netbar [data-net=sala].tw{background:var(--t-wp);color:#0a1022}
 html body #ustp .gls{display:flex;align-items:center;gap:10px;flex:none}html body #ustp .gls input{width:150px;height:32px;padding:0;border:0;background:none;accent-color:#0a1022;cursor:pointer}html body #ustp .gls output{width:3.2em;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 </style>
@@ -4059,7 +4062,7 @@ function heroBar(o){
   const nc=Math.max(S.max[o]+wlok(o),S.cap[o]),zk=S.cur===o?S.zak[o]:0;const zn=Math.min(S.zad[o]||0,nc);const caps=Array.from({length:nc},(_,k)=>`<i class="${k<S.cap[o]?'':k>=nc-zk?'spent zad':'spent'}${k>=nc-zn&&!(k>=nc-zk)?' zadn':''}"></i>`).join('');
   const tk=S.ponad[o]&&t.k!=='jeden'?'spojna':t.k;
   return`<div class="hbar ${o}${S.cur===o&&S.screen==='play'?' turn':''}"><div class="hl">${mine?'':`<span class="backs" title="Karty na ręce przeciwnika: ${S.hand.o.length}">${S.hand.o.map(()=>'<i class="cback"></i>').join('')}</span>`}
-  <div class="hn" data-koal="${o}" tabindex="0"><b>${mine?'Ty':rywNick()?`<i class="nk">${esc(rywNick())}</i>`:'Rywal'}: ${esc(CN[c]||S.names[o]||'')}</b><small>${t.k==='jeden'?'Sala z jednego klubu':`Koalicja: ${esc(TIERS[tk][0])} (${Math.round(t.lo*100)}%)`}</small></div>${seals}</div>
+  <div class="hn" data-koal="${o}" tabindex="0"><b>${mine?'Ty':rywNick()?`<i class="nk">${esc(rywNick())}</i>`:'Rywal'}<span class="dwk">: </span>${esc(CN[c]||S.names[o]||'')}</b><small>${t.k==='jeden'?'Sala z jednego klubu':`Koalicja: ${esc(TIERS[tk][0])} (${Math.round(t.lo*100)}%)`}</small></div>${seals}</div>
   ${ldr(c)}
   <div class="hr"><button class="hpow ${on?'on':''}${mine&&S.pused&&S.cur==='p'?' used':''}" ${mine?`id="powerBtn" ${on?'':'disabled'}`:'disabled'} title="${esc(POWERS[pk][0]+': '+POWERS[pk][1])}" aria-label="Moc klubu: ${esc(POWERS[pk][0])}"><b>${pc}</b>${picon(pk)}</button><span class="hpt" title="${esc(POWERS[pk][1])}">${esc(POWERS[pk][0])}</span>
   ${S.sec[o].length?`<span class="secs">${S.sec[o].map(k=>{const d=D.find(x=>x.spell===k);return`<i title="${mine?esc(`Twoje utajnione. ${d.n}: ${d.t.replace('Utajnione. ','')}`):'Utajnione rywala: nie wiesz, co je uruchomi'}">?</i>`}).join('')}</span>`:''}
@@ -4113,7 +4116,7 @@ function zegarTyk(){const el=document.getElementById('czas');if(!S||S.screen!=='
   if(!NET&&ZG.end<=t){ZG=null;czasMinal();endTurn()}}
 function railHtml(){setTimeout(zegarTyk,0);
   const play=S.screen==='play',mine=S.cur==='p'&&play&&!S.wait,pile=o=>`<div class="pile ${o}${S.deck[o].length?'':' emp'}"><span class="cback"></span>Talia: ${S.deck[o].length}</div>`;
-  return`<aside class="rail">${pile('o')}<div class="eot"><button class="endb${mine&&!S.tm&&!movesLeft()?' done':''}" id="endBtn" ${mine&&!S.lic?'':'disabled'}>${S.cur==='p'?'Koniec tury':'Tura rywala'}</button><b class="czas" id="czas" role="timer" hidden></b><small>Runda ${S.round} z ${Math.max(10,...S.votes)}</small></div>${pile('p')}</aside>`}
+  return`<aside class="rail">${pile('o')}<div class="eot"><button class="endb${mine&&!S.tm&&!S.lic&&!movesLeft()?' done':''}" id="endBtn" ${mine&&!S.lic?'':'disabled'}>${S.cur==='p'?'Koniec tury':'Tura rywala'}</button><b class="czas" id="czas" role="timer" hidden></b><small>Runda ${S.round} z ${Math.max(10,...S.votes)}</small></div>${pile('p')}</aside>`}
 // podpowiedzi: każda pokazuje się przez jedną turę, potem znika na zawsze w tej przeglądarce
 let TIPS={};try{TIPS=JSON.parse(localStorage.getItem('sejmstone.tips')||'{}')}catch(e){}
 let tipNow=null;
@@ -4634,7 +4637,7 @@ let ZK='';try{ZK=localStorage.getItem('sejmstone.zk')||''}catch(e){}
 let KODL='';try{const m=/[#&]kod=([A-Za-z0-9]{1,16})/.exec(location.hash);if(m){KODL=m[1].toUpperCase();if(!ZK)localStorage.setItem('sejmstone.zk',ZK=KODL);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 // powrót z logowania: sesję z adresu bierzemy tylko wtedy, gdy logowanie zaczęło się w tej przeglądarce (?r= zgadza się z zapisanym). Cudzy link nie przeloguje nikogo
 let SS='';try{const m=/[#&]ss=([\w-]+)/.exec(location.hash);if(m){const r=new URLSearchParams(location.search).get('r'),moje=localStorage.getItem('sejmstone.r');
-  if(r&&moje&&r===moje){localStorage.setItem('sejmstone.ss',m[1]);localStorage.removeItem('sejmstone.r')}else NETMSG='Logowanie się nie udało. Zaloguj się jeszcze raz.';history.replaceState(null,'',location.pathname)}SS=localStorage.getItem('sejmstone.ss')||''}catch(e){}
+  if(r&&moje&&r===moje){localStorage.setItem('sejmstone.ss',m[1]);localStorage.removeItem('sejmstone.r')}else NETMSG=localStorage.getItem('sejmstone.ss')?'Ten link prowadził na inne konto. Zostajesz na swoim.':'Logowanie się nie udało. Zaloguj się jeszcze raz.';history.replaceState(null,'',location.pathname)}SS=localStorage.getItem('sejmstone.ss')||''}catch(e){}
 // adres powrotu z logowania, z jednorazowym znakiem tej przeglądarki
 const adrLog=()=>{let r='';try{r=localStorage.getItem('sejmstone.r')||'';if(!r){r=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('sejmstone.r',r)}}catch(e){}return encodeURIComponent(location.origin+location.pathname+'?r='+r)};
 const netHdr=j=>({...(j?{'Content-Type':'application/json'}:{}),...(SS?{Authorization:'Bearer '+SS}:{}),...(ZK?{'X-Zaproszenie':ZK}:{})});
@@ -4706,7 +4709,7 @@ function netOkno(){const co=NET&&NET.przejete?'karta':WALK&&!S&&!NET?'walk':'';l
       if(k==='tu'){if(NET){NETMSG='';netSluchaj();netBar()}}else if(k==='wroc')walkZamknij();else{const rk=WALK&&WALK.rank;walkZamknij();if(rk)mmGraj({rank:true});else{MMOPEN=true;netBar()}}})}
   p.hidden=!co;if(!co){p.dataset.h='';return}const W=WALK;
   const html=co==='karta'?`<div class="kp" role="alertdialog" aria-label="Gra w innej karcie"><h2>${NET.czeka?'Czekasz w innej karcie':'Grasz w innej karcie'}</h2><p>${NET.czeka?'Rywala wypatruje teraz karta otwarta później.':'Ten mecz przejęła karta otwarta później. Tu stoi w miejscu.'}</p><p class="prow"><button class="gl" data-nk="tu">${NET.czeka?'Czekaj tutaj':'Graj tutaj'}</button></p></div>`
-   :`<div class="kp wo ${W.c}" role="alertdialog" aria-label="${W.h}"><h2>${W.h}</h2><p>${esc(W.txt)}</p>${W.wyn?`<p class="wow"><span>${esc(W.kto[0])}</span><b>${W.wyn}</b><span>${esc(W.kto[1])}</span></p>`:''}${W.nagr?`<div class="vr">${W.nagr}</div>`:''}<p class="prow"><button data-nk="wroc">Wróć</button><button class="gl" data-nk="dalej">${W.rank?'Szukaj kolejnego rywala':'Zagraj jeszcze raz'}</button></p></div>`;
+   :`<div class="kp wo ${W.c}" role="alertdialog" aria-label="${W.h}"><h2>${W.h}</h2><p>${esc(W.txt)}</p>${W.wyn?`<small class="wok">Ustawy do tej chwili</small><p class="wow"><span>${esc(W.kto[0])}</span><b>${W.wyn}</b><span>${esc(W.kto[1])}</span></p>`:''}${W.nagr?`<div class="vr">${W.nagr}</div>`:''}<p class="prow"><button data-nk="wroc">Wróć</button><button class="gl" data-nk="dalej">${W.rank?'Szukaj kolejnego rywala':'Zagraj jeszcze raz'}</button></p></div>`;
   if(p.dataset.h!==html){p.dataset.h=html;p.innerHTML=html;p.querySelector('.gl').focus({preventScroll:true})}}
 // udostępnianie: na dotyku okno systemowe, na komputerze schowek
 async function udostepnij(b,text,url){const t=b.dataset.t||(b.dataset.t=b.textContent),pokaz=x=>{b.textContent=x;setTimeout(()=>{b.textContent=t},1800)};
@@ -4723,14 +4726,14 @@ function poGlosie(){const v=document.querySelector('#ovp .vr'),row=v&&v.querySel
   if(S.screen==='over'){if(!row.querySelector('[data-udo]')){const b=document.createElement('button');b.className='ghost';b.dataset.udo='wynik';b.textContent='Udostępnij wynik';row.appendChild(b)}return}
   const sub=v.querySelector('.sub');if(sub&&!sub.querySelector('.stm'))sub.insertAdjacentHTML('beforeend',`<b class="stm">Ustawy w meczu ${S.score.p}:${S.score.o}</b>`);
   const b=v.querySelector('#voteOk');if(!b||!NET||NET.bot)return;const L=NET.limit&&NET.limit.co==='glos'?nzg(NET.limit.end):'',cz=NET.wait==='vote';b.disabled=cz;b.innerHTML=cz?'Czekamy na rywala…'+L:'Wracamy na salę';
-  let n=v.querySelector('.gcz');if(!cz&&L){if(!n){n=document.createElement('p');n.className='gcz';row.after(n)}n.innerHTML='Rywal już wrócił na salę. Mecz ruszy dalej za'+L+'.'}else if(n)n.remove()}
+  let n=v.querySelector('.gcz');if(!cz&&L){if(!n){n=document.createElement('p');n.className='gcz';row.before(n)}n.innerHTML='Rywal już wrócił na salę. Mecz ruszy dalej za'+L+'.'}else if(n)n.remove()}
 function tytul(){const co=!document.hidden||!NET||NET.bot||!S?'':S.screen==='mull'?(NET.wait?'':'Rywal znaleziony'):S.screen==='over'?(NET.rew==='rywal'?'Rywal chce rewanżu':''):S.screen==='vote'?(NET.wait?'':'Wynik głosowania'):S.lic?(NET.bid||S.lic.pal&&S.lic.by!=='p'?'':'Licytacja'):S.cur==='p'?'Twoja tura':'';const t=co?`● ${co} | ${TYT}`:TYT;if(document.title!==t)document.title=t}
 if(!SRV&&!window.__norender)document.addEventListener('visibilitychange',tytul);
 function netBar(){let b=document.getElementById('netbar');if(!b){b=document.createElement('div');b.id='netbar';document.body.appendChild(b);
     b.addEventListener('click',e=>{const t=e.target.closest('[data-net]');if(!t)return;e.stopPropagation();const k=t.dataset.net;
       if(k==='opinia'){opiniaOkno();return}if(k==='sala'){view='start';render();return}if(k==='msgx'){NETMSG=''}
       else if(k==='anuluj'){NETARM=null;NETMSG='';if(NET&&NET.czeka)netLeave()}else if(k==='wyjdz'){if(NET)wyjdzPytaj()}netBar()})}
-  toprRender();mmRender();if(USTOPEN&&!VOLD)ustOkno();tytul();rewBtn();{const p=document.getElementById('pytp');if(p&&(!NET||!S||S.screen==='over'))p.hidden=true}netOkno();if(!NETMSG)NETDOB=false;b.classList.toggle('dobra',NETDOB);b.classList.toggle('cicho',!!S&&S.screen==='over'&&!NETMSG&&!netStatus());
+  toprRender();mmRender();if(USTOPEN&&!VOLD)ustOkno();tytul();rewBtn();{const p=document.getElementById('pytp');if(p&&(!NET||!S||S.screen==='over'))p.hidden=true}netOkno();if(!NETMSG)NETDOB=false;b.classList.toggle('dobra',NETDOB);b.classList.toggle('neutr',/^(Głosowanie zamknięte|Rywalowi skończył|Wracasz|Łączenie|Ten link)/.test(NETMSG));b.classList.toggle('wkartach',!!S&&view==='coll');b.classList.toggle('cicho',!!S&&S.screen==='over'&&!NETMSG&&!netStatus());
   if(!NETOK&&!NET){b.hidden=true;return}b.hidden=false;const msg=NETMSG?`<em>${esc(NETMSG)}</em>`:'';
   const ryw=S&&S.gracze&&S.gracze.o?`<span>Rywal: ${esc(S.gracze.o.nick)} (${esc(S.gracze.o.ranga)})</span>`:rywNick()?`<span>Rywal: ${rywNick()}</span>`:'';
   if(NET&&NET.czeka&&!NET.bot)b.hidden=true;
@@ -4776,11 +4779,12 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
 // gra z człowiekiem: okno na środku ekranu, talia jest już wybrana na ekranie startowym
 let MMOPEN=false,KODW=false,LUDZIE=null; // KODW: kod stołu odsłonięty; LUDZIE: ile osób gra teraz z ludźmi
 // link do stołu: #stol=KOD. Ma w sobie tylko kod stołu, nigdy kod zaproszenia do testów ani sesję
+const nzoTyk=()=>{for(const t of document.querySelectorAll('.nzo')){const x=mmss(Date.now()-t.dataset.od);if(t.textContent!==x)t.textContent=x}};
 let ZAPR='';const zAdresu=()=>{try{const m=/[#&]stol=([A-Za-z0-9]{4,6})(?![A-Za-z0-9])/.exec(location.hash);if(m){ZAPR=m[1].toUpperCase();history.replaceState(history.state,'',location.pathname+location.search)}return!!m}catch(e){return false}};
 const zLinku=()=>{if(ZAPR&&NETOK&&!S&&!NET&&!document.getElementById('bramka')){MMOPEN=true;view='start';render()}};
 if(!SRV&&!window.__norender){zAdresu();addEventListener('hashchange',()=>{if(zAdresu())zLinku()});
   // w poszukiwaniu: czas, a co 15 s liczba osób, które grają teraz z ludźmi
-  setInterval(()=>{for(const t of document.querySelectorAll('.nzo')){const x=mmss(Date.now()-t.dataset.od);if(t.textContent!==x)t.textContent=x}if(NET&&NET.czeka&&NET.rank){const s=Math.floor((Date.now()-NET.od)/1000);if(s%15===2&&NET.pyt!==s){NET.pyt=s;fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{LUDZIE=j.ludzie??null;netBar()}).catch(()=>{})}if((s>=30)!==!!NET.dlugo){NET.dlugo=s>=30;netBar()}}},500)}
+  setInterval(()=>{nzoTyk();if(NET&&NET.czeka&&NET.rank){const s=Math.floor((Date.now()-NET.od)/1000);if(s%15===2&&NET.pyt!==s){NET.pyt=s;fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{LUDZIE=j.ludzie??null;netBar()}).catch(()=>{})}if((s>=30)!==!!NET.dlugo){NET.dlugo=s>=30;netBar()}}},500)}
 const mmWidac=()=>!S&&(MMOPEN||!!(NET&&NET.czeka&&!NET.bot));
 function mmGraj(arm){const g=document.getElementById('grajBtn');if(!g||g.disabled){NETMSG='Tej talii nie można teraz użyć. Wybierz inną.';netBar();return}
   NETMSG='';NETARM=arm;try{AC=AC||new AudioContext();AC.resume()}catch(e){}g.click(); // dźwięk trzeba odblokować teraz, żeby zagrał, gdy rywal znajdzie się przy karcie w tle
@@ -4799,7 +4803,7 @@ function mmRender(){let p=document.getElementById('mmp');if(!p){if(!mmWidac())re
     <div class="mmg"><button type="button" class="gl" data-mmk="szukaj">Szukaj rywala</button><p class="km">${KONTO?'Losowy rywal. Z zalogowanym gracie o ranking.':'Losowy rywal. <button type="button" class="lnk" data-mmk="konto">Zaloguj się</button>, żeby grać o ranking.'}</p>
     <span class="albo">albo ze znajomym</span><button type="button" data-mmk="nowy">Załóż stół</button>
     <div class="mmk"><input id="mmkod" maxlength="6" placeholder="KOD" aria-label="Kod stołu" autocomplete="off"><button>Dołącz</button></div></div><p class="km">Tura trwa do 3 minut. Kto się rozłączy, ma 90 sekund na powrót.</p>${msg}</form>`;
-  if(p.dataset.h!==html){const v=(document.getElementById('mmkod')||{}).value;p.dataset.h=html;p.innerHTML=html;const i=document.getElementById('mmkod');if(i&&v)i.value=v}}
+  if(p.dataset.h!==html){const v=(document.getElementById('mmkod')||{}).value;p.dataset.h=html;p.innerHTML=html;nzoTyk();const i=document.getElementById('mmkod');if(i&&v)i.value=v}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-mm]')){MMOPEN=true;NETMSG='';netBar()}});
 // poziom komputera: dopóki nikt nie wybierze, na pierwsze mecze i dla gości Zaspany, a po pierwszej wygranej na koncie Zwykły
 let POZIOM='';try{const p=localStorage.getItem('sejmstone.poziom');if(POZIOMY[p])POZIOM=p}catch(e){}
