@@ -4640,7 +4640,9 @@ let ZK='';try{ZK=localStorage.getItem('sejmstone.zk')||''}catch(e){}
 let SS='';try{const m=/[#&]ss=([\w-]+)/.exec(location.hash);if(m){localStorage.setItem('sejmstone.ss',m[1]);history.replaceState(null,'',location.pathname+location.search)}SS=localStorage.getItem('sejmstone.ss')||''}catch(e){}
 const netHdr=j=>({...(j?{'Content-Type':'application/json'}:{}),...(SS?{Authorization:'Bearer '+SS}:{}),...(ZK?{'X-Zaproszenie':ZK}:{})});
 const netPost=(p,b)=>fetch(NETBASE+'/api/'+p,{method:'POST',headers:netHdr(1),body:JSON.stringify(b)}).then(r=>r.json());
-function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;if(NETMSG&&a!=='closeVote'){NETMSG='';netBar()}netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
+function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;if(NETMSG&&a!=='closeVote'){NETMSG='';netBar()}
+  const blad=t=>{NETMSG=t;netBar();setTimeout(()=>{if(NETMSG===t){NETMSG='';netBar()}},5000)}; // błąd ruchu sam znika
+  netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad)blad(r.blad)}).catch(()=>{if(NET)NET.busy=false;blad('Brak połączenia z serwerem.')})}
 function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='string'?spec:{ids:spec.ids,n:spec.n,main:spec.main||'',w:graWer()};NETMSG='Łączenie…';netBar();
   netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}if(NET)netLeave();NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true,kol:[],spec};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
 // ręka ułożona przez gracza zostaje ułożona: serwer zna własną kolejność, a nowe karty dochodzą na końcu
