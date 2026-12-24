@@ -149,15 +149,21 @@ function widok(m,side,fx,anim){const czas=zegar(m);const st=side==='p'?structure
 function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringify(o)+'\n\n')}
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
 const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wniosek formalny$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
+// animacje z miejsca rywala: podpisy kart z drugiej strony, Utajnione bez nazwy, bez cudzego dobierania; zagr: karta, którą gracz właśnie zagrał z ręki
+const ETYK={'Zgłaszasz wniosek formalny':'Przeciwnik zgłasza wniosek formalny','Twoje utajnione':'Utajnione przeciwnika','Znajdujesz Celę':'Rywal znajduje Celę','Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada'};
+for(const[a,b]of Object.entries(ETYK))ETYK[b]=a;
+function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^Zgłaszasz/.test(e.label)?1700:e.ms}:e);
+ if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Przeciwnik zagrywa',ms:1500})}
+ return L}
 function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
-function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];G.setS(st);G.takeFx();let blad=null;
+function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];m.zagr0=null;G.setS(st);G.takeFx();let blad=null;
  try{blad=f(G.S)||null}catch(e){console.error('błąd ruchu',e);G.setS(null);m.S=przed;return'Ten ruch się nie udał.'}
  const po=G.S,fx=G.takeFx(),nowe=po.log.slice().reverse(),nowe2=(po.logo||[]).slice().reverse();G.setS(null);
  if(typeof blad==='string'){m.S=przed;return blad}
  nowe.forEach((l,i)=>{m.log[side].unshift(l);if(!m.bot)m.log[side==='p'?'o':'p'].unshift(dlaRywala(nowe2[i]??l))});
  po.log=[];po.logo=[];m.S=side==='p'?po:swap(po);const anim=m.S.screen==='voteanim';if(anim)m.S.screen='vote';if(m.S.screen==='vote'||m.S.screen==='over')m.ack={p:false,o:false};
- rozeslij(m,side==='p'?fx:swap(fx),side==='p'?swap(fx):fx,anim);if(m.S.over)rozlicz(m,m.S.over);if(m.bot)botPobudka(m);return null}
+ const zagr=m.zagr0;m.zagr0=null;{const fr=m.bot?[]:fxRywala(fx,zagr);rozeslij(m,side==='p'?fx:fr,side==='p'?fr:fx,anim)}if(m.S.over)rozlicz(m,m.S.over);if(m.bot)botPobudka(m);return null}
 // komputer gra po stronie „o” na serwerze: po jednym ruchu naraz, z przerwą, żeby strona zdążyła pokazać animacje
 function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
  if(m.S.screen==='vote'){m.ack.o=true;return}
@@ -180,7 +186,8 @@ function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=
  return wGrze(m,side,S=>{const U=id=>Number.isInteger(id)?G.findU(id):null;
   if(a!=='resolveAb'&&S.tm&&S.tm.kind==='ab')S.tm=null;
   switch(a){
-   case'play':{const hi=args[0],o=args[1]||{};if(!Number.isInteger(hi)||hi<0||hi>=S.hand.p.length)return'Nie ma takiej karty.';if(S.lic)return'Najpierw licytacja.';return G.play('p',hi,{repl:Number.isInteger(o.repl)?o.repl:null,tgt:Number.isInteger(o.tgt)?o.tgt:null})}
+   case'play':{let hi=args[0];const o=args[1]||{};if(Number.isInteger(o.d)&&S.hand.p[hi]!==o.d)hi=S.hand.p.indexOf(o.d); // gracz mógł ułożyć rękę po swojemu: liczy się karta, nie miejsce
+    if(!Number.isInteger(hi)||hi<0||hi>=S.hand.p.length)return'Nie ma takiej karty.';if(S.lic)return'Najpierw licytacja.';m.zagr0=S.hand.p[hi];return G.play('p',hi,{repl:Number.isInteger(o.repl)?o.repl:null,tgt:Number.isInteger(o.tgt)?o.tgt:null})}
    case'debate':{const x=U(args[0]),y=U(args[1]);if(!x||!y||!S.board.p.includes(x)||!S.board.o.includes(y))return'Zły cel.';if(!G.targets('atk','p').includes(y))return'Tego posła nie można teraz zaatakować.';return G.debate('p',x,y)}
    case'speech':{const x=U(args[0]);if(!x||!S.board.p.includes(x))return'Zły poseł.';return G.speech('p',x)}
    case'usePower':return G.usePower('p',Number.isInteger(args[0])?args[0]:undefined);

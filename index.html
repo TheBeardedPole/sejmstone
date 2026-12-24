@@ -2479,7 +2479,7 @@ function canPlay(o,hi){
   if(d.spell){const k=spellKind(d);if(k&&!targets(k,o).length)return KHINT[String(k).split(':')[0]]||'Nie ma odpowiedniego celu.';if(d.spell==='red'&&S.bn>=S.bills.length-1)return'Nie ma już następnej ustawy.';}
   return''}
 // zagranie karty; repl: posłanie do domu przy pełnej sali; tgt: cel zdolności lub wydarzenia
-function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{repl,tgt}]);const r=play0(o,hi,{repl,tgt});if(r==='')skalFx();return r}
+function play(o,hi,{repl=null,tgt=null}={}){if(NET)return netAct('play',[hi,{repl,tgt,d:S.hand.p[hi]}]);const r=play0(o,hi,{repl,tgt});if(r==='')skalFx();return r}
 function play0(o,hi,{repl=null,tgt=null}={}){
   const why=canPlay(o,hi);if(why)return why;
   const i=S.hand[o][hi],d=D[i],c=costOf(o,i);
@@ -4003,11 +4003,13 @@ const netPost=(p,b)=>fetch(NETBASE+'/api/'+p,{method:'POST',headers:netHdr(1),bo
 function netAct(a,args){if(PV||!NET||NET.busy&&a!=='closeVote')return;NET.busy=true;netPost('ruch',{t:NET.t,a,args}).then(r=>{if(NET)NET.busy=false;if(r&&r.blad){NETMSG=r.blad;netBar()}}).catch(()=>{if(NET)NET.busy=false;NETMSG='Brak połączenia z serwerem.';netBar()})}
 function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='string'?spec:{ids:spec.ids,n:spec.n,main:spec.main||'',w:graWer()};NETMSG='Łączenie…';netBar();
   netPost(arm.bot?'bot':arm.rank?'szukaj':arm.kod?'dolacz':'nowy',{talia,kod:arm.kod,poziom:arm.bot}).then(r=>{if(r.blad){NETMSG=r.blad;netBar();return}NET={t:r.t,kod:r.kod,rank:!!r.szuka,bot:r.bot||'',busy:false,czeka:true,rywal:true};netPamietaj();NETMSG='';netSluchaj();netBar()}).catch(()=>{NETMSG='Serwer gry nie odpowiada.';netBar()})}
+// ręka ułożona przez gracza zostaje ułożona: serwer zna własną kolejność, a nowe karty dochodzą na końcu
+function netReka(){if(!NET.ord||S.screen==='mull'){NET.ord=null;return}const H=S.hand.p.slice(),L=[];for(const i of NET.ord){const k=H.indexOf(i);if(k>=0){H.splice(k,1);L.push(i)}}S.hand.p=NET.ord=[...L,...H]}
 function netSluchaj(){const es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?t='+encodeURIComponent(NET.t));
   es.onmessage=e=>{if(!NET)return;const m=JSON.parse(e.data);if(m.rywal!=null)NET.rywal=m.rywal;if(m.nagroda){const g=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Legenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
       NETMSG=g.bot?(co?`Za mecz: ${co}.`:'Kilometrówka na dziś wyjeżdżona: z komputera nic więcej nie wpadnie. Z ludźmi grasz bez limitu.')+(g.limit&&g.diety?' Kilometrówka na dziś wyjeżdżona: to limit diet z komputera.':''):co?`Za mecz: ${co}.`:'Mecz przerwany przed pierwszym głosowaniem. Bez nagrody.';kontoLoad()}
     if(m.koniec){NETMSG=m.koniec+(NETMSG?' '+NETMSG:'');netLeave();S=null;render();return}
-    if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;if(S.czas!=null)ZG={k:zgK(),end:Date.now()+S.czas,bip:ZG&&ZG.k===zgK()?ZG.bip:9};if(!S.lic)NET.bid=false;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
+    if(m.s){NET.czeka=false;NET.wait=m.czekam||'';S=m.s;netReka();if(S.czas!=null)ZG={k:zgK(),end:Date.now()+S.czas,bip:ZG&&ZG.k===zgK()?ZG.bip:9};if(!S.lic)NET.bid=false;if(S.screen==='over')netZapomnij();if(/^Wracasz/.test(NETMSG))NETMSG='';for(const o of['p','o'])for(const u of S.board[o])UD[u.u]=u.d;if(m.fx&&m.fx.length)FX.push(...m.fx);view='start';
       if(S.screen==='voteanim'){render();playVote(S.results[S.voteView],()=>{if(S&&S.screen==='voteanim'){S.screen=S.over?'over':'vote';render()}})}else render()}
     netBar()};
   es.onerror=()=>{if(!NET)return;NETMSG='Połączenie przerwane, łączę ponownie…';netBar();const t=NET.t;
@@ -4197,7 +4199,7 @@ document.addEventListener('pointerup',e=>{
   d0.g.remove();clearPV();dragJust=Date.now();FROM={x:e.clientX,y:e.clientY};
   const el=document.elementFromPoint(e.clientX,e.clientY),uel=el&&el.closest('[data-u]'),uid=uel?+uel.dataset.u:null;
   if(d0.uid!=null){if(uid!=null&&d0.valid.includes(uid)){const r=debate('p',findU(d0.uid),findU(uid));if(r)log(r)}else if(!d0.valid.length&&el&&el.closest('#rowo,.hbar.o')){const r=speech('p',findU(d0.uid));if(r)log(r)}}
-  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);S.sel=null}}
+  else if(d0.slot!=null||d0.ro){if(d0.slot!=null&&d0.slot!==d0.hi){const c=S.hand.p.splice(d0.hi,1)[0];S.hand.p.splice(d0.slot,0,c);S.sel=null;if(NET)NET.ord=S.hand.p.slice()}}
   else{const d=D[S.hand.p[d0.hi]];
     if(d.spell){if(d.tg){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{tgt:uid});if(r)log(r)}}else if(el&&el.closest('#table')){const r=play('p',d0.hi);if(r)log(r)}}
     else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{repl:uid});if(r)log(r)}}
