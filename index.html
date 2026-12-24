@@ -2117,7 +2117,7 @@ function voteParts(u,o){
   if(['walesa','nawrocki','duda'].includes(d.star)){P.push(['Prezydent nie głosuje',-P.reduce((s,x)=>s+x[1],0)]);if(!u.sil&&d.star==='walesa')P.push(['Wojna na górze',-5]);return P}
   if(S.wyg&&S.wyg[o||ownerOf(u)]===S.bn)P.push(['Wygraliśmy!',1]);
   if(inG(d,b.g))P.push(['Komisja',2]);
-  if(!u.sil&&d.ab==='deputy'&&d.pa===b.g)P.push(['Wiceminister w swojej grupie',2]);
+  if(!u.sil&&d.ab==='deputy'&&(!d.pa||d.pa===b.g))P.push([d.pa?'Wiceminister w swojej grupie':'Wiceminister',2]);
   if(u.stol)P.push(['Stołek',3]);
   if(!u.sil&&cab(d,'PSL-TD')&&units(o).some(x=>x!==u&&(x.stol||['pm','minister','deputy'].includes(D[x.d].pw))))P.push(['Zawsze w rządzie',2]);
 
