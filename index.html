@@ -1671,6 +1671,7 @@ html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
 #cofnij button{flex:none;background:#0a1022;color:#f4f7ff;border-radius:8px;font:700 15px Archivo,sans-serif}#cofnij button:hover{background:#1c2a52}
 @media(max-width:900px){#cofnij{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 html body .cichy{background:none;color:#a9b6d6;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-left:10px;padding:0 10px}html body .cichy:hover{color:#ff9aa5}
+html body #deckp .nzap{display:inline-block;margin-left:10px;font:600 12.5px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:var(--t-wp)}html body #deckp .nzap[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3782,7 +3783,15 @@ function cofnijPasek(txt,fn){cofnijZamknij();const p=document.createElement('div
 // po usunięciu wybrana jest talia startowa, a kliknięcia przez chwilę nic nie robią: drugi klik z rozpędu nie trafi w następną talię ani w inny przycisk
 function usunTalie(k){const a=loadDecks(),s=a[k];if(!s)return;a.splice(k,1);if(!saveDecks(a))return;setPick(NETOK?'koalicja':'KO');dragJust=Date.now()+300;render();
   cofnijPasek(`Usunięto talię „${s.n}”.`,()=>{const b=loadDecks(),j=Math.min(k,b.length);b.splice(j,0,s);if(saveDecks(b)){setPick('s:'+j);render()}})}
-let C={main:'',tb:false,q:'',club:'',rar:'',cost:'',kw:'',sort:'cost',name:'Moja talia',ids:[],editing:null,msg:''};
+let C={main:'',tb:false,q:'',club:'',rar:'',cost:'',kw:'',sort:'cost',name:'Moja talia',ids:[],editing:null,org:null,msg:''};
+// szkic talii: zapisuje się przy każdej zmianie, żeby odświeżenie strony niczego nie skasowało
+const SZK='sejmstone.szkic';
+function szkicZapisz(){try{localStorage.setItem(SZK,JSON.stringify({ids:C.ids,name:C.name,main:C.main,editing:C.editing,org:C.org}))}catch(e){}}
+try{const z=JSON.parse(localStorage.getItem(SZK)||'null');if(z&&Array.isArray(z.ids))C={...C,ids:z.ids.filter(id=>byId.has(id)),name:String(z.name||C.name).slice(0,40),main:CN[z.main]?z.main:'',editing:Number.isInteger(z.editing)?z.editing:null,org:typeof z.org==='string'?z.org:null}}catch(e){}
+// która zapisana talia jest teraz edytowana: poznajemy ją po treści, bo numery przesuwają się po usunięciu albo zapisie w drugiej karcie
+const talSyg=s=>JSON.stringify([s.n,s.main||'',s.ids.map(String).sort()]),taliaTeraz=()=>({n:C.name.trim()||'Moja talia',ids:[...C.ids],main:C.main||''});
+const edytK=a=>!C.org?-1:a[C.editing]&&talSyg(a[C.editing])===C.org?C.editing:a.findIndex(s=>talSyg(s)===C.org);
+const niezapisana=()=>edytK(loadDecks())<0?C.ids.length>0:talSyg(taliaTeraz())!==C.org;
 let view='start',rulesOpen=false,inspect=null;
 const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
 function toggleCard(i){
@@ -3837,13 +3846,13 @@ function renderGrid(){
   document.getElementById('fcnt').textContent=`kart: ${list.length}${list.length>MX?` (pokazuję ${MX}, zawęź filtry)`:''}`}
 function markGrid(){for(const el of document.querySelectorAll('#grid [data-c]'))el.classList.toggle('in',C.ids.includes(D[+el.dataset.c].id))}
 function renderDeck(){
-  if(!document.getElementById('deckp'))return;
+  szkicZapisz();if(!document.getElementById('deckp'))return;
   const ds=deckIdx().map(i=>D[i]).sort((a,b)=>a.cost-b.cost||a.n.localeCompare(b.n,'pl'));
   const cur=[1,2,3,4,5,6,7,8].map(c=>ds.filter(d=>c===8?d.cost>=8:d.cost===c).length),mx=Math.max(3,...cur);
   const leg=ds.filter(liczyLeg).length,epi=ds.filter(d=>d.rar==='epic').length,sps=ds.filter(d=>d.spell).length;
   const auto=mainClub(ds.map(d=>d.i)),mc=C.main||auto,saved=loadDecks(),dt=deckType(ds.map(d=>d.i),mc),nMain=ds.filter(d=>d.c===mc&&!d.spell).length,need=mainMin(mc),lim=evLimit(ds.map(d=>d.i),mc),okMain=nMain>=need,bl=ds.length?taliaBledy(C.ids,C.main):[],zle=new Set(bl.flatMap(b=>b.z));
   const clubsSel=Object.keys(SIZE).filter(c=>c!=='niez.').sort((a,b)=>CN[a].localeCompare(CN[b],'pl'));
-  document.getElementById('deckp').innerHTML=`<h3>${C.editing!=null?'Edycja talii':'Nowa talia'}</h3>
+  document.getElementById('deckp').innerHTML=`<h3>${edytK(saved)>=0?'Edycja talii':'Nowa talia'}<small class="nzap" ${niezapisana()?'':'hidden'}>niezapisane zmiany</small></h3>
   <input id="dName" value="${esc(C.name)}" aria-label="Nazwa talii" maxlength="40">
   <div class="dmeta">Główny klub <select id="dMain" aria-label="Główny klub"><option value="">auto (${esc(CN[auto]||'–')})</option>${clubsSel.map(c=>`<option value="${c}"${C.main===c?' selected':''}>${esc(CN[c])}</option>`).join('')}</select> · posłów klubu <b style="color:${okMain?'inherit':'#ff8a7a'}">${nMain}/${need}</b> · zgodność <b>${Math.round(dt.z*100)}%</b> → <b>${DTN[dt.k]}</b> <button type="button" class="coto" id="dCo" aria-expanded="${!!C.co}">co to?</button></div>${C.co?`<div class="tbl info"><b>Zgodność klubów</b>Jak często posłowie z innych klubów głosowali w Sejmie tak jak główny klub talii, przez ostatnie 6 miesięcy.<ul><li><strong>Zwarta</strong> (75% i więcej): bez dodatku.</li><li><strong>Szeroka</strong> (55–74%): możesz mieć 1 wniosek formalny więcej.</li><li><strong>Szeroki front</strong> (poniżej 55%): +1 kapitału w pierwszej turze.</li></ul></div>`:''}
   <div class="dmeta">Karty <b>${ds.length}/${DECKN}</b> · wnioski <b>${sps}/${lim}</b> · legendarne <b>${leg}/${LEGN}</b> · epickie <b>${epi}/3</b>${ds.length?` · moc: <b>${POWERS[powerOf(mc)][0]}</b> (${esc(CN[mc]||'')})`:''}</div>
@@ -4008,6 +4017,22 @@ const els=TUT?[...document.querySelectorAll('.tuth')]:[];let a=[...document.quer
  // ostatni ekran samouczka: kliknięcie czegokolwiek poza nim (np. „Graj”) kończy samouczek, żeby nowy mecz był zwykłym meczem
  document.addEventListener('click',e=>{if(TUT&&TUT.i>=LEKCJE.length-1&&!e.target.closest('#tut')){TUT=null;try{localStorage.setItem('sejmstone.tut','1')}catch(x){}const p=document.getElementById('tut');if(p)p.hidden=true}},true);
  document.addEventListener('click',e=>{if(TUT&&S&&!LEKCJE[TUT.i].glos&&e.target.closest('#endBtn')){e.stopImmediatePropagation();e.preventDefault();if(LEKCJE[TUT.i].kt&&!TUT.ok){try{LEKCJE[TUT.i].kt()}catch(x){console.error(x)}return}const z=document.querySelector('#tut .tz');if(z)z.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:350})}},true);document.addEventListener('click',e=>{const z=e.target.closest('[data-tutz]');if(z&&z.dataset.tutz==='nie'){try{localStorage.setItem('sejmstone.tut','1')}catch(x){}render();return}if(z||e.target.closest('#openTut'))tutStart()});if(typeof location!=='undefined'&&location.hash&&/^#samouczek/.test(location.hash))setTimeout(()=>{history.replaceState(null,'',location.pathname+location.search);if(!S)tutStart()},0)}
+// ---------- „Wstecz” w przeglądarce zamyka to, co otwarte, zamiast wychodzić z gry ----------
+// każde otwarte okno ma jeden wpis w historii; od wierzchu: [nazwa, czy otwarte, jak zamknąć]
+const WARSTWY=[['opinia',()=>{const p=document.getElementById('opiniap');return!!p&&!p.hidden},()=>{document.getElementById('opiniap').hidden=true}],['ust',()=>USTOPEN,()=>ustOkno(false)],
+ ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['konto',()=>KOPEN,()=>{KOPEN=false;KNOWE=null;kontoRender()}],['karta',()=>inspect!=null,()=>hideInspect()],
+ ['coll',()=>view==='coll',()=>{view='start';render()}],['zasady',()=>!!rulesOpen,()=>{rulesOpen=false;render()}]];
+if(!window.__norender&&typeof history!=='undefined'){
+  const otw=()=>WARSTWY.filter(w=>w[1]());let st=null,ile=0,czek=0; // ile: wpisy tej strony w historii, czek: czekamy na własne cofnięcie
+  try{st=history.state}catch(e){}if(st&&st.sejm){ile=st.sejm;if((st.co||[]).includes('coll'))view='coll'} // odświeżenie w kolekcji zostawia cię w kolekcji
+  const wyrownaj=()=>{if(czek)return;const W=otw().reverse().map(w=>w[0]);
+    try{while(ile<W.length){history.pushState({sejm:ile+1,co:W.slice(0,ile+1)},'');ile++}
+      if(ile&&ile===W.length&&(history.state&&history.state.co||[]).join()!==W.join())history.replaceState({sejm:ile,co:W},'');
+      if(ile>W.length){const d=W.length-ile;ile=W.length;czek=setTimeout(()=>{czek=0;wyrownaj()},600);history.go(d)}}catch(e){}};
+  const potem=()=>setTimeout(wyrownaj,0);
+  addEventListener('popstate',e=>{ile=e.state&&e.state.sejm||0;if(czek){clearTimeout(czek);czek=0}else for(let g=0,W;(W=otw()).length>ile&&g<9;g++)W[0][2]();wyrownaj()});
+  for(const t of['click','keydown','submit'])addEventListener(t,potem,true);
+  const r0=render;render=function(){r0.apply(this,arguments);potem()}}
 // ---------- gra z człowiekiem: stan trzyma serwer, strona tylko wysyła ruchy i rysuje to, co dostała ----------
 let NET=null,NETARM=null,NETOK=false,NETMSG='';
 const NETBASE=(window.SEJMSTONE_SERWER||'').replace(/\/$/,'');
@@ -4236,16 +4261,16 @@ document.addEventListener('click',e=>{
   if(q('#dCo')){C.co=!C.co;renderDeck();document.getElementById('dCo').focus();return}
   if(el=q('[data-dinfo]')){showInspect(+el.dataset.dinfo);return}
   if(q('#dFill')){fillDeck();return}
-  if(q('#dClear')){C.ids=[];C.msg='';C.editing=null;renderDeck();markGrid();return}
+  if(q('#dClear')){C.ids=[];C.msg='';C.editing=C.org=null;renderDeck();markGrid();return}
   if(q('#dSave')||q('#dPlay')){
     const a=loadDecks(),rec={n:C.name.trim()||'Moja talia',ids:[...C.ids],main:C.main||''};
-    if(C.editing!=null&&a[C.editing])a[C.editing]=rec;else{a.push(rec);C.editing=a.length-1}
-    const ok=saveDecks(a);C.msg=ok?'Zapisano w tej przeglądarce.':'Ta przeglądarka nie zapisuje talii, ale można nią grać.';
+    const k=edytK(a);if(k>=0)a[k]=rec;else a.push(rec);
+    const ok=saveDecks(a);if(ok){C.editing=k>=0?k:a.length-1;C.org=talSyg(rec)}C.msg=ok?'Zapisano w tej przeglądarce.':'Ta przeglądarka nie zapisuje talii, ale można nią grać.';
     if(q('#dPlay')){playIds(rec.n,rec.ids,rec.main);return}
     renderDeck();return}
-  if(el=q('[data-load]')){const s=loadDecks()[+el.dataset.load];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=+el.dataset.load;C.msg=''}renderDeck();markGrid();return}
+  if(el=q('[data-load]')){const s=loadDecks()[+el.dataset.load];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=+el.dataset.load;C.org=talSyg(s);C.msg=''}renderDeck();markGrid();return}
   if(el=q('[data-play-saved]')){const s=loadDecks()[+el.dataset.playSaved];if(s)playIds(s.n,s.ids,s.main);return}
-  if(el=q('[data-edit-saved]')){const k=+el.dataset.editSaved,s=loadDecks()[k];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=k;C.msg=''}view='coll';render();return}
+  if(el=q('[data-edit-saved]')){const k=+el.dataset.editSaved,s=loadDecks()[k];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=k;C.org=talSyg(s);C.msg=''}view='coll';render();return}
   if(el=q('[data-del-saved]')){usunTalie(+el.dataset.delSaved);return}
   if(el=q('[data-pick]')){const o=document.getElementById('ov'),y=o.scrollTop;setPick(el.dataset.pick);render();o.scrollTop=y;const f=document.querySelector('.dt.on');if(f)f.focus({preventScroll:true});return}
   if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
@@ -4279,7 +4304,7 @@ document.addEventListener('input',e=>{
   const t=e.target,map={fq:'q',fclub:'club',fcost:'cost',frar:'rar',fkw:'kw',fsort:'sort'};
   if(t.id==='fclub'&&t.value==='spell'&&C.sort==='cost'){C.sort='club';const f=document.getElementById('fsort');if(f)f.value='club'}
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
-  if(t.id==='dName')C.name=t.value});
+  if(t.id==='dName'){C.name=t.value;szkicZapisz();const z=document.querySelector('#deckp .nzap');if(z)z.hidden=!niezapisana()}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(S&&S.tm){S.tm=null;render()}}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[role=button],.mp[role=button]')){e.preventDefault();e.target.click()}});
