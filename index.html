@@ -1665,6 +1665,27 @@ html body .mp .krotki{display:none}
 @media (max-height:520px) and (orientation:landscape),(max-width:900px) and (orientation:portrait){html body .mp .dlugi{display:none}html body .mp .krotki{display:inline}html body .mp .bojk{top:calc(var(--mpw)*.16);padding:2px 5px;white-space:nowrap;max-width:none}}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
+/* audyt: telefon */
+/* ===== dotyk: podgląd karty, posła, mocy i znaczków ===== */
+html body.dotyk :is(#table,.hand,.mull,#hov){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+html body.dotyk .hbar .hpow[disabled]{pointer-events:none}
+html body.dotyk:not(.dragon) #arrow{display:none}
+html body.dotyk .mp:hover{transform:none}
+html body.podglad :is(.banner,.tutar,.tutw){visibility:hidden}
+html body #hov.dot{z-index:62;gap:12px;align-items:stretch;pointer-events:auto}
+html body #hov.dot :is(.kws,.dkol){width:var(--dkw,250px)}
+html body #hov.dot .dkol{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;min-height:0;max-height:calc(100dvh - 16px)}
+html body #hov.dot .kws{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px}
+html body #hov.dot .kwp{flex:none;padding:6px 10px;color:#0a1022}
+html body #hov.dot .kwp p{color:#2c3650}html body #hov.dot .kwp p+p{margin-top:4px}
+html body #hov.dot .kwp.nie{border-left:6px solid var(--n-minus)}html body #hov.dot .kwp.pro{border-left:6px solid var(--n-plus)}
+html body #hov.dot .kwp h4 em{font-style:normal;font-weight:600;font-size:12px;color:#5b34b0}
+html body #hov.dot .hcard{display:block;flex:none}
+html body #hov.dot .hcard .card{margin:0;--w:190px;zoom:var(--pks,1);transform:none}
+html body #hov.dot .dzial{flex:none;min-height:48px;border:0;border-radius:10px;background:var(--for);color:#04240f;font:850 19px/1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 0 0 3px #0a1022,0 6px 16px rgba(0,0,0,.5)}
+html body #hov.dot .odl{flex:none;align-self:center;padding:2px 9px;border-radius:6px;background:rgba(5,8,15,.8);color:#d5ddf2;font:600 11.5px/1.3 Archivo,sans-serif}
+html body .hand .hrow .card.card.peek{transform:translate(calc(-50% + var(--pkx,0px)),calc(var(--hb,-200px) - var(--pky,8px))) scale(var(--pks,1))!important}
+@media (max-height:520px){html body #hov.dot .kwp{font-size:12.5px;line-height:1.3;padding:5px 9px}html body #hov.dot .kwp h4{font-size:13.5px}html body #hov.dot .dzial{min-height:44px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -3491,6 +3512,101 @@ function showHov(el){
   hv.style.left=x+'px';hv.style.top=y+'px'}
 function hideHov(){hovEl=null;clearTimeout(hovT);const hv=document.getElementById('hov');if(hv)hv.hidden=true}
 const HOVSEL='[data-koal],[data-u],.card[data-c],.card[data-h],.card[data-m],.hist [data-hh],.dr[data-dk]';
+// ---------- dotyk: jedna zasada dla ręki, wymiany kart, posłów, mocy i znaczków ----------
+// Dotknięcie pokazuje to, czego dotykasz (a twojego gotowego posła wybiera do debaty). Niczego nie wydaje:
+// zagrywa dopiero zielony przycisk, wskazany cel albo przeciągnięcie. Dotknięcie obok odkłada. Przytrzymanie zawsze pokazuje opis.
+// DOT mówi, czym gracz ostatnio dotknął ekranu, więc na laptopie z ekranem dotykowym mysz działa po staremu.
+let DOT=false,PODG=null,PTRZ=0,PTRZX=0,PTRZY=0,PTRZON=false;
+function ustawDot(v){if(DOT===v)return;DOT=v;document.body.classList.toggle('dotyk',v)}
+if(!SRV&&!matchMedia('(hover:hover)').matches)ustawDot(true);
+// co leży pod palcem: karta, poseł, moc, pasek ustawy, koalicja, ruch albo cokolwiek z podpowiedzią
+function podPalcem(e){
+  const t=e.target;if(!t.closest||!t.closest('#table,#hand,.mull'))return null;
+  let el=t.closest('#hand [data-h],.mull [data-m],#table [data-u]');if(el)return el;
+  const b=t.closest('.hbar');if(b){const p=b.querySelector('.hpow'),q=p.getBoundingClientRect(),n=t.closest('.hpt');if(n||e.clientX>=q.left-4&&e.clientX<=q.right+4&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)return p}
+  if(t.closest('button'))return null;
+  return t.closest('#tally,[data-koal],.hist [data-hh],#table [title]')}
+const podKlucz=el=>{const d=el.dataset;return d.h!=null?`h${d.h}:${S.hand.p[+d.h]}`:d.m!=null?`m${d.m}:${S.hand.p[+d.m]}`:d.u!=null?'u'+d.u:el.classList.contains('hpow')?(el.id?'mp':'mo'):el.id==='tally'?'tally':''};
+function podElement(k){const m=/^([hm])(\d+):(\d+)$/.exec(k);if(m)return S.hand.p[+m[2]]===+m[3]?document.querySelector(m[1]==='h'?`#hand [data-h="${m[2]}"]`:`.mull [data-m="${m[2]}"]`):null;
+  return k[0]==='u'?elU(+k.slice(1)):k==='mp'?document.getElementById('powerBtn'):k==='mo'?document.querySelector('.hbar.o .hpow'):k==='tally'?document.getElementById('tally'):null}
+function mocNie(){const k=S.power.p,kind=POWERS[k][2];return S.cur!=='p'||S.wait?'To nie twoja tura.':S.pused?'Moc już użyta w tej turze.':S.cap.p<powerCost(S.club.p)?'Za mało kapitału.':kind&&!targets(kind,'p').length?'Nie ma odpowiedniego celu.':powerReady()?'':'Sala pełna.'}
+// zielony przycisk podglądu (n, f) albo powód, dla którego go nie ma (nie)
+function podCzyn(el){
+  const d=el.dataset;
+  if(d.m!=null){const i=+d.m,jest=S.mull.includes(i);return NET&&NET.wait==='mull'?{}:{n:jest?'Jednak zostaw':'Wymień',f(){S.mull=jest?S.mull.filter(x=>x!==i):[...S.mull,i];render()}}}
+  if(S.screen!=='play'||S.tm||S.lic)return{};
+  if(d.h!=null){const hi=+d.h,nie=canPlay('p',hi);return nie?{nie}:{n:'Zagraj',f:()=>selectHand(hi)}}
+  if(d.u!=null){const u=findU(+d.u);if(!u||ownerOf(u)!=='p'||S.cur!=='p'||S.wait)return{};
+    if(!attackOk('p',u))return hasMil(u)||u.fresh?{}:{nie:'Ten poseł już debatował w tej turze.'};
+    return targets('atk','p').length?{n:'Debatuj',f:()=>clickOwn(u.u)}:speechLeft('p')?{n:'Przemów',f:()=>clickOwn(u.u)}:{}}
+  if(el.id==='powerBtn'){const nie=mocNie();return nie?{nie}:{n:'Użyj mocy',f:clickPower}}
+  return{}}
+function podTresc(el){
+  const kw=(h,p)=>`<div class="kwp">${h?`<h4>${esc(h)}</h4>`:''}${p}</div>`,p=t=>`<p>${esc(t)}</p>`;
+  if(el.classList.contains('hpow')){const o=el.id?'p':'o',P=POWERS[S.power[o]];return`<div class="kws">${kw(`${o==='p'?'Twoja moc klubu':'Moc klubu rywala'}: ${P[0]}`,p(P[1])+p(`Koszt: ${powerCost(S.club[o])}. Raz na turę.`))}</div>`}
+  if(el.id==='tally'){if(S.bn>=S.bills.length)return'';
+    const opis=b=>{const e=b.off?['Bez efektu',TUT?'O efektach ustaw powiemy później.':'Weto wyłączyło efekt do głosowania.']:EFF[b.eff];return`<p>Posłowie z komisji <b>${GR[b.g][0]}</b> dają tu +2 głosy.</p><p><b>${esc(e[0])}.</b> ${esc(e[1])}</p>`};
+    return`<div class="kws">${S.bills.slice(S.bn).map((b,k)=>kw((k?'Potem: ':'')+SJ.bills[b.k].t,(k?'':p(`Głosowanie po rundzie ${S.votes.find(r=>r>=S.round)??VOTES[S.bn]}. Wygrane ustawy: ty ${S.score.p}, rywal ${S.score.o}.`))+opis(b))).join('')}</div>`}
+  if(el.dataset.koal||el.dataset.hh!=null||el.dataset.h!=null||el.dataset.u!=null)return hovHtml(el);
+  if(el.dataset.m!=null)return`<div class="hcard">${cardHtml(S.hand.p[+el.dataset.m],{info:false})}</div>${hovHtml(el)}`;
+  const t=el.title||'',k=t.indexOf(': '),g=el.matches('.tt em')?el.textContent.trim():'';return t?`<div class="kws">${k>0&&k<40?kw(t.slice(0,k),p(t.slice(k+2))):kw(g,p(t))}</div>`:''}
+function pokazPod(el){
+  odlozPod();const hv=document.getElementById('hov'),tr=podTresc(el);if(!tr)return;
+  hideHov();hovEl=el;hv.innerHTML=tr;hv.className='dot';hv.style.cssText='';hv.hidden=false;document.body.classList.add('podglad');
+  const reka=el.dataset.h!=null,c=podCzyn(el),W=innerWidth,H=innerHeight,tel=H<=520||W<=600,karta=reka||!!hv.querySelector('.hcard')&&el.dataset.hh==null;
+  PODG={k:podKlucz(el),el,f:c.f,ti:TUT?TUT.i:-1};
+  // kolumna obok karty: powód albo prognoza, potem opisy, na dole zielony przycisk
+  const kws=hv.querySelector('.kws');
+  if(kws&&!hv.querySelector('.koalh')){const kol=document.createElement('div');kol.className='dkol';kws.replaceWith(kol);kol.appendChild(kws);
+    let pre=c.nie?`<div class="kwp nie"><h4>Teraz nie można</h4><p>${esc(c.nie)}</p></div>`:'';
+    if(c.n&&!el.dataset.m){clearPV();pvFromHover(el);const bx=document.getElementById('pvbox');if(!bx.hidden){bx.hidden=true;const em=bx.querySelector('h5 em');pre=`<div class="kwp pro"><h4>Co się stanie${em?` <em>${esc(em.textContent)}</em>`:''}</h4>${[...bx.querySelectorAll('p')].map(x=>x.outerHTML).join('')}</div>`}}
+    kws.insertAdjacentHTML('afterbegin',pre);
+    kol.insertAdjacentHTML('beforeend',(c.n?`<button type="button" class="dzial">${c.n}</button>`:'')+(karta?`<small class="odl">Dotknij obok, żeby odłożyć</small>`:''))}
+  if(karta){
+    const hv0=S.screen==='mull'?0:document.querySelector('.hand').offsetHeight,dol=tel&&H<=520?Math.min(hv0,Math.max(36,H-302)):hv0,s=Math.min(tel?.82:1.2,(H-dol-14)/360),cw=190*s,ch=356*s,kw=Math.min(tel?250:290,W-cw-28);
+    const x=Math.max(8,Math.min(W/2-cw/2,W-8-kw-12-cw)),wys=S.screen==='mull'?(H-ch)/2:!tel&&el.closest('#rowp')?H-ch-56:dol+(reka||tel?0:12),st=hv.style;
+    st.setProperty('--pks',s.toFixed(3));st.setProperty('--dkw',kw+'px');st.left=(reka?x+cw+12:x)+'px';st.bottom=wys+'px';st.height=ch+'px';
+    if(reka){const g=document.getElementById('hand').getBoundingClientRect();el.style.setProperty('--pks',s.toFixed(3));el.style.setProperty('--pkx',(x+cw/2-g.left-g.width/2).toFixed(1)+'px');el.style.setProperty('--pky',dol+'px');el.classList.add('peek')}
+    else for(const k of hv.querySelectorAll('.hcard .card'))k.classList.remove('big')}
+  else{hv.style.setProperty('--dkw',Math.min(300,W-16)+'px');if(el.dataset.hh!=null)hv.style.setProperty('--pks',Math.min(tel?.6:.9,(H-130)/460).toFixed(3));
+    const q=el.getBoundingClientRect(),w=hv.offsetWidth,h=hv.offsetHeight;let x=q.right+12,y=q.top+q.height/2-h/2;
+    if(x+w>W-8)x=q.left-12-w;if(x<8){x=Math.max(8,Math.min(W-w-8,q.left+q.width/2-w/2));y=q.bottom+10+h<H?q.bottom+10:q.top-10-h}
+    hv.style.left=x+'px';hv.style.top=Math.max(8,Math.min(H-h-8,y))+'px'}
+  podTut()}
+function odlozPod(){if(!PODG)return;PODG=null;document.body.classList.remove('podglad');for(const c of document.querySelectorAll('#hand .peek'))c.classList.remove('peek');const hv=document.getElementById('hov');hv.className='';hv.style.cssText='';hideHov();clearPV();podTut()}
+// okienko samouczka odsuwa się od podglądu
+function podTut(){const p=TUT&&document.getElementById('tut');if(p&&!p.hidden)tutMiejsce(p,TUT.i===LEKCJE.length-1)}
+function dotklick(e){
+  const stoj=()=>{e.preventDefault();e.stopImmediatePropagation()},t=e.target;
+  if(!DOT||!S)return;if(PTRZON){PTRZON=false;stoj();return}
+  if(Date.now()-dragJust<300)return;
+  if(PODG){if(t.closest('#hov .dzial')){const f=PODG.f;stoj();odlozPod();if(f)f();return}
+    if(t.closest('#hov,#hand .peek')){stoj();return}
+    if(!t.closest('#table,.hand,.mull,#ov')){odlozPod();return}}
+  const el=podPalcem(e),mull=S.screen==='mull'&&!!t.closest('.mull,#ov');
+  if(!mull&&S.screen!=='play'||S.lic){if(PODG){stoj();odlozPod()}return}
+  if(PODG&&(!el||el===PODG.el||S.tm)){stoj();odlozPod();return}
+  const id=el&&el.dataset.u!=null?+el.dataset.u:null,tm=S.tm;
+  if(tm){if(id!=null&&tm.valid.includes(id)||tm.kind==='ab'||t.closest('button:not(.hpow)'))return;
+    stoj();S.tm=null;S.sel=null;render();if(tm.kind==='atk'&&tm.uid===id||tm.hi!=null&&el&&el.dataset.h===String(tm.hi))return;
+    if(!el||!podKlucz(el))return;const n=podElement(podKlucz(el));if(n)dotknij(n);return}
+  if(el){stoj();dotknij(el)}}
+function dotknij(el){const u=el.dataset.u!=null?findU(+el.dataset.u):null;
+  if(u&&ownerOf(u)==='p'&&S.cur==='p'&&!S.wait&&attackOk('p',u)&&targets('atk','p').length){odlozPod();clickOwn(u.u)}else pokazPod(el)}
+const ptrzStop=()=>{clearTimeout(PTRZ);PTRZ=0};
+addEventListener('pointerdown',e=>{ustawDot(e.pointerType!=='mouse');ptrzStop();PTRZON=false;if(!DOT||!S||S.lic||S.screen!=='play'&&S.screen!=='mull')return;
+  const el=podPalcem(e);if(!el)return;PTRZX=e.clientX;PTRZY=e.clientY;PTRZ=setTimeout(()=>{if(!S||drag&&drag.on||!el.isConnected)return;PTRZON=true;if(!PODG||PODG.el!==el)pokazPod(el)},380)},true);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){ustawDot(false);return}
+  if(Math.hypot(e.clientX-PTRZX,e.clientY-PTRZY)<8)return;ptrzStop();if(PODG&&drag&&!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>=8)odlozPod()},true);
+for(const k of['pointerup','pointercancel'])addEventListener(k,ptrzStop,true);
+addEventListener('click',dotklick,true);
+// po dotknięciu przeglądarka udaje mysz: podgląd spod myszy, przewijanie i menu przytrzymania nie mogą się wtedy wtrącać
+for(const k of['mouseover','focusin'])addEventListener(k,e=>{if(DOT)e.stopImmediatePropagation()},true);
+addEventListener('scroll',e=>{if(DOT&&e.target.closest&&e.target.closest('#hov'))e.stopImmediatePropagation()},true);
+addEventListener('contextmenu',e=>{if(DOT&&S&&e.target.closest&&e.target.closest('#table,.hand,.mull,#hov')){e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('resize',()=>{if(PODG)odlozPod()});
+// podgląd przeżywa odświeżenie sali (ruchy rywala), dopóki to, na co patrzysz, nadal istnieje
+{const r0=render;render=function(){const P=PODG;if(P)odlozPod();r0.apply(this,arguments);if(!P||!P.k||!S||PV||window.__norender||S.screen!=='play'&&S.screen!=='mull'||S.lic||view!=='start'||rulesOpen||TUT&&TUT.i!==P.ti)return;const el=podElement(P.k);if(el)pokazPod(el)}}
 if(matchMedia('(hover:hover)').matches){
   document.addEventListener('mouseover',e=>{if(drag&&drag.on)return;const el=e.target.closest(HOVSEL);if(el===hovEl)return;hideHov();if(!el||!document.getElementById('insp').hidden)return;hovEl=el;hovT=setTimeout(()=>{if(el.isConnected)showHov(el)},el.dataset.hh||el.dataset.koal?140:el.dataset.u?320:420)});
   addEventListener('scroll',hideHov,true)}
@@ -3702,7 +3818,7 @@ function snd(n){
 function mullHtml(){
   return`<div class="mull"><div class="versus"><div class="vn">${esc(CN[S.club.p]||'')}<small>Ty, ${S.first==='p'?'zaczynasz':'druga kolejka'}</small></div>${ldr(S.club.p)}<em>kontra</em>${ldr(S.club.o)}<div class="vn">${esc(CN[S.club.o]||'')}<small>Komputer</small></div></div>
   <div class="hrow">${S.hand.p.map((i,hi)=>cardHtml(i,{info:false,cls:S.mull.includes(hi)?'mul':'',attr:`data-m="${hi}"`})).join('')}</div>
-  <p>Kliknij karty, które chcesz wymienić. Na początek najlepsze są tanie.${S.first==='p'?'':' Za drugą kolejkę dostaniesz kartę więcej i Kuluary: +1 kapitału na jedną turę.'}${S.dtype&&S.dtype.p.k==='front'?' Twoje kluby głosują różnie, więc w pierwszej turze masz +1 kapitału.':''}</p>
+  <p>${DOT?'Dotknij karty, żeby ją obejrzeć albo wymienić.':'Kliknij karty, które chcesz wymienić.'} Na początek najlepsze są tanie.${S.first==='p'?'':' Za drugą kolejkę dostaniesz kartę więcej i Kuluary: +1 kapitału na jedną turę.'}${S.dtype&&S.dtype.p.k==='front'?' Twoje kluby głosują różnie, więc w pierwszej turze masz +1 kapitału.':''}</p>
   <div class="row"><button class="go" id="keep">${S.mull.length?`Wymień: ${S.mull.length}`:'Zostaw tę rękę'}</button></div></div>`}
 // wybór talii: małe kafle z liderami, wybrany lider w fotelu obok
 let PICKED=(()=>{try{return localStorage.getItem('sejmstone.pick')||'KO'}catch(e){return'KO'}})();
@@ -3855,7 +3971,7 @@ function hideInspect(){inspect=null;document.getElementById('insp').hidden=true}
 
 
 // ---------- samouczek: krótkie lekcje na prawdziwej sali; każda czeka, aż gracz sam wykona ruch ----------
-let TUT=null;const DOTYK=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;
+let TUT=null;
 const tN=n=>D.findIndex(d=>d.n===n&&!d.tb&&!d.spell&&!d.tok),tS=k=>D.findIndex(d=>d.spell===k);
 const tTalia=c=>[...D.filter(d=>d.c===c&&!d.spell&&!d.tb&&!d.tok&&d.rar==='common'&&!d.risk).slice(0,16).map(d=>d.i),...SPI.slice(0,4)];
 // Samouczek to jeden ciągły mecz: sala nie jest czyszczona między krokami, rywal dokłada posłów, a krok zalicza się sam.
@@ -3940,6 +4056,18 @@ const LEKCJE=[
   u(){},cel:S=>S.results.length>0&&S.screen==='play',h:'#endBtn',glos:true,z2:'Obejrzyj wynik i kliknij „Wracamy na salę”.'},
  {t:'Gotowe',x:'Mecz ma trzy głosowania: po rundach 4, 7 i 10. Wygrywa, kto wygra <b>dwa z trzech</b>. Zanim mecz ruszy, możesz wymienić karty z ręki: na początek najlepsze są tanie. Resztę zasad znajdziesz w „Jak grać”. Zacznij od talii Koalicja albo Opozycja.',z:'',
   u:null,cel:()=>true}];
+// samouczek pod palcem: tylko te zdania, które przy myszy brzmią inaczej (tytuł lekcji: [polecenie, opis])
+const ZDOT={'Pierwszy poseł':['Dotknij karty Stanisława Gorczycy, a potem zielonego przycisku „Zagraj”.','Dotknij karty, żeby ją obejrzeć, i zagraj ją zielonym przyciskiem. Poseł przechodzi wtedy z ręki na salę, a twój kapitał spada o koszt karty.'],
+ 'Ad vocem':['Dotknij świecącej karty posła z napisem Ad vocem, a potem „Zagraj”.'],
+ 'Przemówienie':['Dotknij swojego posła, który w tej turze jeszcze nie debatował, a potem „Przemów”.'],
+ 'Moc klubu':['Dotknij okrągłego przycisku mocy obok portretu lidera, a potem „Użyj mocy”.'],
+ 'Wniosek formalny':['Dotknij karty Komisji śledczej, potem „Zagraj”, a na końcu nowego posła rywala.'],
+ 'Utajnione':['Dotknij karty Teczki, a potem „Zagraj”.'],
+ 'Zdolności posłów':['Dotknij karty Doroty Niedzieli, potem „Zagraj”, a na końcu posła rywala.'],
+ 'Lokomotywa':['Dotknij karty Krzysztofa Truskolaskiego, a potem „Zagraj”.'],
+ 'Wydaj dodatkowy kapitał':['Dotknij karty Doroty Marek, a potem „Zagraj”.'],
+ 'Dyscyplina partyjna':['Dotknij karty Dyscypliny partyjnej, a potem „Zagraj”.']};
+const zDot=L=>ZDOT[L.t]&&L.z?ZDOT[L.t][0]:/^Kliknij \S*\s?kartę/.test(L.z)?L.z+' Potem dotknij „Zagraj”.':L.z,xDot=(L,x)=>(ZDOT[L.t]||[])[1]||(L.t==='Wpływ'?x+' Dotknij posła rywala, a zobaczysz jego opis. Swojego przytrzymaj.':x);
 const tutBylo=()=>{try{return localStorage.getItem('sejmstone.tut')==='1'}catch(e){return true}};
 function tutStart(){TUT={i:0,ust:true};
   newGame({id:'custom',n:'Samouczek',main:'KO',ids:tTalia('KO')},{id:'custom',n:'Rywal',main:'PiS',ids:tTalia('PiS')});
@@ -3958,7 +4086,7 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
     // krok zaliczony ruchem gracza: rywal ewentualnie odpowiada, a mecz sam idzie dalej
     if(czyn&&!ost0(i)){TUT.auto=true;if(L.po)setTimeout(()=>{if(TUT&&TUT.i===i&&S)L.po()},800);setTimeout(()=>{if(TUT&&TUT.i===i&&TUT.ok)tutDalej()},L.czek||1700)}}
   p.hidden=false;p.className=ost?'kon':'';
-  p.innerHTML=`<div class="tk"><span>Samouczek · mecz treningowy ${TUT.i+1}/${LEKCJE.length}</span><b>${L.t}</b></div><div class="tpas" aria-hidden="true">${LEKCJE.map((_,k)=>`<i class="${k<TUT.i?'b':k===TUT.i?'n':''}"></i>`).join('')}</div><p>${((innerHeight<=520||innerWidth<=900)&&L.xm||L.x).replace('{TH}',th('KO'))}</p>${ost?'':TUT.ok?(TUT.auto?'<div class="tz ok"><b>✓ Dobrze!</b> Gramy dalej…</div>':L.z?'<div class="tz ok"><b>✓ Zrobione.</b> Kliknij „Dalej”.</div>':''):`<div class="tz"><small>Twój ruch</small><b>${(L.z2&&S&&S.screen!=='play'?L.z2:L.z).replace(DOTYK?/^Kliknij (świecącą )?kartę/:/^\0$/,'Dotknij dwa razy $1kartę')}</b></div>`}<div class="tb">${L.u&&TUT.i?'<button data-tut="znowu">Od początku</button>':''}${ost?'':'<button data-tut="koniec">Zakończ</button>'}<button data-tut="dalej" class="${TUT.ok&&!TUT.auto?'go':''}">${ost?'Koniec, gramy':TUT.ok?'Dalej':'Pomiń krok'}</button></div>`;
+  p.innerHTML=`<div class="tk"><span>Samouczek · mecz treningowy ${TUT.i+1}/${LEKCJE.length}</span><b>${L.t}</b></div><div class="tpas" aria-hidden="true">${LEKCJE.map((_,k)=>`<i class="${k<TUT.i?'b':k===TUT.i?'n':''}"></i>`).join('')}</div><p>${(x=>DOT?xDot(L,x):x)((innerHeight<=520||innerWidth<=900)&&L.xm||L.x).replace('{TH}',th('KO'))}</p>${ost?'':TUT.ok?(TUT.auto?'<div class="tz ok"><b>✓ Dobrze!</b> Gramy dalej…</div>':L.z?'<div class="tz ok"><b>✓ Zrobione.</b> Kliknij „Dalej”.</div>':''):`<div class="tz"><small>Twój ruch</small><b>${(L.z2&&S&&S.screen!=='play'?L.z2:DOT?zDot(L):L.z)}</b></div>`}<div class="tb">${L.u&&TUT.i?'<button data-tut="znowu">Od początku</button>':''}${ost?'':'<button data-tut="koniec">Zakończ</button>'}<button data-tut="dalej" class="${TUT.ok&&!TUT.auto?'go':''}">${ost?'Koniec, gramy':TUT.ok?'Dalej':'Pomiń krok'}</button></div>`;
   // okno lekcji stoi na sali, przy lewej krawędzi: na dole, a gdy twoja ława jest szeroka, u góry
   const sala=document.querySelector('#table .arena'),sr=sala&&sala.getBoundingClientRect();
   if(!ost&&S&&S.screen==='play'&&sr&&sr.width>700&&innerWidth>860){const n=S.board.p.length,gora=n>=4;p.style.left=(sr.left+16)+'px';p.style.top=gora?(sr.top+8)+'px':'auto';p.style.bottom=gora?'auto':'10px';p.style.width=gora&&!S.board.o.length?'470px':n===3?'250px':'';p.style.fontSize=n>=3?'13px':''}else p.style.left=p.style.top=p.style.bottom=p.style.width=p.style.fontSize='';
@@ -3967,7 +4095,7 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
 function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900;const kom=!mob&&S&&S.screen==='play'&&innerWidth>860,sala=kom&&document.querySelector('#table .arena');if(!(mob||sala)||ost||!S){if(TUT)TUT.rog=null;return}
   p.style.right='auto';p.style.bottom='auto';const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight,m=4;
   const R=[];for(const e of document.querySelectorAll('.tuth'))R.push([e.getBoundingClientRect(),80]);for(const x of TWP)if(x.el.isConnected){const q=x.el.getBoundingClientRect(),d=x.side,b=100,v=34;R.push([{left:q.left-(d==='l'?b:0),right:q.right+(d==='r'?b:0),top:q.top-(d==='t'?v:0),bottom:q.bottom+(d==='b'?v:0)},80])}
-  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),q==='#voteOk'?80:1]);
+  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote','#hov.dot','#hand .peek'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),/voteOk|hov|peek/.test(q)?80:1]);
   const a=sala&&sala.getBoundingClientRect(),K=a?[[a.left+16,H-h-10],[a.left+16,a.top+8],[a.right-w-16,a.top+8],[a.right-w-16,H-h-10],[8,H-h-10]]:[[m,m],[W-w-m,m],[m,H-h-m],[W-w-m,H-h-m],[(W-w)/2,m],[(W-w)/2,H-h-m]];
   const kara=([x,y])=>R.reduce((a,[r,g])=>{const ox=Math.min(x+w,r.right)-Math.max(x,r.left),oy=Math.min(y+h,r.bottom)-Math.max(y,r.top);return a+(ox>0&&oy>0?ox*oy*g:0)},0);
   const k=K.map(kara);let b=0;for(let i=1;i<K.length;i++)if(k[i]<k[b])b=i;if(TUT.rog!=null&&TUT.rogI===TUT.i&&k[TUT.rog]<=k[b]*1.25+200)b=TUT.rog;TUT.rog=b;TUT.rogI=TUT.i;
@@ -4258,7 +4386,7 @@ document.addEventListener('click',e=>{
   if(S.tm)return;
   if(q('#powerBtn')){clickPower();return}
   if(el=q('[data-a]')){clickOwn(+el.dataset.a);return}
-  if(el=q('#hand [data-h]')){const hi=+el.dataset.h;if(!matchMedia('(hover:hover)').matches&&!el.classList.contains('peek')){for(const c of document.querySelectorAll('#hand .peek'))c.classList.remove('peek');el.classList.add('peek');const why=canPlay('p',hi);document.getElementById('banner').innerHTML=`<span>${esc(why||'Dotknij karty jeszcze raz, żeby ją zagrać.')}</span>`;return}selectHand(hi);return}
+  if(el=q('#hand [data-h]')){selectHand(+el.dataset.h);return}
 });
 document.addEventListener('input',e=>{
   const t=e.target,map={fq:'q',fclub:'club',fcost:'cost',frar:'rar',fkw:'kw',fsort:'sort'};
