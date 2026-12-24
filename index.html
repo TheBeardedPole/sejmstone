@@ -1666,6 +1666,7 @@ html body .mp .krotki{display:none}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
 /* audyt: mecz */
+html body #odmowa{position:fixed;z-index:63;pointer-events:none;box-sizing:border-box;max-width:min(300px,92vw);width:max-content;padding:8px 12px;border-radius:9px;border-left:6px solid var(--n-minus);background:#f4f7ff;color:#0a1022;font:600 14px/1.35 Archivo,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.45)}html body #odmowa[hidden]{display:none}
 body.ingame{-webkit-user-select:none;user-select:none}body.ingame :is(input,textarea){-webkit-user-select:text;user-select:text}
 @media (hover:hover){body.poza-reka #hand .card,body:has(#table.aim) #hand .card{pointer-events:none}}
 </style>
@@ -2733,10 +2734,11 @@ function debate0(o,a,t){
 
 const gW=n=>n===1?'głos':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'głosy':'głosów';
 const speechLeft=o=>Math.max(0,RULE.speechMax-S.mow[o]);
+const mowaLimit=()=>`Przemówienia zabrały już ${RULE.speechMax} głosy, więcej się nie da do najbliższego głosowania.`;
 const speechN=(a,o)=>Math.min(speechLeft(o),Math.max(1,Math.ceil(atkOf(a,o)/2)));
 function speech(o,a){
   if(NET)return netAct('speech',[a.u]);
-  if(!attackOk(o,a))return'Ten poseł nie może teraz przemawiać.';if(targets('atk',o).length)return'Najpierw trzeba debatować z posłami przeciwnika.';if(!speechLeft(o))return`Przemówienia zabrały już ${RULE.speechMax} głosy, więcej się nie da do najbliższego głosowania.`;
+  if(!attackOk(o,a))return'Ten poseł nie może teraz przemawiać.';if(targets('atk',o).length)return'Najpierw trzeba debatować z posłami przeciwnika.';if(!speechLeft(o))return mowaLimit();
   const n=speechN(a,o);S.press[other(o)]+=n;S.mow[o]+=n;a.can=false;a.hid=false;
   fx({t:'txt',u:a.u,s:'Przemówienie!'});fx({t:'speech',o,n});hist(o,a.d,`${nm(a)} przemawia: −${n} ${gW(n)}`,'atk');
   log(()=>`${nm(a)} przemawia z mównicy: ${ja(o)?'przeciwnik traci':'tracisz'} ${n} ${gW(n)} w najbliższym głosowaniu.`);return''}
@@ -4139,10 +4141,17 @@ function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document
 if(!SRV&&typeof fetch==='function'&&typeof EventSource==='function'&&(NETBASE||!/claude/.test(location.hostname)&&location.protocol!=='file:'))fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j&&j.ok){NETOK=true;PODST.p=PODST.o=true;if(j.zamkniete&&!j.wstep){bramka();return}netBar();kontoLoad();netWroc();if(!S)render()}}).catch(()=>{});
 
 // ---------- działania gracza ----------
+// odmowa ruchu: krótki powód nad klikniętym miejscem. Poza #table i #hand, bo render() rysuje je od nowa
+let odmT=0;
+function odmowa(r,t){let b=document.getElementById('odmowa');if(!b){b=document.createElement('div');b.id='odmowa';b.setAttribute('role','status');document.body.appendChild(b)}
+  clearTimeout(odmT);b.textContent=t;b.hidden=!t;if(!t||!r)return;const w=b.offsetWidth,h=b.offsetHeight,y=r.top-h-8;b.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';b.style.top=(y<6?Math.min(innerHeight-h-6,r.bottom+8):y)+'px';odmT=setTimeout(()=>{b.hidden=true},2400)}
+const gdzie=s=>document.querySelector(s)?.getBoundingClientRect();
+const najpierwCel=()=>odmowa(gdzie('#tmCancel'),'Najpierw wybierz cel zdolności albo ją pomiń.');
+const czemuNie=u=>hasMil(u)?'Milczek nie zaczyna debat.':S.block&&S.block.p?'Przerwa w obradach: w tej turze nie debatujesz.':u.nodeb?`${nm(u)} nie debatuje w tej turze.`:isN(u,'Marcin Horała')&&(u.cpk||0)<4?'Horała nie debatuje, dopóki nie skończy budowy CPK.':u.fresh?'Świeżo na sali: debatuje od następnej tury.':'Ten poseł już debatował w tej turze.';
 function selectHand(hi){
   {const c=document.querySelector(`#hand [data-h="${hi}"]`);if(c){const r=c.getBoundingClientRect();FROM={x:r.left+r.width/2,y:r.top+r.height/3}}}
   if(S.cur!=='p'||S.screen!=='play')return;
-  const why=canPlay('p',hi);if(why){log(why);render();return}
+  const why=canPlay('p',hi);if(why){const r=gdzie(`#hand [data-h="${hi}"]`);log(why);render();odmowa(r,why);return}
   const d=D[S.hand.p[hi]];
   if(d.spell){const k=spellKind(d);if(!k){const r=play('p',hi);if(r)log(r);S.sel=null;render();return}
     S.tm={kind:'spell',hi,valid:targets(k,'p').map(u=>u.u),msg:`${d.n}: wybierz cel`};S.sel=null;render();return}
@@ -4158,13 +4167,13 @@ function clickTarget(id){
   render()}
 function clickOwn(id){
   const u=findU(id);if(!u||S.cur!=='p')return;
-  if(!attackOk('p',u)){log(hasMil(u)?'Milczek nie zaczyna debat.':u.fresh?'Świeżo na sali: debatuje od następnej tury.':'Ten poseł już debatował w tej turze.');render();return}
-  const T=targets('atk','p');if(!T.length){if(!speechLeft('p'))return;const r=speech('p',u);if(r)log(r);render();return}
+  const nie=t=>{const r=gdzie(`#rowp [data-u="${id}"]`);log(t);render();odmowa(r,t)};if(!attackOk('p',u)){nie(czemuNie(u));return}
+  const T=targets('atk','p');if(!T.length){if(!speechLeft('p')){nie(mowaLimit());return}const r=speech('p',u);if(r){nie(r);return}render();return}
   S.tm={kind:'atk',uid:u.u,valid:T.map(x=>x.u),msg:`${nm(u)}: ${T.some(x=>taunt(x))?'najpierw debatuj z Milczkiem, blokuje resztę':'wybierz posła przeciwnika do debaty'}${hasPol(u)?'. Zielony nie odda ciosu, ma mniej wystąpień':''}`};render()}
 function clickPower(){
   const k=S.power.p,kind=POWERS[k][2];
   if(!kind){const r=usePower('p');if(r)log(r);render();return}
-  const T=targets(kind,'p');if(!T.length){log('Nie ma odpowiedniego celu.');render();return}
+  const T=targets(kind,'p');if(!T.length){const r=gdzie('#powerBtn');log('Nie ma odpowiedniego celu.');render();odmowa(r,'Nie ma odpowiedniego celu.');return}
   S.tm={kind:'power',valid:T.map(u=>u.u),msg:`${POWERS[k][0]}: wybierz cel`};render()}
 
 // przeciąganie: karta z ręki na ławę albo na cel, poseł na posła przeciwnika
@@ -4261,7 +4270,7 @@ document.addEventListener('click',e=>{
   if(S.screen!=='play')return;
   {const b=q('[data-bid]');if(b){if(S&&S.lic){if(NET){netAct('bid',[+b.dataset.bid]);if(!S.lic.pal&&!NET.bot){NET.bid=true;render()}snd('stamp');return}if(S.lic.pal)inwestuj('p',+b.dataset.bid);else rozstrzygnij(S.lic.by,+b.dataset.bid,ofertaAI('o'));snd('stamp');render()}return}if(S&&S.lic&&S.cur==='p'&&q('[data-h],[data-a],[data-t],#endBtn'))return}
   if(q('#tmCancel')){S.tm=null;S.sel=null;render();return}
-  if(q('#endBtn')){if(S.cur==='p'){S.tm=null;endTurn()}return}
+  if(q('#endBtn')){if(S.cur==='p'){if(S.tm&&S.tm.kind==='ab'){najpierwCel();return}S.tm=null;endTurn()}return}
   if(S.cur!=='p')return;
   if(el=q('[data-t]')){clickTarget(+el.dataset.t);return}
   if(S.tm)return;
@@ -4275,7 +4284,7 @@ document.addEventListener('input',e=>{
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
   if(t.id==='dName')C.name=t.value});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(S&&S.tm){S.tm=null;render()}}
+  if(e.key==='Escape'){if(inspect!=null){hideInspect();return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel();return}S.tm=null;render()}}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card[role=button],.mp[role=button]')){e.preventDefault();e.target.click()}});
 
 
