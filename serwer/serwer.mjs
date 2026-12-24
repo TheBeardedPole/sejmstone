@@ -25,13 +25,15 @@ const KONTA=czytaj('konta.json',{}),SESJE=czytaj('sesje.json',{});let brudne=fal
 const zapisz=()=>{if(!brudne)return;brudne=false;try{for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}}catch(e){brudne=true;console.error('zapis kont',e)}};
 setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();zapiszMecze();process.exit(0)});process.on('SIGINT',()=>{zapisz();zapiszMecze();process.exit(0)});
 const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
- bot:{zaspany:{wygrana:20,przegrana:10,mandat:0},latwy:{wygrana:34,przegrana:17,mandat:0},trudny:{wygrana:34,przegrana:17,mandat:1},dzienDiety:100,dzienMandat:2}}; // paczka: z człowiekiem co 2 wygrane albo 4 mecze, z komputerem co 3 wygrane albo 6 meczów
+ bot:{zaspany:{wygrana:20,przegrana:10,mandat:0},latwy:{wygrana:34,przegrana:17,mandat:1},trudny:{wygrana:34,przegrana:17,mandat:1},tydzDiety:700,tydzMandat:14}}; // paczka: z człowiekiem co 2 wygrane albo 4 mecze, z komputerem co 3 wygrane albo 6 meczów
 // Kadencja: jedna droga na konto. Każdy mecz daje punkty, każdy krok ma z góry znaną nagrodę; klucz do małego klubu jest już w kroku 2.
-const KAD={koszt:n=>n===1?1:n===2?2:5,klucze:[2,12,24],diety:50,mandat:10,pkt:{wygrana:3,przegrana:2,botTrudny:2,bot:1,botDzien:6},
+const KAD={koszt:n=>n===1?1:n===2?2:5,klucze:[2,12,24],male:5,mandat:10,pkt:{wygrana:3,przegrana:2,botTrudny:3,botWygrana:2,bot:1,botTydz:42},
  typ:n=>KAD.klucze.includes(n)?'klucz':n===1?'paczka':n%10===0?'leg':n%5===3?'rare':n%5===0?'epic':n%5===2?'diety':'paczka'};
 const kadProg=n=>{let s=0;for(let i=1;i<=n;i++)s+=KAD.koszt(i);return s};
 const dzis=()=>new Date().toLocaleDateString('sv',{timeZone:'Europe/Warsaw'});
-const botDzis=k=>{if(!k.bot||k.bot.d!==dzis())k.bot={d:dzis(),diety:0,mandat:0,kad:0};return k.bot};
+// limity z komputerem liczą się od poniedziałku do niedzieli
+const tydzien=()=>{const d=new Date(dzis()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+const botDzis=k=>{const t=tydzien();if(!k.bot||k.bot.d!==t)k.bot={d:t,diety:0,mandat:0,kad:0};return k.bot};
 // Rangi: 10 szczebli po 3 gwiazdki. Mecz rankingowy: wygrana +1 gwiazdka, przegrana −1. Na trzech pierwszych szczeblach gwiazdek się nie traci,
 // zdobytej rangi nie traci się nigdy. Na szczycie (Marszałek Sejmu) o kolejności decyduje ukryty ranking (k.r), ten sam, który dobiera rywali.
 const RANGI=['Teczkowy','Asystent','Radny','Poseł','Szef komisji','Szef klubu','Wiceminister','Minister','Wicemarszałek','Marszałek Sejmu'],GW=3,GWMAX=(RANGI.length-1)*GW,BEZSTRAT=3;
@@ -73,8 +75,8 @@ function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).so
 // odcisk kolekcji: każda odebrana nagroda go zmienia, więc drugi klik i nieaktualna karta przeglądarki nie odbiorą następnej
 const stanK=k=>`${k.karty.length}.${k.ks||0}`,nieakt=(uid,b)=>b.stan!=null&&b.stan!==stanK(KONTA[uid])?{blad:'Ta nagroda jest już odebrana. Konto odświeżone.',stary:true,ja:ja(uid)}:null;
 function ja(uid){const k=KONTA[uid];const brak=PULA.filter(d=>!k.karty.includes(d.id));
- return{...publiczne(uid,k),bw:k.bw||0,bl:k.bl||0,stan:stanK(k),test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{para:PARA.nagrody,minMecz:MINMIN,minKart:MINKART,bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
-function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};if(!PULA.some(d=>!k.karty.includes(d.id)))return{blad:'Masz już wszystkie karty z paczek.'};
+ return{...publiczne(uid,k),bw:k.bw||0,bl:k.bl||0,stan:stanK(k),test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,tyg:tygJest(k),karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{para:PARA.nagrody,minMecz:MINMIN,minKart:MINKART,bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
+function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};if(!PULA.some(d=>!k.karty.includes(d.id))){if(LEG.every(d=>k.karty.includes(d.id)))return{blad:'Masz już wszystkie karty.'};k.diety-=EKO.paczka;k.mandat+=KAD.male;brudne=true;return{info:`Ultralegenda +${KAD.male}`,ja:ja(uid)}}
  k.diety-=EKO.paczka;const out=losuj(k);brudne=true;return{karty:out,ja:ja(uid)}}
 function losuj(k){let brak=PULA.filter(d=>!k.karty.includes(d.id));const out=[];
  for(let n=0;n<EKO.wPaczce&&brak.length;n++){const R=Object.entries(EKO.szanse).filter(([r])=>brak.some(d=>d.rar===r));let los=crypto.randomInt(R.reduce((a,x)=>a+x[1],0)),rar=R[0][0];for(const[r,w]of R){if(los<w){rar=r;break}los-=w}
@@ -82,15 +84,19 @@ function losuj(k){let brak=PULA.filter(d=>!k.karty.includes(d.id));const out=[];
  return out}
 function wezLegende(uid,id){const k=KONTA[uid],d=LEG.find(x=>x.id===id);if(!d)return{blad:'Nie ma takiej legendy.'};if(k.karty.includes(id))return{blad:'Tę legendę już masz.'};if(k.mandat<EKO.mandatLegenda)return{blad:'Za mało punktów legendy.'};
  k.mandat-=EKO.mandatLegenda;const dost=[id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)];for(const x of dost)if(!k.karty.includes(x))k.karty.push(x);brudne=true;return{karty:dost,ja:ja(uid)}}
+// ultralegenda tygodnia: raz w tygodniu (od poniedziałku) losowa z tych, których konto jeszcze nie ma, za darmo i ponad inne nagrody
+const tygJest=k=>k.tyg!==tydzien()&&LEG.some(d=>!k.karty.includes(d.id));
+function tygodniowa(uid){const k=KONTA[uid],P=LEG.filter(d=>!k.karty.includes(d.id));if(!P.length)return{blad:'Masz już wszystkie ultralegendy.'};if(!tygJest(k))return{blad:'Ultralegenda na ten tydzień jest już odebrana. Następna w poniedziałek.',ja:ja(uid)};
+ k.tyg=tydzien();const d=P[crypto.randomInt(P.length)],dost=[d.id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)];for(const x of dost)if(!k.karty.includes(x))k.karty.push(x);brudne=true;return{karty:dost,ja:ja(uid)}}
 // kadencja: co dokładnie da krok n temu kontu (gdy nie ma już czego dać, nagroda zamienia się na diety albo punkty do legendy)
 const RZAD={rare:['rare','epic','legendary'],epic:['epic','legendary','rare'],leg:['legendary']};
 function kadKrok(k,n){const typ=KAD.typ(n),brak=PULA.filter(d=>!k.karty.includes(d.id));
  if(typ==='klucz'){const kl=[...MALE].filter(c=>LEG.some(d=>d.c===c)&&!LEG.some(d=>d.c===c&&k.karty.includes(d.id)));return kl.length?{typ,kluby:kl}:{typ:'mandat',ile:KAD.mandat}}
- if(typ==='paczka')return brak.length?{typ}:{typ:'diety',ile:KAD.diety};
- if(typ==='diety')return{typ,ile:KAD.diety};
+ if(typ==='paczka')return brak.length?{typ}:{typ:'mandat',ile:KAD.male};
+ if(typ==='diety')return{typ:'mandat',ile:KAD.male};
  for(const r of RZAD[typ]){const P=brak.filter(d=>d.rar===r);if(P.length)return{typ:'wybor',rar:r,karty:P.map(d=>d.id)}}
- return typ==='leg'?{typ:'mandat',ile:KAD.mandat}:{typ:'diety',ile:KAD.diety}}
-function kadStan(k){const s=k.ks||0,p=k.kp||0,n=s+1;return{p,s,n,od:kadProg(s),do:kadProg(n),gotowe:p>=kadProg(n),teraz:kadKrok(k,n),plan:Array.from({length:8},(_,i)=>{const x=kadKrok(k,n+i);return{n:n+i,typ:x.typ==='wybor'?(x.rar==='legendary'?'leg':x.rar):x.typ,do:kadProg(n+i)}}),pkt:KAD.pkt}}
+ return{typ:'mandat',ile:typ==='leg'?KAD.mandat:KAD.male}}
+function kadStan(k){const s=k.ks||0,p=k.kp||0,n=s+1;return{p,s,n,od:kadProg(s),do:kadProg(n),gotowe:p>=kadProg(n),teraz:kadKrok(k,n),plan:Array.from({length:8},(_,i)=>{const x=kadKrok(k,n+i);return{n:n+i,typ:x.typ==='wybor'?(x.rar==='legendary'?'leg':x.rar):x.typ,ile:x.ile,do:kadProg(n+i)}}),pkt:KAD.pkt}}
 function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kadProg(n))return{blad:'To posiedzenie jeszcze trwa. Brakuje punktów.'};const x=kadKrok(k,n);let karty=[],info='';
  if(x.typ==='paczka')karty=losuj(k);
  else if(x.typ==='diety'){k.diety+=x.ile;info=`+${x.ile} diet`}
@@ -124,10 +130,11 @@ function bezNagrody(m,s,uid,ryw,grane){if(!grane)return'Mecz skończył się prz
 function rozlicz(m,zwyc){if(m.rozl||!m.S)return;rozlicz0(m,zwyc);zapisz();zapiszMecze()}
 function rozlicz0(m,zwyc){m.rozl=true;dziennik(m,zwyc);
  if(m.bot){const k=KONTA[m.uid.p];if(!k||!m.S.over)return;const E=EKO.bot[m.bot],b=botDzis(k),win=zwyc==='p';
-  const diety=Math.max(0,Math.min(win?E.wygrana:E.przegrana,EKO.bot.dzienDiety-b.diety)),mandat=Math.max(0,Math.min(win?E.mandat:0,EKO.bot.dzienMandat-b.mandat));
-  const kad=Math.max(0,Math.min(win&&m.bot==='trudny'?KAD.pkt.botTrudny:KAD.pkt.bot,KAD.pkt.botDzien-(b.kad||0)));b.kad=(b.kad||0)+kad;k.kp=(k.kp||0)+kad;
+  const gral=win||!m.zagr||m.zagr.p>=MINKART; // przegrana płaci tylko temu, kto naprawdę grał
+  const diety=!gral?0:Math.max(0,Math.min(win?E.wygrana:E.przegrana,EKO.bot.tydzDiety-b.diety)),mandat=Math.max(0,Math.min(win?E.mandat:0,EKO.bot.tydzMandat-b.mandat));
+  const kad=!gral?0:Math.max(0,Math.min(!win||m.bot==='zaspany'?KAD.pkt.bot:m.bot==='trudny'?KAD.pkt.botTrudny:KAD.pkt.botWygrana,KAD.pkt.botTydz-(b.kad||0)));b.kad=(b.kad||0)+kad;k.kp=(k.kp||0)+kad;
    b.diety+=diety;b.mandat+=mandat;k.diety+=diety;k.mandat+=mandat;k.bw=(k.bw||0)+(win?1:0);k.bl=(k.bl||0)+(win?0:1);brudne=true;
-   wyslij(m,'p',{nagroda:{diety,mandat,kad,bot:true,limit:b.diety>=EKO.bot.dzienDiety}});return}const U=m.uid||{},grane=m.S.results&&m.S.results.length>0;
+   wyslij(m,'p',{nagroda:{diety,mandat,kad,bot:true,limit:b.diety>=EKO.bot.tydzDiety,bez:gral?'':`Bez nagrody: za przegraną dostajesz ją, gdy zagrasz co najmniej ${MINKART} karty.`}});return}const U=m.uid||{},grane=m.S.results&&m.S.results.length>0;
  const a=U.p&&KONTA[U.p],b=U.o&&KONTA[U.o];let dr={p:0,o:0};
  if(m.rank&&a&&b&&(zwyc==='p'||zwyc==='o')){const ea=1/(1+10**((b.r-a.r)/400)),sa=zwyc==='p'?1:0;dr.p=EKO.K*(sa-ea);dr.o=-dr.p;if(!grane)dr[zwyc]=0;a.r+=dr.p;b.r+=dr.o}
  for(const s of['p','o']){const k=U[s]&&KONTA[U[s]];if(!k)continue;const win=zwyc===s,rem=zwyc!=='p'&&zwyc!=='o';let gz={d:0,awans:false};const ryw=U[s==='p'?'o':'p'],para=paraDzis(U[s],ryw&&KONTA[ryw]?ryw:null),bez=bezNagrody(m,s,U[s],ryw&&KONTA[ryw]?ryw:null,grane),placi=!bez,rank=!!m.rank&&(grane||!win);if(m.rank)para.r++;if(placi)para.n++;if(rank){if(win)k.w++;else if(rem)k.d++;else k.l++;if(!rem)gz=gwZmiana(k,win)}
@@ -229,7 +236,7 @@ function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
  if(m.S.screen==='vote'){m.ack.o=true;return}
  if(m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
  m.bt=setTimeout(()=>{m.bt=null;if(M.get(m.kod)!==m||!m.S||m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
-  G.setSkill(1,G.POZIOMY[m.bot][1]);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},m.prz===m.S.turn?0:Math.max(m.bn?G.tempoP(m.tempo)[1]:700,(m.czFx||0)-Date.now()+G.tempoP(m.tempo)[0]))} // tak samo jak w meczu liczonym w przeglądarce (aiTurn)
+  G.setSkill(1,G.POZIOMY[m.bot][1]);G.setPatrzy(false,m.bot==='trudny');wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1);G.setPatrzy(false,false)},m.prz===m.S.turn?0:Math.max(m.bn?G.tempoP(m.tempo)[1]:700,(m.czFx||0)-Date.now()+G.tempoP(m.tempo)[0]))} // tak samo jak w meczu liczonym w przeglądarce (aiTurn)
 function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=S0.cur===side&&S0.screen==='play';
  if(a==='mull'){if(S0.screen!=='mull'||m.got[side])return'Karty już wybrane.';const idx=[...new Set((args[0]||[]).filter(Number.isInteger))];
   const e=wGrzeCicho(m,side,S=>{const h=S.hand.p;if(idx.some(k=>k<0||k>=h.length))return'Zły wybór kart.';const back=idx.map(k=>h[k]);S.hand.p=h.filter((_,k)=>!idx.includes(k));S.deck.p.push(...back);G.shuf(S.deck.p);for(let k=0;k<back.length;k++)G.draw('p')});
@@ -320,6 +327,7 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
   if(u.pathname==='/api/test'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});if(!TESTOK())return json(res,{blad:'Tryb testowy jest wyłączony.'});KONTA[UID].test=!!b.on;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||paczka(UID))}
   if(u.pathname==='/api/kadencja'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||kadOdbierz(UID,b.wybor==null?null:String(b.wybor)))}
+  if(u.pathname==='/api/tydzien'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||tygodniowa(UID))}
   if(u.pathname==='/api/legenda'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||wezLegende(UID,String(b.id)))}
   if(u.pathname==='/api/nowy'||u.pathname==='/api/dolacz'||u.pathname==='/api/szukaj'){const t0=talia(b.talia);if(t0){const brak=maKarty(UID,t0);if(brak)return json(res,{blad:UID?`Nie masz jeszcze karty: ${brak.n}.`:'Tą talią zagrasz po zalogowaniu. Talie podstawowe są dla każdego.'})}}
   if(u.pathname==='/api/szukaj'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});
