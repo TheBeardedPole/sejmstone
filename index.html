@@ -1742,6 +1742,70 @@ html body .fin .wyn,html body .ustw{display:none}
 @media (min-width:1900px) and (min-height:1180px){html body .mull .hrow .card{zoom:1.5}}
 @media (min-width:2200px) and (min-height:1340px){html body .mull .hrow .card{zoom:1.75}}
 @media (min-width:3000px) and (min-height:1900px){html body .mull .hrow .card{zoom:2.5}}
+/* sala na ekranach wyższych niż 1080p: ta sama kompozycja w skali (--s = 1px przy 1920x1080), tylko ławy rosną szybciej */
+@media (min-width:1900px) and (min-height:1081px){
+ :root{--s:min(calc(100vh/1080),calc(100vw/1920));--hh:calc(var(--s)*112);--th:calc(var(--s)*116);--hv:calc(var(--s)*152);--mpw:min(calc(158px + (100vh - 1080px)*.19),calc((100vw - 470px)/6.7))}
+ html body.ingame .table{grid-template-columns:calc(var(--s)*264) minmax(0,1fr) calc(var(--s)*132);gap:calc(var(--s)*12);padding:calc(var(--s)*10) calc(var(--s)*12) var(--hv)}
+ html body.ingame .row6{gap:calc(var(--s)*16)}
+ /* posłowie */
+ html body .mp.mp .cn{font-size:calc(var(--mpw)*.088)}html body .mp.mp .cn.xl{font-size:calc(var(--mpw)*.08)}
+ html body .mp.mp :is(.a,.h){min-width:calc(var(--mpw)*.253);height:calc(var(--mpw)*.253);font-size:calc(var(--mpw)*.165);border-radius:calc(var(--mpw)*.038)}
+ html body .mp.mp .a{border-bottom-right-radius:0}
+ html body .mp.mp .cbg{width:calc(var(--mpw)*.152);height:calc(var(--mpw)*.152)}
+ html body .mp.mp .vc{font-size:calc(var(--mpw)*.114)}
+ html body .mp.mp .rk{font-size:calc(var(--mpw)*.082)}
+ html body .mp.mp .slw{font-size:calc(var(--mpw)*.082)}html body .mp.mp.teraz .slw.k-adv{font-size:calc(var(--mpw)*.095)}
+ html body .mp.mp .licz{font-size:calc(var(--mpw)*.076)}
+ html body .mp.mp .polt{font-size:calc(var(--mpw)*.095)}
+ html body .mp .bojk{font-size:calc(var(--mpw)*.082)}html body .mp .mgn{width:calc(var(--mpw)*.29)}
+ html body .mp.mp.taunt::before{font-size:calc(var(--mpw)*.089)}html body .mp.mp.taunt.najp::before{font-size:calc(var(--mpw)*.107)}
+ html body .mp .ics i,html body .mp .ics i.k-adv{width:calc(var(--mpw)*.14);height:calc(var(--mpw)*.14)}html body .mp .ics svg{width:60%;height:60%}
+ html body .mp .vlab{font-size:calc(var(--s)*13)!important}
+ /* paski graczy */
+ html body .hbar{width:100%;max-width:calc(var(--s)*1240);justify-self:center;gap:calc(var(--s)*14)}
+ html body .hbar :is(.hl,.hr){gap:calc(var(--s)*12)}
+ html body .hbar .hn b{font-size:calc(var(--s)*20)}html body .hbar .hn small{font-size:calc(var(--s)*12.5)}
+ html body .hbar .hpt{font-size:calc(var(--s)*13);max-width:calc(var(--s)*112)}
+ html body .hpow b{width:calc(var(--s)*23);height:calc(var(--s)*25);font-size:calc(var(--s)*14);top:calc(var(--s)*-9)}
+ html body .hbar .capx b{font-size:calc(var(--s)*19)}html body .hbar.o .capx b{font-size:calc(var(--s)*15)}
+ html body .hbar .capx i{width:calc(var(--s)*15);height:calc(var(--s)*18)}html body .hbar.o .capx i{width:calc(var(--s)*10);height:calc(var(--s)*12)}
+ html body .hbar .capx i:is(.zad,.zadn){width:calc(var(--s)*19)!important;height:calc(var(--s)*23)!important}
+ html body .hbar .capx small{font-size:calc(var(--s)*13)}
+ html body .hbar .secs i{width:calc(var(--s)*30);height:calc(var(--s)*30);font-size:calc(var(--s)*16)}
+ /* tablica */
+ html body .tab{max-width:calc(var(--s)*940);grid-template-columns:calc(var(--s)*138) minmax(0,1fr) calc(var(--s)*128);padding:calc(var(--s)*6)}
+ html body .tab>div{padding:calc(var(--s)*4) calc(var(--s)*12)}
+ html body .tab .tt strong{font-size:calc(var(--s)*16)}html body .tab .tt em{font-size:calc(var(--s)*12)}
+ html body .tab :is(.tw,.te) span{font-size:calc(var(--s)*12)}html body .tab .tnote{font-size:calc(var(--s)*11.5)}
+ html body .tab .tn small{font-size:calc(var(--s)*13)}html body .tab .ts{gap:calc(var(--s)*12)}
+ html body .tab .pips{gap:calc(var(--s)*4);margin-top:calc(var(--s)*5)}html body .tab .pips i{width:calc(var(--s)*9);height:calc(var(--s)*9)}
+ html body .koh{font-size:calc(var(--s)*11.5)}
+ /* porządek obrad */
+ html body .agenda{padding:calc(var(--s)*10);gap:calc(var(--s)*8)}
+ html body .agenda h4{font-size:calc(var(--s)*13)}html body .agenda h4 button{font-size:calc(var(--s)*12);min-height:calc(var(--s)*28)}
+ html body .druk{padding:calc(var(--s)*9) calc(var(--s)*12) calc(var(--s)*10)}html body .druk:not(.cur){padding:calc(var(--s)*7) calc(var(--s)*12)}
+ html body .druk h3{font-size:calc(var(--s)*15.5)}html body .druk.cur h3{font-size:calc(var(--s)*19)}
+ html body .druk :is(.dm,.real){font-size:calc(var(--s)*13)}html body .druk .dn{font-size:calc(var(--s)*12);margin-bottom:calc(var(--s)*7)}
+ html body .druk.cur :is(.dk2,.de){font-size:calc(var(--s)*14)}html body .druk .stmp{font-size:calc(var(--s)*13)}
+ html body .druk.done h3{padding-right:calc(var(--s)*88)}
+ html body .druk .med{width:calc(var(--s)*28);height:calc(var(--s)*28)}html body .druk .med .gi{width:58%;height:58%}
+ html body .druk .de .eic{width:calc(var(--s)*30);height:calc(var(--s)*30);padding:calc(var(--s)*5)}
+ html body .hist .hk{width:calc(var(--s)*17);height:calc(var(--s)*17)}html body .hist .hk svg{width:70%;height:70%}
+ /* prawa kolumna i podpowiedź */
+ html body .pile{width:auto;font-size:calc(var(--s)*12)}html body .pile .cback{width:calc(var(--s)*56);height:calc(var(--s)*76)}
+ html body .endb{width:calc(var(--s)*124);min-height:calc(var(--s)*72);font-size:calc(var(--s)*17)}
+ html body .eot small{font-size:calc(var(--s)*12);margin-top:calc(var(--s)*9)}html body .eot .czas{font-size:calc(var(--s)*30)}
+ html body.ingame .top .ghost{font-size:calc(var(--s)*13);min-height:calc(var(--s)*32);padding:0 calc(var(--s)*12)}
+ html body.ingame .banner:not(:empty){font-size:calc(var(--s)*14)!important;width:calc(var(--s)*330)}
+ html body #pvbox{width:calc(var(--s)*330);font-size:calc(var(--s)*14)}html body #pvbox h5{font-size:calc(var(--s)*15)}html body #pvbox h5 em{font-size:calc(var(--s)*12)}
+ html body .dragghost:not(.small){transform:translate(-50%,-50%) scale(var(--hs,.62))}
+ html body .hand .hrow .card:is(:hover,.sel,:focus-visible){--hs2:max(1.04,calc(var(--hs)*1.615))}
+ html body .hand .hrow .card:is(:hover,:focus-visible):not(.sel){transform:translate(calc(-50% + var(--x,0px)),calc(var(--hb,-200px) - 4px)) scale(var(--hs2))!important}
+}
+/* podgląd karty i objaśnienia rosną razem z salą */
+@media (min-width:2000px) and (min-height:1230px){html body #hov>*{zoom:1.15}html body #hov.dock{width:304px}}
+@media (min-width:2300px) and (min-height:1340px){html body #hov>*{zoom:1.33}html body #hov.dock{width:352px}}
+@media (min-width:3400px) and (min-height:1900px){html body #hov>*{zoom:1.9}html body #hov.dock{width:502px}}
 </style>
 </head>
 <body>
@@ -3427,7 +3491,7 @@ let FAN={cx:0,sp:0,n:0};
 function fanHand(order){const h=document.getElementById('hand');if(!h)return;const C=order||[...h.children],n=C.length;if(!n)return;
   const hv=document.querySelector('.hand').offsetHeight,hs=hv/236,hgt=356,cw=190*hs,W=innerWidth,st0=document.documentElement.style;
   st0.setProperty('--hs',hs.toFixed(3));st0.setProperty('--hb',(hv-hgt*hs).toFixed(0)+'px');
-  const sp=n>1?Math.min(cw*.96,(Math.min(W*(W<820?.92:.5),980)-cw)/(n-1)):0,st=n>1?Math.min(3.5,20/(n-1)):0;
+  const sp=n>1?Math.min(cw*.96,(Math.min(W*(W<820?.92:.5),980*Math.max(1,hv/152))-cw)/(n-1)):0,st=n>1?Math.min(3.5,20/(n-1)):0;
   C.forEach((c,i)=>{const k=i-(n-1)/2;c.style.setProperty('--x',(k*sp).toFixed(1)+'px');c.style.setProperty('--r',(k*st).toFixed(2)+'deg');c.style.setProperty('--y',Math.min(14,k*k*st*.35).toFixed(1)+'px');c.style.zIndex=i+1});
   const r=h.getBoundingClientRect();FAN={cx:r.left+r.width/2,sp,n}}
 function handSlot(x){return FAN.sp?Math.max(0,Math.min(FAN.n-1,Math.round((x-FAN.cx)/FAN.sp+(FAN.n-1)/2))):0}
@@ -3562,7 +3626,7 @@ function showHov(el){
   const hv=document.getElementById('hov'),h=hovHtml(el);if(!h){hideHov();return}
   hovEl=el;hv.innerHTML=h;hv.hidden=false;
   hv.classList.toggle('dock',!!el.dataset.u&&innerWidth>820);if(hv.classList.contains('dock')){hv.style.left='12px';hv.style.top='8px';return}
-  let r=el.getBoundingClientRect();if(el.dataset.hh!=null){const g=el.closest('.agenda');if(g){const R=g.getBoundingClientRect();r={left:R.left,right:R.right,top:r.top,height:r.height}}}if(el.dataset.h!=null){const cx=r.left+r.width/2;r={left:cx-104,right:cx+104,top:innerHeight-380,height:360}}const w=hv.offsetWidth,hh=hv.offsetHeight;
+  let r=el.getBoundingClientRect();if(el.dataset.hh!=null){const g=el.closest('.agenda');if(g){const R=g.getBoundingClientRect();r={left:R.left,right:R.right,top:r.top,height:r.height}}}if(el.dataset.h!=null){const cx=r.left+r.width/2,k=Math.max(1,document.querySelector('.hand').offsetHeight/152);r={left:cx-104*k,right:cx+104*k,top:innerHeight-380*k,height:360*k}}const w=hv.offsetWidth,hh=hv.offsetHeight;
   let x=r.right+12;if(x+w>innerWidth-8)x=r.left-12-w;if(el.dataset.koal&&innerWidth>1000)x=12;if(x<8)x=Math.max(8,(innerWidth-w)/2);
   const y=Math.min(Math.max(8,r.top+r.height/2-hh/2),Math.max(8,innerHeight-hh-8));
   hv.style.left=x+'px';hv.style.top=y+'px'}
