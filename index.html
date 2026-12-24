@@ -4104,7 +4104,7 @@ function tip(){
     ['speech',()=>units('p').some(unitReady)&&!targets('atk','p').length,'Nie ma z kim debatować? Przeciągnij posła na mównicę, a rywal straci głosy w najbliższym głosowaniu.'],
     ['ryz',()=>turnsToVote()<=4&&units('p').some(u=>riskOf(u,'p').p),'Plakietka z procentami na pośle to ryzyko w głosowaniu. Wagarowicz może nie przyjść, a Buntownik oddać głosy rywalowi.'],
     ['vote',()=>turnsToVote()<=2,'Zaraz głosowanie. Wygrywa wyższy wynik na tablicy, czyli suma Wpływu posłów z premiami. Dwie wygrane ustawy kończą mecz.'],
-    ['koal',()=>tierOf('p').k!=='jeden',`Posłowie różnych klubów na twojej sali tworzą koalicję. ${DOTYK?'Dotknij nazwy klubu':'Najedź na nazwę klubu'} przy swoim portrecie, a zobaczysz, co ci daje.`],
+    ['koal',()=>tierOf('p').k!=='jeden',`Posłowie różnych klubów na twojej sali tworzą koalicję. ${DOT?'Dotknij nazwy klubu':'Najedź na nazwę klubu'} przy swoim portrecie, a zobaczysz, co ci daje.`],
     ['power',()=>powerReady(),'Okrągły przycisk przy twoim portrecie to moc klubu. Możesz jej użyć raz na turę.']];
   const id=S.turn+'/'+S.uid0;
   if(tipNow&&tipNow.t===id){const c=C.find(c=>c[0]===tipNow.k);if(c&&c[1]())return c[2]}
