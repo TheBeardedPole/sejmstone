@@ -3445,12 +3445,13 @@ function predict(run){
     const b=pvSnap();const r=run();if(r)break;outs.push(pvDiff(b));if(!used)break}}
   catch(e){outs.length=0}finally{S=save;FAST=sf;Math.random=r0;PV=false;NET=net}
   if(!outs.length)return null;
-  const P=outs[0],J=x=>JSON.stringify(x),rand=outs.some(o=>J(o.u)!==J(P.u)||o.dp!==P.dp||o.do!==P.do);
-  if(rand){const ids=new Set(outs.flatMap(o=>Object.keys(o.u)));P.u={};for(const id of ids){const v=outs.map(o=>J(o.u[id]||null));P.u[id]=v.every(x=>x===v[0])?outs[0].u[id]:{rand:1}}}
+  const P=outs[0],J=x=>JSON.stringify(x),U=outs.map(o=>o.u),T=outs.map(o=>o.txt),rand=['u','dp','do','txt','v','eff'].some(k=>outs.some(o=>J(o[k])!==J(P[k])));
+  if(rand){const ids=new Set(U.flatMap(u=>Object.keys(u)));P.u={};for(const id of ids){const v=U.map(u=>J(u[id]||null));P.u[id]=v.every(x=>x===v[0])?U[0][id]:{rand:1}}
+    for(const k of['dp','do','eff'])if(outs.some(o=>o[k]!==P[k]))P[k]=0;P.txt=T[0].filter(t=>T.every(x=>x.includes(t)));P.los=T.some(x=>x.length>P.txt.length)} // losowe wiersze znikają, zamiast udawać pewne
   P.rand=rand;if(rand&&outs.some(o=>J(o.v)!==J(P.v)))P.v=null;return P}
 const sg=n=>(n>0?'+':'−')+Math.abs(n);
 function clearPV(){pvKey='';for(const b of document.querySelectorAll('.tn .dl'))b.remove();for(const b of document.querySelectorAll('.pvb'))b.remove();for(const el of document.querySelectorAll('.pvx'))el.classList.remove('pvx','pvdie');const bx=document.getElementById('pvbox');if(bx)bx.hidden=true}
-function showPV(P,title){
+function showPV(P,title,opis){
   for(const b of document.querySelectorAll('.pvb,.tn .dl'))b.remove();for(const el of document.querySelectorAll('.pvx'))el.classList.remove('pvx','pvdie');
   if(P&&P.v)for(const o of['p','o'])if(P.v[o]){const n=document.querySelector('#tally .tn.'+o);if(n){const i=document.createElement('i');i.className='dl '+(P.v[o]>0?'good':'bad');i.textContent=sg(P.v[o]);n.appendChild(i)}}
   const bx=document.getElementById('pvbox');if(!P){bx.hidden=true;return}
@@ -3460,40 +3461,41 @@ function showPV(P,title){
       for(const k of e.nf||[])parts.push(PVF[k]);if(e.sw)parts.push('Zmienia stronę');if(e.cc)parts.push('→ '+(CN[e.cc]||e.cc));
       t=parts.join(' · ');c=(e.dh<0||e.da<0)?'bad':(e.dh>0||e.da>0)?'good':'st'}
     const b=document.createElement('span');b.className='pvb '+c+(t.length>6?' long':'');b.textContent=t;el.appendChild(b)}
-  const L=P.txt.filter(t=>!/^(Zagrywasz|Używasz mocy)/.test(t)).slice(0,6);if(P.dp>0&&!L.some(t=>/dobier|wraca na rękę/i.test(t)))L.push(`Dobierasz ${P.dp} ${P.dp===1?'kartę':'karty'}.`);if(P.do>0)L.push(`Przeciwnik dobiera ${P.do}.`);if(P.eff&&!L.some(t=>/efekt/i.test(t)))L.push('Zmienia się efekt ustawy.');
+  const L=P.txt.filter(t=>!/^(Zagrywasz|Używasz mocy)/.test(t)).slice(0,6);if(P.rand&&opis&&(P.los||!L.length))L.unshift(opis);if(P.dp>0&&!L.some(t=>/dobier|wraca na rękę/i.test(t)))L.push(`Dobierasz ${P.dp} ${P.dp===1?'kartę':'karty'}.`);if(P.do>0)L.push(`Przeciwnik dobiera ${P.do}.`);if(P.eff&&!L.some(t=>/efekt/i.test(t)))L.push('Zmienia się efekt ustawy.');
   if(P.k&&!P.rand)P.k.forEach((q,i)=>{if(!q)return;const[a,n]=q,z=n?` (${n.g}:${n.h})`:'',w=i?'Rywal: ':'';if(!a&&n&&n.n)L.push(`${w}Szorstka przyjaźń${z}: +${n.n} głosy.`);else if(a&&!(n&&n.n))L.push(`${w}Koniec równowagi${z}: −${a} głosy.`)});
   if(P.v){if(P.v.p)L.push(`Twój wynik na tablicy: ${sg(P.v.p)}.`);if(P.v.o)L.push(`Wynik rywala: ${sg(P.v.o)}.`)}
-  bx.innerHTML=`<h5>${esc(title)}${P.rand?' <em>część efektu jest losowa</em>':''}</h5>${L.map(t=>`<p>${esc(t)}</p>`).join('')||'<p>Wynik na tablicy się nie zmieni.</p>'}`;
+  bx.innerHTML=`<h5>${esc(title)}${P.rand?' <em>część efektu jest losowa</em>':''}</h5>${L.map(t=>`<p>${esc(t)}</p>`).join('')||`<p>${P.rand?'Skutek zależy od losu.':'Wynik na tablicy się nie zmieni.'}</p>`}`;
   const a=document.querySelector('.arena');const r=a?a.getBoundingClientRect():{left:innerWidth/2,width:0,top:80};
   bx.hidden=false;bx.style.left=Math.max(8,r.left+r.width/2-bx.offsetWidth/2)+'px';bx.style.top=Math.max(8,r.top-bx.offsetHeight-8)+'px'}
 function showWhy(title,why){showPV(null);const bx=document.getElementById('pvbox');bx.innerHTML=`<h5>${esc(title)} <em class="no">nie można zagrać</em></h5><p>${esc(why)}</p>`;
   const a=document.querySelector('.arena');const r=a?a.getBoundingClientRect():{left:innerWidth/2,width:0,top:80};bx.hidden=false;bx.style.left=Math.max(8,r.left+r.width/2-bx.offsetWidth/2)+'px';bx.style.top=Math.max(8,r.top-bx.offsetHeight-8)+'px'}
-function pvRun(key,title,run){if(key===pvKey)return;pvKey=key;showPV(predict(run),title)}
+function pvRun(key,title,run,opis){if(key===pvKey)return;pvKey=key;showPV(predict(run),title,opis)}
+const opisK=d=>d.spell?d.t:abText(d);
 function pvFromHover(el){
   if(!S||S.screen!=='play'||S.cur!=='p'||!el||TUT&&LEKCJE[TUT.i].info){if(pvKey)clearPV();return}
   const tm=S.tm,u=el.closest&&el.closest('[data-u]'),h=el.closest&&el.closest('#hand .card[data-h]'),pw=el.closest&&el.closest('#powerBtn');
   if(tm&&u&&tm.valid.includes(+u.dataset.u)){const id=+u.dataset.u;
     if(tm.kind==='atk')return pvRun('a'+tm.uid+'>'+id,'Debata',()=>debate('p',findU(tm.uid),findU(id)));
-    if(tm.kind==='spell')return pvRun('s'+tm.hi+'>'+id,D[S.hand.p[tm.hi]].n,()=>play('p',tm.hi,{tgt:id}));
-    if(tm.kind==='repl')return pvRun('r'+tm.hi+'>'+id,D[S.hand.p[tm.hi]].n,()=>play('p',tm.hi,{repl:id}));
-    if(tm.kind==='ab')return pvRun('b'+tm.uid+'>'+id,'Zdolność',()=>{resolveAb('p',findU(tm.uid),findU(id));S.tm=null});
-    if(tm.kind==='power')return pvRun('p>'+id,POWERS[S.power.p][0],()=>usePower('p',id))}
+    if(tm.kind==='spell')return pvRun('s'+tm.hi+'>'+id,D[S.hand.p[tm.hi]].n,()=>play('p',tm.hi,{tgt:id}),opisK(D[S.hand.p[tm.hi]]));
+    if(tm.kind==='repl')return pvRun('r'+tm.hi+'>'+id,D[S.hand.p[tm.hi]].n,()=>play('p',tm.hi,{repl:id}),opisK(D[S.hand.p[tm.hi]]));
+    if(tm.kind==='ab')return pvRun('b'+tm.uid+'>'+id,'Zdolność',()=>{resolveAb('p',findU(tm.uid),findU(id));S.tm=null},opisK(D[findU(tm.uid).d]));
+    if(tm.kind==='power')return pvRun('p>'+id,POWERS[S.power.p][0],()=>usePower('p',id),POWERS[S.power.p][1])}
   if(!tm&&h){const hi=+h.dataset.h,d=D[S.hand.p[hi]],why=canPlay('p',hi);if(why){if(pvKey!=='x'+hi){pvKey='x'+hi;showWhy(d.n,why)}return}
     if(d.spell&&spellKind(d)){if(pvKey)clearPV();return}
     if(!d.spell&&units('p').length>=SEATS){if(pvKey)clearPV();return}
-    return pvRun('h'+hi,d.n,()=>play('p',hi))}
+    return pvRun('h'+hi,d.n,()=>play('p',hi),opisK(d))}
   if(!tm&&u&&u.closest('#rowp')){const a=findU(+u.dataset.u);if(a&&attackOk('p',a)&&!targets('atk','p').length)return pvRun('sp'+a.u,'Przemówienie z mównicy (kliknij)',()=>speech('p',findU(a.u)))}
-  if(!tm&&pw){const k=S.power.p;if(!POWERS[k][2])return pvRun('pw',POWERS[k][0],()=>usePower('p'))}
+  if(!tm&&pw){const k=S.power.p;if(!POWERS[k][2])return pvRun('pw',POWERS[k][0],()=>usePower('p'),POWERS[k][1])}
   if(pvKey)clearPV()}
 function pvFromDrag(d0,x,y){
   const el=document.elementFromPoint(x,y);if(!el){if(pvKey)clearPV();return}
   const uel=el.closest('[data-u]'),uid=uel?+uel.dataset.u:null;
   if(d0.uid!=null){if(uid!=null&&d0.valid.includes(uid))return pvRun('a'+d0.uid+'>'+uid,'Debata',()=>debate('p',findU(d0.uid),findU(uid)));if(!d0.valid.length&&el.closest('#rowo,.hbar.o'))return pvRun('sp'+d0.uid,'Przemówienie z mównicy',()=>speech('p',findU(d0.uid)));if(pvKey)clearPV();return}
   const d=D[S.hand.p[d0.hi]];
-  if(d.spell&&d.tg){if(uid!=null&&d0.valid.includes(uid))return pvRun('s'+d0.hi+'>'+uid,d.n,()=>play('p',d0.hi,{tgt:uid}))}
-  else if(d.spell){if(el.closest('#table'))return pvRun('h'+d0.hi,d.n,()=>play('p',d0.hi))}
-  else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid))return pvRun('r'+d0.hi+'>'+uid,d.n,()=>play('p',d0.hi,{repl:uid}))}
-  else if(el.closest('#rowp,.arena'))return pvRun('h'+d0.hi,d.n,()=>play('p',d0.hi));
+  if(d.spell&&d.tg){if(uid!=null&&d0.valid.includes(uid))return pvRun('s'+d0.hi+'>'+uid,d.n,()=>play('p',d0.hi,{tgt:uid}),opisK(d))}
+  else if(d.spell){if(el.closest('#table'))return pvRun('h'+d0.hi,d.n,()=>play('p',d0.hi),opisK(d))}
+  else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid))return pvRun('r'+d0.hi+'>'+uid,d.n,()=>play('p',d0.hi,{repl:uid}),opisK(d))}
+  else if(el.closest('#rowp,.arena'))return pvRun('h'+d0.hi,d.n,()=>play('p',d0.hi),opisK(d));
   if(pvKey)clearPV()}
 document.addEventListener('mouseover',e=>{if(drag&&drag.on)return;pvFromHover(e.target)});
 document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('[data-u],#hand .card[data-h],#powerBtn'))pvFromHover(e.target)});
