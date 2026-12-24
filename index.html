@@ -4379,12 +4379,19 @@ function zostawTalie(txt){if(!niezapisana())return;const b={ids:[...C.ids],name:
 // zapisana talia do kreatora: karty, których nie ma już w grze, wypadają od razu
 function wezTalie(k){const s=loadDecks()[k];if(!s)return;zostawTalie();const ids=s.ids.filter(id=>byId.has(id)),n=s.ids.length-ids.length;
   Object.assign(C,{ids,name:s.n,main:s.main||'',editing:k,org:talSyg(s),ok:'',msg:!n?'':n===1?'Z talii zniknęła karta, której nie ma już w grze. Dobierz inną.':MARTWE})}
+// kod talii: zwykły tekst do skopiowania, na przykład „Moja talia: SEJM1/Razem/484,366,tb-grodzka”. Liczba po SEJM to wersja zapisu
+const kodTalii=t=>`${t.n.replace(/\s+/g,' ')}: SEJM1/${t.main||''}/${t.ids.join(',')}`;
+function zKodu(txt){const m=/^([^]*?):?\s*SEJM(\d+)\/([\w-]*)\/([\w,\s-]+)/.exec(String(txt||'').trim());if(!m)return{blad:'To nie jest kod talii. Szukaj tekstu, w którym jest SEJM1.'};if(m[2]!=='1')return{blad:'Ten kod jest z nowszej wersji gry. Odśwież stronę.'};
+  const W=[...new Set(m[4].replace(/\s/g,'').split(',').filter(Boolean))].slice(0,60).map(x=>/^\d+$/.test(x)?+x:x),ids=W.filter(id=>byId.has(id)&&!D[byId.get(id)].tok);
+  return ids.length?{n:m[1].trim().slice(0,40)||'Moja talia',main:Object.hasOwn(CN,m[3])&&m[3]!=='niez.'?m[3]:'',ids,brak:W.length-ids.length}:{blad:'W tym kodzie nie ma żadnej karty z gry.'}}
+function wczytajKod(){const r=zKodu(document.getElementById('dKod').value);if(r.blad){C.kod={...C.kod,txt:document.getElementById('dKod').value,blad:r.blad};renderDeck();return}
+  zostawTalie();Object.assign(C,{ids:r.ids,name:wolnaNazwa(r.n,loadDecks()),main:r.main,editing:null,org:null,kod:null,ok:'Wczytano talię z kodu. Zapisz ją, jeśli ma zostać.',msg:r.brak?`Wczytano talię z kodu, ale bez ${r.brak===1?'jednej karty, której':`${r.brak} kart, których`} nie ma już w grze.`:''});renderDeck();markGrid()}
 let view='start',rulesOpen=false,inspect=null;
 const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
 function toggleCard(i){
   const d=D[i];
   if(C.ids.includes(d.id)){C.ids=C.ids.filter(x=>x!==d.id);C.msg=''}
-  else if(!mam(d)){C.msg=KONTO?`Nie masz jeszcze: ${d.n}. ${d.tb||d.zest?'Legendy':'Wypada z paczek.'}`:'Tę kartę trzeba zdobyć. Zaloguj się i graj, karty dostajesz za mecze.'}
+  else if(!mam(d)){C.msg=C.zdob=`Nie masz jeszcze: ${d.n}. ${jakZdobyc(d)}`}
   else{const l=deckIdx(),m=deckOk(l,d,C.main||undefined);C.msg=m&&l.length>=DECKN?'Talia jest pełna. Wyjmij kartę, żeby dodać tę.':m;if(!m)C.ids.push(d.id)}
   renderDeck();markGrid()}
 function fillDeck(){ // dobiera pod główny klub: najpierw jego posłowie według krzywej kosztów, potem kluby, które głosują najbliżej, na końcu wnioski. Tylko karty, które gracz ma
@@ -4399,42 +4406,53 @@ function fillDeck(){ // dobiera pod główny klub: najpierw jego posłowie wedł
     return list};
   let naj=have,B=null;for(let k=0;k<30&&(!B||B.length);k++){const l=proba(),b=taliaBledy(l.map(i=>D[i].id),C.main);if(!B||b.length<B.length){naj=l;B=b}}
   const mc=C.main;C.ids=naj.map(i=>D[i].id);C.msg=mc&&naj.filter(i=>D[i].c===mc&&!D[i].spell).length<mainMin(mc)?`Nie masz jeszcze dość posłów tego klubu (${CN[mc]}). Wybierz inny główny klub albo zdobądź jego karty.`:'';renderDeck();markGrid()}
-const KWF={adv:d=>d.adv,pol:d=>d.pol,mil:d=>d.mil,loko:d=>!!d.loko,swing:d=>d.swing,ochr:d=>d.ab==='security',waga:d=>d.risk==='waga',bunt:d=>d.risk==='bunt',office:d=>!!officeName(d),podla:d=>d.klasa==='Podła kreatura'};
-const KWL={adv:'Ad vocem',pol:'Polemika',mil:'Milczek',loko:'Lokomotywy',ochr:'Ochrona',waga:'Wagarowicze',bunt:'Buntownicy',office:'Z urzędem',podla:'Podłe kreatury'};
+const KWF={dob:d=>/dobier/i.test(abText(d)),obr:d=>/\d obraże|obrażeń, ile/i.test(abText(d)),rap:d=>/raport/i.test(abText(d)),utaj:d=>!!d.sec||/utajnion/i.test(abText(d)),adv:d=>d.adv,pol:d=>d.pol,mil:d=>d.mil,loko:d=>!!d.loko,swing:d=>d.swing,ochr:d=>d.ab==='security',waga:d=>d.risk==='waga',bunt:d=>d.risk==='bunt',office:d=>!!officeName(d),podla:d=>d.klasa==='Podła kreatura'};
+const KWL={adv:'Ad vocem',pol:'Polemika',mil:'Milczek',loko:'Lokomotywy',ochr:'Ochrona',waga:'Wagarowicze',bunt:'Buntownicy',office:'Z urzędem',podla:'Podłe kreatury',dob:'Dobieranie kart',obr:'Zadawanie obrażeń',rap:'Raporty',utaj:'Utajnione'};
+// szukanie: bez polskich znaków, każde słowo osobno, w nazwisku, klubie, urzędzie, słowach kluczowych i opisie karty
+const bezOg=s=>(' '+String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'')+' ').replace(/[^a-z0-9]+/g,' '),SZC=[];
+const szukDane=d=>SZC[d.i]||(SZC[d.i]=[bezOg(d.n),bezOg([CN[d.spell?d.cl:d.c],d.spell?d.cl:d.c,(d.spell?d.cl:d.c)==='Konfederacja_KP'?'KKP':'',d.off,d.spell?'':officeName(d)].join(' ')),bezOg([typeOf(d),...kwOf(d).map(k=>KWD[k][0]),d.risk?RISK[d.risk][0]:'',d.klasa,abText(d)].join(' '))]);
+// 0: początek imienia lub nazwiska, 1: klub albo urząd, 2: reszta, -1: nie pasuje. Krótkie słowo liczy się tylko od początku wyrazu
+function szukRanga(d,W){let r=0;for(const w of W){const[n,k,t]=szukDane(d),p=' '+w,x=n.includes(p)?0:k.includes(p)?1:n.includes(w)||t.includes(w.length<4?p:w)||w.length>3&&k.includes(w)?2:-1;if(x<0)return-1;r=Math.max(r,x)}return r}
 // grupy przy sortowaniu po klubie: wnioski ogólne, potem kluby od największego, na końcu zestawy ultralegend
 const KOLK=Object.keys(CC).filter(c=>c!=='niez.').sort((a,b)=>(SIZE[b]||0)-(SIZE[a]||0));
 const grupaK=d=>d.zest?90:d.spell&&!d.cl?-1:(k=>k<0?80:k)(KOLK.indexOf(d.spell?d.cl:d.c));
 const grupaN=k=>k===90?'Zestawy ultralegend':k===-1?'Dla każdej talii':k===80?'Niezrzeszeni':CN[KOLK[k]];
 function filtered(){
-  const q=C.q.trim().toLowerCase();
-  const r=D.filter(d=>!d.tok&&(!C.tb||d.tb||d.zest)&&(!q||d.n.toLowerCase().includes(q)||(d.off||'').toLowerCase().includes(q))&&(!C.club||(C.club==='spell'?d.spell:d.spell?d.cl===C.club&&!d.zest:d.c===C.club))&&(!C.rar||d.rar===C.rar)&&(!C.cost||d.cost===+C.cost)&&(!C.kw||(!d.spell&&KWF[C.kw](d))));
+  const W=bezOg(C.q).trim().split(' ').filter(Boolean),rg={};
+  const r=D.filter(d=>!d.tok&&(!C.tb||d.tb||d.zest)&&(!C.nowe||C.nowe.includes(d.id))&&(!C.own||mam(d)===(C.own==='mam'))&&(!W.length||(rg[d.i]=szukRanga(d,W))>=0)&&(!C.club||(C.club==='spell'?d.spell:d.spell?d.cl===C.club&&!d.zest:d.c===C.club))&&(!C.rar||d.rar===C.rar)&&(!C.cost||d.cost===+C.cost)&&(!C.kw||KWF[C.kw](d)));
   const ro={legendary:0,epic:1,rare:2,common:3};
   const by={cost:(a,b)=>a.cost-b.cost||(b.atk+b.hp)-(a.atk+a.hp)||a.n.localeCompare(b.n,'pl'),atk:(a,b)=>b.atk-a.atk||a.cost-b.cost,hp:(a,b)=>b.hp-a.hp||a.cost-b.cost,name:(a,b)=>surname(a.n).localeCompare(surname(b.n),'pl'),rar:(a,b)=>ro[a.rar]-ro[b.rar]||a.cost-b.cost,club:(a,b)=>grupaK(a)-grupaK(b)||!!a.spell-!!b.spell||a.cost-b.cost||a.n.localeCompare(b.n,'pl')}[C.sort];
   if(C.tb&&C.sort==='cost'){const g=d=>D[d.zest?d.leg:d.i];return r.sort((a,b)=>g(a).cost-g(b).cost||g(a).n.localeCompare(g(b).n,'pl')||!!a.zest-!!b.zest)} // legenda, obok jej wydarzenie
-  return r.sort(by)}
+  r.sort(by);return W.length&&C.sort!=='club'?r.sort((a,b)=>rg[a.i]-rg[b.i]):r}
+const filtry=()=>!!(C.q||C.club||C.rar||C.cost||C.kw||C.own||C.tb||C.nowe);
 const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`;
 function collHtml(){
   const clubs=Object.keys(CC).filter(c=>D.some(d=>d.c===c));
   return`<div class="row" style="justify-content:space-between;align-items:center"><h2>Wszystkie karty: ${D.filter(d=>!d.tok).length}</h2><button class="ghost" id="closeColl">${S?'Wróć do meczu':'Wróć'}</button></div>
   <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb&&!d.tok).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej ${LEGN} legendarne i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. Kliknij kartę, żeby dodać ją do talii albo z niej wyjąć.</p>
   <div class="coll"><div><div class="filters">
-   <input id="fq" type="search" placeholder="Szukaj nazwiska lub urzędu" value="${esc(C.q)}" aria-label="Szukaj">
+   <input id="fq" type="search" placeholder="Nazwisko, klub, urząd, opis" value="${esc(C.q)}" aria-label="Szukaj">
    <select id="fclub" aria-label="Klub">${opt('','Wszystkie kluby i wnioski formalne',C.club)}${opt('spell','Tylko wnioski formalne',C.club)}${clubs.map(c=>opt(c,CN[c],C.club)).join('')}</select>
-   <select id="fcost" aria-label="Koszt">${opt('','Każdy koszt',C.cost)}${[1,2,3,4,5,6,7,8,9].map(c=>opt(c,'Koszt '+c,C.cost)).join('')}</select>
+   <select id="fcost" aria-label="Koszt">${opt('','Każdy koszt',C.cost)}${[...new Set(D.filter(d=>!d.tok).map(d=>d.cost))].sort((a,b)=>a-b).map(c=>opt(c,'Koszt '+c,C.cost)).join('')}</select>
    <select id="frar" aria-label="Rzadkość">${opt('','Każda rzadkość',C.rar)}${Object.keys(RN).map(r=>opt(r,RN[r],C.rar)).join('')}</select>
    <select id="fkw" aria-label="Słowo kluczowe">${opt('','Każde słowo kluczowe',C.kw)}${Object.keys(KWL).map(k=>opt(k,KWL[k],C.kw)).join('')}</select>
+   ${NETOK?`<select id="fown" aria-label="Posiadane">${opt('','Moje i do zdobycia',C.own||'')}${opt('mam',`Moje (${D.filter(d=>!d.tok&&mam(d)).length})`,C.own)}${opt('brak',`Do zdobycia (${D.filter(d=>!d.tok&&!mam(d)).length})`,C.own)}</select>`:''}
    <select id="fsort" aria-label="Sortowanie">${[['cost','Sortuj: koszt'],['atk','Sortuj: Wpływ'],['hp','Sortuj: Poparcie'],['name','Sortuj: nazwisko'],['rar','Sortuj: rzadkość'],['club','Sortuj: klub']].map(([v,l])=>opt(v,l,C.sort)).join('')}</select>
    <button type="button" id="ftb" class="ftb" aria-pressed="${C.tb}">Ultralegendy <b>${D.filter(d=>d.tb&&!d.tok||d.zest).length}</b></button>
-   <span class="cnt" id="fcnt"></span></div>
+   <span class="cnt" id="fcnt"></span><button type="button" class="ghost fwy" id="fwy" hidden>Wyczyść filtry</button></div>
    <div class="grid" id="grid"></div></div>
   <aside class="deckp" id="deckp"></aside></div>`}
+// karty rysujemy porcjami: następna dochodzi, gdy zbliżasz się do końca listy
+let GOBS=null;
 function renderGrid(){
-  if(!document.getElementById('grid'))return;
-  const list=filtered(),MX=C.sort==='club'?600:240;
+  if(GOBS){GOBS.disconnect();GOBS=null}const g=document.getElementById('grid');if(!g)return;
+  const list=filtered(),MX=typeof IntersectionObserver==='function'?48:1e4;let ile0=0;
   let gr=null;const ile={};if(C.sort==='club')for(const d of list)ile[grupaK(d)]=(ile[grupaK(d)]||0)+1;
   const nag=d=>{if(C.sort!=='club')return'';const k=grupaK(d);if(k===gr)return'';gr=k;return`<h3 class="gh">${esc(grupaN(k))} <small>${ile[k]}</small></h3>`};
-  document.getElementById('grid').innerHTML=list.slice(0,MX).map(d=>nag(d)+cardHtml(d.i,{cls:(C.ids.includes(d.id)?'in':'')+(mam(d)?'':' brak'),attr:`data-c="${d.i}"`})).join('')||'<p>Żadna karta nie pasuje do tych filtrów.</p>';
-  document.getElementById('fcnt').textContent=`kart: ${list.length}${list.length>MX?` (pokazuję ${MX}, zawęź filtry)`:''}`}
+  const porcja=()=>list.slice(ile0,ile0+=MX).map(d=>nag(d)+cardHtml(d.i,{cls:(C.ids.includes(d.id)?'in':'')+(mam(d)?'':' brak'),attr:`data-c="${d.i}"`})).join('');
+  g.innerHTML=porcja()||'<p>Żadna karta nie pasuje do tych filtrów.</p>';
+  if(list.length>ile0){const z=document.createElement('i');z.className='gkon';g.appendChild(z);GOBS=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;z.insertAdjacentHTML('beforebegin',porcja());GOBS.unobserve(z);if(list.length>ile0)GOBS.observe(z);else z.remove()},{root:document.getElementById('ov'),rootMargin:'900px'});GOBS.observe(z)}
+  document.getElementById('fcnt').textContent=`kart: ${list.length}${C.nowe?' (nowe)':''}`;document.getElementById('fwy').hidden=!filtry()}
 function markGrid(){for(const el of document.querySelectorAll('#grid [data-c]'))el.classList.toggle('in',C.ids.includes(D[+el.dataset.c].id))}
 function renderDeck(){
   szkicZapisz();if(!document.getElementById('deckp'))return;
@@ -4448,13 +4466,14 @@ function renderDeck(){
   document.getElementById('deckp').innerHTML=`<div class="dpas"><span><b>Talia ${ds.length}/${DECKN}</b><small>${ds.length&&!bl.length?'gotowa do gry':`wnioski ${sps}/${lim} · legendarne ${leg}/${LEGN}`}</small></span><button type="button" class="ghost" id="dOtw" aria-expanded="${!!C.otw}">${C.otw?'Schowaj':'Pokaż talię'}</button><button type="button" class="go" data-dsave="1" ${ds.length?'':'disabled'}>Zapisz</button></div><h3>${ed>=0?'Edycja talii':'Nowa talia'}<small class="nzap" ${niezapisana()?'':'hidden'}>${ed>=0?'niezapisane zmiany':'niezapisana'}</small></h3>
   <input id="dName" value="${esc(C.name)}" aria-label="Nazwa talii" maxlength="40">
   <label class="dklub"><span>Główny klub</span><select id="dMain"><option value="">${ds.length?`auto (${esc(CN[auto]||'–')})`:'auto'}</option>${clubsSel.map(c=>`<option value="${c}"${C.main===c?' selected':''}>${esc(CN[c])}</option>`).join('')}</select></label>
+  ${C.kod?`<div class="dkod"><label for="dKod">${C.kod.txt!=null&&!C.kod.wkl?(C.kod.ok?'Kod skopiowany. Wyślij go komu chcesz.':'Skopiuj ten kod:'):'Wklej kod talii:'}</label><textarea id="dKod" rows="4" spellcheck="false" ${C.kod.wkl?'':'readonly'}>${esc(C.kod.txt||'')}</textarea>${C.kod.blad?`<p role="alert">${esc(C.kod.blad)}</p>`:''}<div class="row">${C.kod.wkl?'<button class="go" id="dKodOk">Wczytaj</button>':''}<button class="ghost" id="dKodX">Zamknij</button></div></div>`:''}
   <div class="dmeta dst"><span>posłowie klubu <b${okMain||!ds.length?'':' class="zle"'}>${nMain}/${need}</b></span><span>zgodność <b>${ds.length?`${Math.round(dt.z*100)}%, ${DTN[dt.k].toLowerCase()}`:'–'}</b> <button type="button" class="coto" id="dCo" aria-expanded="${!!C.co}">co to?</button></span></div>${C.co?`<div class="tbl info"><b>Zgodność klubów</b>Jak często posłowie z innych klubów głosowali w Sejmie tak jak główny klub talii, przez ostatnie 6 miesięcy.<ul><li><strong>Zwarta</strong> (75% i więcej): bez dodatku.</li><li><strong>Szeroka</strong> (55–74%): możesz mieć 1 wniosek formalny więcej.</li><li><strong>Szeroki front</strong> (poniżej 55%): +1 kapitału w pierwszej turze.</li></ul></div>`:''}
   <div class="dmeta dst"><span>karty <b>${ds.length}/${DECKN}</b></span><span>wnioski <b>${sps}/${lim}</b></span><span>legendarne <b>${leg}/${LEGN}</b></span><span>epickie <b>${epi}/3</b></span>${ds.length?`<span>moc klubu <b>${POWERS[powerOf(mc)][0]}</b></span>`:''}</div>
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
-  ${C.msg?`<div class="warn${ds.length&&!bl.length?' info':''}" role="status">${esc(C.msg)}</div>`:zap?`<div class="warn ok" role="status">${esc(zap)}</div>`:''}${ds.length&&!bl.length?C.msg||zap?'':'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
+  ${C.msg?`<div class="warn${ds.length&&!bl.length?' info':''}" role="status">${esc(C.msg)}${C.zdob===C.msg?zdobBtn():''}</div>`:zap?`<div class="warn ok" role="status">${esc(zap)}</div>`:''}${ds.length&&!bl.length?C.msg||zap?'':'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
   <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty, żeby je dodać.</p>'}</div>
   <div class="dact"><div class="row">${S&&S.screen!=='over'?'':`<button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button>`}<button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
-  <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}${ed<0?`<button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button>`:''}</div></div>
+  <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}${ed<0?`<button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button>`:''}<button class="ghost" id="dKodK" ${ds.length?'':'disabled'}>Kopiuj kod</button><button class="ghost" id="dKodW">Wklej kod</button></div></div>
   ${saved.length?`<div class="dmeta dsav"><span>Zapisane talie</span>${ed>=0?'<button class="ghost" id="dClear">+ Nowa talia</button>':''}${saved.map((s,k)=>`<button class="ghost${k===ed?' on':''}" data-load="${k}">${esc(s.n)}</button>`).join('')}</div>`:''}`;panelWys()}
 // na komputerze panel talii sięga dokładnie do dołu okna, także zanim przewiniesz stronę: lista kart się przewija, przyciski zostają na wierzchu
 function panelWys(){const p=document.getElementById('deckp');if(p)p.style.setProperty('--dt',Math.max(24,Math.round(p.parentElement.getBoundingClientRect().top))+'px')}
@@ -4462,7 +4481,7 @@ if(!window.__norender){document.getElementById('ov').addEventListener('scroll',p
 function renderColl(){document.getElementById('ovp').innerHTML=collHtml();renderGrid();renderDeck()}
 function inspectHtml(i){
   const d=D[i];
-  const head=`<div class="in"><div>${cardHtml(i,{cls:'big',info:false})}</div><div><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">${esc(d.n)}</h2><button class="ghost" id="inspClose">Zamknij</button></div>`;
+  const head=`<div class="in"><div>${cardHtml(i,{cls:'big',info:false})}</div><div><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">${esc(d.n)}</h2><button class="ghost" id="inspClose">Zamknij</button></div>${d.tok||mam(d)?'':`<div class="tbl info"><b>Nie masz jeszcze tej karty</b>${esc(jakZdobyc(d))}${zdobBtn()}</div>`}`;
   if(d.spell)return head+`<dl><dt>Rodzaj</dt><dd>${d.zest?`Zestaw legendy: wchodzi do talii tylko razem z kartą ${esc(D[d.leg].n)}. Gdy legendy nie da się już znaleźć, a premia nie ma kogo wzmocnić: dobierasz kartę.`:'Wniosek formalny: działa od razu i znika.'}</dd><dt>Efekt</dt><dd>${esc(d.t)}</dd><dt>W Sejmie</dt><dd>${esc(d.real)}</dd><dt>Rzadkość</dt><dd>${RN[d.rar]}</dd></dl></div></div>`;
   return head+`<dl><dt>Klub</dt><dd>${esc(CN[d.c])}</dd>${d.off?`<dt>${d.tb?'Moc':'Urząd'}</dt><dd>${esc(d.off)}</dd>`:''}${officeName(d)&&!d.off?`<dt>${d.pers||d.ab==='club'?'Moc':'Urząd'}</dt><dd>${esc(officeName(d))}</dd>`:''}<dt>Grupy komisji</dt><dd>${(d.gs||[]).length?d.gs.map(g=>GR[g][0]).join(', '):'brak'}</dd>
   <dt>Głosy w wyborach 2023</dt><dd>${nf(d.nv||0)}</dd><dt>Wystąpienia poselskie</dt><dd>${nf(d.sp)}${RZAD.includes(d.pw)?' (bez wypowiedzi w imieniu rządu)':''}</dd>
@@ -4968,6 +4987,7 @@ document.addEventListener('click',e=>{
   if(q('#inspClose')||e.target.id==='insp'){hideInspect();return}
   if(q('#openColl')||q('#collBtn')){view='coll';render();document.getElementById('ov').scrollTop=0;return}
   if(q('#ftb')){C.tb=!C.tb;document.getElementById('ftb').setAttribute('aria-pressed',C.tb);renderGrid();return}
+  if(q('#fwy')){Object.assign(C,{q:'',club:'',rar:'',cost:'',kw:'',own:'',tb:false,nowe:null},C.sortP?{sort:C.sortP,sortP:''}:{});renderColl();document.getElementById('fq').focus({preventScroll:true});return}
   if(q('#closeColl')){view='start';render();return}
   if(el=q('[data-c]')){toggleCard(+el.dataset.c);return}
   if(el=q('[data-dr]')){C.ids=C.ids.filter(x=>String(x)!==el.dataset.dr);C.msg='';renderDeck();markGrid();return}
@@ -4975,6 +4995,10 @@ document.addEventListener('click',e=>{
   if(el=q('[data-dinfo]')){showInspect(+el.dataset.dinfo);return}
   if(q('#dFill')){fillDeck();return}
   if(q('#dClear')){const a=loadDecks(),k=edytK(a);zostawTalie(k<0?'Wyczyszczono talię.':'');Object.assign(C,{ids:[],msg:'',ok:'',editing:null,org:null},k<0?{}:{name:wolnaNazwa('Moja talia',a),main:''});renderDeck();markGrid();return}
+  if(q('#dKodK')){const t=kodTalii(taliaTeraz()),po=ok=>{C.kod={txt:t,ok};renderDeck();const x=document.getElementById('dKod');if(x){x.focus({preventScroll:true});x.select();x.scrollIntoView({block:'nearest'})}};try{navigator.clipboard.writeText(t).then(()=>po(true),()=>po(false))}catch(x){po(false)}return}
+  if(q('#dKodW')){C.kod={wkl:true,txt:''};renderDeck();const x=document.getElementById('dKod');x.focus({preventScroll:true});x.scrollIntoView({block:'nearest'});return}
+  if(q('#dKodX')){C.kod=null;renderDeck();return}
+  if(q('#dKodOk')){wczytajKod();return}
   if(q('#dOtw')){C.otw=!C.otw;renderDeck();document.getElementById('deckp').scrollTop=0;return}
   if(q('#dSave,[data-dsave]')||q('#dPlay')||q('#dKopia')){
     const a=loadDecks(),rec=taliaTeraz(),k=q('#dKopia')?-1:edytK(a);
@@ -5018,8 +5042,9 @@ document.addEventListener('click',e=>{
   if(el=q('#hand [data-h]')){selectHand(+el.dataset.h);return}
 });
 document.addEventListener('input',e=>{
-  const t=e.target,map={fq:'q',fclub:'club',fcost:'cost',frar:'rar',fkw:'kw',fsort:'sort'};
-  if(t.id==='fclub'&&t.value==='spell'&&C.sort==='cost'){C.sort='club';const f=document.getElementById('fsort');if(f)f.value='club'}
+  const t=e.target,map={fq:'q',fclub:'club',fcost:'cost',frar:'rar',fkw:'kw',fsort:'sort',fown:'own'};
+  if(t.id==='fsort')C.sortP='';if(t.id==='fclub'&&t.value!=='spell'&&C.sortP){C.sort=C.sortP;C.sortP='';const f=document.getElementById('fsort');if(f)f.value=C.sort}
+  if(t.id==='fclub'&&t.value==='spell'&&C.sort==='cost'){C.sortP='cost';C.sort='club';const f=document.getElementById('fsort');if(f)f.value='club'}
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
   if(t.id==='dName'){C.name=t.value;szkicZapisz();const z=document.querySelector('#deckp .nzap');if(z)z.hidden=!niezapisana()}});
 document.addEventListener('keydown',e=>{
