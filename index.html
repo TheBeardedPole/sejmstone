@@ -2038,6 +2038,12 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
  html body.dotyk.ingame .top .ghost,html body.dotyk.ingame #logBtn,html body.dotyk.ingame #tmCancel{min-height:44px}
 }
 /* audyt2: mecz2 */
+/* kapitał i pieczęcie */
+html body .capx i.spent:not(.zad){background:rgba(120,150,220,.28)}
+.capx .zadw{position:absolute;right:0;bottom:calc(100% + 5px);display:flex;gap:6px}html body .hbar .capx .zadw .zadl{position:static;margin:0}
+html body .capx .zadl.plus{background:#143a73;border-color:#7fb0ff;color:#eaf2ff!important}
+@media (max-height:520px){html body.ingame .capx .zadw{display:contents}}
+html body .hbar.p .seals i.on{background:var(--for);color:#04240f;box-shadow:none}html body .hbar.o .seals i.on{background:var(--ag);color:#fff;box-shadow:none}
 #pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
 #pytg h2{margin:0 0 6px;font:850 24px/1.1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;color:#0a1022}#pytg p{margin:0 0 14px}
@@ -3839,7 +3845,7 @@ function hovHtml(el){
   let left=el.dataset.dk!=null?`<div class="hcard">${cardHtml(d.i,{cls:'big',info:false})}</div>`:'',pts='';
   if(u){const A=atkParts(u,o),V=voteParts(u,o),a=A.reduce((s,x)=>s+x[1],0),v=V.reduce((s,x)=>s+x[1],0);
     left=`<div class="hcard">${cardHtml(d.i,{cls:'big',info:false,atk:a,hp:hpOf(u),mhp:u.mhp,por:u.trl?`troll-${u.trl}.webp`:u.mlod?`sawicki-${u.mlod}.webp`:undefined,nazwa:u.nick,spok:!!u.mlod})}</div>`;
-    pts=`<div class="kwp pts"><h4>Wpływ teraz: ${a} · Poparcie ${hpOf(u)}/${u.mhp+(bigMaj(u)?1:0)}${bigMaj(u)?' (z Większością +1)':''}</h4>${A.map((x,k)=>`<div><span>${esc(x[0])}</span><b>${k?'+':''}${x[1]}</b></div>`).join('')}<h4 style="margin-top:6px">Przy głosowaniu: ${Math.max(0,v)}</h4>${V.slice(A.length).map(x=>`<div><span>${esc(x[0])}</span><b>${x[1]>0?'+':''}${x[1]}</b></div>`).join('')||'<div><span>Bez premii przy tej ustawie</span></div>'}</div>`}
+    pts=`<div class="kwp pts"><h4>Wpływ teraz: ${a} · Poparcie ${hpOf(u)}/${u.mhp+(bigMaj(u)?1:0)}${bigMaj(u)?' (z Większością +1)':''}</h4>${A.map((x,k)=>`<div><span>${esc(x[0])}</span><b>${k&&x[1]?sg(x[1]):x[1]}</b></div>`).join('')}<h4 style="margin-top:6px">Przy głosowaniu: ${Math.max(0,v)}</h4>${V.slice(A.length).map(x=>`<div><span>${esc(x[0])}</span><b>${x[1]?sg(x[1]):0}</b></div>`).join('')||'<div><span>Bez premii przy tej ustawie</span></div>'}</div>`}
   return`${left}<div class="kws">${pts}${mech(d,u,o).filter(([t])=>!/^(Komisja|Większość|Wniosek formalny|Zdolność|Urząd|Throwback)/.test(t)).map(([t,x])=>`<div class="kwp"><h4>${esc(t)}</h4><p>${esc(x)}</p></div>`).join('')}</div>`}
 // ---------- podgląd efektu: akcja liczona na kopii stanu ----------
 let pvKey='';
@@ -4041,14 +4047,14 @@ function heroBar(o){
   const c=S.club[o],mine=o==='p',pk=S.power[o],pc=powerCost(c),t=tierOf(o),on=mine&&powerReady();
   const R0=S.screen==='voteanim'?S.results[S.voteView]:null,sc=S.score[o]-(R0&&!R0.void&&R0.win===o?1:0);
   const seals=`<span class="seals" title="Wygrane ustawy. Dwie dają zwycięstwo.">${[0,1].map(k=>`<i class="${sc>k?'on':''}">§</i>`).join('')}</span>`;
-  const nc=Math.max(S.max[o]+wlok(o),S.cap[o]),zk=S.cur===o?S.zak[o]:0;const zn=Math.min(S.zad[o]||0,nc);const caps=Array.from({length:nc},(_,k)=>`<i class="${k<S.cap[o]?'':k>=nc-zk?'spent zad':'spent'}${k>=nc-zn&&!(k>=nc-zk)?' zadn':''}"></i>`).join('');
+  const nc=Math.max(S.max[o]+wlok(o),S.cap[o]),zk=S.cur===o?S.zak[o]:0,nast=S.bonus[o]-S.zad[o];const caps=Array.from({length:nc},(_,k)=>`<i class="${k<S.cap[o]?'':k>=nc-zk?'spent zad':'spent'}"></i>`).join('');
   const tk=S.ponad[o]&&t.k!=='jeden'?'spojna':t.k;
   return`<div class="hbar ${o}${S.cur===o&&S.screen==='play'?' turn':''}"><div class="hl">${mine?'':`<span class="backs" title="Karty na ręce przeciwnika: ${S.hand.o.length}">${S.hand.o.map(()=>'<i class="cback"></i>').join('')}</span>`}
   <div class="hn" data-koal="${o}" tabindex="0"><b>${mine?'Ty':'Rywal'}: ${esc(CN[c]||S.names[o]||'')}</b><small>${t.k==='jeden'?'Sala z jednego klubu':`Koalicja: ${esc(TIERS[tk][0])} (${Math.round(t.lo*100)}%)`}</small></div>${seals}</div>
   ${ldr(c)}
   <div class="hr"><button class="hpow ${on?'on':''}${mine&&S.pused&&S.cur==='p'?' used':''}" ${mine?`id="powerBtn" ${on?'':'disabled'}`:'disabled'} title="${esc(POWERS[pk][0]+': '+POWERS[pk][1])}" aria-label="Moc klubu: ${esc(POWERS[pk][0])}"><b>${pc}</b>${picon(pk)}</button><span class="hpt" title="${esc(POWERS[pk][1])}">${esc(POWERS[pk][0])}</span>
   ${S.sec[o].length?`<span class="secs">${S.sec[o].map(k=>{const d=D.find(x=>x.spell===k);return`<i title="${mine?esc(`Twoje utajnione. ${d.n}: ${d.t.replace('Utajnione. ','')}`):'Utajnione rywala: nie wiesz, co je uruchomi'}">?</i>`}).join('')}</span>`:''}
-  <span class="capx" title="Kapitał: tyle możesz wydać w tej turze">${caps}<b>${S.cap[o]}/${S.max[o]+wlok(o)}</b>${S.bonus[o]?` <small>${S.bonus[o]>0?'+':'−'}${Math.abs(S.bonus[o])} za turę</small>`:''}${zk?` <small class="zadl teraz" title="Zadyszka: tyle kapitału jest zablokowane w tej turze">${KLODKA}${zk} zablokowane</small>`:''}${S.zad[o]?` <small class="zadl" title="Zadyszka: tyle kapitału będzie zablokowane w następnej turze">${KLODKA}Zadyszka: −${S.zad[o]} za turę</small>`:''}</span></div></div>`}
+  <span class="capx" title="Kapitał: tyle możesz wydać w tej turze">${caps}<b>${S.cap[o]}/${S.max[o]+wlok(o)}</b>${zk||S.bonus[o]||S.zad[o]?`<span class="zadw">${zk?`<small class="zadl teraz" title="Zadyszka: tyle kapitału jest zablokowane w tej turze">${KLODKA}${zk} zablokowane</small>`:''}${S.bonus[o]||S.zad[o]?`<small class="zadl${nast>0?' plus':''}" title="Kapitał w następnej turze: ${[S.bonus[o]?'premia '+sg(S.bonus[o]):'',S.zad[o]?'Zadyszka −'+S.zad[o]:''].filter(Boolean).join(', ')}">${S.zad[o]?KLODKA:''}Następna tura: ${nast?sg(nast):'±0'}</small>`:''}</span>`:''}</span></div></div>`}
 const KLODKA='<svg class="klod" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg>';
 function tabHtml(){
   const anim=S.screen==='voteanim';
