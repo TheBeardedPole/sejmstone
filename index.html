@@ -2038,12 +2038,29 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
  html body.dotyk.ingame .top .ghost,html body.dotyk.ingame #logBtn,html body.dotyk.ingame #tmCancel{min-height:44px}
 }
 /* audyt2: mecz2 */
+/* zielone świeci to, czym możesz ruszyć; reszta stanów ma obwódkę bez poświaty, a cel zawsze widać */
+html body .mp.mp.lgu:not(.can):not(.tgt):not(.taunt){box-shadow:0 0 0 2px var(--t-gold)}
+html body .mp.mp.lgu:not(.can):not(.tgt)::before{animation:none}
+html body .mp.mp.lgu.sil:not(.can):not(.tgt)::before{inset:auto;left:-4px;right:-4px;top:45%;height:5px;border:1px solid #333;border-radius:0;opacity:1}
+html body .mp.mp.lgu.tgt{box-shadow:0 0 0 3px var(--ag),0 0 14px rgba(255,79,99,.55)}
+html body .mp.mp.tgt.own{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px #f0b429,0 0 14px rgba(240,180,41,.55)}
+html body .mp.mp.spot .por{box-shadow:none;outline:2px dashed #ff5a3c;outline-offset:-2px}html body .mp.mp.spot.tgt .por{outline:0}
+html body .mp.mp.spot::after{top:calc(var(--mpw)*.3);left:6px;right:auto;bottom:auto}
 /* kapitał i pieczęcie */
 html body .capx i.spent:not(.zad){background:rgba(120,150,220,.28)}
 .capx .zadw{position:absolute;right:0;bottom:calc(100% + 5px);display:flex;gap:6px}html body .hbar .capx .zadw .zadl{position:static;margin:0}
 html body .capx .zadl.plus{background:#143a73;border-color:#7fb0ff;color:#eaf2ff!important}
 @media (max-height:520px){html body.ingame .capx .zadw{display:contents}}
 html body .hbar.p .seals i.on{background:var(--for);color:#04240f;box-shadow:none}html body .hbar.o .seals i.on{background:var(--ag);color:#fff;box-shadow:none}
+/* celowanie: liczba na celu siedzi na górnej krawędzi, ponad grotem */
+html body .mp.mp.tgt .pvb{top:0}
+@media (min-width:821px) and (min-height:521px){
+ html body.ingame{--os:calc(var(--s,1px)*66)}
+ /* polecenie nad ręką, przy celach; przy mocy klubu zostawia ją odsłoniętą */
+ html body.ingame #banner:has(#tmCancel){left:calc(50% + var(--os));right:auto;top:auto;bottom:calc(var(--hv) + 10px);transform:translateX(-50%);width:max-content;max-width:calc(var(--s,1px)*560);display:flex;flex-wrap:nowrap;align-items:center;gap:14px;z-index:61}
+ html body.ingame #banner:has(#tmCancel[data-k=power]){left:auto;right:calc(50% - var(--os) - var(--hh)*.5 - 2px);transform:none}
+ html body.ingame #banner #tmCancel{flex:none;margin:0}
+}
 #pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
 #pytg h2{margin:0 0 6px;font:850 24px/1.1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;color:#0a1022}#pytg p{margin:0 0 14px}
@@ -4147,7 +4164,7 @@ function render(){
   document.getElementById('hand').innerHTML=S.hand.p.map((i,hi)=>{const ok=!canPlay('p',hi)&&!S.tm;return cardHtml(i,{info:false,cls:`${S.tm&&S.tm.hi===hi?'aims':''} ${ok?'ok':'no'}`,attr:`data-h="${hi}"`,cost:costOf('p',i),...(D[i].ab==='tbzand'?{atk:D[i].atk+Math.ceil(S.zgrow.p/2),hp:D[i].hp+Math.ceil(S.zgrow.p/2)}:{})})}).join('');
   {let l=document.getElementById('licyt');if(!l){l=document.createElement('div');l.id='licyt';document.body.appendChild(l)}l.innerHTML=FXDUR&&S.lic?'':licHtml();if(FXDUR&&S.lic){const me=S;setTimeout(()=>{if(S===me)l.innerHTML=licHtml()},FXDUR)}}
   const bn=document.getElementById('banner'),tp=S.tm?'':tip();
-  bn.innerHTML=S.tm?`<span>${esc(S.tm.msg)}.</span><button class="ghost" id="tmCancel">${S.tm.kind==='ab'?'Pomiń zdolność':'Anuluj'}</button>`:tp?`<span>${esc(tp)}</span>`:'';
+  bn.innerHTML=S.tm?`<span>${esc((m=>S.tm.kind==='ab'&&findU(S.tm.uid)?`${nm(findU(S.tm.uid))}: ${m}`:m)(S.tm.msg))}.</span><button class="ghost" id="tmCancel" data-k="${S.tm.kind}">${S.tm.kind==='ab'?'Pomiń zdolność':'Anuluj'}</button>`:tp?`<span>${esc(tp)}</span>`:'';
   if(S.screen==='mull'){ov.hidden=false;ovp.innerHTML=mullHtml()}
   else if(S.screen==='vote'||S.screen==='over'){ov.hidden=false;ovp.className='panel wide';ovp.innerHTML=voteHtml();ov.scrollTop=0;{const r=S.results[S.voteView??S.results.length-1],w=r&&r.win&&!r.void?[r.win==='p'?'przyjal':'odrzucil']:[];glos(...w,...(S.screen==='over'?['koniec']:[]))}snd(S.screen==='over'?(S.over==='p'?'win':'lose'):'stamp')}
   else ov.hidden=true;
@@ -4222,7 +4239,7 @@ function drawArrow(){
   document.body.classList.toggle('aiming',!!src);
   if(!src||!matchMedia('(hover:hover)').matches&&!drag){a.setAttribute('hidden','');return}
   a.removeAttribute('hidden');a.setAttribute('class',own?'own':'');
-  const r=src.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+Math.min(r.height/2,80),x1=mouse.x,y1=mouse.y,cx=(x0+x1)/2+(x1-x0)*.05,cy=Math.min(y0,y1)-Math.min(90,Math.hypot(x1-x0,y1-y0)*.25),g=Math.atan2(y1-cy,x1-cx),bx=x1-24*Math.cos(g),by=y1-24*Math.sin(g);
+  const r=src.getBoundingClientRect(),x0=r.left+r.width/2,y0=src.matches('.mp')?r.top+4:r.top+Math.min(r.height/2,80),x1=mouse.x,y1=mouse.y,cx=(x0+x1)/2+(x1-x0)*.05,cy=Math.min(y0,y1)-Math.min(90,Math.hypot(x1-x0,y1-y0)*.25),g=Math.atan2(y1-cy,x1-cx),bx=x1-24*Math.cos(g),by=y1-24*Math.sin(g);
   a.innerHTML=`<path class="l" d="M${x0} ${y0}Q${cx} ${cy} ${bx} ${by}"/><path class="h" transform="translate(${x1} ${y1}) rotate(${g*180/Math.PI})" d="M0 0L-32 -20L-24 0L-32 20Z"/>`}
 addEventListener('pointermove',e=>{mouse={x:e.clientX,y:e.clientY};if(S&&(S.tm||drag&&drag.arrow))drawArrow()});
 document.addEventListener('contextmenu',e=>{if(S&&S.tm&&S.tm.kind!=='ab'){e.preventDefault();S.tm=null;render()}});
