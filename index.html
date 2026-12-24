@@ -3808,14 +3808,18 @@ function toggleCard(i){
   else if(!mam(d)){C.msg=KONTO?`Nie masz jeszcze: ${d.n}. ${d.tb||d.zest?'Legendy wybierasz za punkty legendy (Konto).':'Wypada z paczek.'}`:'Tę kartę trzeba zdobyć. Zaloguj się i graj, karty dostajesz za mecze.'}
   else{const m=deckOk(deckIdx(),d,C.main||undefined);C.msg=m;if(!m)C.ids.push(d.id)}
   renderDeck();markGrid()}
-function fillDeck(){
-  const have=deckIdx(),clubs=[...new Set(have.map(i=>D[i].c).filter(Boolean))],need=CURVE.slice();
-  for(const i of have)if(!D[i].spell){const k=need.indexOf(D[i].cost);if(k>=0)need.splice(k,1)}
-  const list=have.slice();
-  for(const c of need){if(list.length>=DECKN-4)break;let cand=D.filter(d=>mam(d)&&!d.spell&&!d.tb&&!d.tok&&d.cost===c&&!deckOk(list,d)&&(!clubs.length||clubs.includes(d.c)));if(!cand.length)cand=D.filter(d=>mam(d)&&!d.spell&&!d.tb&&!d.tok&&Math.abs(d.cost-c)<=1&&!deckOk(list,d));if(cand.length)list.push(pick(cand).i)}
-  for(const i of shuf(SPI.slice())){if(list.length>=DECKN)break;if(!deckOk(list,D[i]))list.push(i)}
-  while(list.length<DECKN){const cand=D.filter(d=>!d.spell&&!d.tb&&!d.tok&&!deckOk(list,d)&&(!clubs.length||clubs.includes(d.c)));list.push(pick(cand.length?cand:D.filter(d=>!d.spell&&!deckOk(list,d))).i)}
-  C.ids=list.map(i=>D[i].id);C.msg='';renderDeck();markGrid()}
+function fillDeck(){ // dobiera pod główny klub: najpierw jego posłowie według krzywej kosztów, potem kluby, które głosują najbliżej, na końcu wnioski. Tylko karty, które gracz ma
+  const have=deckIdx(),posl=have.filter(i=>!D[i].spell),wolna=d=>mam(d)&&!d.spell&&!d.tb&&!d.tok&&!d.hid,kluby=Object.keys(SIZE).filter(c=>c!=='niez.'),duze=kluby.filter(c=>D.filter(d=>d.c===c&&wolna(d)).length>=12);
+  const proba=()=>{const mc=C.main||(posl.length?mainClub(have):pick(duze)),bliskie=kluby.filter(c=>c!==mc).sort((a,b)=>coh(b,mc)-coh(a,mc)),list=have.slice(),need=CURVE.slice();
+    for(const i of posl){const k=need.indexOf(D[i].cost);if(k>=0)need.splice(k,1)}
+    const zMc=()=>list.filter(i=>D[i].c===mc&&!D[i].spell).length,dodaj=(kl,c,czy=wolna)=>{const P=D.filter(d=>czy(d)&&kl.includes(d.c)&&!deckOk(list,d,mc)),m=Math.min(...P.map(d=>Math.abs(d.cost-c)));if(!P.length)return false;list.push(pick(P.filter(d=>Math.abs(d.cost-c)===m)).i);return true};
+    while(zMc()<mainMin(mc)&&list.length<DECKN){const c=need.length?need.splice(rnd(need.length),1)[0]:3;if(!dodaj([mc],c)&&!dodaj([mc],c,d=>mam(d)&&d.tb&&!d.tok&&!d.spell)){need.push(c);break}} // najmniejsze kluby ratuje ich legenda
+    for(const c of need){if(list.length>=DECKN-4)break;dodaj([mc],c)||dodaj(bliskie.slice(0,2),c)||dodaj(bliskie,c)}
+    for(const i of shuf(SPI.slice())){if(list.length>=DECKN)break;if(mam(D[i])&&!deckOk(list,D[i],mc))list.push(i)}
+    while(list.length<DECKN&&(dodaj([mc],3)||dodaj(bliskie.slice(0,2),3)||dodaj(bliskie,3)));
+    return list};
+  let naj=have,B=null;for(let k=0;k<30&&(!B||B.length);k++){const l=proba(),b=taliaBledy(l.map(i=>D[i].id),C.main);if(!B||b.length<B.length){naj=l;B=b}}
+  const mc=C.main;C.ids=naj.map(i=>D[i].id);C.msg=mc&&naj.filter(i=>D[i].c===mc&&!D[i].spell).length<mainMin(mc)?`Nie masz jeszcze dość posłów tego klubu (${CN[mc]}). Wybierz inny główny klub albo zdobądź jego karty.`:'';renderDeck();markGrid()}
 const KWF={adv:d=>d.adv,pol:d=>d.pol,mil:d=>d.mil,loko:d=>!!d.loko,swing:d=>d.swing,ochr:d=>d.ab==='security',waga:d=>d.risk==='waga',bunt:d=>d.risk==='bunt',office:d=>!!officeName(d),podla:d=>d.klasa==='Podła kreatura'};
 const KWL={adv:'Ad vocem',pol:'Polemika',mil:'Milczek',loko:'Lokomotywy',ochr:'Ochrona',waga:'Wagarowicze',bunt:'Buntownicy',office:'Z urzędem',podla:'Podłe kreatury'};
 // grupy przy sortowaniu po klubie: wnioski ogólne, potem kluby od największego, na końcu zestawy ultralegend
