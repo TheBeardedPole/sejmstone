@@ -1665,6 +1665,16 @@ html body .mp .krotki{display:none}
 @media (max-height:520px) and (orientation:landscape),(max-width:900px) and (orientation:portrait){html body .mp .dlugi{display:none}html body .mp .krotki{display:inline}html body .mp .bojk{top:calc(var(--mpw)*.16);padding:2px 5px;white-space:nowrap;max-width:none}}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
+/* audyt: wyglad */
+/* odstępy między wyrazami w wąskich wersalikach i równe światło liter przy zwykłej gęstości ekranu */
+html,html body :is(button,input,select,textarea){text-rendering:geometricPrecision}
+html body :is(.dt b,.card.card .rib,.card.tb .slg,.mp .cn,.druk h3,.tab .tt,.hbar .hn b,.agenda h4,.endb,.go,.stmp,.stamp,.fxturn){word-spacing:.12em}
+/* najdłuższe nazwiska na sali w całości, bez wielokropka */
+html body .mp.mp .cn.xl{font-stretch:62%;letter-spacing:0}@media (min-width:900px) and (min-height:521px){html body .mp.mp .cn.xl{font-size:calc(min(var(--mpw),159px)*.0795)}}
+/* nazwa komisji mieści się między liczbami */
+html body .card.card:not(.tb):not(.big) .tribe.gr{font-size:9.5px;font-stretch:70%;letter-spacing:.01em;padding:5px 6px;gap:3px;max-width:calc(100% - 88px)}
+html body .card.card:not(.tb):not(.big) .tribe.gr .gi{width:11px;height:11px}
+html body .card.card:not(.tb):not(.big) .tribe:not(.gr){font-stretch:74%;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -3606,7 +3616,7 @@ function render(){
   if(S.screen==='mull'){ov.hidden=false;ovp.innerHTML=mullHtml()}
   else if(S.screen==='vote'||S.screen==='over'){ov.hidden=false;ovp.className='panel wide';ovp.innerHTML=voteHtml();ov.scrollTop=0;{const r=S.results[S.voteView??S.results.length-1],w=r&&r.win&&!r.void?[r.win==='p'?'przyjal':'odrzucil']:[];glos(...w,...(S.screen==='over'?['koniec']:[]))}snd(S.screen==='over'?(S.over==='p'?'win':'lose'):'stamp')}
   else ov.hidden=true;
-  for(const c of document.querySelectorAll('.mp .cn'))if(c.textContent.length>10)c.classList.add('lg');
+  for(const c of document.querySelectorAll('.mp .cn'))if(c.textContent.length>10){c.classList.add('lg');if(c.textContent.length>16)c.classList.add('xl')}
   fanHand();drawArrow();
   playFx(snap);statusFx()}
 
