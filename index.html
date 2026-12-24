@@ -11,7 +11,7 @@
 <meta property="og:title" content="Sejmstone: karcianka o Sejmie"><meta property="og:description" content="460 prawdziwych posłów i prawdziwe ustawy, tylko moce są zmyślone. Kto przeforsuje dwie z trzech, wygrywa. Za darmo, w przeglądarce.">
 <meta property="og:image" content="https://sejmomat.pl/sejmstone/udostepnij.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Napis Sejmstone, wynik głosowania 231 do 229 i trzy karty: Kaczyński, Zandberg, Tusk">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Grywalny prototyp karcianki parlamentarnej po polsku, gra z komputerem na prawdziwych danych z Sejmu: każdy urzędujący poseł to karta ze zdjęciem, a koszt, ryzyko nieobecności i buntu wynikają z jego głosowań. Przeglądasz wszystkie 460 kart, budujesz i zapisujesz własną talię 20 kart, potem w dziesięciu rundach walczysz o trzy prawdziwe ustawy, z ukrytymi kartami utajnionymi i podglądem efektu przed zagraniem. Na karcie posła widać jego szansę na nieobecność albo bunt, a panel głosowania liczy szansę na wygraną. Ozdobne karty w ramkach według rzadkości, w stylu cyfrowych gier karcianych, na sali plenarnej z tablicą wyników.">
+<meta name="claude:search" content="Karcianka parlamentarna po polsku, gra z komputerem albo z człowiekiem na prawdziwych danych z Sejmu: każdy urzędujący poseł to karta ze zdjęciem, a koszt, ryzyko nieobecności i buntu wynikają z jego głosowań. Przeglądasz wszystkie 460 kart, budujesz i zapisujesz własną talię 20 kart, potem w dziesięciu rundach walczysz o trzy prawdziwe ustawy, z ukrytymi kartami utajnionymi i podglądem efektu przed zagraniem. Na karcie posła widać jego szansę na nieobecność albo bunt, a panel głosowania liczy szansę na wygraną. Ozdobne karty w ramkach według rzadkości, w stylu cyfrowych gier karcianych, na sali plenarnej z tablicą wyników.">
 <link rel="preload" href="f-archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="f-archivo-ext.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -2099,6 +2099,11 @@ html body :is(#bramka .bpole button,#opiniap form p:last-child button,#kontop .k
  html body .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 8px}html body .grid .card{zoom:.85}
  html body .lgs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:18px;padding:22px 8px 26px;scroll-snap-type:x proximity}html body .lgs .card{flex:none;scroll-snap-align:center}
 }
+/* audyt2: teksty */
+html body .logd{border-radius:12px}html body .logd p{border-bottom-color:#d5dcec}
+html body .logd .ghost{background:#0a1022;color:#f4f7ff;border:0}html body .logd .ghost:hover{background:#1c2740;color:#f4f7ff}
+html body .druk .dn u{text-decoration:none}html body .bw{text-transform:none}
+details.note{margin:6px 0 0}details.note summary{cursor:pointer;width:max-content;padding:4px 0}
 </style>
 </head>
 <body>
@@ -2158,7 +2163,7 @@ html body :is(#bramka .bpole button,#opiniap form p:last-child button,#kontop .k
 <symbol id="ev-trans" viewBox="0 0 512 512"><path d="M208 95c-3.583 0-7.736 1.925-9.977 4.613-2.24 2.69-2.99 5.447-3.4 7.907-.82 4.92-.247 9.48.5 13.96.316 1.897.698 3.748 1.096 5.52h18.534c-.67-2.54-1.387-5.542-1.877-8.48-.35-2.093-.483-3.963-.53-5.52h87.305c-.046 1.557-.18 3.427-.53 5.52-.49 2.938-1.205 5.94-1.876 8.48h18.535c.4-1.772.78-3.623 1.097-5.52.747-4.48 1.32-9.04.5-13.96-.41-2.46-1.16-5.218-3.4-7.907C311.737 96.925 307.583 95 304 95h-96zm-105 16v18h50v-18h-50zm256 0v18h50v-18h-50zM96 145c-5 0-11.05 2.777-15.637 7.363C75.777 156.95 73 163 73 168v208c0 5 2.777 11.05 7.363 15.637C84.95 396.223 91 399 96 399h23V145H96zm41 0v254h238V145H137zm256 0v254h23c5 0 11.05-2.777 15.637-7.363C436.223 387.05 439 381 439 376V168c0-5-2.777-11.05-7.363-15.637C427.05 147.777 421 145 416 145h-23z"/></symbol>
 <symbol id="ev-z_ser" viewBox="0 0 512 512"><g transform="translate(10 0) rotate(-12 150 150) scale(.58)"><path d="M41 66.91V415.8c86.5 1 147.5 14.8 206 29.3V141.4c-45.3-30.1-90.4-58.75-206-74.49zm430 0C355.4 82.65 310.3 111.3 265 141.4v303.7c58.5-14.5 119.5-28.3 206-29.3zm-20.9 26.6l.8 66.99c-59.4 17.6-114.5 37.9-168.9 56-.4-20.9-.7-41.7-1.1-62.6 52.8-29.2 111.2-48.1 169.2-60.39zM69.01 105.3C129.8 119.4 184.1 136 226.1 150.1l.2 19c-41.6-13.9-101.3-32.3-161.35-46.3zm.12 46.6l35.97 6.5-3.2 17.8-35.97-6.5zm54.17 11.3l32.5 6.2-3.4 17.6-32.5-6.2zm53.2 10.5l49.6 9.6-3.4 17.6-49.6-9.6zm263.1 19.9l5.2 17.2-56 16.9-5.2-17.2zm-377.68 4.7C119.2 205 176 212.2 223.8 225l-4.6 17.4c-46-12.4-102.2-19.6-159.38-26.3zM357.1 216l4.8 17.4-71.7 19.8-4.8-17.4zm86.4 21l4.8 17.4-32.8 9.1-4.8-17.4zm-378.3 1.6l49.9 5.2-2 18-49.8-5.4zm76.9 9.8l82.1 12.3-2.6 17.8-82.1-12.3zm248.5 3.7l4.8 17.4L288.5 299l-4.8-17.4zm55.8 22.9l4.6 17.4L348.5 319l-4.6-17.4zm-388.06 6.4c29.84 3.1 61.96 7.5 84.46 13v111L59.2 398c-.33-38.9-.48-77.7-.86-116.6zm104.56 14.7l61.5 7.5-2.2 17.8-61.5-7.5zm161.5 11.8l4.2 17.5-37.8 9.1-4.2-17.5zm129.1 4.1l.4 82.2-78.5 10.2c-.3-23.8-.4-47.7-.7-71.5zM164 334.4l59.8 9.8-3 17.8-59.8-9.8zm271.7 1l-42.8 11.3.3 37.3 42.7-5.6zm-81.4 9.8l3.4 17.6-68.9 13.1-3.4-17.6zm-191.1 29.1l62.6 12.4-3.4 17.6-62.6-12.4zm186.6 6.8l4 17.6-62.5 13.9-4-17.6z"/></g><g transform="translate(205 70) rotate(10 150 150) scale(.58)"><path d="M41 66.91V415.8c86.5 1 147.5 14.8 206 29.3V141.4c-45.3-30.1-90.4-58.75-206-74.49zm430 0C355.4 82.65 310.3 111.3 265 141.4v303.7c58.5-14.5 119.5-28.3 206-29.3zm-20.9 26.6l.8 66.99c-59.4 17.6-114.5 37.9-168.9 56-.4-20.9-.7-41.7-1.1-62.6 52.8-29.2 111.2-48.1 169.2-60.39zM69.01 105.3C129.8 119.4 184.1 136 226.1 150.1l.2 19c-41.6-13.9-101.3-32.3-161.35-46.3zm.12 46.6l35.97 6.5-3.2 17.8-35.97-6.5zm54.17 11.3l32.5 6.2-3.4 17.6-32.5-6.2zm53.2 10.5l49.6 9.6-3.4 17.6-49.6-9.6zm263.1 19.9l5.2 17.2-56 16.9-5.2-17.2zm-377.68 4.7C119.2 205 176 212.2 223.8 225l-4.6 17.4c-46-12.4-102.2-19.6-159.38-26.3zM357.1 216l4.8 17.4-71.7 19.8-4.8-17.4zm86.4 21l4.8 17.4-32.8 9.1-4.8-17.4zm-378.3 1.6l49.9 5.2-2 18-49.8-5.4zm76.9 9.8l82.1 12.3-2.6 17.8-82.1-12.3zm248.5 3.7l4.8 17.4L288.5 299l-4.8-17.4zm55.8 22.9l4.6 17.4L348.5 319l-4.6-17.4zm-388.06 6.4c29.84 3.1 61.96 7.5 84.46 13v111L59.2 398c-.33-38.9-.48-77.7-.86-116.6zm104.56 14.7l61.5 7.5-2.2 17.8-61.5-7.5zm161.5 11.8l4.2 17.5-37.8 9.1-4.2-17.5zm129.1 4.1l.4 82.2-78.5 10.2c-.3-23.8-.4-47.7-.7-71.5zM164 334.4l59.8 9.8-3 17.8-59.8-9.8zm271.7 1l-42.8 11.3.3 37.3 42.7-5.6zm-81.4 9.8l3.4 17.6-68.9 13.1-3.4-17.6zm-191.1 29.1l62.6 12.4-3.4 17.6-62.6-12.4zm186.6 6.8l4 17.6-62.5 13.9-4-17.6z"/></g><g transform="translate(70 215) rotate(-3 150 150) scale(.58)"><path d="M41 66.91V415.8c86.5 1 147.5 14.8 206 29.3V141.4c-45.3-30.1-90.4-58.75-206-74.49zm430 0C355.4 82.65 310.3 111.3 265 141.4v303.7c58.5-14.5 119.5-28.3 206-29.3zm-20.9 26.6l.8 66.99c-59.4 17.6-114.5 37.9-168.9 56-.4-20.9-.7-41.7-1.1-62.6 52.8-29.2 111.2-48.1 169.2-60.39zM69.01 105.3C129.8 119.4 184.1 136 226.1 150.1l.2 19c-41.6-13.9-101.3-32.3-161.35-46.3zm.12 46.6l35.97 6.5-3.2 17.8-35.97-6.5zm54.17 11.3l32.5 6.2-3.4 17.6-32.5-6.2zm53.2 10.5l49.6 9.6-3.4 17.6-49.6-9.6zm263.1 19.9l5.2 17.2-56 16.9-5.2-17.2zm-377.68 4.7C119.2 205 176 212.2 223.8 225l-4.6 17.4c-46-12.4-102.2-19.6-159.38-26.3zM357.1 216l4.8 17.4-71.7 19.8-4.8-17.4zm86.4 21l4.8 17.4-32.8 9.1-4.8-17.4zm-378.3 1.6l49.9 5.2-2 18-49.8-5.4zm76.9 9.8l82.1 12.3-2.6 17.8-82.1-12.3zm248.5 3.7l4.8 17.4L288.5 299l-4.8-17.4zm55.8 22.9l4.6 17.4L348.5 319l-4.6-17.4zm-388.06 6.4c29.84 3.1 61.96 7.5 84.46 13v111L59.2 398c-.33-38.9-.48-77.7-.86-116.6zm104.56 14.7l61.5 7.5-2.2 17.8-61.5-7.5zm161.5 11.8l4.2 17.5-37.8 9.1-4.2-17.5zm129.1 4.1l.4 82.2-78.5 10.2c-.3-23.8-.4-47.7-.7-71.5zM164 334.4l59.8 9.8-3 17.8-59.8-9.8zm271.7 1l-42.8 11.3.3 37.3 42.7-5.6zm-81.4 9.8l3.4 17.6-68.9 13.1-3.4-17.6zm-191.1 29.1l62.6 12.4-3.4 17.6-62.6-12.4zm186.6 6.8l4 17.6-62.5 13.9-4-17.6z"/></g></symbol><symbol id="ev-kulu" viewBox="0 0 512 512"><path fill="currentColor" d="M70 190h300v130c0 66-50 112-112 112h-76c-62 0-112-46-112-112zM386 214h22c44 0 74 30 74 70s-30 72-74 72h-24c4-12 6-26 6-38h16c20 0 34-14 34-34s-14-32-34-32h-20zM40 452h360v30H40zM140 60c26 30-22 46 6 96h-30c-30-50 18-66-6-96zM230 40c30 36-24 56 8 116h-32c-34-60 20-80-8-116zM320 60c26 30-22 46 6 96h-30c-30-50 18-66-6-96z"/></symbol><symbol id="ev-e_za" viewBox="0 0 512 512"><use href="#ev-wotum" width="512" height="512" transform="rotate(180 256 256)"/></symbol></svg>
 <header class="top">
-  <h1>Sejmstone<small>prototyp v10</small></h1>
+  <h1>Sejmstone</h1>
   <div class="grow"></div>
   <button class="ghost" id="collBtn">Karty</button>
   <button class="ghost" id="rulesBtn">Zasady</button>
@@ -2182,10 +2187,11 @@ const CC={KO:'#f07a45',PiS:'#4a90e8',RozwojPlus:'#22c08a',Polska2050:'#f2b01c','
 // tło za posłem: kolor z logotypu klubu
 const TLO={KO:'#ee6c1c',PiS:'#1f4fae',RozwojPlus:'#0f7a58',Polska2050:'#f0b400','PSL-TD':'#1f9a3c',Lewica:'#b3124f',Razem:'#7d0c50',Konfederacja:'#b7aef6',Konfederacja_KP:'#d9a92e',Centrum:'#cfe4ff',Demokracja:'#bcdbe8'};
 const CN={KO:'KO',PiS:'PiS',RozwojPlus:'Rozwój Plus',Polska2050:'Polska 2050','PSL-TD':'PSL',Lewica:'Lewica',Konfederacja:'Konfederacja',Centrum:'Centrum',Razem:'Razem',Demokracja:'Demokracja Bezpośrednia',Konfederacja_KP:'Konfederacja Korony Polskiej','niez.':'Niezrzeszeni'};
-const GR={treasury:['Finanse','Przy zagraniu: twoja następna karta w tej turze kosztuje 1 mniej.'],law:['Prawo','Przy zagraniu: ucisz posła przeciwnika (traci zdolność i słowa kluczowe).'],security:['Bezpieczeństwo','Ochrona: wnioski formalne i zdolności przeciwnika nie mogą wskazać tego posła.'],society:['Społeczeństwo','Przy zagraniu: inny twój poseł dostaje +2 Poparcia.'],world:['Świat','Przy zagraniu: dobierz kartę.'],land:['Środowisko','Na koniec twojej tury: +1 Wpływu (najwyżej +2).'],none:['Bez komisji','Bez zdolności, za to więcej statystyk.']};
+const CNG={...CN,RozwojPlus:'Rozwoju Plus',Polska2050:'Polski 2050',Lewica:'Lewicy',Konfederacja:'Konfederacji',Demokracja:'Demokracji Bezpośredniej',Konfederacja_KP:'Konfederacji Korony Polskiej','niez.':'niezrzeszonych'}; // „posła Lewicy”
+const GR={treasury:['Finanse','Przy zagraniu: twoja następna karta w tej turze kosztuje 1 mniej.','finanse, gospodarka, cyfryzacja, deregulacja, kontrola państwowa'],law:['Prawo','Przy zagraniu: ucisz posła rywala (traci zdolność i słowa kluczowe).','sprawiedliwość, prawo, regulamin, etyka, petycje'],security:['Bezpieczeństwo','Ochrona: wnioski formalne i zdolności rywala nie mogą wskazać tego posła.','obrona, sprawy wewnętrzne, służby specjalne'],society:['Społeczeństwo','Przy zagraniu: inny twój poseł dostaje +2 Poparcia.','zdrowie, rodzina, edukacja, kultura, sport'],world:['Świat','Przy zagraniu: dobierz kartę.','sprawy zagraniczne, Unia Europejska, Polonia, mniejszości'],land:['Teren','Na koniec twojej tury: +1 Wpływu (najwyżej +2).','infrastruktura, rolnictwo, samorząd, energia, środowisko'],none:['Bez komisji','Bez zdolności, za to więcej statystyk.']};
 const GICON={treasury:'<circle cx="8" cy="8" r="6"/><path d="M8 4.5v7M6 6.2h3.2a1.2 1.2 0 010 2.4H6.8a1.2 1.2 0 000 2.4H10"/>',law:'<path d="M8 2v12M4 14h8M3 5h10M3 5l-2 5h4zM13 5l-2 5h4z"/>',security:'<path d="M8 1.5l5.5 2v4.2c0 3.3-2.4 5.7-5.5 6.8-3.1-1.1-5.5-3.5-5.5-6.8V3.5z"/>',society:'<circle cx="5.5" cy="5" r="2.2"/><circle cx="11" cy="5.5" r="1.9"/><path d="M1.5 13.5c0-2.6 1.8-4.3 4-4.3s4 1.7 4 4.3M9.5 9.7c2.6-.6 5 .9 5 3.8"/>',world:'<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2.2 2.3 2.2 9.7 0 12M8 2c-2.2 2.3-2.2 9.7 0 12"/>',land:'<path d="M3 13C3 6 7 3 13.5 2.5 13.5 9 10 13 3 13zM3 13l6-6"/>',none:'<circle cx="8" cy="8" r="2.2"/>'};
 const gicon=g=>`<svg class="gi" viewBox="0 0 16 16" aria-hidden="true">${GICON[g]||GICON.none}</svg>`;
-const RISK={waga:['Wagarowicz','Często opuszcza głosowania. Przy każdym głosowaniu 33% szansy, że nie przyjdzie: jego głos przepada.'],bunt:['Buntownik','Często głosuje przeciw klubowi. Przy każdym głosowaniu 33% szansy, że zagłosuje z rywalem: jego głos idzie do przeciwnika.']};
+const RISK={waga:['Wagarowicz','Często opuszcza głosowania. Przy każdym głosowaniu 33% szansy, że nie przyjdzie: jego głos przepada.'],bunt:['Buntownik','Często głosuje przeciw klubowi. Przy każdym głosowaniu 33% szansy, że zagłosuje przeciw swoim: jego głos przechodzi na drugą stronę.']};
 function riskOf(u,o){const d=D[u.d],t=tierOf(o);let k=u.mlod?null:d.risk,why=''; /* młodsi Sawiccy nie buntują się */
   if(!k&&!u.mlod&&!S.ponad[o]&&t.k==='krucha'&&d.c===t.small){k='bunt';why='Krucha koalicja: najmniejszy klub-gość głosuje jak Buntownik.'}
   let p=0,off='';if(k){if(k==='waga'&&maMin(o,'nowacka'))off='Bez prac domowych: nie ma z czego wagarować.';else if(u.safe)off='Pewny: nie losuje przy najbliższym głosowaniu.';else if(S.dysc[o])off='Dyscyplina partyjna: nikt nie losuje.';else p=(t.k==='spojna'||S.ponad[o])?1/6:1/3}
@@ -2211,6 +2217,7 @@ function voteOdds(){const{bez,barwy}=naTablicy(),pr={p:S.press.p||0,o:S.press.o|
     const np=Math.max(0,x[0])-pr.p,no=Math.max(0,x[1])-pr.o;let d=Math.max(0,np)-Math.max(0,no);if(!d&&S.dogr)d=np-no;if(d>0)win+=q;else if(!d)tie+=q}
   return{sure,risky,win,tie,lose:Math.max(0,1-win-tie),bez,barwy}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const zPiS=s=>esc(s).replace(/\bPiS\b/g,'<span class="bw">PiS</span>'); // w napisach wersalikami
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2249,8 +2256,8 @@ const D=MPS.map((c,i)=>{
   return{...c,i,cost,atk,hp,risk,pol,adv,mil,loko,swing,ab,rar}});
 // zdolności klubowe: posłowie bez urzędu w mniejszych klubach (PiS i KO zostają przy komisjach)
 const CLUBAB={RozwojPlus:['Raporty','Przy zagraniu: dodaj Raport do ręki.'],
- 'PSL-TD':['Zawsze w rządzie','+2 przy głosowaniu, gdy masz na sali ministra, wiceministra albo posła ze stołkiem.'],
- Razem:['Interpelacja','Przy zagraniu: weź na celownik posła przeciwnika (−1 Wpływu do najbliższego głosowania).'],
+ 'PSL-TD':['Zawsze w rządzie','+2 przy głosowaniu, gdy masz na sali ministra, wiceministra albo innego posła ze stołkiem.'],
+ Razem:['Interpelacja','Przy zagraniu: weź na celownik posła rywala (−1 Wpływu do najbliższego głosowania).'],
  Konfederacja_KP:['Obstrukcja','Raz na turę, gdy zagrywasz wniosek formalny, a ten poseł siedzi na sali: rywal musi dobrać kartę. Przy pełnej ręce karta przepada.'],
  Demokracja:['Nasza tradycja','Na początku twojej tury, jeśli na sali siedzi poseł Demokracji Bezpośredniej: dodaj Wniosek o przerwę do ręki (najwyżej 3).'],
  Konfederacja:['Zasięgi','Gdy wyśle kogoś do domu w debacie: +1 Wpływu na stałe (najwyżej +2).'],
@@ -2263,14 +2270,14 @@ const MINK={"Andrzej Domański": "domanski", "Agnieszka Dziemianowicz-Bąk": "dz
 for(const d of D)if(MINK[d.n]&&!d.tb&&(d.pw==='minister'||d.pw==='pm'))d.min=MINK[d.n];
 const maMin=(o,k)=>units(o).some(x=>!x.sil&&D[x.d].min===k);
 // osobiste zdolności
-const PERSONAL={'Adrian Zandberg':['Rozliczenie','Przy zagraniu: każdy poseł przeciwnika na celowniku dostaje 2 obrażenia.'],
- 'Maciej Konieczny':['Drążenie tematu','Gdy poseł przeciwnika na celowniku idzie do domu: dobierz kartę.'],
- 'Marta Stożek':['Interpelacja','Przy zagraniu: weź na celownik posła przeciwnika (−1 Wpływu do najbliższego głosowania).']};
+const PERSONAL={'Adrian Zandberg':['Rozliczenie','Przy zagraniu: każdy poseł rywala na celowniku dostaje 2 obrażenia.'],
+ 'Maciej Konieczny':['Drążenie tematu','Gdy poseł rywala na celowniku idzie do domu: dobierz kartę.'],
+ 'Marta Stożek':['Interpelacja','Przy zagraniu: weź na celownik posła rywala (−1 Wpływu do najbliższego głosowania).']};
 const PERS_TARGET={'Marta Stożek':'spotnew'};
 for(const d of D)if(PERSONAL[d.n]&&d.ab==='club')d.pers=PERSONAL[d.n];
 // znane twarze: osobne zdolności zamiast urzędu albo zdolności klubu (żart, nie Sejmomat)
 const FAMOUS={
- 'Jarosław Sachajko':{t:['Okupant mównicy','Dopóki jest na sali: przeciwnik musi najpierw debatować z nim, a wnioski formalne i zdolności przeciwnika go nie wskażą.'],cost:6,atk:3,hp:7,rar:'epic'},
+ 'Jarosław Sachajko':{t:['Okupant mównicy','Dopóki jest na sali: rywal musi najpierw debatować z nim, a wnioski formalne i zdolności rywala go nie wskażą.'],cost:6,atk:3,hp:7,rar:'epic'},
  'Marek Sawicki':{t:['Zawsze wraca','Na początku twojej następnej tury na salę wchodzi kolejny Marek Sawicki, o kadencję młodszy. Każdy nowy robi to samo (najwyżej 4 razy). Młodsi nigdy się nie buntują.'],cost:5,atk:3,hp:3,rar:'epic'},
  'Dariusz Matecki':{t:['Farma trolli','Gdy przetrwa obrażenia: na salę wchodzi troll z jego farmy. Każdy troll robi to samo.'],cost:5,atk:3,hp:3,rar:'epic'},
  'Łukasz Mejza':{t:['Szarlatan','Przy zagraniu: gdy rywal ma posła z obrażeniami, sprzedaje mu cudowną terapię. Terapia nie działa, a rywal płaci: 2 kapitału zablokowane w jego następnej turze.'],cost:3,atk:2,hp:3,rar:'rare'},
@@ -2278,12 +2285,12 @@ const FAMOUS={
  'Paweł Kukiz':{t:['JOW-y','Przy zagraniu: po obu stronach zostaje najwyżej jeden poseł z każdego klubu (najsilniejszy). Reszta idzie do domu.'],cost:8,atk:4,hp:5,rar:'legendary'},
  'Sławomir Mentzen':{t:['Rolki','Na koniec twojej tury: losowy wniosek formalny na rękę albo −1/−1 dla losowego posła rywala.'],cost:5,atk:3,hp:4,rar:'epic'},
  'Krzysztof Bosak':{t:['Taniec z gwiazdami','Przy zagraniu: zamień Wpływ i Poparcie wybranego posła.'],cost:4,atk:3,hp:4,rar:'epic',kind:'anyu'},
- 'Szymon Hołownia':{t:['Sejmflix','Przy zagraniu: odbierz głos posłowi przeciwnika (wraca na rękę) i dodaj Sejmflix do ręki.'],cost:7,atk:3,hp:5,rar:'epic',kind:'enemy'},
+ 'Szymon Hołownia':{t:['Sejmflix','Przy zagraniu: odbierz głos posłowi rywala (wraca na rękę) i dodaj Sejmflix do ręki.'],cost:7,atk:3,hp:5,rar:'epic',kind:'enemy'},
  'Mateusz Morawiecki':{t:['Średnia krajowa','Przy zagraniu: każdy twój poseł dostaje Wpływ równy średniej twoich posłów (w górę, najwyżej +3 na posła).'],cost:4,atk:3,hp:5,rar:'epic'},
  'Marek Jakubiak':{t:['Wujek stawia','Na koniec twojej tury: 2 losowych innych twoich posłów dostaje +1 Poparcia.'],cost:3,atk:2,hp:4,rar:'rare'},
  'Marcin Horała':{t:['CPK','Na koniec twojej tury: +1/+1 (najwyżej +4). Nie debatuje, dopóki budowa nie skończy się (+4).'],cost:3,atk:1,hp:3,rar:'rare'},
  'Monika Pawłowska':{t:['Zmiana barw','Przy głosowaniu jej głosy idą do strony, która prowadzi bez niej.'],cost:2,atk:3,hp:4,rar:'rare'},
- 'Michał Kołodziejczak':{t:['Blokada drogi','Przy zagraniu: ucisz posła przeciwnika i jeszcze jednego losowego.'],cost:3,atk:3,hp:3,rar:'rare',kind:'silence'}};
+ 'Michał Kołodziejczak':{t:['Blokada drogi','Przy zagraniu: ucisz posła rywala i jeszcze jednego losowego.'],cost:3,atk:3,hp:3,rar:'rare',kind:'silence'}};
 for(const d of D){const f=FAMOUS[d.n];if(!f||d.spell)continue;Object.assign(d,{pers:f.t,ab:'pers',cost:f.cost,atk:f.atk,hp:f.hp,rar:f.rar,mil:false,loko:null,pol:false});if(f.kind)PERS_TARGET[d.n]=f.kind}
 // klasy nadawane ręcznie przez autora (ocena, nie dane): tu dopisuje się kolejnych posłów; klasa nie zmienia zasad
 const KLASY={'Podła kreatura':['Dariusz Matecki','Łukasz Mejza']};
@@ -2308,7 +2315,7 @@ const isN=(u,n)=>!u.sil&&D[u.d].n===n&&!D[u.d].tb&&!D[u.d].kam;
 const isStar=(u,k)=>!u.sil&&D[u.d].star===k;
 const cab=(d,c)=>d.ab==='club'&&d.c===c;
 const zb=MPS.find(c=>c.n==='Zbigniew Ziobro'),TBX={};
-D.push({...(zb||{c:'PiS',g:'law',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1}),n:'Zbigniew Ziobro',i:D.length,id:'tb-ziobro',tb:true,cost:8,atk:4,hp:6,rar:'legendary',ab:'pros',imm:true,risk:null,pol:false,mil:false,loko:null,swing:false,role:null,pw:null,off:'Prokurator Generalny (throwback)'});
+D.push({...(zb||{c:'PiS',g:'law',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1}),n:'Zbigniew Ziobro',i:D.length,id:'tb-ziobro',tb:true,cost:8,atk:4,hp:6,rar:'legendary',ab:'pros',imm:true,risk:null,pol:false,mil:false,loko:null,swing:false,role:null,pw:null,off:'Prokurator Generalny'});
 {const tb=(n,o)=>{const m=MPS.find(c=>c.n===n)||{c:o.c,g:'none',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1};D.push({...m,n,i:D.length,tb:true,risk:null,pol:false,mil:false,loko:null,swing:false,role:null,pw:null,pa:null,imm:false,...o})};
  const star=(n,k,t,x,o)=>tb(n,{id:'tb-'+k,star:k,pers:[t,x],ab:'star',off:t,rar:'legendary',...o});
  star('Sławomir Mentzen','mentzen','Kukiriniarz','Rywal nie może go wskazać, dopóki Mentzen sam nie zadebatuje. Potem na hulajnodze omija pierwszą debatę w każdej turze rywala.',{cost:5,atk:4,hp:5});
@@ -2324,10 +2331,10 @@ D.push({...(zb||{c:'PiS',g:'law',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1}),n:
  star('Krzysztof Ibisz','ibisz','Awantura o kasę','Przy zagraniu: obaj gracze licytują w ciemno od 0 do 5 kapitału z następnej tury. Kto da więcej, dobiera 3 karty; płacą obaj. Wiecznie młody: co turę wraca do pełnego Poparcia.',{c:'niez.',wild:true,cost:4,atk:4,hp:5,real:'Poseł na Sejm I kadencji, wybrany w 1991 roku z listy Polskiej Partii Przyjaciół Piwa. Potem prowadził „Awanturę o kasę”. W 2025 wydał książkę „Coraz młodszy”.'});
  star('Anna Grodzka','grodzka','Pierwsza','Przetarty szlak: do końca meczu pierwszy poseł, którego zagrasz w każdej turze, kosztuje 1 mniej (ale najmniej 1). Także wtedy, gdy Grodzka wyjdzie już z sali.',{c:'niez.',wild:true,cost:4,atk:4,hp:5,real:'Pierwsza otwarcie transpłciowa osoba w polskim parlamencie, posłanka VII kadencji. Współzałożycielka i pierwsza prezeska Fundacji Trans-Fuzja.'});
  star('Janusz Korwin-Mikke','korwin','Pod progiem','Jego głosy liczą się tylko wtedy, gdy masz na sali co najmniej 5 posłów.',{c:'niez.',wild:true,cost:4,atk:6,hp:6,real:'Poseł I i IX kadencji. W 2015 roku jego partii zabrakło do progu ćwierć punktu procentowego.'});
- star('Piotr Ikonowicz','ikonowicz','Blokada eksmisji','Dopóki jest na sali, wnioski formalne i zdolności rywala nie mogą odesłać do domu ani na rękę twoich posłów z kosztem 3 lub mniej.',{c:'niez.',wild:true,cost:3,atk:3,hp:6,real:'Poseł II i III kadencji. Od lat blokuje eksmisje, założył Kancelarię Sprawiedliwości Społecznej z darmowymi poradami prawnymi.'});
+ star('Piotr Ikonowicz','ikonowicz','Blokada eksmisji','Dopóki jest na sali, wnioski formalne i zdolności rywala nie mogą odesłać do domu ani na rękę innych twoich posłów z kosztem 3 lub mniej.',{c:'niez.',wild:true,cost:3,atk:3,hp:6,real:'Poseł II i III kadencji. Od lat blokuje eksmisje, założył Kancelarię Sprawiedliwości Społecznej z darmowymi poradami prawnymi.'});
  star('Leszek Miller','miller','Znajdzie się cela','Przy zagraniu: wtasuj Celę do talii rywala. Dopóki rywal jej nie znajdzie, Miller nie opuści sali: nic go nie usunie ani nie przejmie. Osłabić go można.',{c:'niez.',wild:true,cost:7,atk:3,hp:6,real:'Premier 2001–2004, poseł kilku kadencji. W 2004 roku Sejm przyjął raport Zbigniewa Ziobry o aferze Rywina z postulatami Trybunału Stanu. Przed Trybunałem Miller nie stanął.'});
  star('Aleksander Kwaśniewski','kwasniewski','Magisterka','Przy zagraniu: wtasuj do swojej talii Znalezioną magisterkę. Wzmacnia Kwaśniewskiego i Kotulę.',{c:'niez.',wild:true,cost:4,atk:5,hp:6,real:'Prezydent 1995–2005, wcześniej poseł. W kampanii 1995 roku zapewniał, że ma wyższe wykształcenie. Pracy magisterskiej nie złożył, co przyznał już jako prezydent elekt.'});
- star('Rafał Trzaskowski','trzask','Wygraliśmy!','Przy zagraniu: rywal ma jeszcze jedną turę i zaraz potem jest głosowanie. Każdy twój poseł daje w nim 1 głos więcej. Jeśli je przegrasz, nie dostajesz kapitału od Głosu opozycji.',{c:'niez.',wild:true,cost:4,atk:3,hp:4,real:'Prezydent Warszawy, kandydat w wyborach prezydenckich w 2020 i 2025 roku. 1 czerwca 2025 roku exit poll dawał mu 50,3% i ogłosił zwycięstwo. Rano okazało się, że wygrał Karol Nawrocki.'});
+ star('Rafał Trzaskowski','trzask','Wygraliśmy!','Przy zagraniu: głosowanie jest po następnej turze rywala, a gdy mecz zaczął rywal, po twojej kolejnej (chyba że i tak wypada wcześniej). Każdy twój poseł daje w nim 1 głos więcej. Jeśli je przegrasz, nie dostajesz kapitału od Głosu opozycji.',{c:'niez.',wild:true,cost:4,atk:3,hp:4,real:'Prezydent Warszawy, kandydat w wyborach prezydenckich w 2020 i 2025 roku. 1 czerwca 2025 roku exit poll dawał mu 50,3% i ogłosił zwycięstwo. Rano okazało się, że wygrał Karol Nawrocki.'});
  // jedna karta w talii, dwie w meczu: na początku zamienia się w Gdulę i Wieczorka (żetony tb+tok), a gdy obaj są na sali, znów się łączą
  star('Gdula i Wieczorek','gduo','Dynamic Gduo','Na początku meczu rozdziela się na dwie karty: Gdulę i Wieczorka. Gdy obaj są na twojej sali, łączą się w jednego posła (Milczek). Na początku twojej następnej tury wybucha: ze wszystkich posłów na sali zostaje jeden, losowy.',{c:'Lewica',g:'none',gs:[],cost:4,atk:4,hp:8,real:'Od grudnia 2023 roku razem kierowali resortem nauki: Dariusz Wieczorek jako minister, Maciej Gdula jako jego zastępca. OKO.press pisało o ich ciągłych sporach ze środowiskiem akademickim. Stanowiska stracili przy tej samej zmianie, na przełomie 2024 i 2025 roku.'});
  star('Maciej Gdula','gdula','Pół Gduetu','Gdy Wieczorek też jest na twojej sali, łączą się w Dynamic Gduo.',{c:'Lewica',g:'none',gs:[],tok:true,cost:2,atk:2,hp:4,real:'Socjolog, poseł IX kadencji, wiceminister nauki w latach 2023–2025.'});
@@ -2337,70 +2344,70 @@ D.push({...(zb||{c:'PiS',g:'law',gs:[],v:'',sp:0,abs:0,reb:0,t:0,nv:0,ph:-1}),n:
  star('Janusz Palikot','palikot','Pewna inwestycja','Przy zagraniu: zainwestuj od 0 do 5 kapitału z następnej tury. Pół na pół: albo wraca podwojony razem z 2 kartami, albo przepada.',{c:'niez.',wild:true,cost:4,atk:5,hp:5,real:'Poseł w latach 2005–2015. Prokuratura zarzuca mu oszukanie inwestorów, on zaprzecza. Wyroku w tej sprawie nie ma (stan na grudzień 2026).'});
  star('Andrzej Duda','duda','Długopis','Przy zagraniu: przegłosuj obecną ustawę od razu, a wszyscy twoi posłowie (i Duda) idą do domu. Dobierz za nich karty (najwyżej 3). Nie podpisze ustawy, która rozstrzyga mecz. Sam nie głosuje.',{c:'niez.',cost:4,atk:3,hp:3,real:'Prezydent w latach 2015–2025, nie poseł. Wpada, podpisuje, wychodzi.'});
  star('Grzegorz Braun','braun','Zakaz wstępu','Przy zagraniu: straż od razu wyprowadza go z sali, a w zamieszaniu obaj gracze dobierają po 2 karty.',{c:'Konfederacja_KP',cost:1,atk:1,hp:1,real:'Zakaz wstępu do budynków Sejmu wydał marszałek Hołownia w czerwcu 2025, po zniszczeniu wystawy; marszałek Czarzasty go podtrzymał. Antyteza dobrej zabawy.'});
- tb('Donald Tusk',{id:'tb-tusk',cost:7,atk:4,hp:5,rar:'legendary',ab:'tbtusk',off:'Policzmy głosy (throwback)'});
- tb('Jarosław Kaczyński',{id:'tb-kacz',cost:7,atk:3,hp:6,rar:'legendary',ab:'tbkacz',off:'Nie przekonają nas (throwback)'});
- tb('Adrian Zandberg',{id:'tb-zandberg',cost:7,atk:4,hp:4,rar:'legendary',ab:'tbzand',off:'Nasz moment! (throwback)',real:'Partia Razem: od 2015 roku cierpliwie buduje się od zera.'});
- tb('Radosław Sikorski',{id:'tb-sikorski',c:'KO',g:'world',gs:['world'],cost:6,atk:3,hp:5,rar:'legendary',ab:'tbsik',off:'Thank you, USA (throwback)',real:'Wrzesień 2022, po wybuchach na gazociągach Nord Stream.'});
- tb('Adam Gomoła',{id:'tb-gomola',cost:3,atk:2,hp:4,rar:'legendary',ab:'tbgom',off:'Niezbędny (throwback)',real:'Klub wymaga 15 posłów. Jest 15.'});}
+ tb('Donald Tusk',{id:'tb-tusk',cost:7,atk:4,hp:5,rar:'legendary',ab:'tbtusk',off:'Policzmy głosy'});
+ tb('Jarosław Kaczyński',{id:'tb-kacz',cost:7,atk:3,hp:6,rar:'legendary',ab:'tbkacz',off:'Nie przekonają nas'});
+ tb('Adrian Zandberg',{id:'tb-zandberg',cost:7,atk:4,hp:4,rar:'legendary',ab:'tbzand',off:'Nasz moment!',real:'Partia Razem: od 2015 roku cierpliwie buduje się od zera.'});
+ tb('Radosław Sikorski',{id:'tb-sikorski',c:'KO',g:'world',gs:['world'],cost:6,atk:3,hp:5,rar:'legendary',ab:'tbsik',off:'Thank you, USA',real:'Wrzesień 2022, po wybuchach na gazociągach Nord Stream.'});
+ tb('Adam Gomoła',{id:'tb-gomola',cost:3,atk:2,hp:4,rar:'legendary',ab:'tbgom',off:'Niezbędny',real:'Klub wymaga 15 posłów. Jest 15.'});}
 const SPELLS=[
- ['wf','Odebranie głosu',1,'enemy','Ucisz posła przeciwnika: traci zdolność i słowa kluczowe.','Wniosek, który przerywa debatę w sprawie proceduralnej.'],
+ ['wf','Odebranie głosu',1,'enemy','Ucisz posła rywala: traci zdolność i słowa kluczowe.','Wniosek, który przerywa debatę w sprawie proceduralnej.'],
  ['pyt','Pytanie w sprawach bieżących',2,'enemy','Obrażenia równe wystąpieniom twojego najaktywniejszego posła na sali przez 100 (od 1 do 3).','Pytania zadawane rządowi na każdym posiedzeniu.'],
  ['dysc','Dyscyplina partyjna',2,null,'Twoi posłowie nie losują ryzyka przy najbliższym głosowaniu.','Klub każe wszystkim przyjść i głosować zgodnie z linią.'],
  ['popr','Poprawka',2,null,'Zmień efekt obecnej ustawy na losowy.','Poprawki potrafią zmienić, czego ustawa naprawdę dotyczy.'],
  ['red','Poprawka redakcyjna',2,null,'Zamień efekt obecnej ustawy z efektem następnej.','Drobna zmiana brzmienia, która przestawia akcenty.'],
- ['odes','Odesłanie do komisji',3,'enemy','Odeślij posła przeciwnika na rękę właściciela.','Projekt wraca do komisji, a z nim jego obrońcy.'],
+ ['odes','Odesłanie do komisji',3,'enemy','Odeślij posła rywala na rękę właściciela.','Projekt wraca do komisji, a z nim jego obrońcy.'],
  ['weto','Weto',3,null,'Wyłącz efekt obecnej ustawy do jej głosowania albo do zmiany efektu.','Prezydent może zawetować ustawę; Sejm odrzuca weto 3/5 głosów.'],
  ['ponad','Ponad podziałami',3,null,'Do najbliższego głosowania twoja koalicja liczy się jako Spójna, a Dziwna koalicja daje +1 Poparcia zamiast je odbierać.','Rzadkie chwile, kiedy cała sala głosuje razem.'],
  ['uchyl','Uchylenie immunitetu',3,'imm','Zdejmij Immunitet. Jeśli to Ziobro, idzie do domu.','Sejm głosuje nad zgodą na pociągnięcie posła do odpowiedzialności.'],
  ['kara','Kara regulaminowa',4,'enemy','−3 Poparcia i uciszenie.','Marszałek może obniżyć uposażenie za naruszenie powagi Sejmu.'],
- ['wotum','Wotum nieufności',4,'office','Wyślij do domu posła przeciwnika z urzędem w rządzie.','Wniosek o odwołanie ministra albo rządu.'],
+ ['wotum','Wotum nieufności',4,'office','Wyślij do domu posła rywala z urzędem w rządzie.','Wniosek o odwołanie ministra albo rządu.'],
  ['z_ks','Komisja śledcza',2,'enemy','3 obrażenia posłowi rywala. Jeśli rywal ma Zadyszkę: zamiast tego wyślij go do domu.','Kto za szybko jechał, ten się tłumaczy.'],
  ['z_str','Strajk kolejarzy',1,null,'Podwój Zadyszkę rywala. Dobierz kartę.','Pociąg stoi. Lokomotywa też.'],
- ['wykl','Wykluczenie z posiedzenia',6,'enemy','Wyślij do domu posła przeciwnika.','Marszałek może wykluczyć posła z posiedzenia.'],
- ['zamk','Zamknięcie posiedzenia',3,null,'1 obrażenie każdemu posłowi przeciwnika.','Marszałek zamyka posiedzenie i ławy pustoszeją.'],
+ ['wykl','Wykluczenie z posiedzenia',6,'enemy','Wyślij do domu posła rywala.','Marszałek może wykluczyć posła z posiedzenia.'],
+ ['zamk','Zamknięcie posiedzenia',3,null,'1 obrażenie każdemu posłowi rywala.','Marszałek zamyka posiedzenie i ławy pustoszeją.'],
  ['przerwa','Brak kworum',5,null,'Każdy poseł na sali (obu stron) z Wpływem 2 lub mniej idzie do domu.','Po przerwie wracają tylko ci, którzy mają po co.'],
  ['raport','Raport',0,'own','Twój poseł dostaje +1 Poparcia. Opublikowane raporty: +1.','Kolejny raport. Ktoś go na pewno przeczyta.','RozwojPlus',1],
  ['r_stan','Raport o stanie państwa',3,null,'Dobierz kartę za każde 2 opublikowane raporty (od 1 do 3).','Raport o raportach, z rekomendacją kolejnego raportu.','RozwojPlus'],
- ['r_konf','Konferencja z raportem',4,'enemy','Obrażenia posłowi przeciwnika równe liczbie opublikowanych raportów (od 1 do 6).','Slajdy, wykresy i pytanie od jednego dziennikarza.','RozwojPlus'],
- ['p_min','Ministerstwo dla koalicjanta',1,'oc','Twój poseł PSL dostaje stołek (+1/+1 i +3 przy każdym głosowaniu). Dobierz kartę.','Kto rządzi? Ten, kto ma stołki.','PSL-TD'],
+ ['r_konf','Konferencja z raportem',4,'enemy','Obrażenia posłowi rywala równe liczbie opublikowanych raportów (od 1 do 6).','Slajdy, wykresy i pytanie od jednego dziennikarza.','RozwojPlus'],
+ ['p_min','Ministerstwo dla koalicjanta',1,'oc','Twój poseł PSL dostaje stołek (+1 Wpływu i +3 przy każdym głosowaniu). Dobierz kartę.','Kto rządzi? Ten, kto ma stołki.','PSL-TD'],
  ['p_awa','Awantura w komisji',2,null,'1 obrażenie wszystkim posłom po obu stronach.','Komisja rolnictwa. Krzyczą wszyscy, wychodzi niewielu.','PSL-TD'],
- ['p_kup','Stołek za przejście',4,'steal','Przejmij posła przeciwnika z kosztem 3 lub mniej. Dostaje stołek.','Wiceministerstwo czeka. Barwy klubowe można zmienić.','PSL-TD'],
- ['z_kon','Konferencja przed Sejmem',1,null,'Weź na celownik 2 losowych posłów przeciwnika.','Mównica w środku, kamery na zewnątrz.','Razem'],
- ['z_afe','Afera',2,'spot','Poseł przeciwnika na celowniku idzie do domu.','Temat nie schodzi z czołówek przez tydzień.','Razem'],
- ['z_ser','Afera za aferą',5,null,'Każdy poseł przeciwnika na celowniku idzie do domu. Pozostali posłowie przeciwnika dostają 1 obrażenie.','Jedna afera to wypadek. Trzy to już linia programowa.','Razem'],
+ ['p_kup','Stołek za przejście',4,'steal','Przejmij posła rywala z kosztem 3 lub mniej. Dostaje stołek.','Wiceministerstwo czeka. Barwy klubowe można zmienić.','PSL-TD'],
+ ['z_kon','Konferencja przed Sejmem',1,null,'Weź na celownik 2 losowych posłów rywala.','Mównica w środku, kamery na zewnątrz.','Razem'],
+ ['z_afe','Afera',2,'spot','Poseł rywala na celowniku idzie do domu.','Temat nie schodzi z czołówek przez tydzień.','Razem'],
+ ['z_ser','Afera za aferą',5,null,'Każdy poseł rywala na celowniku idzie do domu. Pozostali posłowie rywala dostają 1 obrażenie.','Jedna afera to wypadek. Trzy to już linia programowa.','Razem'],
  ['k_opz','Opóźniony pociąg',1,null,'Rywal musi dobrać 2 karty (przy pełnej ręce przepadają), a w następnej turze ma o 1 kapitału mniej.','Opóźnienie może ulec zmianie.','Konfederacja_KP'],
  ['k_pop','Tysiąc poprawek',2,null,'Rywal musi dobrać 3 karty (przy pełnej ręce przepadają) i traci w najbliższym głosowaniu 1 głos za każde 3 karty na ręce. Dobierz kartę.','Każdą trzeba przeczytać. Każdą trzeba przegłosować.','Konfederacja_KP'],
  ['k_spi','Teoria spiskowa',1,null,'Przetasuj efekty pozostałych ustaw. Dobierz kartę.','Przypadek? Nie sądzę.','Konfederacja_KP'],
  ['d_jow','JOW-y',2,null,'Twoi posłowie Demokracji dostają +1 Wpływu na stałe za każde 10 tys. głosów w wyborach (najwyżej +3).','Jednomandatowe okręgi naprawią wszystko.','Demokracja'],
- ['wnp','Wniosek o przerwę',0,'enemy','Wybrany poseł przeciwnika nie może debatować w następnej turze.','Zgodnie z naszą tradycją pan poseł Jarosław Sachajko.','Demokracja',1],
- ['d_prz','Przerwa w obradach',10,null,'Kosztuje 2 mniej za każdy zagrany Wniosek o przerwę (najmniej 3). W następnej turze posłowie przeciwnika nie debatują, a ich zdolności się nie uruchamiają.','Zgodnie z naszą tradycją pan poseł Jarosław Sachajko. (Marszałek, 17 stycznia 2024)','Demokracja',0,1],
+ ['wnp','Wniosek o przerwę',0,'enemy','Wybrany poseł rywala nie może debatować w następnej turze.','Zgodnie z naszą tradycją pan poseł Jarosław Sachajko.','Demokracja',1],
+ ['d_prz','Przerwa w obradach',10,null,'Kosztuje 2 mniej za każdy zagrany Wniosek o przerwę (najmniej 3, inne zniżki liczą się osobno). W następnej turze posłowie rywala nie debatują, a ich zdolności przy zagraniu nie działają.','Zgodnie z naszą tradycją pan poseł Jarosław Sachajko. (Marszałek, 17 stycznia 2024)','Demokracja',0,1],
  ['z_ksr','Kserokopia',2,'oc','Wybierz swojego posła Razem: dostajesz na rękę jego kopię, kosztuje 1 mniej.','Koło jest małe, ale ksero chodzi całą noc.','Razem'],
  ['z_wra','Wracamy do roboty',3,null,'Dwaj ostatni twoi posłowie Razem, którzy poszli do domu, wracają na rękę i kosztują 1 mniej.','Przegrane głosowanie to nie powód, żeby siedzieć w domu.','Razem'],
  ['z_nie','Karaluchy, Niesporczaki',6,null,'Wszyscy twoi posłowie Razem, którzy w tym meczu poszli do domu (kopie też), wchodzą na salę z 1 Poparcia. Ile się zmieści, najsilniejsi pierwsi.','Karaluch z kubka. Razem żartuje z siebie, nie z innych.','Razem',0,1],
  ['k_bra','Liberum veto',5,null,'Rywal musi dobrać 3 karty (przy pełnej ręce przepadają). Potem traci w najbliższym głosowaniu tyle głosów, ile ma kart na ręce (najwyżej 8).','W I Rzeczypospolitej jeden poseł mógł zerwać cały sejm. Pierwszy raz: 1652.','Konfederacja_KP',0,1],
- ['h_gu','Głosowanie unieważnione',4,null,'Jeśli przegrasz najbliższe głosowanie, jest nieważne i powtarza się rundę później; w powtórce każdy poseł przeciwnika z szansą 1 na 2 ma zerwane łącze i nie głosuje. Potem połowa twoich posłów Polski 2050 (w górę) przechodzi do Centrum.','Problemy techniczne. Nic więcej.','Polska2050',0,1],
+ ['h_gu','Głosowanie unieważnione',4,null,'Jeśli przegrasz najbliższe głosowanie, jest nieważne i powtarza się rundę później; w powtórce każdy poseł rywala z szansą 1 na 2 ma zerwane łącze i nie głosuje. Potem połowa twoich posłów Polski 2050 (w górę) przechodzi do Centrum.','Problemy techniczne. Nic więcej.','Polska2050',0,1],
  ['f_rol','Wiralowa rolka',2,'oc','Twój poseł Konfederacji dostaje +1 Wpływu na stałe i może od razu debatować.','Milion wyświetleń, zero poprawek.','Konfederacja'],
- ['f_hej','Hejt w komentarzach',2,null,'2 losowych posłów przeciwnika dostaje po 1 obrażeniu.','Pod każdym wpisem to samo.','Konfederacja'],
- ['l_obi','Obietnica z kampanii',1,null,'Dobierz 2 karty. Przeciwnik dobiera 1.','Zrealizujemy w następnej kadencji.','Lewica'],
+ ['f_hej','Hejt w komentarzach',2,null,'2 losowych posłów rywala dostaje po 1 obrażeniu.','Pod każdym wpisem to samo.','Konfederacja'],
+ ['l_obi','Obietnica z kampanii',1,null,'Dobierz 2 karty. Rywal dobiera 1.','Zrealizujemy w następnej kadencji.','Lewica'],
  ['l_kom','Kompromis koalicyjny',2,null,'Do najbliższego głosowania twoja koalicja liczy się jako Spójna. Dobierz kartę.','Każdy coś oddał, nikt nie jest zadowolony.','Lewica'],
  ['h_flx','Sejmflix',0,null,'+1 kapitału, tylko w tej turze. Dobierz kartę.','Transmisja z obrad ściąga sponsorów.','Polska2050'],
  ['h_now','Nowa jakość',1,'oc','Twój poseł Polski 2050 dostaje +1/+2.','Tym razem naprawdę inaczej.','Polska2050'],
  ['c_mos','Mostek',2,null,'Do najbliższego głosowania twoja koalicja liczy się jako Spójna, a Dziwna koalicja nie boli.','Centrum łączy brzegi. Przynajmniej w teorii.','Centrum'],
- ['c_roz','Rozłam',7,'rozlam','Przejmij posła Polski 2050 przeciwnika albo dowolnego posła z kosztem 2 lub mniej.','Znamy to z autopsji.','Centrum'],
+ ['c_roz','Rozłam',7,'rozlam','Przejmij posła Polski 2050 rywala albo dowolnego posła z kosztem 2 lub mniej.','Znamy to z autopsji.','Centrum'],
  ['cela','Cela',0,null,'Działa, gdy wyjdzie z talii: Miller po drugiej stronie idzie do domu, a ty dobierasz kartę.','Zapowiadana od lat. Wciąż wolna.',null,1],
  ['mgr','Znaleziona magisterka',1,null,'Twój Kwaśniewski i twoja Kotula dostają +3/+3, także wtedy, gdy wejdą na salę później. Dobierz kartę.','Kwaśniewski przyznał, że pracy nie złożył. Kotuli magistra przypisywała strona Sejmu; według niej to był błąd.',null,1],
  ['kulu','Kuluary',0,null,'+1 kapitału, tylko w tej turze.','Najważniejsze rozmowy w Sejmie nie mają stenogramu.',null,1],
- ['s_imie','Głosowanie imienne',3,null,'Utajnione. Gdy zaczyna się głosowanie: posłowie przeciwnika, którzy weszli na salę w jego ostatniej turze, nie głosują.','Nazwiska wyczytywane po kolei. Kto wpadł na salę minutę temu, nie zdążył się zarejestrować.'],
- ['s_zamr','Zamrażarka',3,null,'Utajnione. Gdy przeciwnik zagra wniosek formalny: ląduje w zamrażarce i nie działa.','Marszałek po prostu nie nadaje sprawie biegu.'],
- ['s_tecz','Teczka',2,null,'Utajnione. Gdy poseł przeciwnika zaczyna debatę: najpierw dostaje 3 obrażenia.','Każdy ma coś w szafie. Ktoś ma do niej klucz.'],
- ['s_prz','Przeciek do mediów',1,null,'Utajnione. Gdy przeciwnik zagra posła: poseł trafia na celownik, a ty dobierasz kartę.','Zanim doszedł do mównicy, wszyscy już wiedzieli.'],
- ['s_kibel','Zatrzaśnięty w kiblu',2,null,'Utajnione. Gdy zaczyna się głosowanie: poseł przeciwnika, który dałby najwięcej głosów, nie głosuje.','Zamek się zaciął akurat przed głosowaniem. W 1993 roku rządowi zabrakło jednego głosu.'],
- ['m_1','Przywołuję do porządku',0,'enemy','Krok 1 z 3. Wybrany poseł przeciwnika dostaje −1 Wpływu. Za turę, jeśli Marszałek dalej jest na sali: krok 2.','Pierwsza formuła z art. 175 regulaminu Sejmu.',null,1],
+ ['s_imie','Głosowanie imienne',3,null,'Utajnione. Gdy zaczyna się głosowanie: posłowie rywala, którzy weszli na salę w jego ostatniej turze, nie głosują.','Nazwiska wyczytywane po kolei. Kto wpadł na salę minutę temu, nie zdążył się zarejestrować.'],
+ ['s_zamr','Zamrażarka',3,null,'Utajnione. Gdy rywal zagra wniosek formalny: ląduje w zamrażarce i nie działa. Karty dodatkowe i Utajnione się nie liczą.','Marszałek po prostu nie nadaje sprawie biegu.'],
+ ['s_tecz','Teczka',2,null,'Utajnione. Gdy poseł rywala zaczyna debatę: najpierw dostaje 3 obrażenia.','Każdy ma coś w szafie. Ktoś ma do niej klucz.'],
+ ['s_prz','Przeciek do mediów',1,null,'Utajnione. Gdy rywal zagra posła: poseł trafia na celownik, a ty dobierasz kartę.','Zanim doszedł do mównicy, wszyscy już wiedzieli.'],
+ ['s_kibel','Zatrzaśnięty w kiblu',2,null,'Utajnione. Gdy zaczyna się głosowanie: poseł rywala, który dałby najwięcej głosów, nie głosuje.','Zamek się zaciął akurat przed głosowaniem. W 1993 roku rządowi zabrakło jednego głosu.'],
+ ['m_1','Przywołuję do porządku',0,'enemy','Krok 1 z 3. Wybrany poseł rywala dostaje −1 Wpływu. Za turę, jeśli Marszałek dalej jest na sali: krok 2.','Pierwsza formuła z art. 175 regulaminu Sejmu.',null,1],
  ['m_2','Przywołuję po raz drugi',0,null,'Krok 2 z 3. Ten sam poseł nie debatuje w swojej następnej turze. Za turę: wykluczenie.','Po dwóch przywołaniach robi się poważnie.',null,1],
  ['m_3','Wykluczam z posiedzenia',0,null,'Krok 3 z 3. Przywołany poseł idzie do domu.','Po dwukrotnym przywołaniu do porządku Marszałek może wykluczyć posła z posiedzenia.',null,1],
  ['odr','Odroczenie głosowania',2,null,'Najbliższe głosowanie i wszystkie następne przesuwają się o rundę. Każdą ustawę można odroczyć raz.','Wrócimy do tego punktu po przerwie. Przerwa potrwa do odwołania.'],
  ['s_form','Sprawdzenie kworum',3,null,'Utajnione. Gdy zaczyna się głosowanie, a twoja strona ma mniej głosów: głosowanie przesuwa się o rundę. Każdą ustawę można odroczyć raz.','Panie Marszałku, w trybie wniosku formalnego!'],
- ['trans','Transfer',7,'bunt','Przejmij Buntownika przeciwnika na swoje miejsce.','Posłowie zmieniają kluby częściej, niż się wydaje.']];
+ ['trans','Transfer',7,'bunt','Przejmij Buntownika rywala na swoje miejsce.','Posłowie zmieniają kluby częściej, niż się wydaje.']];
 // Pawłowska, wariant epicki: jej klub to zawsze najliczniejszy klub na sali po jej stronie (cOf → kamKlub)
 {const m=MPS.find(c=>c.n==='Monika Pawłowska');if(m)D.push({...m,i:D.length,id:'w-pawlowska',fid:m.id,kam:true,c:'niez.',ag:null,cost:3,atk:3,hp:5,rar:'epic',ab:'pers',pers:['Zmiana klubu','Zawsze należy do klubu, który ma najwięcej posłów na twojej sali. Gdy większość się zmienia, ona też zmienia klub. Pasuje do każdej talii.'],risk:null,pol:false,adv:false,mil:false,loko:null,swing:false,role:null,pw:null,pa:null,real:'W 2021 roku przeszła z Lewicy do Porozumienia, a po kilku miesiącach do klubu PiS. Dziś jest w klubie Rozwój Plus.'})}
 SPELLS.forEach(([k,n,cost,tg,t,real,cl,tok,fin])=>D.push({i:D.length,id:'s-'+k,spell:k,n,cost,tg:tg==='oc'||tg==='ox'?tg+':'+cl:tg,t,real,cl:cl||null,tok:!!tok,fin:!!fin,rar:fin?'legendary':tok?'common':cl?'rare':k==='uchyl'?'rare':cost<=2?'common':cost<=4?'rare':'epic',gs:[],abs:0,reb:0,atk:0,hp:0}));
@@ -2434,7 +2441,7 @@ const ZEST=[
  ['giertych','Stara legitymacja MW','twoi posłowie Konfederacji dostają +1/+1.','Wydana w 1989 roku. Nadal działa.'],
  ['ziobro','Konferencja prokuratora','weź 2 losowych posłów rywala na celownik.','Wieczorem, na żywo, z teczką.'],
  ['gomola','Piętnasty podpis','dobierz 2 karty.','Bez niego klubu by nie było.']];
-ZEST.forEach(([k,n,b,real])=>{const L=D.find(d=>d.id==='tb-'+k);D.push({i:D.length,id:'s-x_'+k,spell:'x_'+k,zest:k,leg:L.i,n,cost:k==='duda'?1:k==='kosiniak'?3:2,tg:null,t:k==='gduo'?`Weź z talii na rękę Gdulę albo Wieczorka. Gdy nie ma ich już w talii: ${b}`:`Weź z talii na rękę: ${L.n}. Gdy już tam jest: kosztuje 2 mniej. Gdy już go zagrasz: ${b}${k==='duda'?' Zawsze dobierasz też kartę.':''}`,real,cl:null,tok:false,fin:false,rar:'rare',gs:[],abs:0,reb:0,atk:0,hp:0})});
+ZEST.forEach(([k,n,b,real])=>{const L=D.find(d=>d.id==='tb-'+k);D.push({i:D.length,id:'s-x_'+k,spell:'x_'+k,zest:k,leg:L.i,n,cost:k==='duda'?1:k==='kosiniak'?3:2,tg:null,t:k==='gduo'?`Weź z talii na rękę Gdulę albo Wieczorka. Gdy nie ma ich już w talii: ${b}`:`Weź z talii na rękę: ${L.n}${k==='duda'?' i dobierz kartę':''}. Gdy już tam jest: kosztuje 2 mniej. Gdy już go zagrasz: ${b}`,real,cl:null,tok:false,fin:false,rar:'rare',gs:[],abs:0,reb:0,atk:0,hp:0})});
 for(const d of D)if(d.spell&&/^s_/.test(d.spell))d.sec=true;
 const byId=new Map(D.map(d=>[d.id,d.i]));
 const KULUARY=D.find(d=>d.spell==='kulu').i,CELA=D.find(d=>d.spell==='cela').i,MGR=D.find(d=>d.spell==='mgr').i,SPI=D.filter(d=>d.spell&&!d.cl&&!d.tok&&!d.zest).map(d=>d.i),CSP=D.filter(d=>d.spell&&d.cl&&!d.tok).map(d=>d.i),RAPORT=D.find(d=>d.spell==='raport').i,SEJMFLIX=D.find(d=>d.spell==='h_flx').i,WNIOSEK=D.find(d=>d.spell==='wnp').i;
@@ -2442,15 +2449,15 @@ const inG=(d,g)=>!!g&&(d.g===g||(d.gs||[]).includes(g));
 const th=c=>(SIZE[c]||0)>=100?5:(SIZE[c]||0)>=40?4:(SIZE[c]||0)>=10?3:2;
 
 // moc klubu: statystyka, w której klub wypada najlepiej spośród klubów
-const POWERS={dysc:['Dyscyplina','Twój poseł nie losuje ryzyka przy najbliższym głosowaniu i dostaje +1 Poparcia.','own'],pol:['Polemika','1 obrażenie posłowi przeciwnika.','enemy'],lista:['Lista obecności','Dobierz kartę.',null],kamp:['Kampania','+3 kapitału w następnej turze.',null],tok:['Głosowanie klubowe','Na salę wchodzi losowy poseł twojego klubu z kosztem 1, z prawdziwymi statystykami (bez efektu przy zagraniu).',null],
- temat:['Nagłośnienie','Weź na celownik posła przeciwnika: 3 obrażenia i −1 Wpływu do najbliższego głosowania. „Mieszkania, mieszkania, mieszkania.”','spotnew'],
- chaos:['Zamęt','Losowo: 3 obrażenia losowemu posłowi przeciwnika (2 szanse na 3) albo losowy nowy efekt ustawy.',null]};
+const POWERS={dysc:['Dyscyplina','Twój poseł nie losuje ryzyka przy najbliższym głosowaniu i dostaje +1 Poparcia.','own'],pol:['Polemika','1 obrażenie posłowi rywala.','enemy'],lista:['Lista obecności','Dobierz kartę.',null],kamp:['Kampania','+3 kapitału w następnej turze.',null],tok:['Głosowanie klubowe','Na salę wchodzi losowy poseł twojego klubu z kosztem 1, z prawdziwymi statystykami (bez efektu przy zagraniu).',null],
+ temat:['Nagłośnienie','Weź na celownik posła rywala: 3 obrażenia i −1 Wpływu do najbliższego głosowania. „Mieszkania, mieszkania, mieszkania.”','spotnew'],
+ chaos:['Zamęt','Losowo: 3 obrażenia losowemu posłowi rywala (2 szanse na 3) albo losowy nowy efekt ustawy. Gdy u rywala nie ma kogo trafić, może uciszyć twojego posła.',null]};
 // ręcznie dobrane moce: Sejmstone to komentarz, nie Sejmomat
 POWERS.elek=['Twardy elektorat','Na salę wchodzi losowy poseł PiS z kosztem 1, ze statystykami +1/+1 (bez efektu przy zagraniu).',null];
-POWERS.mown=['Okupacja mównicy','Twój poseł zajmuje mównicę do twojej następnej tury: przeciwnik musi najpierw debatować z nim, a on dostaje +4 Poparcia. Sachajko robi to zawodowo: +5 i wnioski formalne przeciwnika też go nie ruszą.','own'];
-POWERS.cwk=['Ciepła woda w kranie','Na salę wchodzi losowy poseł KO z kosztem 1, z +2 Poparcia i Milczkiem: nudny, stabilny i trzeba przez niego przejść.',null];
+POWERS.mown=['Okupacja mównicy','Twój poseł zajmuje mównicę do twojej następnej tury: rywal musi najpierw debatować z nim, a on dostaje +4 Poparcia. Sachajko robi to zawodowo: +5 i wnioski formalne rywala też go nie ruszą.','own'];
+POWERS.cwk=['Ciepła woda w kranie','Na salę wchodzi losowy poseł KO z kosztem 1, ze statystykami +2/+2 i Milczkiem: nudny, stabilny i trzeba przez niego przejść.',null];
 POWERS.rap=['Zamów raport','Dodaj Raport do ręki (0: twój poseł +1 Poparcia, raporty +1).',null];
-POWERS.stol=['Handel stołkami','Twój poseł dostaje stołek: +1/+1 i +3 przy każdym głosowaniu.','own'];
+POWERS.stol=['Handel stołkami','Twój poseł dostaje +1 Poparcia i stołek: +1 Wpływu i +3 przy każdym głosowaniu.','own'];
 POWERS.otw=['Nowe otwarcie','+2 kapitału w następnej turze. Po użyciu odpoczywa jedną turę.',null];
 const ZBDMG=2;
 const HANDPW={PiS:'elek',Polska2050:'otw',Razem:'temat',Konfederacja_KP:'chaos',Demokracja:'mown',KO:'cwk',RozwojPlus:'rap','PSL-TD':'stol'};
@@ -2467,13 +2474,13 @@ const powerCost=c=>PCX[c]?PCX[c]:c==='Razem'?2:c==='Centrum'||c==='Lewica'||c===
 
 // efekty ustaw
 const EFF={
- popr:['Poparcie','Posłowie, którzy naprawdę głosowali za tą ustawą, mają +2 przy głosowaniu.'],
- sprz:['Sprzeciw','Posłowie, którzy naprawdę głosowali przeciw tej ustawie, mają +2 przy głosowaniu.'],
+ popr:['Głosowali za','Posłowie, którzy naprawdę głosowali za tą ustawą, mają +2 przy głosowaniu.'],
+ sprz:['Głosowali przeciw','Posłowie, którzy naprawdę głosowali przeciw tej ustawie, mają +2 przy głosowaniu.'],
  zdrada:['Zdrada','Posłowie, którzy przy tej ustawie zagłosowali inaczej niż ich klub, mają +3.'],
  frek:['Frekwencja','Wagarowicze mają −2, a posłowie, którzy opuścili mniej niż 2% głosowań, +1.'],
  debata:['Debata','Posłowie z Polemiką albo Ad vocem mają +2 przy głosowaniu.'],
  weter:['Weterani','Posłowie z co najmniej 3 wcześniejszymi kadencjami mają +2.'],
- koal:['Koalicja','Większość wymaga o jednego posła mniej.'],
+ koal:['Łatwiejsza większość','Większość wymaga o jednego posła mniej.'],
  czyt:['Pierwsze czytanie','Gdy zagrywasz posła, dobierasz kartę.'],
  tanie:['Tanie państwo','Karty kosztują 1 mniej.'],
  gorac:['Gorąca debata','Debaty zadają 1 obrażenie więcej.']};
@@ -2484,7 +2491,7 @@ const eic=k=>`<svg class="eic" aria-hidden="true"><use href="#ev-${EFIC[k]}"/></
 // ---------- stan ----------
 let S=null,FAST=false,PV=false;
 // Zdanie do Przebiegu może być funkcją: ja(x) mówi, czy x to strona, która czyta. Na serwerze każde takie zdanie
-// liczy się też dla drugiego gracza (S.logo), więc rywal dostaje „Przeciwnik zagrywa…”, a nie cudze „Zagrywasz…”.
+// liczy się też dla drugiego gracza (S.logo), więc rywal dostaje „Rywal zagrywa…”, a nie cudze „Zagrywasz…”.
 let FLIP=false;const ja=x=>x===(FLIP?'o':'p'),nieja=x=>x===(FLIP?'p':'o');
 const log=t=>{if(!S)return;let a=t,b=t;if(typeof t==='function'){a=t();if(window.__srv){FLIP=true;try{b=t()}finally{FLIP=false}}}S.log.unshift(a);S.log.length=Math.min(S.log.length,40);if(window.__srv){(S.logo=S.logo||[]).unshift(b);S.logo.length=Math.min(S.logo.length,40)}};
 const nm=u=>u.nick||D[u.d].n;
@@ -2530,10 +2537,10 @@ function auraParts(u,o){
   return P}
 function atkParts(u,o){
   o=o||ownerOf(u);const d=D[u.d],P=[['Karta',d.atk]];
-  if(u.grow)P.push(['Środowisko (rośnie)',u.grow]);
+  if(u.grow)P.push(['Zmiana w tym meczu',u.grow]);
   if(u.zbb)P.push(['Czekał na swój moment',u.zbb]);
   P.push(...auraParts(u,o));
-  if(maWiek(o,cOf(u)))P.push([`Większość ${CN[cOf(u)]}`,1]);
+  if(maWiek(o,cOf(u)))P.push([`Większość ${CNG[cOf(u)]}`,1]);
   if(u.stol)P.push(['Stołek',1]);
   if(u.spot)P.push(['Na celowniku',-1]);
   if(!u.sil&&cab(d,'Lewica')){const n=new Set(units(o).map(x=>cOf(x)).filter(c=>c&&c!=='Lewica'&&c!=='niez.')).size;if(n)P.push(['Szeroki front',Math.min(4,n+1)])}
@@ -2553,9 +2560,9 @@ function voteParts(u,o){
   if(!u.sil&&cab(d,'PSL-TD')&&units(o).some(x=>x!==u&&(x.stol||['pm','minister','deputy'].includes(D[x.d].pw))))P.push(['Zawsze w rządzie',2]);
 
   if(!b.off){const v=(d.v||'')[k];
-    if(b.eff==='popr'&&v==='F')P.push(['Poparcie: głosował za',2]);
-    if(b.eff==='sprz'&&v==='A')P.push(['Sprzeciw: głosował przeciw',2]);
-    if(b.eff==='zdrada'){const cl=(SJ.bills[k].pos||{})[d.c];if(cl&&(v==='F'||v==='A')&&v!==cl)P.push(['Zdrada: wbrew klubowi',3])}
+    if(b.eff==='popr'&&v==='F')P.push(['Głosowali za',2]);
+    if(b.eff==='sprz'&&v==='A')P.push(['Głosowali przeciw',2]);
+    if(b.eff==='zdrada'&&(d.z||'')[k]==='1')P.push(['Zdrada: wbrew klubowi',3]); // z: głos inny niż większość klubu, w którym poseł wtedy siedział (build_data.py)
     if(b.eff==='frek'){if(d.risk==='waga')P.push(['Frekwencja: wagarowicz',-2]);else if(d.abs<2)P.push(['Frekwencja: zawsze obecny',1])}
     if(b.eff==='debata'&&(hasPol(u)||hasAdv(u)))P.push([`Debata: ${hasPol(u)?'Polemika':'Ad vocem'}`,2]);
     if(b.eff==='weter'&&d.t>=3)P.push(['Weterani',2])}
@@ -2580,7 +2587,7 @@ function przyjazn(o){if(tierOf(o).k!=='kohab')return null;const mc=S.club[o];let
   return{g,h,n:g===h?KOHG:0}}
 const kohN=o=>przyjazn(o)?.n||0;
 const gosc=n=>n===1?'1 gościa':n+' gości',poslaN=n=>n===1?'1 posła':n+' posłów';
-function kohTxt(o){const p=przyjazn(o);if(!p)return'';const c=CN[S.club[o]],kr={Konfederacja_KP:'Korony',Demokracja:'Demokracji'}[S.club[o]]||c;
+function kohTxt(o){const p=przyjazn(o);if(!p)return'';const kr={Konfederacja_KP:'Korony',Demokracja:'Demokracji'}[S.club[o]]||CNG[S.club[o]];
   return`<i class="koh${p.n?' ok':''}" data-koal="${o}"><u>${o==='p'?'Ty':'Rywal'}</u> <b>${p.g}:${p.h}</b> ${p.n?`Szorstka przyjaźń +${p.n}`:p.g>p.h?`do +${KOHG} brakuje ${gosc(p.g-p.h)}`:`do +${KOHG} brakuje ${poslaN(p.h-p.g)} ${kr}`}</i>`}
 
 // ---------- talie ----------
@@ -2620,8 +2627,8 @@ function deckOk(list,d,main){
   const ds=list.map(i=>D[i]);
   if(d.tok)return'Tej karty nie wkłada się do talii.';
   if(d.zest&&!list.includes(d.leg))return`Najpierw dodaj legendę: ${D[d.leg].n}.`;
-  if(d.spell&&d.cl&&!ds.some(x=>x.c===d.cl&&!x.spell))return`Najpierw dodaj posła ${CN[d.cl]}: to wniosek klubowy.`;
-  if(d.spell){const mc=main||mainClub(list),lim=evLimit(list,mc);if(ds.filter(x=>x.spell&&!x.tok).length>=lim)return`Najwyżej ${lim} wniosków formalnych w tej talii.`;if(d.fin&&d.cl!==mc)return`Finisher ${CN[d.cl]}: tylko w talii z głównym klubem ${CN[d.cl]}.`}
+  if(d.spell&&d.cl&&!ds.some(x=>x.c===d.cl&&!x.spell))return`Najpierw dodaj posła ${CNG[d.cl]}: to wniosek klubowy.`;
+  if(d.spell){const mc=main||mainClub(list),lim=evLimit(list,mc);if(ds.filter(x=>x.spell&&!x.tok).length>=lim)return`Najwyżej ${lim} wniosków formalnych w tej talii.`;if(d.fin&&d.cl!==mc)return`Finał klubu ${CN[d.cl]}: tylko w talii z głównym klubem ${CN[d.cl]}.`}
   if(liczyLeg(d)&&ds.filter(liczyLeg).length>=LEGN)return`Najwyżej ${LEGN} legendarne karty w talii (Braun się nie liczy, i tak zaraz wyjdzie).`;
   if(d.rar==='epic'&&ds.filter(x=>x.rar==='epic').length>=3)return'Najwyżej 3 epickie karty w talii.';
   return''}
@@ -2745,8 +2752,8 @@ function newGame(spec,ospec){
   const f=S.first;for(let k=0;k<3;k++)draw(f);for(let k=0;k<4;k++)draw(other(f));
   // komputer wymienia drogie karty
   const oh=S.hand.o;for(let k=0;k<oh.length;k++)if(D[oh[k]].cost>4){S.deck.o.push(oh[k]);oh[k]=S.deck.o.shift()}
-  log(()=>`Mecz: ${S.names.p} przeciw ${S.names.o}. ${ja(S.first)?'Zaczynasz.':'Zaczyna przeciwnik; masz kartę więcej.'}`);
-  log(`Główne kluby: ty ${CN[S.club.p]} (${DTN[S.dtype.p.k]}, zgodność ${Math.round(S.dtype.p.z*100)}%), przeciwnik ${CN[S.club.o]} (${DTN[S.dtype.o.k]}).`);
+  log(()=>`Mecz: ${S.names.p} przeciw ${S.names.o}. ${ja(S.first)?'Zaczynasz.':'Zaczyna rywal; masz kartę więcej.'}`);
+  log(`Główne kluby: ty ${CN[S.club.p]} (${DTN[S.dtype.p.k]}, zgodność ${Math.round(S.dtype.p.z*100)}%), rywal ${CN[S.club.o]} (${DTN[S.dtype.o.k]}).`);
   render()}
 // ile ustaw każda strona ma już nieodwołalnie (mecze zapisane przed zmianą trzymały to w S.trw.pn i S.trw.on). Wszystko, co należy do jednej strony,
 // musi siedzieć w parze {p,o}: serwer zamienia strony, zamieniając te dwa klucze.
@@ -2761,9 +2768,9 @@ function mlyn(o,n){let k=0;while(k<n&&S.deck[o].length){draw(o,1);k++}return k}
 // ile dla grającego o warte jest wciśnięcie rywalowi n kart (przepadają tylko ponad limit ręki)
 const mlynWart=(o,n)=>{const r=other(o),h=S.hand[r].length,dk=S.deck[r].length,m=Math.min(n,dk),spal=Math.max(0,h+m-HANDMAX);return spal*1.6+(dk<=n?2:0)-(m-spal)*.9};
 function draw(o,wym){
-  if(!S.deck[o].length){const n=++S.pusta[o];S.press[o]+=n;fx({t:'speech',o:other(o),n});log(()=>`${ja(o)?'Twoja talia':'Talia przeciwnika'} jest pusta: −${n} głosów w najbliższym głosowaniu.`);return null}
+  if(!S.deck[o].length){const n=++S.pusta[o];S.press[o]+=n;fx({t:'speech',o:other(o),n});log(()=>`${ja(o)?'Twoja talia':'Talia rywala'} jest pusta: −${n} ${gW(n)} w najbliższym głosowaniu.`);return null}
   const i=S.deck[o].shift();if(i===CELA){celaJest(o);return draw(o)}
-  if(S.hand[o].length>=HANDMAX){log(()=>`${ja(o)?'Masz':'Przeciwnik ma'} pełną rękę: ${D[i].n} przepada.`);S.mill[o]++;if(wym)fx({t:'card',d:i,label:o==='p'?'Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada',ms:750});return null}
+  if(S.hand[o].length>=HANDMAX){log(()=>`${ja(o)?'Masz':'Rywal ma'} pełną rękę: ${D[i].n} przepada.`);S.mill[o]++;if(wym)fx({t:'card',d:i,label:o==='p'?'Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada',ms:750});return null}
   S.hand[o].push(i);if(o==='p')fx({t:'draw'});return i}
 // zamieszanie po wyprowadzeniu Brauna: obie strony dobierają
 function obaj(o){for(let k=0;k<2;k++){draw(o);draw(other(o))}}
@@ -2806,8 +2813,8 @@ function startTurn(o){
   formula(o);
   const t=tierOf(o);
   if(t.k==='dziwna'){for(const u of units(o).filter(u=>cOf(u)===t.small)){if(S.ponad[o]){u.hp=Math.min(u.mhp+1,u.hp+1);u.mhp=Math.max(u.mhp,u.hp);fx({t:'heal',u:u.u,n:1})}else hurt(u,1,'Dziwna koalicja')}
-    log(S.ponad[o]?`Ponad podziałami: posłowie ${CN[t.small]} zyskują 1 Poparcia.`:`Dziwna koalicja: posłowie ${CN[t.small]} tracą 1 Poparcia.`);cleanup()}
-  log(()=>`Runda ${S.round}: ${ja(o)?'twoja tura':'tura przeciwnika'}.`);fx({t:'turn',o});
+    log(S.ponad[o]?`Ponad podziałami: posłowie ${CNG[t.small]} zyskują 1 Poparcia.`:`Dziwna koalicja: posłowie ${CNG[t.small]} tracą 1 Poparcia.`);cleanup()}
+  log(()=>`Runda ${S.round}: ${ja(o)?'twoja tura':'tura rywala'}.`);fx({t:'turn',o});
   render();
   if(o==='o'&&S.screen==='play')aiTurn()}
 function endTurn(){
@@ -2834,11 +2841,11 @@ function shot(u,k){if(!SRC)return false;fx({t:'shot',from:SRC,to:u.u,k:k||SRC.k|
 function hurt(u,n){const l=shot(u);if(u.tot){fx({t:'txt',u:u.u,s:'Nie przekonają nas'});return}if(u.tar&&n>0){u.tar=false;fx({t:'txt',u:u.u,s:'Tarcza!'});log(`Tarcza: ${nm(u)} nie traci Poparcia.`);return}let m=n;if(n>0&&!u.wz&&bigMaj(u)){u.wz=true;m--}u.hp-=m;if(u.hp<1&&twardy(u))u.hp=1;fx({t:'dmg',u:u.u,n,l});if(n>0&&u.hp>0&&isN(u,'Dariusz Matecki')){const w=ownerOf(u);if(w&&units(w).length<SEATS){const k=mkUnit(u.d,w);k.trl=1+rnd(6);k.nick=trollNick();S.board[w].push(k);fx({t:'play',u:k.u,o:w});fx({t:'txt',u:k.u,s:k.nick});log(`Farma trolli: na salę wchodzi ${k.nick}.`)}}}
 function lastWords(u,o){if(cOf(u)==='Konfederacja'&&!D[u.d].tb&&!D[u.d].tok&&!u.zom)S.trup[o].push(u.d);
   if(D[u.d].c==='Razem'&&!D[u.d].tb){S.grave[o].push(u.d);S.dom[o].push(u.d)}
-if(u.spot)for(const x of units(other(o)))if(!x.sil&&D[x.d].n==='Maciej Konieczny'){draw(other(o));log('Konieczny drąży temat: dobranie karty.')}
-if(!u.sil&&cab(D[u.d],'Polska2050')){S.bonus[o]+=1;log(()=>`Rozłam: ${ja(o)?'masz':'przeciwnik ma'} +1 kapitału w następnej turze.`)}}
+if(u.spot)for(const x of units(other(o)))if(!x.sil&&D[x.d].n==='Maciej Konieczny'){draw(other(o));log('Konieczny drąży temat: dodatkowa karta.')}
+if(!u.sil&&cab(D[u.d],'Polska2050')){S.bonus[o]+=1;log(()=>`Rozłam: ${ja(o)?'masz':'rywal ma'} +1 kapitału w następnej turze.`)}}
 function spotlight(u){if(!u||u.spot)return;u.spot=true;fx({t:'txt',u:u.u,s:'Na celowniku!'});log(`${nm(u)} na celowniku: −1 Wpływu do głosowania.`)}
 function secHit(o,k){if(PV&&o==='o')return false;const j=S.sec[o].indexOf(k);if(j<0)return false;S.sec[o].splice(j,1);
-  const i=D.findIndex(d=>d.spell===k);log(()=>`Utajnione${ja(o)?'':' przeciwnika'}: ${D[i].n}!`);fx({t:'card',d:i,label:o==='p'?'Twoje utajnione':'Utajnione przeciwnika',ms:1500});return true}
+  const i=D.findIndex(d=>d.spell===k);log(()=>`Utajnione${ja(o)?'':' rywala'}: ${D[i].n}!`);fx({t:'card',d:i,label:o==='p'?'Twoje utajnione':'Utajnione rywala',ms:1500});return true}
 // karty, które rosną przez cały mecz, póki czekają na ręce albo w talii (Zandberg i podobne);
 // gdy ich wartość się zmieni, właściciel widzi z boku kartę z nowymi liczbami
 const ileS=(n,a,b,c)=>`${n} ${n===1?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c}`;
@@ -2900,11 +2907,11 @@ function targets(kind,o,src){
   return[]}
 const abKind=d=>d.star?null:d.pers?(PERS_TARGET[d.n]||null):d.ab==='club'?(d.c==='Centrum'?'ox:Centrum':d.c==='Razem'?'spotnew':null):({law:'silence',society:'heal',marshal:'marshal',vmarshal:'vmarshal',chair:'chair'})[d.ab]||null;
 const spellKind=d=>d.tg;
-const KHINT={spot:'Najpierw weź posła przeciwnika na celownik (Nagłośnienie, Konferencja przed Sejmem, Interpelacja). Posłów z Ochroną, ukrytych i nietykalnych nie da się wskazać.',
-  enemy:'Przeciwnik nie ma na sali posła, którego można wskazać (Ochrona, ukryci i nietykalni odpadają).',silence:'Nie ma posła przeciwnika, którego można uciszyć.',
-  office:'Przeciwnik nie ma na sali posła z urzędem w rządzie, którego można wskazać.',bunt:'Potrzebujesz wolnego miejsca i Buntownika po stronie przeciwnika.',
-  imm:'Nikt na sali nie ma Immunitetu.',oc:'Potrzebujesz na sali posła tego klubu.',steal:'Przeciwnik nie ma posła z kosztem 3 lub mniej, którego można przejąć.',
-  rozlam:'Przeciwnik nie ma posła Polski 2050 ani posła z kosztem 2 lub mniej.',own:'Potrzebujesz własnego posła na sali.'};
+const KHINT={spot:'Najpierw weź posła rywala na celownik (Nagłośnienie, Konferencja przed Sejmem, Interpelacja). Posłów z Ochroną, ukrytych i nietykalnych nie da się wskazać.',
+  enemy:'Rywal nie ma na sali posła, którego można wskazać (Ochrona, ukryci i nietykalni odpadają).',silence:'Nie ma posła rywala, którego można uciszyć.',
+  office:'Rywal nie ma na sali posła z urzędem w rządzie, którego można wskazać.',bunt:'Potrzebujesz wolnego miejsca i Buntownika po stronie rywala.',
+  imm:'Nikt na sali nie ma Immunitetu.',oc:'Potrzebujesz na sali posła tego klubu.',steal:'Rywal nie ma posła z kosztem 3 lub mniej, którego można przejąć.',
+  rozlam:'Rywal nie ma posła Polski 2050 ani posła z kosztem 2 lub mniej.',own:'Potrzebujesz własnego posła na sali.'};
 // Marszałek na sali: trzy formuły, po jednej na turę
 const isMarsz=u=>!u.sil&&(D[u.d].ab==='marshal'||D[u.d].star==='czarzasty');
 const marsz=o=>units(o).find(u=>isMarsz(u)&&!u.wyk);
@@ -2924,8 +2931,8 @@ function canPlay(o,hi){
   if(costOf(o,i)>S.cap[o])return'Za mało kapitału.';
   if(d.star==='gduo'&&units(o).length>SEATS-2)return'Dynamic Gduo potrzebuje dwóch wolnych miejsc na sali.';
   if(d.star==='duda'&&(S.score[o]>0||S.bn>=2||S.rep))return'Długopis nie podpisze ustawy, która rozstrzyga mecz.';
-  if(d.spell&&d.fin&&S.club[o]!==d.cl)return`To finisher klubu ${CN[d.cl]}.`;
-  if(d.spell&&d.cl&&!d.tok&&!d.fin&&!units(o).some(u=>cOf(u)===d.cl))return`Potrzebujesz na sali posła ${CN[d.cl]}.`;
+  if(d.spell&&d.fin&&S.club[o]!==d.cl)return`To finał klubu ${CN[d.cl]}, a twój główny klub jest inny.`;
+  if(d.spell&&d.cl&&!d.tok&&!d.fin&&!units(o).some(u=>cOf(u)===d.cl))return`Potrzebujesz na sali posła ${CNG[d.cl]}.`;
   if(d.spell==='odr'&&!mozeOdr())return'Tej ustawy nie można już odroczyć.';
   if(d.spell==='z_wra'&&!S.grave[o].length)return'Żaden twój poseł Razem nie poszedł jeszcze do domu.';
   if((d.spell==='z_wra'||d.spell==='z_ksr')&&S.hand[o].length>HANDMAX)return'Masz pełną rękę.';
@@ -2945,8 +2952,8 @@ function play0(o,hi,{repl=null,tgt=null}={}){
     S.hand[o].splice(hi,1);S.cap[o]-=c;S.disc[o]=0;if(effOn('tanie')&&c<D[i].cost)fx({t:'ust',k:'tanie',o});
     if(S.cdisc[o][i])delete S.cdisc[o][i];
     hist(o,d.sec&&o==='o'?null:i,d.sec&&o==='o'?'Utajnione':`${d.n}${t?` (cel: ${nm(t)})`:''}`,null,null,t&&!(d.sec&&o==='o')?t.d:null);
-    if(d.sec){S.sec[o].push(d.spell);if(o==='p'){fx({t:'card',d:i,label:'Utajnione',ms:900});log(()=>`${ja(o)?`Utajnione: ${d.n} czeka w ukryciu.`:'Przeciwnik zagrywa utajnione.'}`)}else{fx({t:'sec'});log('Przeciwnik zagrywa utajnione.')}S.ev[o]++;afterEvent(o);return''}
-    fx({t:'card',d:i,label:o==='p'?'Zgłaszasz wniosek formalny':'Przeciwnik zgłasza wniosek formalny',ms:o==='p'?650:1700});
+    if(d.sec){S.sec[o].push(d.spell);if(o==='p'){fx({t:'card',d:i,label:'Utajnione',ms:900});log(()=>`${ja(o)?`Utajnione: ${d.n} czeka w ukryciu.`:'Rywal zagrywa utajnione.'}`)}else{fx({t:'sec'});log('Rywal zagrywa utajnione.')}S.ev[o]++;afterEvent(o);return''}
+    fx({t:'card',d:i,label:d.tok?(o==='p'?'Zagrywasz kartę dodatkową':'Rywal zagrywa kartę dodatkową'):o==='p'?'Zgłaszasz wniosek formalny':'Rywal zgłasza wniosek formalny',ms:o==='p'?650:1700});
     if(!d.tok&&secHit(other(o),'s_zamr')){log(`${d.n} ląduje w zamrażarce.`);S.ev[o]++;return''}
     {const m=d.tok?null:vetoer(o);if(m){m.weto--;fx({t:'txt',u:m.u,s:'Weto!'});log(`Weto (${nm(m)}): ${d.n} nie działa.`);S.ev[o]++;return''}}
     castSpell(o,d,t);cleanup();
@@ -2959,22 +2966,22 @@ function play0(o,hi,{repl=null,tgt=null}={}){
   if(d.star==='gduo'){u.d=GDU;u.hp=u.mhp=D[GDU].hp;UD[u.u]=GDU;u2=mkUnit(WIE,o);S.board[o].push(u2)} // tylko w meczu zapisanym przed rozdzieleniem kart
   if(d.tb)S.zag[o][lgk(d)]=true;S.szlU[o]=1;
   if(d.ab==='tbzand'){const g=Math.ceil(S.zgrow[o]/2);u.zbb=g;u.hp+=g;u.mhp+=g}else if(d.c==='Razem')S.zgrow[o]++;
-  if(lgk(d))fx({t:'legenda',d:polowka(o,i)?GDUO:i,o});else if(o==='o')fx({t:'card',d:i,label:'Przeciwnik zagrywa',ms:1500});fx({t:'play',u:u.u,o});if(u2)fx({t:'play',u:u2.u,o});zlacz();if(hasAdv(u))fx({t:'txt',u:u.u,s:'Ad vocem: debatuje od razu'});
-  log(()=>`${ja(o)?'Zagrywasz':'Przeciwnik zagrywa'}: ${d.n}.`);hist(o,i,`${d.n} wchodzi na salę`);kamZmiana();
+  if(lgk(d))fx({t:'legenda',d:polowka(o,i)?GDUO:i,o});else if(o==='o')fx({t:'card',d:i,label:'Rywal zagrywa',ms:1500});fx({t:'play',u:u.u,o});if(u2)fx({t:'play',u:u2.u,o});zlacz();if(hasAdv(u))fx({t:'txt',u:u.u,s:'Ad vocem: debatuje od razu'});
+  log(()=>`${ja(o)?'Zagrywasz':'Rywal zagrywa'}: ${d.n}.`);hist(o,i,`${d.n} wchodzi na salę`);kamZmiana();
   {const m=units(o).find(x=>x!==u&&isStar(x,'morawiecki')&&(x.xl||0)<3);if(m){m.xl=(m.xl||0)+1;u.grow+=m.xl;fx({t:'txt',u:u.u,s:`=A${m.xl}: +${m.xl} Wpływu`});log(`Tabelka w Excelu: ${d.n} +${m.xl} Wpływu.`)}}
   if(secHit(other(o),'s_prz')){spotlight(u);draw(other(o))}
-  if(effOn('czyt')){fx({t:'ust',k:'czyt',u:u.u,o});log(()=>`Efekt ustawy „Pierwsze czytanie”: ${ja(o)?'dobierasz':'przeciwnik dobiera'} kartę za zagranego posła.`);draw(o)}
+  if(effOn('czyt')){fx({t:'ust',k:'czyt',u:u.u,o});log(()=>`Efekt ustawy „Pierwsze czytanie”: ${ja(o)?'dobierasz':'rywal dobiera'} kartę za zagranego posła.`);draw(o)}
   if(!u.sil&&!S.mute[o]){
-    if(d.ab==='tbzand'){let n=atkOf(u,o),hit=0;fx({t:'txt',u:u.u,s:'Nasz moment!'});while(n-->0){const T=units(other(o)).filter(x=>!x.imm&&x.hp>0);if(!T.length)break;withSrc({u:u.u,k:'wykrzyknik'},()=>hurt(pick(T),1));hit++}log(`Adrian Zandberg doczekał się swojego momentu: ${hit} obrażeń rozdzielonych po sali.`)}
-    if(d.ab==='tbsik'){const W=allU().filter(x=>x!==u&&!x.imm&&inG(D[x.d],'world'));for(const x of W){withSrc({u:u.u,k:'gwiazda'},()=>shot(x));sendHome(x,'Thank you, USA')};log(`Sikorski: Thank you, USA. Z sali wychodzi ${W.length} ${W.length===1?'poseł':'posłów'} z grupy Świat.`)}
+    if(d.ab==='tbzand'){let n=atkOf(u,o),hit=0;fx({t:'txt',u:u.u,s:'Nasz moment!'});while(n-->0){const T=units(other(o)).filter(x=>!x.imm&&x.hp>0);if(!T.length)break;withSrc({u:u.u,k:'wykrzyknik'},()=>hurt(pick(T),1));hit++}log(`Adrian Zandberg doczekał się swojego momentu: ${ileS(hit,'obrażenie','obrażenia','obrażeń')} dla losowych posłów.`)}
+    if(d.ab==='tbsik'){const W=allU().filter(x=>x!==u&&!x.imm&&inG(D[x.d],'world'));for(const x of W){withSrc({u:u.u,k:'gwiazda'},()=>shot(x));sendHome(x,'Thank you, USA')};log(`Sikorski: Thank you, USA. Z sali ${W.length%10>=2&&W.length%10<=4?'wychodzą':'wychodzi'} ${ileS(W.length,'poseł','posłowie','posłów')} z grupy Świat.`)}
     if(d.ab==='tbtusk'){for(const x of allU().filter(x=>x!==u&&['pm','minister','deputy'].includes(D[x.d].pw))){withSrc({u:u.u,k:'glos'},()=>shot(x));sendHome(x,'Policzmy głosy')};log('Tusk: policzmy głosy.')}
-    if(d.ab==='tbkacz'){const P=units(o).filter(x=>cOf(x)==='PiS');for(const x of P){x.tot=true;fx({t:'txt',u:x.u,s:'Nietykalny'})}log(`Kaczyński: nie przekonają nas (${P.length} posłów PiS nietykalnych).`)}
+    if(d.ab==='tbkacz'){const P=units(o).filter(x=>cOf(x)==='PiS');for(const x of P){x.tot=true;fx({t:'txt',u:x.u,s:'Nietykalny'})}log(`Kaczyński: nie przekonają nas (nietykalni posłowie PiS: ${P.length}).`)}
     if(isN(u,'Łukasz Mejza')){const w=other(o),R=units(w).filter(x=>x.hp<x.mhp);if(R.length){const x=R.reduce((a,b)=>b.mhp-b.hp>a.mhp-a.hp?b:a);S.zad[w]+=2;fx({t:'txt',u:u.u,s:'Szarlatan'});fx({t:'txt',u:x.u,s:'Cudowna terapia! +0'});log(()=>`Szarlatan: cudowna terapia dla ${nm(x)} nie działa. ${ja(o)?'Rywal ma':'Masz'} 2 kapitału zablokowane w następnej turze.`)}else{fx({t:'txt',u:u.u,s:'Brak pacjentów'});log('Szarlatan: nikt na sali rywala nie jest poturbowany, nie ma komu sprzedać terapii.')}}
     if(d.loko==='lok'){S.cap[o]=Math.min(12,S.cap[o]+2);S.zad[o]+=3;fx({t:'txt',u:u.u,s:'Lokomotywa: +2 teraz'});log(`Lokomotywa: +2 kapitału teraz, Zadyszka 3 w następnej turze.`)}
     if(d.loko==='wlok'){log(`Wielka lokomotywa: +1 kapitału w każdej turze, póki jest na sali.`)}
     if(d.ab==='treasury')S.disc[o]=1;
     if(cab(d,'RozwojPlus')&&S.hand[o].length<HANDMAX){S.hand[o].push(RAPORT);if(o==='p')fx({t:'draw'})}
-    if(d.pers&&d.n==='Adrian Zandberg'){const T=units(other(o)).filter(x=>x.spot&&!x.imm);for(const x of T)withSrc({u:u.u,k:'reflektor'},()=>hurt(x,2));if(T.length)log(`Zandberg rozlicza: ${T.length} na celowniku dostaje po 2 obrażenia.`)}
+    if(d.pers&&d.n==='Adrian Zandberg'){const T=units(other(o)).filter(x=>x.spot&&!x.imm);for(const x of T)withSrc({u:u.u,k:'reflektor'},()=>hurt(x,2));if(T.length)log(`Zandberg rozlicza: ${ileS(T.length,'poseł na celowniku dostaje','posłowie na celowniku dostają','posłów na celowniku dostaje')} po 2 obrażenia.`)}
     if(d.ab==='pers'&&d.n==='Paweł Kukiz'){for(const w of['p','o']){const best={};for(const x of units(w)){const c=cOf(x);if(!c)continue;const keep=x===u?x:best[c];if(!best[c]||x===u||(best[c]!==u&&val(x)>val(best[c])))best[c]=x}
       for(const x of units(w).slice())if(cOf(x)&&best[cOf(x)]!==x&&!x.imm)sendHome(x,'JOW-y')}log('Kukiz wprowadza JOW-y: z każdego klubu zostaje jeden.')}
     if(d.star==='czarzasty'){u.weto=2;if(S.bn<S.bills.length&&!bill().off){bill().off=true;fx({t:'txt',u:u.u,s:'Weto!'});log('Weto marszałkowskie: ustawa traci efekt.')}}
@@ -2986,10 +2993,10 @@ function play0(o,hi,{repl=null,tgt=null}={}){
       S.score={p:Math.min(1,trwN().p),o:Math.min(1,trwN().o)};S.bn=0;S.odr=null;S.wyg={p:-1,o:-1};S.results=[];S.voteView=null;S.bills=bl.map((k,j)=>({k,g:SJ.bills[k].g,eff:ef[j],off:false}));S.votes=[nv,nv+3,nv+6]}
     if(d.star==='duda'&&S.bn<2&&!S.score[o]){const b=bill(),nv=S.votes.find(r=>r>=S.round);fx({t:'weto',s:'PODPISANO',ok:1});S.votes=S.votes.filter(r=>r!==nv);S.score[o]++;
       S.results.push({k:b.k,eff:null,g:b.g,rows:{p:[],o:[]},sum:{p:0,o:0},swing:{p:0,o:0},win:o,pen:true});S.press={p:0,o:0};S.mow={p:0,o:0};S.bn++;
-      log(()=>`Długopis: ustawa „${SJ.bills[b.k].t}” podpisana bez głosowania. ${ja(o)?'Twoi posłowie':'Posłowie przeciwnika'} idą do domu.`);const ile=Math.min(3,units(o).length);for(const x of units(o).slice()){x.tot=false;sendHome(x,'ustawa podpisana, można iść')}for(let k=0;k<ile;k++)draw(o)}
-    if(d.star==='giertych'){let n=0;S.trup[o].sort((a,b)=>D[b].atk+D[b].hp-D[a].atk-D[a].hp);while(n<3&&S.trup[o].length&&units(o).length<SEATS){const z=mkUnit(S.trup[o].shift(),o);z.zom=true;z.sil=true;z.hp=z.mhp=2;S.board[o].push(z);fx({t:'play',u:z.u,o});fx({t:'txt',u:z.u,s:'Zombie!'});n++}log(n?`Nekromanta Giertych: na salę wraca ${n} zombie.`:'Nekromanta Giertych: nie ma kogo wskrzesić.')}
+      log(()=>`Długopis: ustawa „${SJ.bills[b.k].t}” podpisana bez głosowania. ${ja(o)?'Twoi posłowie':'Posłowie rywala'} idą do domu.`);const ile=Math.min(3,units(o).length);for(const x of units(o).slice()){x.tot=false;sendHome(x,'ustawa podpisana, można iść')}for(let k=0;k<ile;k++)draw(o)}
+    if(d.star==='giertych'){let n=0;S.trup[o].sort((a,b)=>D[b].atk+D[b].hp-D[a].atk-D[a].hp);while(n<3&&S.trup[o].length&&units(o).length<SEATS){const z=mkUnit(S.trup[o].shift(),o);z.zom=true;z.sil=true;z.hp=z.mhp=2;S.board[o].push(z);fx({t:'play',u:z.u,o});fx({t:'txt',u:z.u,s:'Zombie!'});n++}log(n?`Nekromanta Giertych: na salę ${n===1?'wraca':'wracają'} ${n} zombie.`:'Nekromanta Giertych: nie ma kogo wskrzesić.')}
     if(['Aleksander Kwaśniewski','Katarzyna Kotula'].includes(d.n)&&S.mgr[o]){u.grow+=3*S.mgr[o];u.hp+=3*S.mgr[o];u.mhp+=3*S.mgr[o];fx({t:'txt',u:u.u,s:'mgr'})}
-    if(d.star==='miller'){wtasuj(other(o),CELA);log(()=>`Cela wtasowana do talii ${ja(o)?'przeciwnika':'twojej'}.`)}
+    if(d.star==='miller'){wtasuj(other(o),CELA);log(()=>`Cela wtasowana do talii ${ja(o)?'rywala':'twojej'}.`)}
     if(d.star==='kwasniewski'){wtasuj(o,MGR);log('Znaleziona magisterka wtasowana do talii.')}
     if(d.star==='trzask')wygralismy(o);
     if(d.star==='walesa'){fx({t:'weto',s:'TAJNE'});const zgub=najsil(other(o));for(const x of allU().filter(x=>x!==u&&x!==zgub)){x.tot=false;sendHome(x,'noc teczek')}if(zgub){fx({t:'txt',u:zgub.u,s:'Teczka zaginęła'});log(`Teczka zaginęła: ${nm(zgub)} zostaje na sali.`)}
@@ -3000,15 +3007,15 @@ function play0(o,hi,{repl=null,tgt=null}={}){
       case'dziem':for(const x of units(o)){x.mhp++;if(x.hp<x.mhp)fx({t:'heal',u:x.u,n:x.mhp-x.hp});x.hp=x.mhp;delete x.wz}log(()=>`Praca i rodzina: ${ja(o)?'twoi posłowie':'posłowie rywala'} w pełni sił, +1 Poparcia.`);break;
       case'gawkowski':for(let k=0;k<2;k++){const c=draw(o);if(c!=null)S.cdisc[o][c]=(S.cdisc[o][c]||0)+1}log('mObywatel: 2 karty, każda tańsza o 1.');break;
       case'mon':for(const x of units(o)){x.tar=true;fx({t:'txt',u:x.u,s:'Tarcza'})}log(()=>`Obrona narodowa: ${ja(o)?'twoi posłowie':'posłowie rywala'} mają tarcze.`);break;
-      case'kulasek':{const j2=S.deck[o].findIndex(c=>D[c].spell);if(j2>=0&&S.hand[o].length<HANDMAX){const c=S.deck[o].splice(j2,1)[0];S.hand[o].push(c);if(o==='p')fx({t:'draw'});log(()=>`Grant na badania: ${ja(o)?D[c].n:'wniosek formalny'} na rękę.`)}break}
-      case'rutnicki':for(const x of units(o))if(x!==u){x.fresh=false;x.can=true;x.occ=false}log(()=>`Dogrywka: ${ja(o)?'twoi posłowie':'posłowie rywala'} mogą debatować jeszcze raz.`);break;
+      case'kulasek':{const j2=S.deck[o].findIndex(c=>D[c].spell);if(j2>=0&&S.hand[o].length<HANDMAX){const c=S.deck[o].splice(j2,1)[0];if(c===CELA){celaJest(o);draw(o);break}S.hand[o].push(c);if(o==='p')fx({t:'draw'});log(()=>`Grant na badania: ${ja(o)?D[c].n:'wniosek formalny'} na rękę.`)}break}
+      case'rutnicki':for(const x of units(o))if(x!==u){x.fresh=false;x.can=true;x.occ=false}log(()=>`Sport: ${ja(o)?'twoi posłowie':'posłowie rywala'} mogą debatować jeszcze raz.`);break;
       case'siemoniak':{const w=other(o);if(S.sec[w].length){const j2=rnd(S.sec[w].length),k2=S.sec[w].splice(j2,1)[0];log(()=>`Służby: ${ja(o)?'Utajnione rywala':'twoje Utajnione'} zniszczone (${D.find(x=>x.spell===k2).n}).`)}else for(const x of shuf(units(w).filter(x=>!x.spot&&!x.imm)).slice(0,2))spotlight(x);break}
     }
     if(d.star==='ibisz')licytacja(o);
     if(d.star==='grodzka'){S.szlak[o]=1;S.szlU[o]=0;fx({t:'txt',u:u.u,s:'Przetarty szlak'});log(()=>`Anna Grodzka przeciera szlak: ${ja(o)?'twój':'jego'} pierwszy poseł w każdej turze kosztuje 1 mniej.`)}
     if(d.star==='braun'){fx({t:'weto',s:'ZAKAZ WSTĘPU'});sendHome(u,'zakaz wstępu');log('Braun wyprowadzony z sali. Obaj gracze dobierają po 2 karty.');obaj(o)}
-    if(d.star==='kosiniak'){fx({t:'loty',o});for(const x of units(o)){x.hp+=2;x.mhp+=2;fx({t:'heal',u:x.u,n:2})}log(`Kosiniak-Kamysz: przelot nad salą, ${units(o).length} posłów dostaje +2 Poparcia.`)}
-    if(d.star==='petru'){const P=units(o).filter(x=>x!==u&&['KO','Centrum','Polska2050'].includes(cOf(x)));for(const x of P){x.grow=(x.grow||0)+2;x.hp+=2;x.mhp+=2;fx({t:'heal',u:x.u,n:2})}log(`Petru wylatuje na Maderę: ${P.length} posłów dostaje +2/+2.`);sendHome(u,'Madera')}
+    if(d.star==='kosiniak'){fx({t:'loty',o});for(const x of units(o)){x.hp+=2;x.mhp+=2;fx({t:'heal',u:x.u,n:2})}log(`Kosiniak-Kamysz: przelot nad salą, ${ileS(units(o).length,'poseł dostaje','posłowie dostają','posłów dostaje')} +2 Poparcia.`)}
+    if(d.star==='petru'){const P=units(o).filter(x=>x!==u&&['KO','Centrum','Polska2050'].includes(cOf(x)));for(const x of P){x.grow=(x.grow||0)+2;x.hp+=2;x.mhp+=2;fx({t:'heal',u:x.u,n:2})}log(`Petru wylatuje na Maderę: ${ileS(P.length,'poseł dostaje','posłowie dostają','posłów dostaje')} +2/+2.`);sendHome(u,'Madera')}
 
     if(d.ab==='world')draw(o);
     if(d.ab==='pros'){const E=units(other(o)).filter(x=>!x.imm);if(E.length){const t=E.reduce((a,b)=>atkOf(b)>atkOf(a)?b:a);withSrc({u:u.u,k:'paragraf'},()=>shot(t));sendHome(t,'Prokurator Generalny')}}}
@@ -3016,9 +3023,9 @@ function play0(o,hi,{repl=null,tgt=null}={}){
   if(k){const T=targets(k,o,i).filter(x=>x!==u);
     if(T.length){if(o==='p'&&(!FAST||PV)){S.tm={kind:'ab',uid:u.u,valid:T.map(x=>x.u),msg:abPrompt(d)};}else resolveAb(o,u,aiTarget(k,o,i,T))}}
   cleanup();return''}
-const abPrompt=d=>d.ab==='club'?(d.c==='Razem'?'wybierz posła przeciwnika, którego weźmiesz na celownik':'wybierz swojego posła innego klubu, który dostanie +1 Poparcia'):({law:'wybierz posła przeciwnika do uciszenia',society:'wybierz swojego posła, który dostanie +2 Poparcia',marshal:'wybierz posła przeciwnika, który pójdzie do domu',vmarshal:'wybierz posła przeciwnika, który wróci na rękę',chair:`wybierz posła ${CN[d.c]}: przeciwnika idzie do domu, twój dostaje +2/+2`})[d.ab];
+const abPrompt=d=>d.ab==='club'?(d.c==='Razem'?'wybierz posła rywala, którego weźmiesz na celownik':'wybierz swojego posła innego klubu, który dostanie +1 Wpływu i +2 Poparcia'):({law:'wybierz posła rywala do uciszenia',society:'wybierz swojego posła, który dostanie +2 Poparcia',marshal:'wybierz posła rywala, który pójdzie do domu',vmarshal:'wybierz posła rywala, który wróci na rękę',chair:`wybierz posła ${CNG[d.c]}: rywala idzie do domu, twój dostaje +2/+2`})[d.ab];
 function persAb(o,u,t){const d=D[u.d];
-  if(d.n==='Krzysztof Bosak'){const a=atkOf(t),h=t.hp;t.grow=(t.grow||0)+(h-a);t.hp=a;t.mhp=Math.max(t.mhp,a);fx({t:'txt',u:t.u,s:'Zmiana kroku!'});log(`Bosak tańczy z ${nm(t)}: ${a}/${h} → ${h}/${a}.`)}
+  if(d.n==='Krzysztof Bosak'){const a=atkOf(t),h=hpOf(t);t.grow=(t.grow||0)+(h-a);t.hp=a;if(bigMaj(t))t.wz=true;t.mhp=Math.max(t.mhp,a);fx({t:'txt',u:t.u,s:'Zmiana kroku!'});log(`Bosak tańczy z ${nm(t)}: ${a}/${h} → ${h}/${a}.`)}
   if(d.n==='Szymon Hołownia'){log(`Hołownia odbiera głos: ${nm(t)}.`);bounce(t,1);if(S.hand[o].length<HANDMAX){S.hand[o].push(SEJMFLIX);if(o==='p')fx({t:'draw'})}}
   if(d.n==='Michał Kołodziejczak'){t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});const r=units(other(o)).filter(x=>x!==t&&!x.sil&&!x.imm&&!x.hid);if(r.length){const x=pick(r);x.sil=true;fx({t:'txt',u:x.u,s:'Uciszony'})}log('Kołodziejczak blokuje drogę.')}}
 function resolveAb(o,u,t){if(NET)return netAct('resolveAb',[u&&u.u,t&&t.u]);return withSrc(u?{u:u.u,k:'kartka'}:null,()=>{const d=u&&D[u.d];if(t&&d&&ownerOf(t)!==o&&ownerOf(t))shot(t,{law:'laska',marshal:'laska',vmarshal:'laska',chair:'laska'}[d.ab]||(d.c==='Razem'?'reflektor':'kartka'));return resolveAb0(o,u,t)})}
@@ -3029,7 +3036,7 @@ function resolveAb0(o,u,t){
   else if(d.ab==='club'&&d.c==='Centrum'){t.hp+=2;t.mhp+=2;t.grow=(t.grow||0)+1;fx({t:'heal',u:t.u,n:2});log(`${d.n} buduje most: ${nm(t)} +1 Wpływu i +2 Poparcia.`)}
   else if(d.ab==='law'){t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});log(`${d.n} ucisza: ${nm(t)}.`)}
   else if(d.ab==='society'){t.hp+=2;t.mhp+=2;fx({t:'heal',u:t.u,n:2});log(`${nm(t)}: +2 Poparcia.`)}
-  else if(d.ab==='marshal')sendHome(t,'wykluczony przez Marszałka',1);
+  else if(d.ab==='marshal')sendHome(t,'wykluczenie przez Marszałka',1);
   else if(d.ab==='vmarshal'){log(`${d.n} odbiera głos: ${nm(t)}.`);bounce(t,1)}
   else if(d.ab==='chair'){if(ownerOf(t)===o){t.hp+=2;t.mhp+=2;t.grow=(t.grow||0)+2;fx({t:'heal',u:t.u,n:2});log(`${d.n} dyscyplinuje swojego: ${nm(t)} +2/+2.`)}else sendHome(t,'dyscyplina klubowa',1)}
   cleanup()}
@@ -3048,7 +3055,7 @@ const AIMED=['wf','wotum','wykl','odes','z_afe','uchyl','wnp','trans','p_kup','c
 function castSpell(o,d,t){return withSrc({o,card:1,k:SHOT[d.spell]||'kartka'},()=>{if(t&&AIMED.includes(d.spell))shot(t);return castSpell0(o,d,t)})}
 function zwiastun(o,d){
   const k=d.zest,i=k==='gduo'?polGduo(o)[0]??-1:d.leg,L=D[i]||D[d.leg],H=S.hand[o],j=S.deck[o].indexOf(i),u=units(o).find(x=>x.d===i&&!x.sil);
-  if(j>=0){if(H.length>=HANDMAX){log('Pełna ręka.');return}S.deck[o].splice(j,1);H.push(i);if(k==='duda')draw(o);if(o==='p')fx({t:'draw'});log(()=>`${d.n}: ${ja(o)?L.n+' trafia na rękę':'przeciwnik bierze legendę na rękę'}.`);return}
+  if(j>=0){if(H.length>=HANDMAX){log('Pełna ręka.');return}S.deck[o].splice(j,1);H.push(i);if(k==='duda')draw(o);if(o==='p')fx({t:'draw'});log(()=>`${d.n}: ${ja(o)?L.n+' trafia na rękę':'rywal bierze legendę na rękę'}.`);return}
   if(H.includes(i)){S.cdisc[o][i]=(S.cdisc[o][i]||0)+2;log(`${d.n}: legenda na ręce kosztuje 2 mniej.`);return}
   const E=()=>units(other(o)).filter(x=>!x.imm&&x.hp>0),plus=(P,a,h)=>{for(const x of P){x.grow=(x.grow||0)+a;x.hp+=h;x.mhp+=h;fx({t:'heal',u:x.u,n:h})}};let ok=k==='gduo'||!!(S.zag[o][k]);
   if(ok)switch(k){
@@ -3089,7 +3096,7 @@ function inwestuj(o,k){S.lic=null;if(!k){log('Palikot: nikt nie zainwestował.')
 function licHtml(){if(!S||!S.lic||S.screen!=='play'||(NET?S.lic.pal&&S.lic.by!=='p':S.cur!=='p'))return'';if(NET&&NET.bid)return'<div class="licyt" role="status"><h3>Awantura o kasę!</h3><p>Oferta złożona. Czekamy na rywala.</p></div>';const m=Math.min(5,S.max.p+(S.max.p<10?1:0)+S.bonus.p);
   return`<div class="licyt${S.lic.pal?' pal':''}" role="dialog" aria-label="${S.lic.pal?'Pewna inwestycja':'Awantura o kasę'}">${S.lic.pal?'<h3>Pewna inwestycja</h3><p>Ile kapitału z następnej tury inwestujesz? Pół na pół: wraca podwojony razem z 2 kartami albo przepada.</p>':`<h3>Awantura o kasę!</h3><p>Ile kapitału z następnej tury dajesz? Rywal licytuje w ciemno. Kto da więcej, dobiera 3 karty, ale płacą obaj. Przy remisie wygrywa gracz, który zagrał Ibisza (${S.lic.by==='p'?'ty':'rywal'}).</p>`}<div>${[0,1,2,3,4,5].map(k=>`<button data-bid="${k}" ${k>Math.max(0,m)?'disabled':''}>${k}</button>`).join('')}</div></div>`}
 function castSpell0(o,d,t){
-  log(()=>`${ja(o)?'Zagrywasz':'Przeciwnik zagrywa'}: ${d.n}${t?` (${nm(t)})`:''}.`);
+  log(()=>`${ja(o)?'Zagrywasz':'Rywal zagrywa'}: ${d.n}${t?` (${nm(t)})`:''}.`);
   if(d.zest){zwiastun(o,d);return}
   switch(d.spell){
     case'wf':t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});break;
@@ -3110,15 +3117,15 @@ function castSpell0(o,d,t){
     case'kara':hurt(t,3);t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});break;
     case'wotum':case'wykl':sendHome(t);break;
     case'wnp':{S.wnp[o]++;const x=t;if(x){x.nodeb=true;fx({t:'txt',u:x.u,s:'Przerwa!'});log(`Wniosek o przerwę: ${nm(x)} nie debatuje w następnej turze.`)}break}
-    case'd_prz':S.block[other(o)]=true;S.mute[other(o)]=true;log(()=>`Przerwa w obradach: ${ja(o)?'przeciwnik w następnej turze nie debatuje, a zdolności jego posłów milczą':'w następnej turze nie debatujesz, a zdolności twoich posłów milczą'}.`);break;
+    case'd_prz':S.block[other(o)]=true;S.mute[other(o)]=true;log(()=>`Przerwa w obradach: ${ja(o)?'rywal w następnej turze nie debatuje, a zdolności jego posłów przy zagraniu nie działają':'w następnej turze nie debatujesz, a zdolności twoich posłów przy zagraniu nie działają'}.`);break;
     case'odr':odrocz(o,'Odroczenie');break;
     case'mgr':S.mgr[o]++;for(const u of units(o).filter(x=>['Aleksander Kwaśniewski','Katarzyna Kotula'].includes(D[x.d].n))){u.grow=(u.grow||0)+3;u.hp+=3;u.mhp+=3;fx({t:'heal',u:u.u,n:3});fx({t:'txt',u:u.u,s:'mgr'})}draw(o);break;
     case'z_ksr':naReke(o,t.d);fx({t:'txt',u:t.u,s:'Kopia!'});log(`Kserokopia: ${nm(t)} drugi raz na ręce.`);break;
     case'z_wra':{const L=S.grave[o].splice(-2);for(const i of L)naReke(o,i);fx({t:'kar'});log(`Wracamy do roboty: ${L.map(i=>D[i].n).join(', ')}.`);break}
-    case'z_nie':{let n=0;const L=S.dom[o].slice().sort((a,b)=>D[b].atk+D[b].hp-D[a].atk-D[a].hp);while(L.length&&units(o).length<SEATS){const i=L.shift(),u=mkUnit(i,o);S.dom[o].splice(S.dom[o].indexOf(i),1);const g=S.grave[o].indexOf(i);if(g>=0)S.grave[o].splice(g,1);u.hp=1;u.mhp=Math.max(1,u.mhp);S.board[o].push(u);fx({t:'play',u:u.u,o});n++}log(`Karaluchy, Niesporczaki: wraca ${n} posłów.`);break}
-    case'k_bra':{mlyn(other(o),3);const n=Math.min(8,S.hand[other(o)].length);S.press[other(o)]+=n;fx({t:'speech',o,n});log(()=>`Liberum veto: ${ja(o)?'rywal traci':'tracisz'} ${n} głosów w najbliższym głosowaniu.`);break}
+    case'z_nie':{let n=0;const L=S.dom[o].slice().sort((a,b)=>D[b].atk+D[b].hp-D[a].atk-D[a].hp);while(L.length&&units(o).length<SEATS){const i=L.shift(),u=mkUnit(i,o);S.dom[o].splice(S.dom[o].indexOf(i),1);const g=S.grave[o].indexOf(i);if(g>=0)S.grave[o].splice(g,1);u.hp=1;u.mhp=Math.max(1,u.mhp);S.board[o].push(u);fx({t:'play',u:u.u,o});n++}log(`Karaluchy, Niesporczaki: ${ileS(n,'poseł wraca','posłowie wracają','posłów wraca')}.`);break}
+    case'k_bra':{mlyn(other(o),3);const n=Math.min(8,S.hand[other(o)].length);S.press[other(o)]+=n;fx({t:'speech',o,n});log(()=>`Liberum veto: ${ja(o)?'rywal traci':'tracisz'} ${n} ${gW(n)} w najbliższym głosowaniu.`);break}
     case'k_pop':{mlyn(other(o),3);const n=Math.floor(S.hand[other(o)].length/3);if(n){S.press[other(o)]+=n;fx({t:'speech',o,n});log(()=>`Tysiąc poprawek: ${ja(o)?'rywal traci':'tracisz'} ${n} ${n===1?'głos':n<5?'głosy':'głosów'} w najbliższym głosowaniu.`)}draw(o);break}
-    case'h_gu':S.gu[o]=true;log(()=>`${ja(o)?'Zagrywasz':'Przeciwnik zagrywa'} Głosowanie unieważnione: jeśli przegra najbliższe głosowanie, zostanie ono powtórzone.`);break;
+    case'h_gu':S.gu[o]=true;log(()=>`${ja(o)?'Zagrywasz':'Rywal zagrywa'} Głosowanie unieważnione: jeśli przegra najbliższe głosowanie, zostanie ono powtórzone.`);break;
     case'raport':t.hp++;t.mhp=Math.max(t.mhp,t.hp);S.rap[o]++;fx({t:'heal',u:t.u,n:1});log(`Raport nr ${S.rap[o]}.`);break;
     case'r_stan':{const n=Math.max(1,Math.min(3,Math.floor(S.rap[o]/2)));for(let k=0;k<n;k++)draw(o);break}
     case'r_konf':{const n=Math.max(1,Math.min(6,S.rap[o]));hurt(t,n);break}
@@ -3165,7 +3172,7 @@ function usePower0(o,tgt){
     else if(bill()){const b=bill();b.eff=pick(EK.filter(k=>k!==b.eff));b.off=false;log(`Zamęt: nowy efekt ustawy, ${EFF[b.eff][0]}.`)}}
   if(['tok','cwk','elek'].includes(k)){const u=mkUnit(listMP(o),o);u.list=true;if(k==='cwk'){u.mil=true;u.hp+=2;u.mhp+=2;u.grow=2}if(k==='elek'){u.hp++;u.mhp++;u.grow=1}S.board[o].push(u);fx({t:'play',u:u.u,o});log(`Z listy wchodzi: ${nm(u)}${k==='cwk'?' (Milczek)':''}.`)}
   hist(o,leaderOf(S.club[o]).i,`Moc klubu: ${POWERS[k][0]}${t?` (${nm(t)})`:''}`,'pow',k,t&&t.d!=null?t.d:null);
-  log(()=>`${ja(o)?'Używasz':'Przeciwnik używa'} mocy: ${POWERS[k][0]}${t?` (${nm(t)})`:''}.`);cleanup();return''}
+  log(()=>`${ja(o)?'Używasz':'Rywal używa'} mocy: ${POWERS[k][0]}${t?` (${nm(t)})`:''}.`);cleanup();return''}
 function listMP(o){const c=S.club[o],used=new Set([...allU(),].map(u=>u.d));const P=D.filter(d=>!d.spell&&!d.tb&&!d.tok&&d.c===c&&d.cost===1&&d.rar!=='legendary'&&!FAMOUS[d.n]&&!used.has(d.i));return P.length?pick(P).i:TOK[c]}
 function canAttack(o,u){return S.cur===o&&u.can&&!u.fresh||(S.cur===o&&u.can&&hasAdv(u))}
 function attackOk(o,u){return!S.wait&&!(S.block&&S.block[o])&&!u.tot&&!u.nodeb&&!(isN(u,'Marcin Horała')&&(u.cpk||0)<4)&&S.cur===o&&u.can&&(!u.fresh||hasAdv(u))&&!hasMil(u)}
@@ -3190,10 +3197,10 @@ const mowaLimit=()=>`Przemówienia zabrały już ${RULE.speechMax} głosy, więc
 const speechN=(a,o)=>Math.min(speechLeft(o),Math.max(1,Math.ceil(atkOf(a,o)/2)));
 function speech(o,a){
   if(NET)return netAct('speech',[a.u]);
-  if(!attackOk(o,a))return'Ten poseł nie może teraz przemawiać.';if(targets('atk',o).length)return'Najpierw trzeba debatować z posłami przeciwnika.';if(!speechLeft(o))return mowaLimit();
+  if(!attackOk(o,a))return'Ten poseł nie może teraz przemawiać.';if(targets('atk',o).length)return'Najpierw trzeba debatować z posłami rywala.';if(!speechLeft(o))return mowaLimit();
   const n=speechN(a,o);S.press[other(o)]+=n;S.mow[o]+=n;a.can=false;a.hid=false;
   fx({t:'txt',u:a.u,s:'Przemówienie!'});fx({t:'speech',o,n});hist(o,a.d,`${nm(a)} przemawia: −${n} ${gW(n)}`,'atk');
-  log(()=>`${nm(a)} przemawia z mównicy: ${ja(o)?'przeciwnik traci':'tracisz'} ${n} ${gW(n)} w najbliższym głosowaniu.`);return''}
+  log(()=>`${nm(a)} przemawia z mównicy: ${ja(o)?'rywal traci':'tracisz'} ${n} ${gW(n)} w najbliższym głosowaniu.`);return''}
 // ---------- głosowanie ----------
 const DOGRR=3,DOGRN=5; // bezpiecznik, żeby mecz dwóch pustych sal nie trwał wiecznie: potem decydują wszystkie głosy
 function doVote(){
@@ -3212,7 +3219,7 @@ function doVote(){
       if(rep&&st==='ok'&&rnd(2))st='abs';
       R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st,rk:!!(ryz||rep),k:risk,swing:d.swing&&!u.sil,parts:voteParts(u,o)});
       if(st==='ok')R.sum[o]+=val;else if(st==='reb')R.sum[other(o)]+=val}
-    const kn=kohN(o);if(kn){R.sum[o]+=kn;R.koh=R.koh||{p:0,o:0};R.koh[o]=kn;log(()=>`Szorstka przyjaźń: ${ja(o)?'dostajesz':'przeciwnik dostaje'} +${kn} głosy.`)}}
+    const kn=kohN(o);if(kn){R.sum[o]+=kn;R.koh=R.koh||{p:0,o:0};R.koh[o]=kn;log(()=>`Szorstka przyjaźń: ${ja(o)?'dostajesz':'rywal dostaje'} +${kn} głosy.`)}}
   for(const o of['p','o'])R.rows[o].forEach((r,j)=>{const u=units(o)[j];if(!u||!isN(u,'Monika Pawłowska')||r.st!=='ok')return;const w=other(o),without=R.sum[o]-r.val;if(R.sum[w]-S.press[w]>without-S.press[o]){R.sum[o]-=r.val;R.sum[w]+=r.val;r.st='reb';r.flip=true;log('Pawłowska zmienia barwy i głosuje z prowadzącymi.')}});
   for(const o of['p','o'])R.sum[o]=Math.max(0,R.sum[o]);
   const netto={p:R.sum.p-S.press.p,o:R.sum.o-S.press.o};
@@ -3229,12 +3236,12 @@ function doVote(){
   if(R.win&&S.trw[R.win]){S.trw[R.win]=0;trwN()[R.win]++;S.gu[other(R.win)]=false;R.trw=true;log('Tej ustawy nic już nie cofnie.')}
   for(const w of['p','o'])if(S.gu[w]&&!wasRep&&R.win===other(w)){S.gu[w]=false;R.void=w;S.rep={by:w};S.votes=S.votes.filter(r=>r>S.round).concat(S.round+1).sort((a,b)=>a-b);if(S.votes.length<3-S.bn&&S.round<10)S.votes.push(Math.max(...S.votes)+3);log(`Głosowanie unieważnione: powtórka po rundzie ${S.round+1}.`)}
   if(R.void){S.results.push(R);S.ponad={p:false,o:false};S.dysc={p:false,o:false};for(const u of allU()){u.safe=false;u.spot=false}S.voteView=S.results.length-1;if(FAST){S.screen='vote';closeVote();return}S.screen='voteanim';render();playVote(R,()=>{S.screen='vote';render()});return}
-  if(wasRep){const w=S.rep.by;S.rep=null;R.rep=true;const P=units(w).filter(u=>cOf(u)==='Polska2050'&&D[u.d].id!=='tb-gomola');for(const u of P.slice(0,Math.ceil(P.length/2))){u.cc='Centrum';fx({t:'txt',u:u.u,s:'→ Centrum'})}if(P.length)log(`Po powtórce ${Math.ceil(P.length/2)} posłów Polski 2050 przechodzi do Centrum.`)}
+  if(wasRep){const w=S.rep.by;S.rep=null;R.rep=true;const P=units(w).filter(u=>cOf(u)==='Polska2050'&&D[u.d].id!=='tb-gomola');for(const u of P.slice(0,Math.ceil(P.length/2))){u.cc='Centrum';fx({t:'txt',u:u.u,s:'→ Centrum'})}if(P.length)log(`Po powtórce ${ileS(Math.ceil(P.length/2),'poseł Polski 2050 przechodzi','posłowie Polski 2050 przechodzą','posłów Polski 2050 przechodzi')} do Centrum.`)}
   for(const w of['p','o'])S.gu[w]=false;
-  if(R.win){S.score[R.win]++;const l=other(R.win);if(S.score[R.win]<2&&(S.bn<2||S.score.p===S.score.o)){const kara=S.wyg?.[l]===S.bn&&!S.late?.[l];if(kara)R.jednak=l;else{S.bonus[l]+=RULE.oppCap}for(let k=0;k<RULE.oppDraw;k++)draw(l);R.opp=l;log(()=>kara?`Jednak nie: ${ja(l)?'dobierasz kartę, ale nie masz':'przeciwnik dobiera kartę, ale nie ma'} kapitału od Głosu opozycji.`:`Głos opozycji: ${ja(l)?'dobierasz kartę i masz':'przeciwnik dobiera kartę i ma'} +${RULE.oppCap} kapitału w następnej turze.`)}if(S.late)S.late[l]=false}S.tot.p+=R.sum.p;S.tot.o+=R.sum.o;
+  if(R.win){S.score[R.win]++;const l=other(R.win);if(S.score[R.win]<2&&(S.bn<2||S.score.p===S.score.o)){const kara=S.wyg?.[l]===S.bn&&!S.late?.[l];if(kara)R.jednak=l;else{S.bonus[l]+=RULE.oppCap}for(let k=0;k<RULE.oppDraw;k++)draw(l);R.opp=l;log(()=>kara?`Jednak nie: ${ja(l)?'dobierasz kartę, ale nie masz':'rywal dobiera kartę, ale nie ma'} kapitału od Głosu opozycji.`:`Głos opozycji: ${ja(l)?'dobierasz kartę i masz':'rywal dobiera kartę i ma'} +${RULE.oppCap} kapitału w następnej turze.`)}if(S.late)S.late[l]=false}S.tot.p+=R.sum.p;S.tot.o+=R.sum.o;
   for(const o of['p','o']){const t=tierOf(o);const n=t.k==='robocza'?1:t.k==='krucha'?2:0;for(let k=0;k<n;k++)draw(o);(R.dob=R.dob||{p:0,o:0})[o]=n}
   S.results.push(R);
-  log(()=>`Głosowanie ${S.bn+1}: ${ja('p')?R.sum.p:R.sum.o} do ${ja('p')?R.sum.o:R.sum.p}. ${ja(R.win)?'Wygrywasz ustawę.':nieja(R.win)?'Ustawę wygrywa przeciwnik.':'Remis: nikt nie zdobywa ustawy.'}`);
+  log(()=>`Głosowanie ${S.bn+1}: ${ja('p')?R.sum.p:R.sum.o} do ${ja('p')?R.sum.o:R.sum.p}. ${ja(R.win)?'Wygrywasz ustawę.':nieja(R.win)?'Ustawę wygrywa rywal.':'Remis: nikt nie zdobywa ustawy.'}`);
   S.ponad={p:false,o:false};S.dysc={p:false,o:false};for(const u of allU()){u.safe=false;u.spot=false}
   S.bn++;
   const done=S.score.p>=2||S.score.o>=2||S.bn>=S.bills.length||!S.votes.some(r=>r>S.round);const dogr=done&&S.score.p===S.score.o&&(S.dogr||0)<DOGRN;
@@ -3262,7 +3269,7 @@ const val=u=>atkOf(u)+Math.max(0,hpOf(u))+(D[u.d].pw||D[u.d].role?2:0)+(D[u.d].l
 function aiTarget(kind,o,src,T){
   T=T||targets(kind,o,src);if(!T.length)return null;
   if(kind==='heal'||kind==='own')return T.reduce((a,b)=>(b.mhp-b.hp)>(a.mhp-a.hp)||((b.mhp-b.hp)===(a.mhp-a.hp)&&atkOf(b)>atkOf(a))?b:a);
-  if(kind==='anyu'){const E=T.filter(u=>ownerOf(u)!==o&&atkOf(u)>u.hp),M=T.filter(u=>ownerOf(u)===o&&u.hp>atkOf(u)+1);const c=E.length?E.reduce((a,b)=>atkOf(b)-b.hp>atkOf(a)-a.hp?b:a):M.length?M.reduce((a,b)=>b.hp-atkOf(b)>a.hp-atkOf(a)?b:a):null;return c}
+  if(kind==='anyu'){const E=T.filter(u=>ownerOf(u)!==o&&atkOf(u)>hpOf(u)),M=T.filter(u=>ownerOf(u)===o&&hpOf(u)>atkOf(u)+1);const c=E.length?E.reduce((a,b)=>atkOf(b)-hpOf(b)>atkOf(a)-hpOf(a)?b:a):M.length?M.reduce((a,b)=>hpOf(b)-atkOf(b)>hpOf(a)-atkOf(a)?b:a):null;return c}
   if(kind==='chair'){const E=T.filter(u=>ownerOf(u)!==o);if(E.length)return E.reduce((a,b)=>val(b)>val(a)?b:a);return T.length?T.reduce((a,b)=>val(b)>val(a)?b:a):null}
   if(kind==='imm'){const E=T.filter(u=>ownerOf(u)!==o);return E[0]||null}
   return T.reduce((a,b)=>val(b)>val(a)?b:a)}
@@ -3682,14 +3689,14 @@ const DECO=(()=>{
 const shortName=n=>{const p=n.split(' ');return n.length>19&&p.length>2?p[0]+' '+p[p.length-1]:n};
 const nameCls=n=>n.length<=15?'':n.length<=18?'n2':n.length<=20?'n3':n.length<=23?'n4':'n4 n5';
 const PWN={pm:'Premier',minister:'Minister',deputy:'Wiceminister',cchair:'Przewodn. komisji'};
-const officeName=d=>d.tb&&d.id!=='tb-ziobro'?d.off.replace(' (throwback)',''):d.pers?d.pers[0]:d.ab==='club'?CLUBAB[d.c][0]:d.tb?'Prokurator Generalny':d.role==='marshal'?(fem(d.n)?'Marszałkini':'Marszałek Sejmu'):d.role==='vmarshal'?(fem(d.n)?'Wicemarszałkini':'Wicemarszałek'):d.role==='chair'?(fem(d.n)?'Przewodnicząca klubu':'Przewodniczący klubu'):d.pw==='cchair'?(fem(d.n)?'Przewodnicząca komisji':'Przewodniczący komisji'):PWN[d.pw]||'';
+const officeName=d=>d.tb&&d.id!=='tb-ziobro'?d.off:d.pers?d.pers[0]:d.ab==='club'?CLUBAB[d.c][0]:d.tb?'Prokurator Generalny':d.role==='marshal'?(fem(d.n)?'Marszałkini':'Marszałek Sejmu'):d.role==='vmarshal'?(fem(d.n)?'Wicemarszałkini':'Wicemarszałek'):d.role==='chair'?(fem(d.n)?'Przewodnicząca klubu':'Przewodniczący klubu'):d.pw==='cchair'?(fem(d.n)?'Przewodnicząca komisji':'Przewodniczący komisji'):PWN[d.pw]||'';
 // hasła zamiast długich opisów na ultralegendach: karta pokazuje krótki tekst z **hasłem**, a pełne wyjaśnienie jest w dymku i w szczegółach karty
-const WETO=['Weto','Następny wniosek formalny rywala nie działa.'];
+const WETO=['Weto','Następny wniosek formalny rywala nie działa. Karty dodatkowe i Utajnione się nie liczą.'];
 const STAWKA=['Stawka','Stawiasz od 0 do 5 kapitału z następnej tury.'];
 const SKR={
  nawrocki:['**Wetomat** raz na mecz, gdy nie prowadzisz. Wchodzi z 1 **Wetem**. Nie głosuje.',[['Wetomat','Weto do wszystkich przyjętych ustaw: wynik wraca do 0:0, dochodzą 3 nowe ustawy, a rywal musi dobrać 2 karty za każdą ustawę, którą miał wygraną (przy pełnej ręce przepadają).'],WETO]],
  duda:['Przy zagraniu: **Długopis**. Nie głosuje.',[['Długopis','Obecna ustawa jest głosowana od razu, a wszyscy twoi posłowie (i Duda) idą do domu. Dobierasz za nich karty, najwyżej 3. Nie podpisze ustawy, która rozstrzyga mecz.']]],
- trzask:['Przy zagraniu: **Wygraliśmy!** Głosowanie już po następnej turze rywala, +1 głos za posła.',[['Wygraliśmy!','Rywal ma jeszcze jedną turę i zaraz potem jest głosowanie. Każdy twój poseł daje w nim 1 głos więcej. Następne głosowania odbędą się w swoim czasie.'],['Jeśli jednak nie','Kto przegra ustawę, zwykle dobiera kartę i dostaje 2 kapitału. Po przegranym głosowaniu Trzaskowskiego dobierasz tylko kartę.']]],
+ trzask:['Przy zagraniu: **Wygraliśmy!** Głosowanie najpóźniej za 2 tury, +1 głos za posła.',[['Wygraliśmy!','Gdy mecz zaczynasz ty, głosowanie jest po następnej turze rywala. Gdy zaczął rywal: po jego turze i jeszcze jednej twojej. Jeśli i tak wypada wcześniej, nic się nie przesuwa. Każdy twój poseł daje w nim 1 głos więcej. Następne głosowania odbędą się w swoim czasie.'],['Jeśli jednak nie','Kto przegra ustawę, zwykle dobiera kartę i dostaje 2 kapitału. Po przegranym głosowaniu Trzaskowskiego dobierasz tylko kartę.']]],
  gduo:['Na początku meczu **rozdziela się** na Gdulę i Wieczorka. Połączeni na sali: Milczek, a potem **Bójka**.',[['Rozdziela się','W meczu masz zamiast tej karty dwie: Gdulę i Wieczorka, każdy za 2. Rywal też to widzi. Dobierasz i zagrywasz ich osobno.'],['Dynamic Gduo','Gdy obaj są na twojej sali, łączą się w jednego posła. Ich Wpływ i Poparcie się sumują, a rywal musi debatować najpierw z nim.'],['Bójka','Jeśli Dynamic Gduo dotrwa do początku następnej tury swojego gracza, magnes wciąga wszystkich posłów z obu stron i wybucha. Zostaje jeden, losowy. Rywal ma jedną turę, żeby go odesłać albo uciszyć.']]],
  gdula:['Z Wieczorkiem na sali: łączą się w **Dynamic Gduo**.',[['Dynamic Gduo','Gdy obaj są na twojej sali, łączą się w jednego posła. Ich Wpływ i Poparcie się sumują, a rywal musi debatować najpierw z nim.'],['Bójka','Jeśli Dynamic Gduo dotrwa do początku następnej tury swojego gracza, magnes wciąga wszystkich posłów z obu stron i wybucha. Zostaje jeden, losowy. Rywal ma jedną turę, żeby go odesłać albo uciszyć.']]],
  wieczorek:['Z Gdulą na sali: łączą się w **Dynamic Gduo**.',[['Dynamic Gduo','Gdy obaj są na twojej sali, łączą się w jednego posła. Ich Wpływ i Poparcie się sumują, a rywal musi debatować najpierw z nim.'],['Bójka','Jeśli Dynamic Gduo dotrwa do początku następnej tury swojego gracza, magnes wciąga wszystkich posłów z obu stron i wybucha. Zostaje jeden, losowy. Rywal ma jedną turę, żeby go odesłać albo uciszyć.']]],
@@ -3698,21 +3705,21 @@ const SKR={
  giertych:['Przy zagraniu: do 3 twoich najsilniejszych posłów Konfederacji wraca z domu jako **Zombie**.',[['Zombie','Wraca na salę z tym samym Wpływem, 2 Poparcia i bez zdolności. Każdy poseł wraca jako zombie tylko raz.']]],
  ibisz:['Przy zagraniu: **Stawka** w ciemno, ty i rywal. Kto da więcej, dobiera 3 karty; płacą obaj. **Wiecznie młody**.',[STAWKA,['Wiecznie młody','Co turę wraca do pełnego Poparcia.']]],
  sachajko:['Na początku twojej tury: **Prompter**.',[['Prompter','Okulary podpowiadają: dobierasz kartę i kosztuje ona 1 mniej. Szansa 1 na 4, że prompter się zatnie: wtedy zamiast tego Sachajko milknie na turę.']]],
- miller:['Przy zagraniu: wtasowuje do talii przeciwnika kartę **Celi**. Dopóki przeciwnik jej nie dobierze, Millera nie można wysłać do domu.',[['Cela','Karta w talii przeciwnika. Gdy ją dobierze: Miller idzie do domu, a przeciwnik dobiera kartę. Do tego czasu Millera nie da się też przejąć ani zastąpić, a jego Poparcie nie spada poniżej 1.']]],
- czarzasty:['Przy zagraniu: wyłącz efekt obecnej ustawy. Dopóki jest na sali: 2 **Weta**. Co turę: **Formuła Marszałka**.',[WETO,['Formuła Marszałka','Co turę dostajesz kartę za 0 kapitału: przywołanie do porządku, potem drugie, a trzecia formuła wyklucza posła z sali.']]],
+ miller:['Przy zagraniu: wtasowuje do talii rywala kartę **Celi**. Dopóki rywal jej nie dobierze, Millera nie można wysłać do domu.',[['Cela','Karta w talii rywala. Gdy ją dobierze: Miller idzie do domu, a rywal dobiera kartę. Do tego czasu Millera nie da się też przejąć ani zastąpić, a jego Poparcie nie spada poniżej 1.']]],
+ czarzasty:['Przy zagraniu: wyłącz efekt obecnej ustawy. Dopóki jest na sali: 2 **Weta**. Co turę: **Formuła Marszałka**.',[WETO,['Formuła Marszałka','Co turę dostajesz kartę za 0 kapitału: przywołanie do porządku, potem drugie, a trzecia formuła wyklucza posła z sali. Potem formuł już nie ma.']]],
  grodzka:['**Przetarty szlak**, także gdy Grodzka wyjdzie już z sali.',[['Przetarty szlak','Do końca meczu pierwszy poseł, którego zagrasz w każdej turze, kosztuje 1 mniej (najmniej 1).']]],
- ikonowicz:['Dopóki jest na sali: **Blokada eksmisji** dla twoich posłów z kosztem 3 lub mniej.',[['Blokada eksmisji','Wnioski formalne i zdolności rywala nie mogą odesłać tych posłów do domu ani na rękę.']]],
+ ikonowicz:['Dopóki jest na sali: **Blokada eksmisji** dla twoich pozostałych posłów z kosztem 3 lub mniej.',[['Blokada eksmisji','Wnioski formalne i zdolności rywala nie mogą odesłać tych posłów do domu ani na rękę.']]],
  palikot:['Przy zagraniu: **Stawka**. Pół na pół: wraca podwojona razem z 2 kartami albo przepada.',[STAWKA]],
  holownia:['Na początku twojej tury (2 razy): **Nocne spotkanie**.',[['Nocne spotkanie','Najtańszy poseł rywala z kosztem 3 lub mniej przechodzi na twoją stronę.']]],
  mentzen:['**Ukryty**, dopóki sam nie zadebatuje. Potem: **Hulajnoga**.',[['Ukryty','Rywal nie może go wskazać.'],['Hulajnoga','Omija pierwszą debatę w każdej turze rywala.']]],
- tbkacz:['Przy zagraniu: do twojej następnej tury twoi posłowie PiS są **Nietykalni**.',[['Nietykalny','Nie ruszą go obrażenia, zdolności ani wnioski formalne. Sam też nie debatuje.']]],
+ tbkacz:['Przy zagraniu: do twojej następnej tury twoi posłowie PiS są **Nietykalni**.',[['Nietykalny','Nie ruszą go obrażenia, zdolności ani wnioski formalne. Sam też nie debatuje. Wyjątki: Noc teczek i bójka Gduetu wyrzucają go z sali, a Mentzen, Kołodziejczak, Siemoniak i Wpis po angielsku mogą go trafić, gdy cel wybiera los.']]],
  tbgom:['**Niezbędny**. Zawsze zostaje w Polsce 2050.',[['Niezbędny','Gdy wyrzuci go Marszałek, Wicemarszałek albo przewodniczący klubu: wraca na rękę i kosztuje 1 mniej (najmniej 1).']]]};
 // podpis na plakacie inny niż samo nazwisko
 const PODPIS={miller:'dla Leszka Millera'};
 const skrot=d=>d.tb?SKR[d.star]||SKR[d.ab]||null:null;
 function abText(d){
   if(d.spell)return d.t;
-  if(d.ab==='tbzand')return'Rośnie o +1/+1 za co drugą zagraną kartę Razem. Przy zagraniu: tyle obrażeń, ile ma Wpływu, po 1 losowym posłom rywala.';
+  if(d.ab==='tbzand')return'Rośnie o +1/+1 za co drugą zagraną kartę Razem, licząc od pierwszej. Przy zagraniu: tyle obrażeń, ile ma Wpływu, po 1 losowym posłom rywala.';
   if(d.ab==='tbsik')return'Przy zagraniu: wszyscy inni posłowie z grupy Świat, po obu stronach, idą do domu.';
   if(d.ab==='tbtusk')return'Przy zagraniu: premier, ministrowie i wiceministrowie po obu stronach idą do domu.';
   if(d.ab==='tbkacz')return'Przy zagraniu: do twojej następnej tury twoich posłów PiS nie ruszą ani obrażenia, ani zdolności, ani wnioski formalne. Sami nie debatują.';
@@ -3722,18 +3729,18 @@ function abText(d){
   if(String(d.id).startsWith('tok-'))return'Bez zdolności. Wszedł z listy.';
   const a=d.pa?GR[d.pa][0]:null;
   switch(d.ab){
-    case'pros':return'Przy zagraniu: wyślij do domu najsilniejszego posła przeciwnika.';
-    case'marshal':return`Przy zagraniu: wyślij do domu posła przeciwnika spoza klubu ${CN[d.c]}. Co turę dostajesz formułę: trzecia wyklucza posła.`;
-    case'vmarshal':return`Przy zagraniu: odeślij na rękę posła przeciwnika spoza klubu ${CN[d.c]}.`;
-    case'chair':return`Przy zagraniu: posła ${CN[d.c]} u przeciwnika wyślij do domu, a swojego wzmocnij o +2/+2.`;
+    case'pros':return'Przy zagraniu: wyślij do domu najsilniejszego posła rywala.';
+    case'marshal':return`Przy zagraniu: wyślij do domu posła rywala spoza klubu ${CN[d.c]}. Co turę dostajesz formułę, aż trzecia wykluczy posła.`;
+    case'vmarshal':return`Przy zagraniu: odeślij na rękę posła rywala spoza klubu ${CN[d.c]}.`;
+    case'chair':return`Przy zagraniu: posła ${CNG[d.c]} u rywala wyślij do domu, a swojego wzmocnij o +2/+2.`;
     case'pm':return d.min?MINT[d.min]:'Twoi pozostali posłowie mają +1 Wpływu.';
     case'minister':return d.min?MINT[d.min]:a?`Twoi posłowie z grupy ${a} mają +1 Wpływu.`:'Twoi pozostali posłowie mają +1 Wpływu.';
     case'deputy':return a?`+2 przy głosowaniu nad ustawą z grupy ${a}.`:'+2 przy każdym głosowaniu.';
     case'cchair':return`Twoi pozostali posłowie z grupy ${GR[d.g][0]} mają +1 Wpływu.`}
   return GR[d.g][1]}
-const KWD={ndz:['Nie do zdarcia','Raz na turę, gdy zagrywasz wniosek formalny: jeden twój poseł z tym słowem, który poszedł do domu, wraca na rękę i kosztuje 1 mniej (najmniej 1). Każdy wraca najwyżej 2 razy.'],chaos:['Obstrukcja','Raz na turę, gdy zagrywasz wniosek formalny z posłem KKP na sali: rywal musi dobrać kartę, a przy pełnej ręce karta przepada. Kto dobiera z pustej talii, traci głosy w najbliższym głosowaniu: 1, potem 2, potem 3 i tak dalej.'],trad:['Nasza tradycja','Na początku twojej tury: Wniosek o przerwę na rękę (najwyżej 3).'],tech:['Problemy techniczne','Przy głosowaniu, gdy masz na sali 3 posłów Polski 2050: pierwszy nieudany rzut ryzyka twoich posłów jest powtarzany.'],adv:['Ad vocem','Może debatować od razu, w turze, w której wszedł na salę.'],pol:['Polemika','Gdy sam zaczyna debatę z posłem, który ma mniej wystąpień poselskich, nie dostaje obrażeń (bez kontry).'],mil:['Milczek','Przeciwnik musi najpierw debatować z Milczkami. Sam nie zaczyna debat. +2 Poparcia.'],ochr:['Ochrona','Wnioski formalne i zdolności przeciwnika nie mogą wskazać tego posła.'],lok:['Lokomotywa','Przy zagraniu: +2 kapitału od razu. Zadyszka 3: w następnej turze masz 3 kapitału zablokowane.'],wlok:['Wielka lokomotywa','Póki jest na sali: +1 kapitału w każdej twojej turze.'],swing:['Języczek u wagi','Gdy głosowanie rozstrzyga się 2 punktami albo mniej, liczy się podwójnie.'],imm:['Immunitet','Wnioski formalne i zdolności nie mogą go wskazać. Zdejmuje go tylko Uchylenie immunitetu.']};
+const KWD={ndz:['Nie do zdarcia','Raz na turę, gdy zagrywasz wniosek formalny: jeden twój poseł z tym słowem, który poszedł do domu, wraca na rękę i kosztuje 1 mniej (najmniej 1). Każdy wraca najwyżej 2 razy. Karty dodatkowe się nie liczą.'],chaos:['Obstrukcja','Raz na turę, gdy zagrywasz wniosek formalny z posłem KKP na sali: rywal musi dobrać kartę, a przy pełnej ręce karta przepada. Karty dodatkowe się nie liczą. Kto dobiera z pustej talii, traci głosy w najbliższym głosowaniu: 1, potem 2, potem 3 i tak dalej.'],trad:['Nasza tradycja','Na początku twojej tury: Wniosek o przerwę na rękę (najwyżej 3).'],tech:['Problemy techniczne','Przy głosowaniu, gdy masz na sali 3 posłów Polski 2050: pierwszy nieudany rzut ryzyka twoich posłów jest powtarzany.'],adv:['Ad vocem','Może debatować od razu, w turze, w której wszedł na salę.'],pol:['Polemika','Gdy sam zaczyna debatę z posłem, który ma mniej wystąpień poselskich, nie dostaje obrażeń (bez kontry).'],mil:['Milczek','Rywal musi najpierw debatować z Milczkami. Sam nie zaczyna debat. +2 Poparcia.'],ochr:['Ochrona','Wnioski formalne i zdolności rywala nie mogą wskazać tego posła.'],lok:['Lokomotywa','Przy zagraniu: +2 kapitału od razu. Zadyszka 3: w następnej turze masz 3 kapitału zablokowane.'],wlok:['Wielka lokomotywa','Póki jest na sali: +1 kapitału w każdej twojej turze.'],swing:['Języczek u wagi','Gdy głosowanie rozstrzyga się 2 punktami albo mniej, liczy się podwójnie.'],imm:['Immunitet','Wnioski formalne i zdolności nie mogą go wskazać. Zdejmuje go tylko Uchylenie immunitetu.']};
 function kwOf(d){const k=[];if(d.spell)return k;if(d.c==='Razem'&&!d.tb)k.push('ndz');if(d.c==='Konfederacja_KP'&&d.ab!=='club'&&d.star!=='braun')k.push('chaos');if(d.c==='Demokracja'&&d.ab!=='club')k.push('trad');if(d.c==='Polska2050')k.push('tech');if(d.imm)k.push('imm');if(d.ab==='security')k.push('ochr');if(d.pol)k.push('pol');if(d.adv)k.push('adv');if(d.mil)k.push('mil');if(d.loko)k.push(d.loko);if(d.swing)k.push('swing');return k}
-function typeOf(d){if(d.zest)return'Zestaw legendy';if(d.spell)return d.sec?'Utajnione':d.fin?'Finał klubu':d.cl?'Karta klubowa':'Wniosek formalny';if(d.tb)return d.rar==='legendary'?'Ultralegenda':'Karta ultralegendy';if(lgk(d))return'Legenda · '+(officeName(d).replace(' Sejmu','')||GR[d.g][0]);if(d.role||d.pw)return officeName(d).replace(/^Przewodnicząc[ay] /,'Przewodn. ');return d.g&&d.g!=='none'?GR[d.g][0]:'Poseł'+(fem(d.n)?'ka':'')}
+function typeOf(d){if(d.zest)return'Zestaw legendy';if(d.spell)return d.sec?'Utajnione':d.fin?'Finał klubu':d.tok?'Karta dodatkowa':d.cl?'Karta klubowa':'Wniosek formalny';if(d.tb)return d.rar==='legendary'?'Ultralegenda':'Karta ultralegendy';if(lgk(d))return'Legenda · '+(officeName(d).replace(' Sejmu','')||GR[d.g][0]);if(d.role||d.pw)return officeName(d).replace(/^Przewodnicząc[ay] /,'Przewodn. ');return d.g&&d.g!=='none'?GR[d.g][0]:'Poseł'+(fem(d.n)?'ka':'')}
 const RZD=Object.fromEntries([['common','Zwykła'],['rare','Rzadka'],['epic','Epicka'],['legendary','Legendarna']].map(([k,n])=>[k,`<span class="rzd" title="Rzadkość: ${n}"><i></i><i></i><i></i><i></i><b>${n}</b></span>`]));
 function cardHtml(i,{cls='',attr='',cost,info=true,atk,hp,mhp,por,nazwa,spok}={}){
   const d=D[i],c=cost??d.cost,sn=nazwa||(d.spell?d.n:shortName(d.n)),pod=PODPIS[d.star]||sn,ty=typeOf(d);
@@ -3860,26 +3867,29 @@ const KLUBH={RozwojPlus:['Raporty','Raport to wniosek za 0: twój poseł dostaje
  Centrum:['Most','Premia zostaje na stałe, także gdy poseł Centrum zniknie z sali. Potrzebujesz na sali posła innego klubu.']};
 const POJ=[[/celownik/i,'Na celowniku','Poseł ma −1 Wpływu do najbliższego głosowania. Niektóre karty Razem mocniej biją w posłów na celowniku.'],
  [/utajnion/i,'Utajnione','Wniosek kładziony zakryty: rywal widzi tylko znak zapytania. Odkrywa się sam, gdy spełni się warunek z karty.'],
- [/stoł(ek|k)/i,'Stołek','Poseł ze stołkiem ma +1 Wpływu na stałe.'],
- [/zadyszk/i,'Zadyszka','Tyle kapitału jest zablokowane w następnej turze.']];
+ [/stoł(ek|k)/i,'Stołek','Poseł ze stołkiem ma na stałe +1 Wpływu, a przy każdym głosowaniu daje 3 głosy więcej. Drugi stołek dla tego samego posła już nic nie daje.'],
+ [/zadyszk/i,'Zadyszka','Tyle kapitału jest zablokowane w następnej turze.'],
+ [/inne zniżki liczą się osobno/,'Co dalej działa','Zdolności z początku tury, na przykład Budżet Domańskiego, i rosnący Wpływ. Na koniec tury milczą Gosek, Horała, Jakubiak i Mentzen.'],
+ [/jeden poseł z każdego klubu/,'Kto zostaje','Kukiz zawsze, nawet gdy ktoś z jego klubu jest silniejszy. Niezrzeszeni liczą się jak jeden klub. Posłowie z Immunitetem też zostają.'],
+ [/\+1 Wpływu \(najwyżej \+2\)/,'Najwyżej +2','Liczą się też inne zmiany Wpływu tego posła w tym meczu, na przykład z mocy klubu.']];
 const pojecia=(d,M)=>{const t=`${d.sec?'Utajnione ':''}${(skrot(d)||[abText(d)])[0]||''}`;for(const[re,n,x]of POJ)if(re.test(t)&&!M.some(m=>m[0]===n))M.push([n,x])};
 function mech(d,u,o){
   const M=[];
-  if(d.spell){M.push(['Wniosek formalny','Działa od razu i znika. Nie zajmuje miejsca na sali.']);pojecia(d,M);M.push(['W Sejmie',d.real]);return M}
+  if(d.spell){if(d.tok)M.push(['Karta dodatkowa','Dochodzi w trakcie meczu. Nie liczy się jako wniosek formalny: nie uruchamia Obstrukcji i nie zatrzyma jej Weto ani Zamrażarka.']);else if(!d.sec)M.push(['Wniosek formalny','Działa od razu i znika. Nie zajmuje miejsca na sali.']);pojecia(d,M);M.push(['W Sejmie',d.real]);return M}
   if(d.tb)M.push(['Ultralegenda','Karta satyryczna z cotygodniowej serii: moc napisana ręcznie, nie wyliczona z danych.']);
   const of=officeName(d);if(d.kam&&u){const k=cOf(u);M.push([`Klub teraz: ${CN[k]}`,k==='niez.'?'Nie ma do kogo dołączyć.':'To najliczniejszy klub na tej sali. Liczy się do jego Większości i do koalicji.'])}
-  M.push([of?`Urząd: ${of}`:`Zdolność: ${GR[d.g][0]}`,abText(d)+(d.pw?' Działa, dopóki poseł siedzi na sali i nie jest uciszony.':'')]);
+  M.push([of?`Urząd: ${of}`:`Zdolność: ${GR[d.g][0]}`,abText(d)+(d.pw&&!/^Przy zagraniu/.test(abText(d))?' Działa, dopóki poseł siedzi na sali i nie jest uciszony.':'')]);
   for(const h of (skrot(d)||[0,[]])[1])M.push(h);
   for(const k of kwOf(d))if(k!=='ochr'||of)M.push([KWD[k][0],KWD[k][1]+(k==='pol'||k==='adv'||k==='mil'?` Dane: ${wyst(d.sp)} w tej kadencji, bez wypowiedzi w imieniu rządu.`:k==='lok'||k==='wlok'?` Dane: ${nf(d.nv||0)} głosów w 2023 roku, ${String(d.lr||0).replace('.',',')} razy więcej niż średnio pozostali posłowie z tej listy.`:k==='swing'?` Klub ${CN[d.c]} ma ${SIZE[d.c]} posłów.`:'')]);
   if(d.ab==='club'&&KLUBH[d.c]&&!M.some(m=>m[0]===KLUBH[d.c][0]))M.push(KLUBH[d.c]);
   pojecia(d,M);
   if(d.klasa)M.push([d.klasa,'Klasa nadana ręcznie przez autora gry. To ocena, nie dane z Sejmomatu. Nie zmienia zasad.']);
-  if(d.risk&&!(u&&u.mlod))M.push([RISK[d.risk][0],RISK[d.risk][1]+` Dane: ${d.risk==='waga'?`opuścił ${String(d.abs).replace('.',',')}% głosowań`:`głosował przeciw klubowi w ${String(d.reb).replace('.',',')}% głosowań`}. Za ryzyko +1 do statystyk.`]);
+  if(d.risk&&!(u&&u.mlod))M.push([RISK[d.risk][0],RISK[d.risk][1]+` Dane: ${d.risk==='waga'?`${fem(d.n)?'opuściła':'opuścił'} ${String(d.abs).replace('.',',')}% głosowań`:`${fem(d.n)?'głosowała':'głosował'} przeciw klubowi w ${String(d.reb).replace('.',',')}% głosowań`}. Za ryzyko +1 do statystyk.`]);
   const gs=[...new Set([d.g,...(d.gs||[])])].filter(g=>g!=='none');
   M.push(['Komisja',gs.length?`+2 przy głosowaniu nad ustawą z grupy: ${gs.map(g=>GR[g][0]).join(', ')}.`:'Nie zasiada w komisjach.']);
   if(d.c&&d.c!=='niez.')M.push(['Większość',`${(SIZE[d.c]||0)>=40?'+1 Wpływu i +1 Poparcia':'+1 Wpływu'}, gdy masz na sali co najmniej ${th(d.c)} posłów klubu ${CN[d.c]} (klub ma ${SIZE[d.c]} posłów).`]);
-  if(u&&u.sil)M.push(['Uciszony','Zdolność i słowa kluczowe nie działają.']);
-  if(u&&u.list)M.push(['Z listy','Wszedł na salę dzięki mocy klubu, bez efektu przy zagraniu.'+(u.mil?' Milczek: nie zaczyna debat, ale przeciwnik musi najpierw debatować z nim.':'')]);
+  if(u&&u.sil)M.push(['Uciszony','Zdolność i słowa kluczowe nie działają.'+(d.risk?` Ryzyko zostaje: to nadal ${RISK[d.risk][0]}.`:'')]);
+  if(u&&u.list)M.push(['Z listy',(fem(d.n)?'Weszła':'Wszedł')+' na salę dzięki mocy klubu, bez efektu przy zagraniu.'+(u.mil?' Milczek: nie zaczyna debat, ale rywal musi najpierw debatować z nim.':'')]);
   if(u&&u.safe)M.push(['Pewny','Nie losuje ryzyka przy najbliższym głosowaniu.']);
   if(u&&u.fresh&&!hasAdv(u))M.push(['Świeżo na sali','Może debatować od następnej tury.']);
   return M}
@@ -3935,7 +3945,7 @@ function showPV(P,title,opis){
       for(const k of e.nf||[])parts.push(PVF[k]);if(e.sw)parts.push('Zmienia stronę');if(e.cc)parts.push('→ '+(CN[e.cc]||e.cc));
       t=parts.join(' · ');c=(e.dh<0||e.da<0)?'bad':(e.dh>0||e.da>0)?'good':'st'}
     const b=document.createElement('span');b.className='pvb '+c+(t.length>6?' long':'');b.textContent=t;el.appendChild(b)}
-  const L=P.txt.filter(t=>!/^(Zagrywasz|Używasz mocy)/.test(t)).slice(0,6);if(P.rand&&opis&&(P.los||!L.length))L.unshift(opis);if(P.dp>0&&!L.some(t=>/dobier|wraca na rękę/i.test(t)))L.push(`Dobierasz ${P.dp} ${P.dp===1?'kartę':'karty'}.`);if(P.do>0)L.push(`Przeciwnik dobiera ${P.do}.`);if(P.eff&&!L.some(t=>/efekt/i.test(t)))L.push('Zmienia się efekt ustawy.');
+  const L=P.txt.filter(t=>!/^(Zagrywasz|Używasz mocy)/.test(t)).slice(0,6);if(P.rand&&opis&&(P.los||!L.length))L.unshift(opis);if(P.dp>0&&!L.some(t=>/dobier|wraca na rękę/i.test(t)))L.push(`Dobierasz ${P.dp} ${P.dp===1?'kartę':'karty'}.`);if(P.do>0)L.push(`Rywal dobiera ${ileS(P.do,'kartę','karty','kart')}.`);if(P.eff&&!L.some(t=>/efekt/i.test(t)))L.push('Zmienia się efekt ustawy.');
   if(P.k&&!P.rand)P.k.forEach((q,i)=>{if(!q)return;const[a,n]=q,z=n?` (${n.g}:${n.h})`:'',w=i?'Rywal: ':'';if(!a&&n&&n.n)L.push(`${w}Szorstka przyjaźń${z}: +${n.n} głosy.`);else if(a&&!(n&&n.n))L.push(`${w}Koniec równowagi${z}: −${a} głosy.`)});
   if(P.v){if(P.v.p)L.push(`Twój wynik na tablicy: ${sg(P.v.p)}.`);if(P.v.o)L.push(`Wynik rywala: ${sg(P.v.o)}.`)}
   bx.innerHTML=`<h5>${esc(title)}${P.rand?' <em>część efektu jest losowa</em>':''}</h5>${L.map(t=>`<p>${esc(t)}</p>`).join('')||`<p>${P.rand?'Skutek zależy od losu.':'Wynik na tablicy się nie zmieni.'}</p>`}`;
@@ -4018,7 +4028,7 @@ function podTresc(el){
   const kw=(h,p)=>`<div class="kwp">${h?`<h4>${esc(h)}</h4>`:''}${p}</div>`,p=t=>`<p>${esc(t)}</p>`;
   if(el.classList.contains('hpow')){const o=el.id?'p':'o',P=POWERS[S.power[o]];return`<div class="kws">${kw(`${o==='p'?'Twoja moc klubu':'Moc klubu rywala'}: ${P[0]}`,p(P[1])+p(`Koszt: ${powerCost(S.club[o])}. Raz na turę.`))}</div>`}
   if(el.id==='tally'){if(S.bn>=S.bills.length)return'';
-    const opis=b=>{const e=b.off?['Bez efektu',TUT?'O efektach ustaw powiemy później.':'Weto wyłączyło efekt do głosowania.']:EFF[b.eff];return`<p>Posłowie z komisji <b>${GR[b.g][0]}</b> dają tu +2 głosy.</p><p><b>${esc(e[0])}.</b> ${esc(e[1])}</p>`};
+    const opis=b=>{const e=b.off?['Bez efektu',TUT?'O efektach ustaw powiemy później.':'Weto wyłączyło efekt do głosowania.']:EFF[b.eff];return`${b.g==='none'?'':`<p>Posłowie z grupy <b>${GR[b.g][0]}</b> dają tu +2 głosy.</p>`}<p><b>${esc(e[0])}.</b> ${esc(e[1])}</p>`};
     return`<div class="kws">${S.bills.slice(S.bn).map((b,k)=>kw((k?'Potem: ':'')+SJ.bills[b.k].t,(k?'':p(`Głosowanie po rundzie ${S.votes.find(r=>r>=S.round)??VOTES[S.bn]}. Wygrane ustawy: ty ${S.score.p}, rywal ${S.score.o}.`))+opis(b))).join('')}</div>`}
   if(el.dataset.koal||el.dataset.hh!=null||el.dataset.h!=null||el.dataset.u!=null)return hovHtml(el);
   if(el.dataset.m!=null)return`<div class="hcard">${cardHtml(S.hand.p[+el.dataset.m],{info:false})}</div>${hovHtml(el)}`;
@@ -4106,8 +4116,8 @@ function heroBar(o){
   const seals=`<span class="seals" title="Wygrane ustawy. Dwie dają zwycięstwo.">${[0,1].map(k=>`<i class="${sc>k?'on':''}">§</i>`).join('')}</span>`;
   const nc=Math.max(S.max[o]+wlok(o),S.cap[o]),zk=S.cur===o?S.zak[o]:0;const zn=Math.min(S.zad[o]||0,nc);const caps=Array.from({length:nc},(_,k)=>`<i class="${k<S.cap[o]?'':k>=nc-zk?'spent zad':'spent'}${k>=nc-zn&&!(k>=nc-zk)?' zadn':''}"></i>`).join('');
   const tk=S.ponad[o]&&t.k!=='jeden'?'spojna':t.k;
-  return`<div class="hbar ${o}${S.cur===o&&S.screen==='play'?' turn':''}"><div class="hl">${mine?'':`<span class="backs" title="Karty na ręce przeciwnika: ${S.hand.o.length}">${S.hand.o.map(()=>'<i class="cback"></i>').join('')}</span>`}
-  <div class="hn" data-koal="${o}" tabindex="0" role="button"><b>${mine?'Ty':'Rywal'}: <span class="kln">${esc(CN[c]||S.names[o]||'')}</span></b><small>${t.k==='jeden'?'Sala z jednego klubu':`<span class="kpf">Koalicja: </span>${esc(TIERS[tk][0])} (${Math.round(t.lo*100)}%)`}</small></div>${seals}</div>
+  return`<div class="hbar ${o}${S.cur===o&&S.screen==='play'?' turn':''}"><div class="hl">${mine?'':`<span class="backs" title="Karty na ręce rywala: ${S.hand.o.length}">${S.hand.o.map(()=>'<i class="cback"></i>').join('')}</span>`}
+  <div class="hn" data-koal="${o}" tabindex="0" role="button"><b>${mine?'Ty':'Rywal'}: <span class="kln">${zPiS(CN[c]||S.names[o]||'')}</span></b><small>${t.k==='jeden'?'Sala z jednego klubu':`<span class="kpf">Koalicja: </span>${esc(TIERS[tk][0])} (${Math.round(t.lo*100)}%)`}</small></div>${seals}</div>
   ${ldr(c)}
   <div class="hr"><button class="hpow ${on?'on':''}${mine&&S.pused&&S.cur==='p'?' used':''}" ${mine?`id="powerBtn" ${on?'':'disabled'}`:'disabled'} title="${esc(POWERS[pk][0]+': '+POWERS[pk][1])}" aria-label="Moc klubu: ${esc(POWERS[pk][0])}"><b>${pc}</b>${picon(pk)}</button><span class="hpt" title="${esc(POWERS[pk][1])}">${esc(POWERS[pk][0])}</span>
   ${S.sec[o].length?`<span class="secs">${S.sec[o].map(k=>{const d=D.find(x=>x.spell===k);return`<i title="${mine?esc(`Twoje utajnione. ${d.n}: ${d.t.replace('Utajnione. ','')}`):'Utajnione rywala: nie wiesz, co je uruchomi'}">?</i>`}).join('')}</span>`:''}
@@ -4122,7 +4132,7 @@ function tabHtml(){
   const pips=n>0?Array.from({length:n},(_,k)=>`<i class="${own(S.turn+k)}${k===0?' now':''}" title="Tura ${own(S.turn+k)==='p'?'twoja':'rywala'}"></i>`).join(''):'';
   const seg=(v,c)=>v>0?`<i class="${c}" style="flex:${v}"></i>`:'';
   const utaj=[...f.bez].reduce((s,u)=>s+voteOf(u,'o'),0);
-  const note=o=>kohTxt(o)+[o==='o'&&utaj>0?`−${utaj} utajnione`:'',f.risky[o]?`${f.risky[o]} niepewne`:'',S.press[o]?`−${S.press[o]} kary`:''].filter(Boolean).join(', ');
+  const note=o=>kohTxt(o)+[o==='o'&&utaj>0?`−${utaj} utajnione`:'',f.risky[o]?ileS(f.risky[o],'niepewny głos','niepewne głosy','niepewnych głosów'):'',S.press[o]?`kara: −${S.press[o]}`:''].filter(Boolean).join(', ');
   return tabShell({soon:n!=null&&n<=2,tw:n===1?'<b class="cm">Czas mija</b><span>Głosowanie <br>po tej turze</span>':`<b>${n??''}</b><span>${turWord(n||0)==='turę'?'tura':turWord(n||0)} do <br>głosowania</span><div class="pips">${pips}</div>`,
     title:SJ.bills[b.k].t,ef:b.off?(TUT?'':'Weto: bez efektu'):EFF[b.eff][0],eft:b.off?'':EFF[b.eff][1],ei:b.off?'off':b.eff,p:P,o:O,
     seg:P+O?seg(Math.max(0,f.sure.p),'ps')+seg(f.risky.p,'pr')+seg(f.risky.o,'or')+seg(Math.max(0,f.sure.o),'os'):'',note:`<span>${note('p')}</span><span>${note('o')}</span>`,
@@ -4142,9 +4152,9 @@ function agendaHtml(){
     const R=S.results.filter(r=>r.k===b.k).pop();
     if(k<S.bn&&R&&S.screen!=='voteanim'||k<cur)return`<div class="druk done"><h3>${esc(x.t)}</h3><span class="stmp ${R.win==='p'?'w':R.win==='o'?'l':'d'}">${R.win==='p'?'Twoja':R.win==='o'?'Rywala':'Remis'} ${R.pen?'':R.sum.p+':'+R.sum.o}</span></div>`;
     if(k===cur)return`<div class="druk cur"><div class="dn"><span>Sejm X kadencji</span>${x.druk?`<u>Druk nr ${esc(x.druk)}</u>`:''}</div><h3>${esc(x.t)}</h3><p class="dm">${k>2?'<b>Dogrywka</b>':`Ustawa ${k+1} z 3`}, głosowanie po rundzie ${S.votes.find(r=>r>=S.round)??VOTES[k]}</p>
-      <div class="dk2"><span class="med hot">${gicon(b.g)}</span><span>Posłowie z komisji <b>${GR[b.g][0]}</b> dają tu +2 głosy</span></div>
+      ${b.g==='none'?'':`<div class="dk2"><span class="med hot">${gicon(b.g)}</span><span>Posłowie z grupy <b>${GR[b.g][0]}</b> dają tu +2 głosy</span></div>`}
       <div class="de">${eic(b.off?'off':b.eff)}<span><b>${esc(e[0])}.</b> ${esc(e[1])}</span></div><p class="real">${esc(x.s)}</p></div>`;
-    return`<div class="druk nxt" title="${esc(e[0]+': '+e[1])}"><h3>${esc(x.t)}</h3><p class="dm">${gicon(b.g)} ${GR[b.g][0]}</p><p class="dm">${eic(b.off?'off':b.eff)} Efekt: ${esc(e[0])}</p></div>`}).join('');
+    return`<div class="druk nxt" title="${esc(e[0]+': '+e[1])}"><h3>${esc(x.t)}</h3>${b.g==='none'?'':`<p class="dm">${gicon(b.g)} ${GR[b.g][0]}</p>`}<p class="dm">${eic(b.off?'off':b.eff)} Efekt: ${esc(e[0])}</p></div>`}).join('');
   const H=(S.hist||[]).slice(0,innerHeight<760?6:12);
   return`<aside class="agenda"><h4>Porządek obrad</h4>${row}<h4>Ostatnie ruchy <button class="ghost" id="logBtn">Przebieg</button></h4><div class="hist">${H.map((h,k)=>`<span class="${h.o}" data-hh="${k}" tabindex="0" role="button" aria-label="${h.o==='p'?'Ty':'Rywal'}: ${esc(h.s)}">${h.d!=null?art(D[h.d]):'<b>?</b>'}${h.k?`<i class="hk">${h.k==='pow'?picon(h.pk):h.k==='vote'?BALLOT:kic('pol')}</i>`:''}</span>`).join('')}</div></aside>
   ${logOpen?`<div class="logd"><h4>Przebieg <button class="ghost" id="logBtn2">Zamknij</button></h4>${S.log.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}`}
@@ -4205,7 +4215,7 @@ function render(){
   document.getElementById('hand').innerHTML=S.hand.p.map((i,hi)=>{const ok=!canPlay('p',hi)&&!S.tm;return cardHtml(i,{info:false,cls:`${S.tm&&S.tm.hi===hi?'aims':''} ${ok?'ok':'no'}`,attr:`data-h="${hi}" aria-disabled="${!ok}"`,cost:costOf('p',i),...(D[i].ab==='tbzand'?{atk:D[i].atk+Math.ceil(S.zgrow.p/2),hp:D[i].hp+Math.ceil(S.zgrow.p/2)}:{})})}).join('');
   {let l=document.getElementById('licyt');if(!l){l=document.createElement('div');l.id='licyt';document.body.appendChild(l)}l.innerHTML=FXDUR&&S.lic?'':licHtml();if(FXDUR&&S.lic){const me=S;setTimeout(()=>{if(S===me)l.innerHTML=licHtml()},FXDUR)}}
   const bn=document.getElementById('banner'),tp=S.tm?'':tip();
-  bn.innerHTML=S.tm?`<span>${esc(S.tm.msg)}.</span><button class="ghost" id="tmCancel">${S.tm.kind==='ab'?'Pomiń zdolność':'Anuluj'}</button>`:tp?`<span>${esc(tp)}</span>`:'';
+  bn.innerHTML=S.tm?`<span>${esc(S.tm.kind==='ab'?S.tm.msg[0].toUpperCase()+S.tm.msg.slice(1):S.tm.msg)}.</span><button class="ghost" id="tmCancel">${S.tm.kind==='ab'?'Pomiń zdolność':'Anuluj'}</button>`:tp?`<span>${esc(tp)}</span>`:'';
   if(S.screen==='mull'){ov.hidden=false;ovp.innerHTML=mullHtml()}
   else if(S.screen==='vote'||S.screen==='over'){ov.hidden=false;ovp.className='panel wide';ovp.innerHTML=voteHtml();ov.scrollTop=0;{const r=S.results[S.voteView??S.results.length-1],w=r&&r.win&&!r.void?[r.win==='p'?'przyjal':'odrzucil']:[];glos(...w,...(S.screen==='over'?['koniec']:[]))}snd(S.screen==='over'?(S.over==='p'?'win':'lose'):'stamp')}
   else ov.hidden=true;
@@ -4232,14 +4242,14 @@ function mandates(R){
 function ustwHtml(){const L=S.results.filter(r=>!r.void);return`<ol class="ustw">${L.map((r,k)=>`<li class="${r.win==='p'?'w':r.win==='o'?'l':'d'}${k===L.length-1?' ost':''}"><small>${k>2?'Dogrywka':`Ustawa ${k+1}`}${r.pen?', bez głosowania':''}</small><b>${esc(SJ.bills[r.k].t)}</b><em>${r.win==='p'?'Twoja':r.win==='o'?'Rywala':'Remis'}${r.pen?'':` ${r.sum.p}:${r.sum.o}`}</em></li>`).join('')}</ol>`}
 function voteHtml(){
   const R=S.results[S.voteView],x=SJ.bills[R.k],M=mandates(R),over=S.screen==='over';
-  const st={abs:'nie przyszedł',reb:'zagłosował z rywalem',imie:'niewyczytany',kibel:'zatrzaśnięty w kiblu'};
+  const st=r=>r.st==='reb'?(r.flip?'zmiana barw':'bunt'):{abs:['nie przyszedł','nie przyszła'],imie:['niewyczytany','niewyczytana'],kibel:['zatrzaśnięty w kiblu','zatrzaśnięta w kiblu']}[r.st]?.[+fem(r.n)];
   const why=r=>(r.parts||[]).map((q,k)=>k?`${q[0]} ${q[1]>0?'+':'−'}${Math.abs(q[1])}`:`${q[0]} ${q[1]}`).join(', ');
-  const col=o=>`<div class="${o==='p'?'P':'O'}"><h3>${o==='p'?'Ty':'Rywal'}<b>${R.sum[o]}</b></h3><ul>${R.rows[o].map(r=>`<li class="${r.st}" title="${esc(why(r))}"><span>${esc(shortName(r.n))}${st[r.st]?` <em class="chip ${r.st}">${st[r.st]}</em>`:''}</span><b>${r.val}</b></li>`).join('')||'<li><span>Pusta sala</span></li>'}${R.rows[other(o)].filter(r=>r.st==='reb').map(r=>`<li class="sw"><span>Bunt: ${esc(shortName(r.n))}</span><b>+${r.val}</b></li>`).join('')}${R.koh&&R.koh[o]?`<li class="sw"><span>Szorstka przyjaźń</span><b>+${R.koh[o]}</b></li>`:''}${R.swing&&R.swing[o]?`<li class="sw"><span>Języczek u wagi</span><b>+${R.swing[o]}</b></li>`:''}${(n=>{const m=Math.min(n,R.mow?R.mow[o]:0);return(m?`<li class="sw"><span>${o==='p'?'Przemówienia rywala':'Twoje przemówienia'}</span><b>−${m}</b></li>`:'')+(n>m?`<li class="sw"><span>Pozostałe straty</span><b>−${n-m}</b></li>`:'')})(R.press&&R.press[o]||0)}</ul>${R.dob&&R.dob[o]?`<p class="dob">Koalicja: ${o==='p'?'dobierasz':'rywal dobiera'} ${R.dob[o]===1?'kartę':R.dob[o]+' karty'}.</p>`:''}</div>`;
+  const col=o=>`<div class="${o==='p'?'P':'O'}"><h3>${o==='p'?'Ty':'Rywal'}<b>${R.sum[o]}</b></h3><ul>${R.rows[o].map(r=>`<li class="${r.st}" title="${esc(why(r))}"><span>${esc(shortName(r.n))}${st(r)?` <em class="chip ${r.st}">${st(r)}</em>`:''}</span><b>${r.val}</b></li>`).join('')||'<li><span>Pusta sala</span></li>'}${R.rows[other(o)].filter(r=>r.st==='reb').map(r=>`<li class="sw"><span>${r.flip?'Zmiana barw':'Bunt'}: ${esc(shortName(r.n))}</span><b>+${r.val}</b></li>`).join('')}${R.koh&&R.koh[o]?`<li class="sw"><span>Szorstka przyjaźń</span><b>+${R.koh[o]}</b></li>`:''}${R.swing&&R.swing[o]?`<li class="sw"><span>Języczek u wagi</span><b>+${R.swing[o]}</b></li>`:''}${(n=>{const m=Math.min(n,R.mow?R.mow[o]:0);return(m?`<li class="sw"><span>${o==='p'?'Przemówienia rywala':'Twoje przemówienia'}</span><b>−${m}</b></li>`:'')+(n>m?`<li class="sw"><span>Pozostałe straty</span><b>−${n-m}</b></li>`:'')})(R.press&&R.press[o]||0)}</ul>${R.dob&&R.dob[o]?`<p class="dob">Koalicja: ${o==='p'?'dobierasz':'rywal dobiera'} ${R.dob[o]===1?'kartę':R.dob[o]+' karty'}.</p>`:''}</div>`;
   const stamp=R.void?['d','Nieważne']:R.win==='p'?['w','Wygrywasz']:R.win==='o'?['l','Przegrywasz']:['d','Remis'];
   const fin=over?`<div class="fin ${S.over==='p'?'w':S.over==='o'?'l':'l rem'}">${ldr(S.club.p)}<div><strong>${S.over==='p'?'Zwycięstwo':S.over==='o'?'Porażka':'Remis'}</strong><b class="wyn"><i>${S.score.p}</i>:<i>${S.score.o}</i></b><p><span class="naw">Ustawy ${S.score.p}:${S.score.o}, </span>wszystkie głosy ${S.tot.p}:${S.tot.o}</p></div>${ldr(S.club.o)}</div>${ustwHtml()}`:'';
-  return`<div class="vr">${fin}${over?nagrHtml():''}<p class="sub">${over?'Ostatnie głosowanie':`Głosowanie ${S.voteView+1}`}, ${GR[R.g][0]}${R.eff?`, efekt: ${EFF[R.eff][0]}`:''}</p><h2>${esc(x.t)}</h2>
+  return`<div class="vr">${fin}${over?nagrHtml():''}<p class="sub">${over?'Ostatnie głosowanie':`Głosowanie ${S.voteView+1}`}${R.g==='none'?'':', '+GR[R.g][0]}${R.eff?`, efekt: ${EFF[R.eff][0]}`:''}</p><h2>${esc(x.t)}</h2>
   <div class="vrg">${col('p')}<div class="vh"><svg viewBox="-1.1 -1.1 2.2 1.16" role="img" aria-label="Za ${M.F}, przeciw ${M.A}">${(()=>{const n=M.side.p==='F'?M.F:M.A,m=M.side.p==='F'?M.A:M.F,arc=(a,b,c)=>b-a<.02?'':`<path class="sarc ${c}" d="M${(-1.065*Math.cos(a)).toFixed(3)} ${(-1.065*Math.sin(a)).toFixed(3)}A1.065 1.065 0 0 1 ${(-1.065*Math.cos(b)).toFixed(3)} ${(-1.065*Math.sin(b)).toFixed(3)}"/>`;return arc(0,Math.PI*n/460-.012,'p')+arc(Math.PI-Math.PI*m/460+.012,Math.PI,'o')})()}${M.P.map((q,k)=>{const z=M.col[k],d=`animation-delay:${k<230?k*3:(459-k)*3}ms`;return`<circle cx="${q.x.toFixed(3)}" cy="${q.y.toFixed(3)}" r="${z&&z.o==='o'?'.0205':'.027'}"${z?` class="s ${z.o}" style="${z.o==='o'?'stroke':'fill'}:${z.c};${d}"`:''}/>`}).join('')}</svg><span class="stamp ${stamp[0]}">${stamp[1]}</span>
-  <div class="vcap vleg"><span><i class="sw p" style="background:${M.pc}"></i><b>Ty</b> ${M.side.p==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span><span>Nie głosowało: ${M.X}</span><span><i class="sw o" style="border-color:${M.oc}"></i><b>Rywal</b> ${M.side.o==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span></div><div class="vcap"><span>W prawdziwym Sejmie ${x.yes>x.no?'przyjęta':'odrzucona'} ${x.yes} do ${x.no}, ${fmtDate(x.date)}</span></div></div>${col('o')}</div>
+  <div class="vcap vleg"><span><i class="sw p" style="background:${M.pc}"></i><b>Ty</b> ${M.side.p==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span><span>Nie głosowało: ${M.X}</span><span><i class="sw o" style="border-color:${M.oc}"></i><b>Rywal</b> ${M.side.o==='F'?`za: ${M.F}`:`przeciw: ${M.A}`}</span></div><div class="vcap"><span>W prawdziwym Sejmie ${x.yes>x.no?'przyjęta':'odrzucona'} ${x.yes} do ${x.no}, ${fmtDate(x.date)}.${x.dalej?' '+x.dalej:''}</span></div></div>${col('o')}</div>
   ${!over&&R.opp?`<p class="oppv"><b>${R.jednak?'Jednak nie:':'Głos opozycji:'}</b> ${R.jednak?(R.opp==='p'?'Trzaskowski cieszył się za wcześnie. Dobierasz kartę, ale nie dostajesz kapitału.':'Trzaskowski rywala cieszył się za wcześnie. Rywal dobiera kartę, ale nie dostaje kapitału.'):R.opp==='p'?`przegrywasz ustawę, więc dobierasz kartę i masz +${RULE.oppCap} kapitału w następnej turze.`:`rywal przegrał ustawę, więc dobiera kartę i ma +${RULE.oppCap} kapitału w następnej turze.`}</p>`:''}
   ${R.minus?`<p class="oppv dgr"><b>Dogrywka na minusie:</b> po odjęciu wszystkich strat masz ${String(R.minus.p).replace('-','−')}, a rywal ${String(R.minus.o).replace('-','−')}. Ustawę bierze wyższy wynik.</p>`:''}
   ${!over&&R.dogr?`<p class="oppv dgr"><b>Dogrywka!</b> Ustawy ${S.score.p}:${S.score.o}, więc gramy dalej. Głosowanie nad dodatkową ustawą za ${DOGRR} rundy. Zagraj, co ci zostało: dobierasz po 2 karty na turę, dopóki masz talię.</p>`:''}
@@ -4264,7 +4274,7 @@ function playVote(R,done){
     at(t+550,()=>{const el=elU(r.u);if(!el)return;
       if(r.st==='ok'){lab(el,'Głosuje z tobą'.replace('z tobą',o==='p'?'z tobą':'z klubem'),'okv');fly(el,o,r.val,o)}
       else if(r.st==='reb'){lab(el,r.flip?'Zmienia barwy!':'Bunt!','reb');snd('hit');fly(el,other(o),r.val,'x')}
-      else{lab(el,r.st==='imie'?'Niewyczytany':r.st==='kibel'?'Zatrzaśnięty w kiblu!':'Nie przyszedł','abs');snd('miss');el.animate([{translate:'0 0',opacity:1,filter:'none'},{translate:`0 ${o==='p'?20:-20}px`,opacity:.3,filter:'grayscale(1)'}],{duration:450,fill:'forwards'})}});t+=1050}
+      else{lab(el,(r.st==='imie'?['Niewyczytany','Niewyczytana']:r.st==='kibel'?['Zatrzaśnięty w kiblu!','Zatrzaśnięta w kiblu!']:['Nie przyszedł','Nie przyszła'])[+fem(r.n)],'abs');snd('miss');el.animate([{translate:'0 0',opacity:1,filter:'none'},{translate:`0 ${o==='p'?20:-20}px`,opacity:.3,filter:'grayscale(1)'}],{duration:450,fill:'forwards'})}});t+=1050}
   t+=350;for(const o of['p','o']){if(R.koh&&R.koh[o]){at(t,()=>{cur[o]+=R.koh[o];show(o);snd('tick');pop(podN(o),`Szorstka przyjaźń +${R.koh[o]}`,'txt')});t+=800}
     if(R.swing&&R.swing[o]){at(t,()=>{cur[o]+=R.swing[o];show(o);pop(podN(o),`Języczek u wagi +${R.swing[o]}`,'txt')});t+=800}
     if(R.press&&R.press[o]){at(t,()=>{cur[o]-=R.press[o];show(o);snd('hit');pop(podN(o),`Stracone głosy −${R.press[o]}`,'txt')});t+=800}}
@@ -4305,9 +4315,9 @@ function snd(n){
   const noise=(d,fc,v=.3,at=0,q=1,fc2)=>{const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.Q.value=q;f.frequency.setValueAtTime(fc,t+at);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t+at+d);g.gain.setValueAtTime(v,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d);s.connect(f).connect(g).connect(out);s.start(t+at)};
   ({tik:()=>tone(1320,.05,0,.2,'square'),zegar:()=>[0,.5,1].forEach(a=>tone(988,.09,a,.22,'square')),shot:()=>noise(.26,900,.32,0,.9,3600),draw:()=>noise(.16,1800,.3,0,.8,4200),slam:()=>{tone(120,.22,0,.6,'sine',45);noise(.12,500,.5)},slamL:()=>{tone(95,.45,0,.8,'sine',32);noise(.3,300,.7);[392,523,659].forEach((f,k)=>tone(f,.6,.08+k*.07,.16,'triangle'))},bija:()=>[0,.13,.29,.4,.58,.71,.86,.98].forEach((a,k)=>{noise(.09,k%2?700:1300,.55,a,.7);tone(k%3?150:210,.12,a,.4,'square',55)}),wybuch:()=>{tone(70,1,0,1,'sine',24);noise(.9,420,.9,0,.6,90);noise(.16,2600,.7);tone(140,.3,.02,.5,'square',40)},magnes:()=>{tone(90,.5,0,.22,'sawtooth',520);tone(94,.5,0,.18,'sawtooth',540)},klang:()=>{tone(80,.3,0,.8,'sine',36);noise(.06,3200,.6);[1180,1770,2630].forEach((f,k)=>tone(f,.7-k*.12,0,.2-k*.04,'triangle'))},hit:()=>{noise(.12,1100,.7,0,.7);tone(170,.14,0,.5,'square',60)},heal:()=>[660,880].forEach((f,k)=>tone(f,.3,k*.08,.2)),card:()=>noise(.22,700,.35,0,.8,2600),turn:()=>[392,587].forEach((f,k)=>tone(f,.6,k*.13,.25,'triangle')),tick:()=>tone(880,.07,0,.22,'square',900),roll:()=>[0,.09,.18,.27,.36].forEach(a=>noise(.05,2400,.25,a,3)),miss:()=>tone(300,.4,0,.25,'sawtooth',110),gong:()=>{tone(196,1.5,0,.4);tone(294,1.2,0,.18);tone(523,.8,0,.08)},stamp:()=>{tone(90,.25,.95,.8,'sine',38);noise(.1,700,.6,.95)},die:()=>noise(.35,900,.3,0,.8,180),win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.7,k*.14,.25,'triangle')),lose:()=>[392,349,311,233].forEach((f,k)=>tone(f,.7,k*.2,.22,'triangle'))}[n]||(()=>{}))()}catch(e){}}
 function mullHtml(){
-  return`<div class="mull"><div class="versus"><div class="vn">${esc(CN[S.club.p]||'')}<small>Ty, ${S.first==='p'?'zaczynasz':'druga kolejka'}</small></div>${ldr(S.club.p)}<em>kontra</em>${ldr(S.club.o)}<div class="vn">${esc(CN[S.club.o]||'')}<small>Komputer</small></div></div>
+  return`<div class="mull"><div class="versus"><div class="vn">${esc(CN[S.club.p]||'')}<small>Ty, ${S.first==='p'?'zaczynasz':'zaczyna rywal'}</small></div>${ldr(S.club.p)}<em>kontra</em>${ldr(S.club.o)}<div class="vn">${esc(CN[S.club.o]||'')}<small>Komputer</small></div></div>
   <div class="hrow">${S.hand.p.map((i,hi)=>cardHtml(i,{info:false,cls:S.mull.includes(hi)?'mul':'',attr:`data-m="${hi}"`})).join('')}</div>
-  <p>${DOT?'Dotknij karty, żeby ją obejrzeć albo wymienić.':'Kliknij karty, które chcesz wymienić.'} Na początek najlepsze są tanie.${S.first==='p'?'':' Za drugą kolejkę dostaniesz kartę więcej i Kuluary: +1 kapitału na jedną turę.'}${S.dtype&&S.dtype.p.k==='front'?' Twoje kluby głosują różnie, więc w pierwszej turze masz +1 kapitału.':''}</p>
+  <p>${DOT?'Dotknij karty, żeby ją obejrzeć albo wymienić.':'Kliknij karty, które chcesz wymienić.'} Na początek najlepsze są tanie.${S.first==='p'?'':' Zaczyna rywal, więc dostajesz kartę więcej i Kuluary: +1 kapitału na jedną turę.'}${S.dtype&&S.dtype.p.k==='front'?' Twoje kluby głosują różnie, więc w pierwszej turze masz +1 kapitału.':''}</p>
   <div class="row"><button class="go" id="keep">${S.mull.length?`Wymień: ${S.mull.length}`:'Zostaw tę rękę'}</button></div></div>`}
 // wybór talii: małe kafle z liderami, wybrany lider w fotelu obok
 const pickPocz=()=>{try{return localStorage.getItem('sejmstone.pick')||'koalicja'}catch(e){return'koalicja'}};
@@ -4318,7 +4328,7 @@ function startHtml(){
   const ids=s=>s.ids.map(id=>D[byId.get(id)]).filter(Boolean),cl=s=>s.main||(ids(s).find(d=>!d.spell)||{}).c||'niez.';
   if(/^s:/.test(PICKED)?!saved[+PICKED.slice(2)]:!DECKTYPES.some(t=>t.id===PICKED)&&!(NETOK&&BLOKI[PICKED]))PICKED=NETOK?'koalicja':'KO';
   const BL=NETOK&&BLOKI[PICKED]||null,maKlub=c=>!NETOK||!SMALL.includes(c)||!!(KONTO&&KONTO.test)||!!(KONTO&&D.some(d=>d.tb&&d.c===c&&KONTO.karty.includes(d.id)));
-  const tile=(key,c,n,bad,maly)=>`<button class="dt${key===PICKED?' on':''}${bad?' bad':''}" data-pick="${esc(key)}" aria-pressed="${key===PICKED}" style="--sc:${TLO[c]||'#6f745f'}"><span class="dp">${c==='mix'?`<svg viewBox="0 0 512 512" aria-hidden="true"><use href="#ev-l_kom"/></svg>`:art(leaderOf(c),1)}</span>${TLO[c]?`<i style="background-image:url(zn-${c}.webp)"></i>`:''}${maly?'<em>mały klub</em>':''}<b${n.length>14?' class="dl"':''}>${esc(n)}</b></button>`;
+  const tile=(key,c,n,bad,maly)=>`<button class="dt${key===PICKED?' on':''}${bad?' bad':''}" data-pick="${esc(key)}" aria-pressed="${key===PICKED}" style="--sc:${TLO[c]||'#6f745f'}"><span class="dp">${c==='mix'?`<svg viewBox="0 0 512 512" aria-hidden="true"><use href="#ev-l_kom"/></svg>`:art(leaderOf(c),1)}</span>${TLO[c]?`<i style="background-image:url(zn-${c}.webp)"></i>`:''}${maly?'<em>mały klub</em>':''}<b${n.length>14?' class="dl"':''}>${zPiS(n)}</b></button>`;
   const sv=/^s:/.test(PICKED)?+PICKED.slice(2):-1,sd=sv>=0?saved[sv]:null,t=sd?null:BL?{id:PICKED,n:BL.n,t:BL.t}:DECKTYPES.find(x=>x.id===PICKED),c=sd?cl(sd):BL?BL.main:t.id,pk=c==='mix'?null:powerOf(c),bl=sd?taliaBledy(sd.ids,sd.main):[],full=!bl.length;
   const small=t&&t.small,zamk=!sd&&!BL&&!maKlub(c),extra=zamk?(KONTO?'Mały klub odblokujesz na 2. posiedzeniu Kadencji albo legendą tego klubu.':'Mały klub odblokujesz na 2. posiedzeniu Kadencji. Zaloguj się i graj.'):BL?BL.t:small?t.t:c==='mix'?t.t:NETOK&&!sd?'Talia startowa. Lepsze karty zdobywasz grą.':'';
   return`<div class="wyb"><div class="wl"><h2>Sejmstone</h2><p class="lead">Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami. Kto przeforsuje dwie z trzech, wygrywa.</p>
@@ -4326,21 +4336,21 @@ function startHtml(){
   ${saved.length?`<h3 class="sec">Twoje talie</h3><div class="dts">${saved.map((s,k)=>tile('s:'+k,cl(s),s.n,taliaBledy(s.ids,s.main).length>0)).join('')}</div>`:''}
   ${NETOK?`<h3 class="sec">Na start</h3><div class="dts">${Object.keys(BLOKI).map(k=>tile(k,BLOKI[k].main,BLOKI[k].n)).join('')}</div>`:''}
   <h3 class="sec">Kluby</h3><div class="dts">${[...DECKTYPES.filter(t=>!t.small&&t.id!=='mix'),...DECKTYPES.filter(t=>t.small),...DECKTYPES.filter(t=>t.id==='mix')].map(t=>tile(t.id,t.id,t.small?CN[t.id]:t.n,t.small&&!maKlub(t.id),t.small)).join('')}</div></div>
-  <div class="wr">${c==='mix'?`<div class="ldr" style="--sc:#6f745f">${FOTEL}<span class="lp losk"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#ev-l_kom"/></svg></span><span class="pulpit"></span></div>`:ldr(c)}<h3>${esc(sd?sd.n:t.n)}</h3>${c==='mix'?'':`<small>${sd?`${esc(CN[c]||'')}, karty ${ids(sd).length}/${DECKN}`:`Lider: ${esc(leaderOf(c).n)}`}</small>`}
+  <div class="wr">${c==='mix'?`<div class="ldr" style="--sc:#6f745f">${FOTEL}<span class="lp losk"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#ev-l_kom"/></svg></span><span class="pulpit"></span></div>`:ldr(c)}<h3>${zPiS(sd?sd.n:t.n)}</h3>${c==='mix'?'':`<small>${sd?`${esc(CN[c]||'')}, karty ${ids(sd).length}/${DECKN}`:`Lider: ${esc(leaderOf(c).n)}`}</small>`}
   ${pk?`<div class="pw"><span class="hpow"><b>${powerCost(c)}</b>${picon(pk)}</span><p><strong>${esc(POWERS[pk][0])}.</strong> ${esc(POWERS[pk][1])}</p></div>`:c==='mix'?'<div class="pw"><p>Moc: zależy od wylosowanego klubu.</p></div>':''}${extra?`<p class="ex">${esc(extra)}</p>`:''}${bledyHtml(bl)}
-  <div class="graj"><b>${esc(sd?sd.n:t.n)}</b><button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
+  <div class="graj"><b>${zPiS(sd?sd.n:t.n)}</b><button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
   <div class="pozw"><small>Komputer:</small>${pozSeg('data-poz')}</div>
   ${NETOK?`<button class="go gra czl" data-mm="1" ${zamk||sd&&!full?'disabled':''}>Graj z człowiekiem</button>`:''}</div>
   ${sd?`<div class="row"><button class="ghost" data-edit-saved="${sv}">${full?'Edytuj':'Popraw talię'}</button><button class="cichy" data-del-saved="${sv}">Usuń talię</button></div>`:''}
   <div class="row"><button class="ghost" id="openColl">Karty i własna talia</button>${tutBylo()?'<button class="ghost" id="openTut">Samouczek</button>':''}<button class="ghost" data-rules="1">Jak grać</button><button class="ghost nwb${noweCzyt()?'':' kropka'}" data-nowe="1">Co nowego</button></div></div></div>
   <h3 class="sec">Ultralegendy</h3><div class="lgs">${leg.map(i=>cardHtml(i,{info:false,attr:`data-i="${i}"`})).join('')}</div>
-  <p class="note">Prototyp, gra z komputerem. ${SJ.meta.mps} posłów z danych Sejmomatu: ${nf(SJ.meta.votes)} głosowań, stan na ${fmtDate(SJ.meta.built)}. Ikony wniosków: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite, guard13007), CC BY 3.0. Młodsi Sawiccy: Adrian Grycuk (2015, CC BY-SA 3.0 pl), StagiaireMGIMO (2014, CC BY-SA 4.0), Radosław Drożdżewski (2010, CC BY-SA 3.0), Kancelaria Sejmu (2007), Wikimedia Commons. Głosy z sali i głosy posłów: transmisje obrad Sejmu, Kancelaria Sejmu. Zdjęcia i logotypy klubów: Sejm RP. Ultralegendy, zdjęcia przerobione: Radosław Sikorski, Ministerstwo Spraw Zagranicznych RP, <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>; Adrian Zandberg, zandberg2025.pl; Donald Tusk, Jarosław Kaczyński i Zbigniew Ziobro, Wikimedia Commons, domena publiczna; Adam Gomoła, Sejm RP.</p>`}
+  <p class="note">Wersja testowa. ${ileS(SJ.meta.mps,'poseł','posłowie','posłów')} z danych Sejmomatu: ${ileS(SJ.meta.votes,'głosowanie','głosowania','głosowań')} od ${fmtDate(SJ.meta.od)} do ${fmtDate(SJ.meta.do)}.</p><details class="note"><summary>Źródła i licencje</summary>Ikony wniosków: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite, guard13007), CC BY 3.0. Młodsi Sawiccy: Adrian Grycuk (2015, CC BY-SA 3.0 pl), StagiaireMGIMO (2014, CC BY-SA 4.0), Radosław Drożdżewski (2010, CC BY-SA 3.0), Kancelaria Sejmu (2007), Wikimedia Commons. Głosy z sali i głosy posłów: transmisje obrad Sejmu, Kancelaria Sejmu. Zdjęcia i logotypy klubów: Sejm RP. Ultralegendy, zdjęcia przerobione: Radosław Sikorski, Ministerstwo Spraw Zagranicznych RP, <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>; Adrian Zandberg, zandberg2025.pl; Donald Tusk, Jarosław Kaczyński i Zbigniew Ziobro, Wikimedia Commons, domena publiczna; Adam Gomoła, Sejm RP.</details>`}
 // Co nowego: najnowsze na górze; `id` zmienia się z każdą aktualizacją i zapala kropkę przy przycisku
 const ZMIANY=[
  {id:'2026-12-23d',d:'23 grudnia 2026',t:'Dynamic Gduo robi bójkę',g:[['Najważniejsze',['<b>Dynamic Gduo</b> działa inaczej. Na początku meczu karta rozdziela się na dwie, Gdulę i Wieczorka, i widzą to obaj gracze. Dobierasz i zagrywasz ich osobno.','Gdy obaj są na twojej sali, łączą się jak magnesy w jednego posła. Jeśli przetrwa turę rywala, wciąga w bójkę wszystkich posłów z obu stron i wybucha, a na sali zostaje jeden, losowy.','Rywal ma jedną turę, żeby temu zapobiec: może odesłać Dynamic Gduo do domu albo uciszyć. Na karcie widać, kiedy wybuchnie.','Poprawka: Lista obecności Lewicy nie wystawia już czasem Wieczorka zamiast zwykłego posła.']]]},
  {id:'2026-12-23c',d:'23 grudnia 2026',t:'Nowa ultralegenda: Dynamic Gduo',g:[['Najważniejsze',['<b>Kohabitacja</b> w końcu coś robi: Szorstka przyjaźń. Gdy masz na sali tylu samo posłów głównego klubu co gości, dostajesz +2 głosy. Pod wynikiem widać, kogo brakuje.','Najedź na nazwę klubu przy portrecie (na telefonie dotknij), a zobaczysz, co daje twoja koalicja i koalicja rywala.','Nowa ultralegenda: <b>Dynamic Gduo</b>, czyli Gdula i Wieczorek. Jedna karta, dwóch posłów. Razem ściągają na siebie całą uwagę rywala, osobno są słabi.','Ultralegendy z Milczkiem mają na sali napis „Milczek”, tak jak inni posłowie. Wcześniej zasłaniała je czerwona płachta.','Nowa karta epicka: <b>Monika Pawłowska, Zmiana klubu</b>. Zawsze należy do klubu, który ma najwięcej posłów na twojej sali.','Michał Połuboczek przeszedł z Konfederacji do Rozwoju Plus, więc jego karta też.','Wszystkie powiadomienia wyglądają teraz tak samo. Kolor krawędzi mówi, o co chodzi: zielony na plus, czerwony na minus albo błąd, złoty efekt ustawy, niebieski informacja, fioletowy utajnione.','Gdy efekt ustawy coś ci daje, na przykład kartę za posła przy <b>Pierwszym czytaniu</b>, zapala się jego nazwa i widać, co z niego masz. Przy głosowaniu podpis na pośle pokazuje premię od efektu.']]]},
  {id:'2026-12-23',d:'23 grudnia 2026',t:'Nowa ultralegenda: Terlecki',g:[['Najważniejsze',['<b>Ryszard Terlecki: „Czas minął”.</b> Dopóki jest na sali, każda tura trwa najwyżej 15 sekund, twoja też.','<b>Braun</b> ma teraz 1 Wpływu i 1 Poparcia zamiast 9 i 9. Niczego to nie zmienia, bo i tak od razu wychodzi.']],['Zasady',['<b>Dogrywka:</b> mecz nie kończy się już wynikiem 1:1. Przy remisie wchodzi jeszcze jedna ustawa, a głosowanie jest za 3 rundy. Do tego czasu obaj gracze dobierają po 2 karty na turę, żeby zagrać resztę talii.']],['Talie',['Gdy talia łamie zasady, gra pisze dokładnie, co poprawić, i zaznacza te karty.','W kreatorze działa podpowiedź „co to?”, a karty na liście talii możesz podejrzeć: najedź na nazwę albo ją kliknij.','Naprawiony błąd: serwer odrzucał czasem poprawne talie, zależnie od kolejności dodawania kart.','Głównym klubem może być mały klub (Razem, KKP, Demokracja) już przy 2 jego posłach. Większe kluby nadal potrzebują 5.']]]},
- {id:'2026-12-22d',d:'23 grudnia 2026',t:'Nowa ultralegenda: Trzaskowski',g:[['Najważniejsze',['<b>Rafał Trzaskowski: „Wygraliśmy!”</b> Rywal ma jeszcze jedną turę i zaraz potem jest głosowanie. Każdy twój poseł daje w nim 1 głos więcej.','Jeśli je przegrasz, dobierasz kartę, ale nie dostajesz kapitału, który zwykle należy się po porażce.','Karta pasuje do każdego klubu. Najwięcej daje tanim taliom, które szybko zapełniają salę.']]]},
+ {id:'2026-12-22d',d:'23 grudnia 2026',t:'Nowa ultralegenda: Trzaskowski',g:[['Najważniejsze',['<b>Rafał Trzaskowski: „Wygraliśmy!”</b> Głosowanie jest po następnej turze rywala, a gdy mecz zaczął rywal, po twojej kolejnej. Każdy twój poseł daje w nim 1 głos więcej.','Jeśli je przegrasz, dobierasz kartę, ale nie dostajesz kapitału, który zwykle należy się po porażce.','Karta pasuje do każdego klubu. Najwięcej daje tanim taliom, które szybko zapełniają salę.']]]},
  {id:'2026-12-22c',d:'22 grudnia 2026',t:'Dwie legendy w talii i słabszy Wałęsa',g:[['Najważniejsze',['<b>Wałęsa:</b> po Nocy teczek na sali zostaje najsilniejszy poseł rywala. Jego teczka gdzieś się zapodziała.','Do talii możesz włożyć <b>2 legendarne karty</b> zamiast jednej. Ultralegendy też się liczą, Braun nadal nie.','Komputer także może mieć dwie legendy. Talie startowe dużych klubów zostają bez legend.']]]},
  {id:'2026-12-22b',d:'22 grudnia 2026',t:'Wymiana kart dla każdego i równiejsze talie',g:[
   ['Zasady',['Każda talia może teraz <b>raz wymienić karty</b> przed meczem. Wcześniej część talii w ogóle nie miała wymiany, a część miała dwie.','<b>Większość:</b> obrażenia zbijają najpierw dodatkowy punkt Poparcia. Gdy Większość się rozpadnie, nikt od tego nie idzie do domu.','<b>Polemika</b> i <b>Lokomotywa</b> są trochę słabsze: posłowie z Polemiką mają 1 Wpływu i 1 Poparcia mniej, a Zadyszka blokuje 3 kapitału.','Wnioski <b>KKP</b> nie palą już kart z talii. Rywal musi je dobrać, a przepadają dopiero przy pełnej ręce.']],
@@ -4359,18 +4369,18 @@ function rulesHtml(){
     wiek=[...new Set(kl.map(th))].sort((a,b)=>b-a).map(n=>`${n}: ${kl.filter(c=>th(c)===n).map(c=>CN[c]).join(', ')}`).join('; '),wnioski=D.filter(d=>d.spell&&!d.zest);
   return`<h2>Jak grać</h2><div class="rules">
   <h3>Tura</h3><ul><li>Gracze grają na zmianę. Na początku tury dobierasz kartę, a kapitał odnawia się i rośnie o 1 (do 10, z dodatkami najwyżej 12).</li><li>Zagrywasz posłów i wnioski formalne, debatujesz, używasz mocy klubu i kończysz turę.</li><li>Runda to jedna tura każdego gracza. Mecz trwa ${VOTES[VOTES.length-1]} rund, a przy remisie w ustawach jest dogrywka.</li><li>Na ręce mieści się ${HANDMAX} kart, następna przepada. Dobieranie z pustej talii kosztuje głosy w najbliższym głosowaniu: 1, potem 2, potem 3 i tak dalej.</li></ul>
-  <h3>Sala</h3><ul><li>Masz ${SEATS} miejsc. Posłowie siedzą, dopóki coś nie wyśle ich do domu. Przy pełnej sali nowy poseł zastępuje jednego z twoich.</li><li><strong>Wpływ</strong> (lewy dolny róg) to głosy posła i jego obrażenia w debacie. <strong>Poparcie</strong> (prawy dolny róg) to wytrzymałość: przy 0 poseł idzie do domu.</li></ul>
-  <h3>Debaty</h3><ul><li>Raz na turę każdy twój poseł może debatować z posłem przeciwnika: obaj zadają sobie swój Wpływ. Nowy poseł debatuje dopiero od następnej tury.</li>${['mil','adv','pol','ochr'].map(k=>`<li><strong>${KWD[k][0]}:</strong> ${esc(KWD[k][1])}</li>`).join('')}</ul>
-  <h3>Przemówienia</h3><ul><li>Gdy po stronie przeciwnika nie ma z kim debatować, twój poseł może wygłosić przemówienie: kliknij go albo przeciągnij na ławę rywala. Przeciwnik traci w najbliższym głosowaniu połowę Wpływu mówcy (w górę, co najmniej 1). Wszystkie przemówienia razem zabierają najwyżej ${RULE.speechMax} głosy na jedno głosowanie.</li></ul>
-  <h3>Ustawy i głosowania</h3><ul><li>Głosowania są po rundach ${lista(VOTES)}. Kto wygra 2 z 3, wygrywa mecz. Przy remisie w głosowaniu ustawy nie bierze nikt.</li><li>Każdy poseł daje swój Wpływ i premie: +2, gdy jest z komisji tej ustawy, i to, co dodaje efekt ustawy. Ty zawsze jesteś za ustawą, rywal przeciw. Animacja przelicza głosy na 460 miejsc na sali, ale o wyniku decydują punkty.</li><li>Pasek na środku mówi, kto wygrałby głosowanie teraz, a w ostatniej turze przed głosowaniem pokazuje twoją szansę w procentach.</li><li><strong>Ryzyko.</strong> Kto w prawdziwym Sejmie często opuszcza głosowania (Wagarowicz) albo głosuje przeciw klubowi (Buntownik), losuje przy każdym głosowaniu. Z szansą 33% Wagarowicz nie przychodzi i jego głosy przepadają, a Buntownik oddaje je rywalowi. Koalicja Spójna i wniosek Ponad podziałami zmniejszają ją do 17%, a Dyscyplina partyjna do zera. Aktualną szansę widać na plakietce posła.</li><li><strong>Dogrywka:</strong> gdy po ostatnim głosowaniu w ustawach jest remis, wchodzi jeszcze jedna ustawa i głosujecie za ${DOGRR} rundy, aż ktoś wyjdzie na prowadzenie. Do tego czasu dobierasz po 2 karty na turę, dopóki masz talię. Gdy głosów jest po równo, ustawę bierze ten, komu zostało więcej po odjęciu wszystkich strat.</li><li>Odroczenie głosowania i Sprawdzenie kworum przesuwają głosowania o rundę, każdą ustawę najwyżej raz.</li></ul>
+  <h3>Sala</h3><ul><li>Masz ${SEATS} miejsc. Posłowie siedzą, dopóki coś nie wyśle ich do domu. Przy pełnej sali nowy poseł zastępuje jednego z twoich.</li><li>Zapis +2/+1 znaczy: +2 Wpływu i +1 Poparcia.</li><li><strong>Wpływ</strong> (lewy dolny róg) to głosy posła i jego obrażenia w debacie. <strong>Poparcie</strong> (prawy dolny róg) to wytrzymałość: przy 0 poseł idzie do domu.</li></ul>
+  <h3>Debaty</h3><ul><li>Raz na turę każdy twój poseł może debatować z posłem rywala: obaj zadają sobie swój Wpływ. Nowy poseł debatuje dopiero od następnej tury.</li>${['mil','adv','pol','ochr'].map(k=>`<li><strong>${KWD[k][0]}:</strong> ${esc(KWD[k][1])}</li>`).join('')}</ul>
+  <h3>Przemówienia</h3><ul><li>Gdy po stronie rywala nie ma z kim debatować, twój poseł może wygłosić przemówienie: ${DOT?'dotknij go':'kliknij go'} albo przeciągnij na ławę rywala. Rywal traci w najbliższym głosowaniu połowę Wpływu mówcy (w górę, co najmniej 1). Wszystkie przemówienia razem zabierają najwyżej ${RULE.speechMax} głosy na jedno głosowanie.</li></ul>
+  <h3>Ustawy i głosowania</h3><ul><li>Głosowania są po rundach ${lista(VOTES)}. Kto wygra 2 z 3, wygrywa mecz. Przy remisie w głosowaniu ustawy nie bierze nikt.</li><li>Każdy poseł daje swój Wpływ i premie: +2, gdy jest z komisji tej ustawy, i to, co dodaje efekt ustawy. Ty zawsze jesteś za ustawą, rywal przeciw. Animacja przelicza głosy na 460 miejsc na sali, ale o wyniku decydują punkty.</li><li>Pasek na środku mówi, kto wygrałby głosowanie teraz, a w ostatniej turze przed głosowaniem pokazuje twoją szansę w procentach.</li><li><strong>Ryzyko.</strong> Kto w prawdziwym Sejmie często opuszcza głosowania (Wagarowicz) albo głosuje przeciw klubowi (Buntownik), losuje przy każdym głosowaniu. Z szansą 33% Wagarowicz nie przychodzi i jego głosy przepadają, a Buntownik oddaje je rywalowi. Koalicja Spójna i wniosek Ponad podziałami zmniejszają ją do 17%, a Dyscyplina partyjna do zera. Aktualną szansę widać na plakietce posła. Uciszenie nie usuwa ryzyka.</li><li><strong>Dogrywka:</strong> gdy po ostatnim głosowaniu w ustawach jest remis, wchodzi jeszcze jedna ustawa i głosujecie za ${DOGRR} rundy, aż ktoś wyjdzie na prowadzenie. Do tego czasu dobierasz po 2 karty na turę, dopóki masz talię. Gdy głosów jest po równo, ustawę bierze ten, komu zostało więcej po odjęciu wszystkich strat.</li><li>Odroczenie głosowania i Sprawdzenie kworum przesuwają głosowania o rundę, każdą ustawę najwyżej raz.</li></ul>
   <h3>Wyrównanie szans</h3><ul><li><strong>Kuluary:</strong> kto zaczyna jako drugi, dostaje kartę więcej i Kuluary (+1 kapitału na jedną turę).</li><li><strong>Głos opozycji:</strong> kto przegra głosowanie, dobiera kartę i ma +${RULE.oppCap} kapitału w następnej turze.</li></ul>
   <h3>Kluby i koalicje</h3><ul><li><strong>Większość:</strong> +1 Wpływu dla posłów klubu, gdy masz ich na sali dość (${wiek}). W klubach od 40 osób także +1 Poparcia. Obrażenia zbijają najpierw ten dodatkowy punkt, więc gdy Większość się rozpadnie, nikt od tego nie idzie do domu.</li><li><strong>Koalicja</strong> to posłowie różnych klubów na twojej sali. Liczy się najniższa zgodność ich głosowań z twoim głównym klubem w ostatnich 6 miesiącach. ${Object.values(TIERS).slice(1).map(t=>`<strong>${t[0]}:</strong> ${esc(t[1])}`).join(' ')}</li><li><strong>Zdolności klubowe:</strong> w klubach innych niż PiS i KO posłowie bez urzędu mają zdolność swojego klubu, na przykład ${lista(Object.values(CLUBAB).slice(0,3).map(x=>x[0]))}. Komisja nadal daje im +2 przy jej ustawie.</li><li><strong>Małe kluby</strong> mają też własne słowa kluczowe: ${lista([['Razem','ndz'],['Konfederacja_KP','chaos'],['Demokracja','trad']].map(([c,k])=>`${CN[c]} „${KWD[k][0]}”`))}.</li></ul>
   <details><summary><strong>Moce klubów</strong> (raz na turę, w nawiasie koszt)</summary><ul>${kl.map(c=>{const m=POWERS[powerOf(c)];return`<li><strong>${esc(CN[c])}: ${esc(m[0])} (${powerCost(c)}).</strong> ${esc(m[1])}</li>`}).join('')}</ul></details>
-  <h3>Urzędy</h3><ul><li>Marszałek wysyła do domu posła przeciwnika, a wicemarszałek odsyła go na rękę. Obaj tylko posłów spoza swojego klubu.</li><li>Przewodniczący klubu wysyła do domu posła swojego klubu po stronie przeciwnika albo daje twojemu +2/+2.</li><li>Premier i ministrowie mają własne zdolności, opisane na kartach. Wiceminister daje 2 głosy więcej przy ustawie ze swojej grupy, a przewodniczący komisji +1 Wpływu twoim pozostałym posłom z niej.</li></ul>
-  <h3>Talia</h3><ul><li>Talia ma ${DECKN} różnych kart, w tym najwyżej ${LEGN} legendarne (razem z ultralegendami, ale Braun się nie liczy) i 3 epickie. Przed meczem możesz raz wymienić karty z ręki.</li><li><strong>Główny klub</strong> daje moc i dostęp do swojego finishera. Potrzebuje co najmniej ${mainMin('KO')} posłów w talii, a najmniejsze kluby 2.</li><li><strong>Wnioski formalne:</strong> najwyżej ${evLimit([],'KO')}, a z małym klubem jako głównym ${evLimit([],'Razem')}. Wnioski klubowe też się wliczają i działają tylko, gdy na sali siedzi poseł tego klubu.</li><li><strong>Zgodność</strong> to średnia, jak często goście z innych klubów naprawdę głosowali z twoim głównym klubem. Od 75% talia jest ${DTN.zwarta} (bez dodatku), od 55% ${DTN.szeroka} (+1 wniosek formalny), niżej to ${DTN.front} (+1 kapitału w pierwszej turze).</li><li><strong>Ultralegendy</strong> to satyryczne karty z własną ramką, każda o jednym udokumentowanym momencie.</li></ul>
-  <h3>Utajnione</h3><ul><li>Te wnioski kładziesz zakryte. Przeciwnik widzi znak zapytania, dopóki utajnione się nie uruchomi. Najwyżej 3 naraz, każde inne.</li></ul>${wn(wnioski.filter(d=>d.sec),'Utajnione')}
+  <h3>Urzędy</h3><ul><li>Marszałek wysyła do domu posła rywala, a wicemarszałek odsyła go na rękę. Obaj tylko posłów spoza swojego klubu.</li><li>Przewodniczący klubu wysyła do domu posła swojego klubu po stronie rywala albo daje twojemu +2/+2.</li><li>Premier i ministrowie mają własne zdolności, opisane na kartach. Wiceminister daje 2 głosy więcej przy ustawie ze swojej grupy, a przewodniczący komisji +1 Wpływu twoim pozostałym posłom z niej.</li></ul>
+  <h3>Talia</h3><ul><li>Talia ma ${DECKN} różnych kart, w tym najwyżej ${LEGN} legendarne (razem z ultralegendami, ale Braun się nie liczy) i 3 epickie. Przed meczem możesz raz wymienić karty z ręki.</li><li><strong>Główny klub</strong> daje moc i dostęp do swojego finału klubu. Potrzebuje co najmniej ${mainMin('KO')} posłów w talii, a najmniejsze kluby 2.</li><li><strong>Wnioski formalne:</strong> najwyżej ${evLimit([],'KO')}, a z małym klubem jako głównym ${evLimit([],'Razem')}. Wnioski klubowe też się wliczają i działają tylko, gdy na sali siedzi poseł tego klubu.</li><li><strong>Zgodność</strong> to średnia, jak często goście z innych klubów naprawdę głosowali z twoim głównym klubem. Od 75% talia jest ${DTN.zwarta} (bez dodatku), od 55% ${DTN.szeroka} (+1 wniosek formalny), niżej to ${DTN.front} (+1 kapitału w pierwszej turze).</li><li><strong>Ultralegendy</strong> to satyryczne karty z własną ramką, każda o jednym udokumentowanym momencie.</li></ul>
+  <h3>Utajnione</h3><ul><li>Te wnioski kładziesz zakryte. Rywal widzi znak zapytania, dopóki utajnione się nie uruchomi. Najwyżej 3 naraz, każde inne. Zamrażarka i Weto ich nie zatrzymują.</li></ul>${wn(wnioski.filter(d=>d.sec),'Utajnione')}
   <h3>Wnioski formalne</h3>${wn(wnioski.filter(d=>!d.sec&&!d.cl&&!d.tok),'Ogólne')}${wn(wnioski.filter(d=>d.cl),'Klubowe')}${wn(wnioski.filter(d=>d.tok&&!d.cl),'Dostajesz w trakcie meczu')}
-  <h3>Prywatność</h3><ul><li>Bez konta serwer nie zapisuje o tobie nic poza zwykłymi logami technicznymi. Ustawienia, talie i niedokończony mecz zostają w twojej przeglądarce.</li><li>Konto: od Google bierzemy tylko anonimowy identyfikator, bez e-maila i nazwiska. Zapisujemy nick, karty, postęp i wyniki meczów.</li><li>Opinia: zapisujemy jej treść, nick i rodzaj przeglądarki.</li><li>Bez reklam i bez śledzenia. Czcionki ładują się z Google Fonts.</li><li>Chcesz usunąć konto? Napisz przez „Opinia” i podaj nick.</li></ul><h3>Zastrzeżenie</h3><p>Dane z Sejmomatu są obiektywne. Ta gra nie jest, bo musiałaby przestać być zabawna. Jak chcecie inny spin, to kod jest dostępny <a href="https://github.com/TheBeardedPole/sejmstone" target="_blank" rel="noopener" style="color:inherit">na githubie</a> i możecie przerabiać do woli.</p></div>
+  <h3>Prywatność</h3><ul><li>Bez konta serwer nie zapisuje o tobie nic poza zwykłymi logami technicznymi. Ustawienia, talie i niedokończony mecz zostają w twojej przeglądarce.</li><li>Konto: od Google bierzemy tylko techniczny identyfikator konta, bez e-maila i nazwiska. Zapisujemy nick, karty, postęp i wyniki meczów, a w zamkniętych testach także kod zaproszenia.</li><li>Opinia: zapisujemy jej treść, miejsce w grze, rodzaj przeglądarki, nick (jeśli grasz z kontem), a w zamkniętych testach także to, dla kogo było zaproszenie.</li><li>Bez reklam i bez śledzenia. Czcionki ładują się z Google Fonts.</li><li>Chcesz usunąć konto? Napisz przez „Opinia” i podaj nick.</li></ul><h3>Zastrzeżenie</h3><p>Dane z Sejmomatu są obiektywne. Ta gra nie jest, bo musiałaby przestać być zabawna. Jak chcecie inny spin, to kod jest dostępny <a href="https://github.com/TheBeardedPole/sejmstone" target="_blank" rel="noopener" style="color:inherit">na GitHubie</a> i możecie przerabiać do woli.</p></div>
   <p><button class="go" data-close="1">Wróć</button></p>`}
 
 // ---------- kolekcja i budowanie talii ----------
@@ -4442,7 +4452,7 @@ const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selec
 function collHtml(){
   const clubs=Object.keys(CC).filter(c=>D.some(d=>d.c===c));
   return`<div class="row" style="justify-content:space-between;align-items:center"><h2>Wszystkie karty: ${D.filter(d=>!d.tok).length}</h2><button class="ghost" id="closeColl">${S?'Wróć do meczu':'Wróć'}</button></div>
-  <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb&&!d.tok).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej ${LEGN} legendarne i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. Kliknij kartę, żeby dodać ją do talii albo z niej wyjąć.</p>
+  <p>Każdy urzędujący poseł i posłanka, ${D.filter(d=>d.spell&&!d.tok).length} wniosków formalnych i ${D.filter(d=>d.tb&&!d.tok).length} ultralegend, każda z własnym wnioskiem formalnym w zestawie. Talia: ${DECKN} kart, najwyżej ${LEGN} legendarne i 3 epickie; limit wniosków formalnych zależy od składu i widać go przy talii. ${DOT?'Dotknij karty':'Kliknij kartę'}, żeby dodać ją do talii albo z niej wyjąć.</p>
   <div class="coll"><div><button type="button" class="skok" id="doTalii">Przejdź do talii</button><p class="vis" id="kolP">Enter dodaje kartę do talii albo ją wyjmuje. Klawisz I pokazuje szczegóły.</p><div class="filters">
    <input id="fq" type="search" placeholder="Szukaj nazwiska lub urzędu" value="${esc(C.q)}" aria-label="Szukaj">
    <select id="fclub" aria-label="Klub">${opt('','Wszystkie kluby i wnioski formalne',C.club)}${opt('spell','Tylko wnioski formalne',C.club)}${clubs.map(c=>opt(c,CN[c],C.club)).join('')}</select>
@@ -4478,7 +4488,7 @@ function renderDeck(){
   <div class="dmeta dst"><span>karty <b>${ds.length}/${DECKN}</b></span><span>wnioski <b>${sps}/${lim}</b></span><span>legendarne <b>${leg}/${LEGN}</b></span><span>epickie <b>${epi}/3</b></span>${ds.length?`<span>moc klubu <b>${POWERS[powerOf(mc)][0]}</b></span>`:''}</div>
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
   ${C.msg?`<div class="warn${ds.length&&!bl.length?' info':''}" role="status">${esc(C.msg)}</div>`:zap?`<div class="warn ok" role="status">${esc(zap)}</div>`:''}${ds.length&&!bl.length?C.msg||zap?'':'<div class="tbl ok" role="status"><b>Talia gotowa do gry</b></div>':bledyHtml(bl)}
-  <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty, żeby je dodać.</p>'}</div>
+  <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||`<p class="dmeta">${DOT?'Dotykaj kart':'Klikaj karty'}, żeby je dodać.</p>`}</div>
   <div class="dact"><div class="row">${S&&S.screen!=='over'?'':`<button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button>`}<button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
   <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}${ed<0?`<button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button>`:''}</div></div>
   ${saved.length?`<div class="dmeta dsav"><span>Zapisane talie</span>${ed>=0?'<button class="ghost" id="dClear">+ Nowa talia</button>':''}${saved.map((s,k)=>`<button class="ghost${k===ed?' on':''}" data-load="${k}">${esc(s.n)}</button>`).join('')}</div>`:''}`;panelWys()}
@@ -4489,11 +4499,11 @@ function renderColl(){document.getElementById('ovp').innerHTML=collHtml();render
 function inspectHtml(i){
   const d=D[i];
   const head=`<div class="in"><div>${cardHtml(i,{cls:'big',info:false})}</div><div><div class="row" style="justify-content:space-between"><h2 style="font-size:32px">${esc(d.n)}</h2>${view==='coll'&&!d.tok?`<button class="go" data-idod="${i}">${C.ids.includes(d.id)?'Wyjmij z talii':'Dodaj do talii'}</button>`:''}<button class="ghost" id="inspClose">Zamknij</button></div>${view==='coll'&&C.msg?`<p class="warn" role="status">${esc(C.msg)}</p>`:''}`,rz=d.tb&&d.rar==='legendary'?'Ultralegenda':RN[d.rar],sejm=/[FAa-]/.test(d.v||'')||d.sp||d.nv;
-  if(d.spell)return head+`<dl><dt>Rodzaj</dt><dd>${d.zest?`Zestaw legendy: wchodzi do talii tylko razem z kartą ${esc(D[d.leg].n)}. Gdy legendy nie da się już znaleźć, a premia nie ma kogo wzmocnić: dobierasz kartę.`:'Wniosek formalny: działa od razu i znika.'}</dd><dt>Efekt</dt><dd>${esc(d.t)}</dd><dt>W Sejmie</dt><dd>${esc(d.real)}</dd><dt>Rzadkość</dt><dd>${rz}</dd></dl></div></div>`;
-  return head+`<dl><dt>Klub</dt><dd>${esc(CN[d.c])}</dd>${d.off?`<dt>${d.tb?'Moc':'Urząd'}</dt><dd>${esc(d.off.replace(' (throwback)',''))}</dd>`:''}${officeName(d)&&!d.off?`<dt>${d.pers||d.ab==='club'?'Moc':'Urząd'}</dt><dd>${esc(officeName(d))}</dd>`:''}${sejm?`<dt>Grupy komisji</dt><dd>${(d.gs||[]).length?d.gs.map(g=>GR[g][0]).join(', '):'brak'}</dd>
+  if(d.spell)return head+`<dl><dt>Rodzaj</dt><dd>${d.zest?`Zestaw legendy: wchodzi do talii tylko razem z kartą ${esc(D[d.leg].n)}. Gdy legendy nie da się już znaleźć, a premia nie ma kogo wzmocnić: dobierasz kartę.`:d.sec?'Utajnione: leży zakryte, aż spełni się warunek z karty. Nie zajmuje miejsca na sali.':d.tok?'Karta dodatkowa: dochodzi w trakcie meczu, działa od razu i znika. Nie liczy się jako wniosek formalny.':'Wniosek formalny: działa od razu i znika.'}</dd><dt>Efekt</dt><dd>${esc(d.t)}</dd><dt>W Sejmie</dt><dd>${esc(d.real)}</dd><dt>Rzadkość</dt><dd>${rz}</dd></dl></div></div>`;
+  return head+`<dl><dt>Klub</dt><dd>${esc(CN[d.c])}</dd>${d.off?`<dt>${d.tb?'Moc':'Urząd'}</dt><dd>${esc(d.off.replace(' (throwback)',''))}</dd>`:''}${officeName(d)&&!d.off?`<dt>${d.pers||d.ab==='club'?'Moc':'Urząd'}</dt><dd>${esc(officeName(d))}</dd>`:''}${sejm?`<dt>Grupy komisji</dt><dd>${(d.gs||[]).length?d.gs.map(g=>`${GR[g][0]} (${GR[g][2]})`).join(', '):'bez komisji liczonych w grze'}</dd>
   <dt>Głosy w wyborach 2023</dt><dd>${nf(d.nv||0)}</dd><dt>Wystąpienia poselskie</dt><dd>${nf(d.sp)}${RZAD.includes(d.pw)?' (bez wypowiedzi w imieniu rządu)':''}</dd>
   <dt>Opuszczone głosowania</dt><dd>${String(d.abs).replace('.',',')}%${d.risk==='waga'?' → Wagarowicz':''}</dd><dt>Przeciw klubowi</dt><dd>${String(d.reb).replace('.',',')}%${d.risk==='bunt'?' → Buntownik':''}</dd>
-  <dt>Wcześniejsze kadencje</dt><dd>${d.t}</dd>`:''}<dt>Statystyki</dt><dd>koszt ${d.cost}: Wpływ ${d.atk}, Poparcie ${d.hp}</dd><dt>Rzadkość</dt><dd>${rz}</dd></dl>
+  <dt>Wcześniejsze kadencje</dt><dd>${d.t}</dd>`:''}<dt>Statystyki</dt><dd>koszt ${d.cost}: Wpływ ${d.atk}, Poparcie ${d.hp}</dd><dt>Rzadkość</dt><dd>${rz}</dd></dl><p class="fot">Skąd te liczby? Sejmomat, ${ileS(SJ.meta.votes,'głosowanie','głosowania','głosowań')} od ${fmtDate(SJ.meta.od)} do ${fmtDate(SJ.meta.do)}. Wagarowicz i Buntownik to po 15% posłów, którzy najczęściej opuszczają głosowania albo głosują przeciw klubowi. ${d.tb||d.ab==='pers'?'Koszt i statystyki tej karty dobrał autor gry.':'Koszt gra wylicza z wystąpień, kadencji i urzędu, a Wpływ i Poparcie z kosztu, zdolności i głosów w wyborach.'}</p>
   ${sejm?`<h3 style="margin:16px 0 6px">Prawdziwe głosy przy ustawach z gry</h3>
   <div class="scroll"><table>${SJ.bills.map((b,k)=>{const v=(d.v||'')[k];return`<tr><td>${esc(b.t)}</td><td>${fmtDate(b.date)}</td><td style="color:${v==='F'?'var(--for)':v==='A'?'var(--ag)':'var(--mute)'};font-weight:700">${({F:'Za',A:'Przeciw',a:'Wstrzymanie się','-':'Nieobecność'})[v]||'Spoza Sejmu'}</td></tr>`}).join('')}</table></div>`:''}${fotoHtml(d)}</div></div>`}
 const fotoHtml=d=>{const f=(window.FOTO||{})[d.tb?lgk(d):d.id];if(d.tok||d.tb&&!f)return'';return`<p class="fot">Zdjęcie: ${f?`${f[2]?`<a href="${esc(f[2])}" target="_blank" rel="noopener">${esc(f[0])}</a>`:esc(f[0])}${f[1]?', '+esc(f[1]):''}${d.tb?'. Plakat: przeróbka graficzna':'. Wycięte tło'}`:'Kancelaria Sejmu'}.</p>`};
@@ -4604,7 +4614,7 @@ const tutZapisz=()=>{try{if(TUT.i===0||LEKCJE[TUT.i].kon)localStorage.removeItem
 function tutStart(i){i=i||0;const od=i>LEK1?LEK1+1:0;TUT={i:od,ust:true};
   newGame({id:'custom',n:'Samouczek',main:'KO',ids:tTalia('KO')},{id:'custom',n:'Rywal',main:'PiS',ids:tTalia('PiS')});
   S.screen='play';S.cur='p';S.turn=1;S.first='p';S.round=1;S.bonus={p:0,o:0};S.zad={p:0,o:0};S.zak={p:0,o:0};S.max={p:1,o:1};
-  S.hand.p=[];S.hand.o=[];S.board.p=[];S.board.o=[];S.sec={p:[],o:[]};S.lic=null;S.log=[];S.hist=[];for(const b of S.bills){b.off=true;b.g='world'} /* w lekcjach nikt nie jest z tej komisji, więc nie ma niewyjaśnionych premii */for(let k=od;k<i;k++)try{LEKCJE[k].u()}catch(e){console.error(e)}FX=[];S.log=[];S.hist=[];TUT.i=i;tutZapisz();tutUstaw()}
+  S.hand.p=[];S.hand.o=[];S.board.p=[];S.board.o=[];S.sec={p:[],o:[]};S.lic=null;S.log=[];S.hist=[];const tk=SJ.bills.map((x,k)=>k).filter(k=>SJ.bills[k].g==='land');for(const[j,b]of S.bills.entries()){b.off=true;b.k=tk[j]??b.k;b.g='none'} /* komisja dochodzi dopiero w lekcji Komisja, więc wcześniej nie ma niewyjaśnionych premii */for(let k=od;k<i;k++)try{LEKCJE[k].u()}catch(e){console.error(e)}FX=[];S.log=[];S.hist=[];TUT.i=i;tutZapisz();tutUstaw()}
 function tutKoniec(){TUT=null;S=null;view='start';const p=document.getElementById('tut');if(p)p.hidden=true;render()}
 function tutDalej(){if(!TUT)return;if(TUT.i>=LEKCJE.length-1){tutKoniec();return}if(TUT.i===LEK1){tutStart(LEK1+1);return}TUT.i++;tutZapisz();tutUstaw()}
 function tutUstaw(){const L=LEKCJE[TUT.i];TUT.ok=false;TUT.auto=false;TUT.zn=false;try{hideHov();if(pvKey)clearPV()}catch(e){}if(!L.u||!S){S=null;TUT.ust=false;render();return}TUT.ust=true;
@@ -4618,7 +4628,7 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
     // krok zaliczony ruchem gracza: rywal ewentualnie odpowiada, a mecz sam idzie dalej
     if(czyn&&!ost0(i)){TUT.auto=true;if(L.po)setTimeout(()=>{if(TUT&&TUT.i===i&&S)L.po()},800);setTimeout(()=>{if(TUT&&TUT.i===i&&TUT.ok)tutDalej()},L.czek||1700)}}
   p.hidden=false;p.className=ost?'kon':S&&S.screen==='vote'?'wyn':'';
-  p.innerHTML=`<div class="tk"><span>Samouczek · ${nr.l} ${nr.n}/${nr.z}</span><b>${L.t}</b></div><div class="tpas" aria-hidden="true">${LEKCJE.slice(l0,l0+nr.z).map((_,k)=>`<i class="${k+1<nr.n?'b':k+1===nr.n?'n':''}"></i>`).join('')}</div><p>${(x=>DOT?xDot(L,x):x)((innerHeight<=520||innerWidth<=900||innerHeight>innerWidth)&&L.xm||L.x).replace('{TH}',th('KO')).replace('{MOC}',powerCost('KO'))}</p>${ost?'':TUT.ok?(TUT.auto?'<div class="tz ok"><b>✓ Dobrze!</b> Gramy dalej…</div>':L.z?'<div class="tz ok"><b>✓ Zrobione.</b> Kliknij „Dalej”.</div>':''):`<div class="tz"><small>Twój ruch</small><b>${(L.z2&&S&&S.screen!=='play'?(DOT?L.z2.replace('kliknij','dotknij'):L.z2):DOT?zDot(L):L.z)}</b></div>`}<div class="tb">${L.u&&nr.n>1?`<button data-tut="znowu">${TUT.zn?'Na pewno od nowa?':'Od początku'}</button>`:''}${ost?`${Object.keys(BLOKI).map(k=>`<button data-tut="graj" data-d="${k}" class="go">Zagraj talią ${BLOKI[k].n}</button>`).join('')}${TUT.i===LEK1?'<button data-tut="dalej">Druga lekcja</button>':''}<button data-tut="koniec">Zamknij</button>`:`<button data-tut="koniec">Zakończ</button><button data-tut="dalej" class="${TUT.ok&&!TUT.auto?'go':''}">${TUT.ok?'Dalej':'Pomiń krok'}</button>`}</div>`;
+  p.innerHTML=`<div class="tk"><span>Samouczek · ${nr.l} ${nr.n}/${nr.z}</span><b>${L.t}</b></div><div class="tpas" aria-hidden="true">${LEKCJE.slice(l0,l0+nr.z).map((_,k)=>`<i class="${k+1<nr.n?'b':k+1===nr.n?'n':''}"></i>`).join('')}</div><p>${(x=>DOT?xDot(L,x):x)((innerHeight<=520||innerWidth<=900||innerHeight>innerWidth)&&L.xm||L.x).replace('{TH}',th('KO')).replace('{MOC}',powerCost('KO'))}</p>${ost?'':TUT.ok?(TUT.auto?'<div class="tz ok"><b>✓ Dobrze!</b> Gramy dalej…</div>':L.z?`<div class="tz ok"><b>✓ Zrobione.</b> ${DOT?'Dotknij':'Kliknij'} „Dalej”.</div>`:''):`<div class="tz"><small>Twój ruch</small><b>${(L.z2&&S&&S.screen!=='play'?(DOT?L.z2.replace('kliknij','dotknij'):L.z2):DOT?zDot(L):L.z)}</b></div>`}<div class="tb">${L.u&&nr.n>1?`<button data-tut="znowu">${TUT.zn?'Na pewno od nowa?':'Od początku'}</button>`:''}${ost?`${Object.keys(BLOKI).map(k=>`<button data-tut="graj" data-d="${k}" class="go">Zagraj talią ${BLOKI[k].n}</button>`).join('')}${TUT.i===LEK1?'<button data-tut="dalej">Druga lekcja</button>':''}<button data-tut="koniec">Zamknij</button>`:`<button data-tut="koniec">Zakończ</button><button data-tut="dalej" class="${TUT.ok&&!TUT.auto?'go':''}">${TUT.ok?'Dalej':'Pomiń krok'}</button>`}</div>`;
   // okno lekcji stoi na sali, przy lewej krawędzi: na dole, a gdy twoja ława jest szeroka, u góry
   const sala=document.querySelector('#table .arena'),sr=sala&&sala.getBoundingClientRect();
   if(!ost&&S&&S.screen==='play'&&sr&&sr.width>700&&innerWidth>860){const n=S.board.p.length,gora=n>=4;p.style.left=(sr.left+16)+'px';p.style.top=gora?(sr.top+8)+'px':'auto';p.style.bottom=gora?'auto':'10px';p.style.width=gora&&!S.board.o.length?'470px':n===3?'250px':'';p.style.fontSize=n>=3?'13px':''}else p.style.left=p.style.top=p.style.bottom=p.style.width=p.style.fontSize='';
@@ -4847,7 +4857,7 @@ const mam=d=>!NETOK||!doZdobycia(d)||!!(KONTO&&(KONTO.test||KONTO.karty.includes
 // zamknięte testy: bez kodu zaproszenia strona nie wpuszcza dalej
 function bramka(zle){let p=document.getElementById('bramka');if(!p){p=document.createElement('div');p.id='bramka';document.body.appendChild(p);
     p.addEventListener('submit',e=>{e.preventDefault();ZK=document.getElementById('bkod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j.wstep){try{localStorage.setItem('sejmstone.zk',ZK)}catch(x){}p.remove();netBar();kontoLoad();if(!S)render()}else bramka(true)}).catch(()=>bramka(true))})}
-  p.innerHTML=`<div class="bzn"><strong>Sejmstone</strong><span>Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami.</span></div><form class="kp"><h2>Zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod, który dostałeś od autora.</p><p class="bpole"><input id="bkod" value="${zle?esc(ZK):''}" maxlength="16" placeholder="KOD ZAPROSZENIA" aria-label="Kod zaproszenia" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form><div class="bkr" aria-hidden="true">${D.filter(d=>d.tb&&d.star&&!d.tok).slice(0,innerWidth<700?3:5).map(d=>cardHtml(d.i,{info:false}).replace('tabindex="0" role="button"','')).join('')}</div>`}
+  p.innerHTML=`<div class="bzn"><strong>Sejmstone</strong><span>Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami.</span></div><form class="kp"><h2>Zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod zaproszenia od autora.</p><p class="bpole"><input id="bkod" value="${zle?esc(ZK):''}" maxlength="16" placeholder="KOD ZAPROSZENIA" aria-label="Kod zaproszenia" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form><div class="bkr" aria-hidden="true">${D.filter(d=>d.tb&&d.star&&!d.tok).slice(0,innerWidth<700?3:5).map(d=>cardHtml(d.i,{info:false}).replace('tabindex="0" role="button"','')).join('')}</div>`}
 // opinia: trafia prosto na serwer gry, do skrzynki autora
 function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=document.createElement('div');p.id='opiniap';document.body.appendChild(p);
     p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-k="zamknij"]'))p.hidden=true});
@@ -4856,7 +4866,7 @@ function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=docu
       netPost('opinia',{tekst,rodzaj,gdzie}).then(r=>opiniaOkno(r.blad?{blad:r.blad,tekst}:{ok:true})).catch(()=>opiniaOkno({blad:'Serwer nie odpowiada.',tekst}))})}
   p.hidden=false;stan=stan||{};
   p.innerHTML=stan.ok?`<div class="kp"><button class="kx" data-k="zamknij" type="button" aria-label="Zamknij">×</button><h2>Dziękuję!</h2><p>Opinia zapisana. Czytam wszystkie.</p><p><button data-k="zamknij" type="button">Zamknij</button></p></div>`
-   :`<form class="kp"><button class="kx" data-k="zamknij" type="button" aria-label="Zamknij">×</button><h2>Twoja opinia</h2><p>Co nie działa, co jest niejasne, która karta jest za mocna? Pisz śmiało. Do opinii dołączamy tylko to, gdzie w grze jesteś, i nick, jeśli jesteś zalogowany.</p>
+   :`<form class="kp"><button class="kx" data-k="zamknij" type="button" aria-label="Zamknij">×</button><h2>Twoja opinia</h2><p>Co nie działa, co jest niejasne, która karta jest za mocna? Pisz śmiało. Do opinii dołączamy miejsce w grze, rodzaj przeglądarki, nick (jeśli grasz z kontem), a w zamkniętych testach także to, dla kogo było zaproszenie.</p>
    <p class="opr"><label><input type="radio" name="opr" value="błąd"> Błąd</label> <label><input type="radio" name="opr" value="balans"> Balans kart</label> <label><input type="radio" name="opr" value="pomysł"> Pomysł</label> <label><input type="radio" name="opr" value="inne" checked> Inne</label></p>
    <p><textarea id="optekst" maxlength="3000" rows="6" placeholder="Napisz, co widzisz…">${esc(stan.tekst||'')}</textarea></p>${stan.blad?`<p class="kerr">${esc(stan.blad)}</p>`:''}<p><button>Wyślij</button></p></form>`}
 // konto: ranking, diety, paczki i droga do legendy. Nic tu nie da się kupić: wszystko zdobywa się grą.
@@ -4926,14 +4936,14 @@ function clickOwn(id){
   const u=findU(id);if(!u||S.cur!=='p')return;
   const nie=t=>{const r=gdzie(`#rowp [data-u="${id}"]`);log(t);render();odmowa(r,t)};if(!attackOk('p',u)){nie(czemuNie(u));return}
   const T=targets('atk','p');if(!T.length){if(!speechLeft('p')){nie(mowaLimit());return}const r=speech('p',u);if(r){nie(r);return}render();return}
-  S.tm={kind:'atk',uid:u.u,valid:T.map(x=>x.u),msg:`${nm(u)}: ${T.some(x=>taunt(x))?'najpierw debatuj z Milczkiem, blokuje resztę':'wybierz posła przeciwnika do debaty'}${hasPol(u)?'. Zielony nie odda ciosu, ma mniej wystąpień':''}`};render()}
+  S.tm={kind:'atk',uid:u.u,valid:T.map(x=>x.u),msg:`${nm(u)}: ${T.some(x=>taunt(x))?'najpierw debatuj z Milczkiem, blokuje resztę':'wybierz posła rywala do debaty'}${hasPol(u)?'. Zielony nie odda ciosu, ma mniej wystąpień':''}`};render()}
 function clickPower(){
   const k=S.power.p,kind=POWERS[k][2];
   if(!kind){const r=usePower('p');if(r)log(r);render();return}
   const T=targets(kind,'p');if(!T.length){const r=gdzie('#powerBtn');log('Nie ma odpowiedniego celu.');render();odmowa(r,'Nie ma odpowiedniego celu.');return}
   S.tm={kind:'power',valid:T.map(u=>u.u),msg:`${POWERS[k][0]}: wybierz cel`};render()}
 
-// przeciąganie: karta z ręki na ławę albo na cel, poseł na posła przeciwnika
+// przeciąganie: karta z ręki na ławę albo na cel, poseł na posła rywala
 let drag=null,dragJust=0;
 document.addEventListener('pointerdown',e=>{
   if(!S||S.screen!=='play'||e.button>0)return;
@@ -5046,6 +5056,7 @@ document.addEventListener('input',e=>{
   if(t.id==='fclub'&&t.value==='spell'&&C.sort==='cost'){C.sort='club';const f=document.getElementById('fsort');if(f)f.value='club'}
   if(map[t.id]){C[map[t.id]]=t.value;renderGrid();return}
   if(t.id==='dName'){C.name=t.value;szkicZapisz();const z=document.querySelector('#deckp .nzap');if(z)z.hidden=!niezapisana()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&logOpen&&S&&!S.tm&&inspect==null&&!rulesOpen&&!USTOPEN){logOpen=false;render()}},true); // przed resztą, żeby jeden Escape nie zamknął dwóch okien
 document.addEventListener('keydown',e=>{
   if(e.key==='i'&&e.target.matches('#grid .card[data-c]')){showInspect(+e.target.dataset.c);return}
   if(e.key==='Escape'){if(e.defaultPrevented)return;const w=WARSTWY.find(w=>w[1]());if(w){if(w[0]!=='coll'&&!(w[0]==='mm'&&NET&&NET.czeka)){e.preventDefault();w[2]()}return}if(S&&S.tm){if(S.tm.kind==='ab'){najpierwCel('#banner');return}S.tm=null;render()}}

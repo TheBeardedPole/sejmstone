@@ -93,7 +93,7 @@ function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kad
 const TESTOK=()=>CFG.test_karty??!!CFG.biala_lista;
 const testuje=uid=>!!(uid&&KONTA[uid]&&KONTA[uid].test&&TESTOK());
 const maKlub=(uid,c)=>!MALE.has(c)||testuje(uid)||!!(uid&&LEG.some(d=>d.c===c&&KONTA[uid].karty.includes(d.id)));
-const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu. Mały klub odblokujesz na 2. posiedzeniu Kadencji'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
+const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu (mały klub odblokujesz też na 2. posiedzeniu Kadencji)'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
 // rozliczenie meczu: raz, gdy jest wynik albo ktoś wyszedł po pierwszym głosowaniu
 // dziennik meczów: jedna linia na mecz, czyta go serwer/deploy/porzucenia.sh (wzorce wychodzenia z meczów z tym samym rywalem)
 const DZIENNIK=path.join(DANE,'mecze.jsonl');
@@ -188,10 +188,10 @@ function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringif
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
 const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wniosek formalny$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
 // animacje z miejsca rywala: podpisy kart z drugiej strony, Utajnione bez nazwy, bez cudzego dobierania; zagr: karta, którą gracz właśnie zagrał z ręki
-const ETYK={'Zgłaszasz wniosek formalny':'Przeciwnik zgłasza wniosek formalny','Twoje utajnione':'Utajnione przeciwnika','Znajdujesz Celę':'Rywal znajduje Celę','Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada'};
+const ETYK={'Zgłaszasz wniosek formalny':'Rywal zgłasza wniosek formalny','Zagrywasz kartę dodatkową':'Rywal zagrywa kartę dodatkową','Twoje utajnione':'Utajnione rywala','Znajdujesz Celę':'Rywal znajduje Celę','Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada'};
 for(const[a,b]of Object.entries(ETYK))ETYK[b]=a;
-function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^Zgłaszasz/.test(e.label)?1700:e.ms}:e);
- if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Przeciwnik zagrywa',ms:1500})}
+function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^(Zgłaszasz|Zagrywasz kartę)/.test(e.label)?1700:e.ms}:e);
+ if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Rywal zagrywa',ms:1500})}
  return L}
 function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();if(m.bot)m.czFx=m.ts+G.czasFx(fxP);wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
@@ -301,7 +301,7 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
    const tk=token(),m=wKolejce(tk,UID,t);M.set(m.kod,m);T.set(tk,{m,side:'p'});KOLEJKA.push(m);return json(res,{t:tk,kod:'szukanie',szuka:true})}
   if(u.pathname==='/api/nowy'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});if(M.size>=2000)return json(res,{blad:'Serwer jest pełny, spróbuj za chwilę.'});
    const m={kod:kod(),talie:{p:t,o:null},S:null,es:{p:null,o:null},tok:{},uid:{p:UID},ts:Date.now()};const tk=token();m.tok.p=tk;M.set(m.kod,m);T.set(tk,{m,side:'p'});return json(res,{t:tk,kod:m.kod})}
-  if(u.pathname==='/api/dolacz'){const m=M.get(String(b.kod||'').toUpperCase());if(!m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});if(m.talie.o||m.szuka)return json(res,{blad:'Ten stół jest już zajęty.'});if(UID&&m.uid.p===UID)return json(res,{blad:'Nie możesz grać sam ze sobą.'});
+  if(u.pathname==='/api/dolacz'){const m=M.get(String(b.kod||'').toUpperCase());if(!m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});if(m.talie.o||m.szuka)return json(res,{blad:'Ten stół jest już zajęty.'});if(UID&&m.uid.p===UID)return json(res,{blad:'Nie możesz grać przeciwko sobie.'});
    const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});m.talie.o=t;m.uid.o=UID;const tk=token();m.tok.o=tk;T.set(tk,{m,side:'o'});json(res,{t:tk,kod:m.kod});start(m);return}
   const g=T.get(b.t);if(!g)return json(res,{blad:'Nie ma takiego stołu.'});
   if(u.pathname==='/api/ruch'){if(!g.m.S)return json(res,{blad:'Rywal jeszcze nie dołączył.'});const a=String(b.a),tura=g.m.S.turn,e=ruch(g.m,g.side,a,b.args);if(!e&&!['mull','closeVote'].includes(a)){(g.m.ruszyl??={})[g.side]=tura;if(g.m.leni)g.m.leni[g.side]=0}return json(res,e?{blad:e}:{ok:true})}
