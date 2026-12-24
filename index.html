@@ -1918,7 +1918,7 @@ const SPELLS=[
  ['popr','Poprawka',2,null,'Zmień efekt obecnej ustawy na losowy.','Poprawki potrafią zmienić, czego ustawa naprawdę dotyczy.'],
  ['red','Poprawka redakcyjna',2,null,'Zamień efekt obecnej ustawy z efektem następnej.','Drobna zmiana brzmienia, która przestawia akcenty.'],
  ['odes','Odesłanie do komisji',3,'enemy','Odeślij posła przeciwnika na rękę właściciela.','Projekt wraca do komisji, a z nim jego obrońcy.'],
- ['weto','Weto',3,null,'Wyłącz efekt obecnej ustawy do jej głosowania.','Prezydent może zawetować ustawę; Sejm odrzuca weto 3/5 głosów.'],
+ ['weto','Weto',3,null,'Wyłącz efekt obecnej ustawy do jej głosowania. Nowy efekt znów działa.','Prezydent może zawetować ustawę; Sejm odrzuca weto 3/5 głosów.'],
  ['ponad','Ponad podziałami',3,null,'Do najbliższego głosowania twoja koalicja liczy się jako Spójna, a Dziwna koalicja daje +1 Poparcia zamiast je odbierać.','Rzadkie chwile, kiedy cała sala głosuje razem.'],
  ['uchyl','Uchylenie immunitetu',3,'imm','Zdejmij Immunitet. Jeśli to Ziobro, idzie do domu.','Sejm głosuje nad zgodą na pociągnięcie posła do odpowiedzialności.'],
  ['kara','Kara regulaminowa',4,'enemy','−3 Poparcia i uciszenie.','Marszałek może obniżyć uposażenie za naruszenie powagi Sejmu.'],
@@ -2656,8 +2656,8 @@ function castSpell0(o,d,t){
     case'wf':t.sil=true;fx({t:'txt',u:t.u,s:'Uciszony'});break;
     case'pyt':{const top=Math.max(0,...units(o).map(u=>D[u.d].sp||0));const n=Math.max(1,Math.min(3,Math.floor(top/100)));hurt(t,n);log(`${nm(t)}: −${n} Poparcia.`);break}
     case'dysc':S.dysc[o]=true;break;
-    case'popr':{const b=bill();b.eff=pick(EK.filter(k=>k!==b.eff));log(`Nowy efekt ustawy: ${EFF[b.eff][0]}.`);break}
-    case'red':{const a=bill(),b=S.bills[S.bn+1];[a.eff,b.eff]=[b.eff,a.eff];log(`Efekty zamienione: teraz ${EFF[a.eff][0]}, potem ${EFF[b.eff][0]}.`);break}
+    case'popr':{const b=bill();b.eff=pick(EK.filter(k=>k!==b.eff));b.off=false;log(`Nowy efekt ustawy: ${EFF[b.eff][0]}.`);break}
+    case'red':{const a=bill(),b=S.bills[S.bn+1];[a.eff,b.eff]=[b.eff,a.eff];a.off=false;log(`Efekty zamienione: teraz ${EFF[a.eff][0]}, potem ${EFF[b.eff][0]}.`);break}
     case'odes':bounce(t);break;
     case'z_ks':if(S.zad[other(o)]>0){fx({t:'txt',u:t.u,s:'Komisja śledcza'});sendHome(t,'komisja śledcza')}else hurt(t,3);break;
     case'z_str':if(S.zad[other(o)]>0){S.zad[other(o)]*=2;log(()=>`Strajk kolejarzy: ${ja(o)?'Zadyszka rywala':'twoja Zadyszka'} rośnie do ${S.zad[other(o)]}.`)}draw(o);break;
@@ -2858,8 +2858,8 @@ function aiCardScore(o,hi){
     case'wf':t=aiTarget('silence',o);if(t)sc=(D[t.d].pw||D[t.d].role||taunt(t)||D[t.d].ab==='land'?4:1)-c;break;
     case'pyt':{const top=Math.max(0,...units(o).map(u=>D[u.d].sp||0));const n=Math.max(1,Math.min(3,Math.floor(top/100)));const T=targets('enemy',o).filter(u=>hpOf(u)<=n);if(T.length){t=T.reduce((a,b)=>val(b)>val(a)?b:a);sc=val(t)-c}break}
     case'dysc':sc=S.votes.includes(S.round)?units(o).filter(u=>D[u.d].risk&&!u.safe).length*2-c:-1;break;
-    case'popr':sc=-effDelta(o,bill().eff)>=3?2:-1;break;
-    case'red':sc=S.bn<S.bills.length-1&&effDelta(o,S.bills[S.bn+1].eff)-effDelta(o,bill().eff)>=3?2:-1;break;
+    case'popr':sc=-effDelta(o,bill().off?null:bill().eff)>=3?2:-1;break;
+    case'red':sc=S.bn<S.bills.length-1&&effDelta(o,S.bills[S.bn+1].eff)-effDelta(o,bill().off?null:bill().eff)>=3?2:-1;break;
     case'weto':sc=effDelta(o,null)-effDelta(o,bill().off?null:bill().eff)>=3?2:-1;break;
     case'ponad':{const tk=tierOf(o).k;sc=tk==='dziwna'||tk==='krucha'?3:-1;break}
     case'uchyl':t=targets('imm',o).find(u=>ownerOf(u)!==o);if(t)sc=val(t);break;
