@@ -4250,7 +4250,7 @@ document.addEventListener('click',e=>{if(Date.now()-dragJust<300){e.stopPropagat
 {let kl=null;const mysz=()=>matchMedia('(hover:hover)').matches,dalej=e=>Math.hypot(e.clientX-kl.x,e.clientY-kl.y)>=14||Date.now()-kl.t>1200;
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hand [data-h]');if(!c||!mysz()||!e.detail)return;if(kl&&!dalej(e)){e.stopPropagation();e.preventDefault();return}
   kl=S&&S.screen==='play'&&S.cur==='p'&&c.classList.contains('ok')?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
-document.addEventListener('pointermove',e=>{if(kl&&dalej(e))kl=null;if(drag||!mysz())return;const h=document.querySelector('.hand');if(h)document.body.classList.toggle('poza-reka',e.clientY<h.getBoundingClientRect().top-4)})}
+document.addEventListener('pointermove',e=>{if(kl&&dalej(e))kl=null;if(drag||!mysz())return;const h=document.querySelector('.hand'),m=document.getElementById('powerBtn');if(h)document.body.classList.toggle('poza-reka',e.clientY<Math.min(h.getBoundingClientRect().top-4,m?m.getBoundingClientRect().bottom+4:1e4))})}
 document.addEventListener('dragstart',e=>{if(drag||e.target.closest&&e.target.closest('.card,.mp'))e.preventDefault()});
 
 function playIds(name,ids,main){const b=taliaBledy(ids,main);if(b.length){NETARM=null;NETMSG=b.map(x=>x.s).join(' ');netBar();return}view='start';newGame({id:'custom',n:name,main:main||'',ids:ids.map(id=>byId.get(id)).filter(i=>i!==undefined)})}
