@@ -274,10 +274,13 @@ function paruj(m){if(!KOLEJKA.includes(m)||!m.es.p)return;const rk=x=>x&&KONTA[x
  x.talie.o=m.talie.p;x.tok.o=m.tok.p;x.uid.o=U;(x.ip??={}).o=m.ip&&m.ip.p||null;x.es.o=m.es.p;g.m=x;g.side='o';start(x)}
 const wKolejce=(tk,uid,t,es,ip)=>({kod:kod(),szuka:true,talie:{p:t,o:null},S:null,es:{p:es||null,o:null},tok:{p:tk},uid:{p:uid},ip:{p:ip||null},ts:Date.now()});
 // rewanż: ten sam stół, te same talie, gdy zgodzą się obaj
+// emotka: samo hasło idzie do rywala, najwyżej jedna na 2,5 sekundy i 60 na mecz
+const EMOTKI=new Set(['we','wy','br','zd','pr','gr']);
+function emotka(m,s,k){if(m.bot||!m.S||m.S.over||m.S.screen!=='play'||!EMOTKI.has(k))return false;const e=((m.emo??={})[s]??={t:0,n:0}),t=Date.now();if(t-e.t<2500||e.n>=60)return false;e.t=t;e.n++;wyslij(m,drugi(s),{emo:k});return true}
 function rewanz(m,s){const i=drugi(s);if(m.bot||!m.S||!m.S.over)return'Rewanż jest możliwy dopiero po meczu.';if(!m.tok[i]||!m.es[i])return'Rywala już tu nie ma.';
  if(!(T.get(m.tok[i]).v>=2))return'Rywal ma starszą wersję strony i nie może przyjąć rewanżu.';
  m.rew=m.rew||{};m.rew[s]=true;if(m.rew.p&&m.rew.o){start(m);return null}wyslij(m,s,{rewanz:'ja'});wyslij(m,i,{rewanz:'rywal'});return null}
-function start(m){if(m.zt)clearTimeout(m.zt.h);Object.assign(m,{rozl:false,porzucil:null,powod:null,rew:null,oferty:null,zt:null,lim:null,brak:null,leni:{p:0,o:0},ruszyl:{},zagr:{p:0,o:0}});if(m.szuka)m.rank=doRangi(m)&&!rankLimit(m);start0(m);
+function start(m){if(m.zt)clearTimeout(m.zt.h);Object.assign(m,{emo:null,rozl:false,porzucil:null,powod:null,rew:null,oferty:null,zt:null,lim:null,brak:null,leni:{p:0,o:0},ruszyl:{},zagr:{p:0,o:0}});if(m.szuka)m.rank=doRangi(m)&&!rankLimit(m);start0(m);
  if(m.szuka&&rankLimit(m))for(const s of['p','o'])wyslij(m,s,{info:`Ten mecz jest towarzyski: z tym samym rywalem do rankingu liczą się ${PARA.rank} mecze dziennie.`})}
 function start0(m){G.setS(null);G.PODST.p=true;G.PODST.o=m.bot!=='trudny';G.newGame(m.talie.p,m.talie.o);G.PODST.p=G.PODST.o=false;const S=G.S;S.gracze={p:m.uid.p&&KONTA[m.uid.p]?publiczne(m.uid.p,KONTA[m.uid.p]):null,o:m.uid.o&&KONTA[m.uid.o]?publiczne(m.uid.o,KONTA[m.uid.o]):null};S.tryb=m.bot?'bot':m.rank?'rank':m.szuka?'tow':'stol';G.takeFx();G.setS(null);S.log=[];m.S=S;m.log={p:[],o:[]};m.got={p:false,o:!!m.bot};m.ack={p:false,o:false};m.t0=Date.now();rozeslij(m)}
 // ---------- http ----------
@@ -339,6 +342,7 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
    const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});const za=zaDuzo(UID,IP);if(za)return json(res,{blad:za});if(M.get(m.kod)!==m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});m.talie.o=t;m.uid.o=UID;(m.ip??={}).o=IP;const tk=token();m.tok.o=tk;T.set(tk,{m,side:'o'});json(res,{t:tk,kod:m.kod});start(m);return}
   const g=T.get(b.t);if(!g)return json(res,{blad:'Nie ma takiego stołu.'});
   if(u.pathname==='/api/ruch'){if(!g.m.S)return json(res,{blad:'Rywal jeszcze nie dołączył.'});const a=String(b.a),tura=g.m.S.turn,e=ruch(g.m,g.side,a,b.args);if(!e&&!['mull','closeVote'].includes(a)){(g.m.ruszyl??={})[g.side]=tura;if(g.m.leni)g.m.leni[g.side]=0}return json(res,e?{blad:e}:{ok:true})}
+  if(u.pathname==='/api/emotka')return json(res,emotka(g.m,g.side,String(b.k))?{ok:true}:{ok:false});
   if(u.pathname==='/api/rewanz'){const e=rewanz(g.m,g.side);return json(res,e?{blad:e}:{ok:true})}
   if(u.pathname==='/api/wyjdz'){koniec(g.m,g.side);return json(res,{ok:true})}
   json(res,{blad:'Nie ma takiego adresu.'},404)

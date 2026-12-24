@@ -12,16 +12,16 @@ ZAKAZ = re.compile(r'gwałt|aborc|in vitro|azyl|ukrai|partnersk|pedof|zabi|śmie
 ADR = re.compile(r'^(pan|pani|panie|panowie|marszalku|marszalek|wysoka|wysoki|izbo|sejmie|szanowny|szanowna|szanowni|szanowne|panstwo|poslowie|poslanki|ministrze|minister|premierze|premier|prezydencie|i|oraz|drodzy|rodacy|kolezanki|koledzy|nieobecny|ponownie)$')
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', unicodedata.normalize('NFKD', s.lower().replace('ł', 'l')).encode('ascii', 'ignore').decode())
 
-def speeches(folder, mp):
+def speeches(folder, mp, naj=1500, min_s=25, dzien='*'):
     out = []
-    for f in sorted(glob.glob(folder + '/*.json')):
+    for f in sorted(glob.glob(f'{folder}/{dzien}.json')):
         d = json.load(open(f))
         for s in d['statements']:
             if s.get('mp') != mp or s['unspoken'] or not s['start'] or not s['end']: continue
             a, b = (datetime.fromisoformat(x).replace(tzinfo=W) for x in (s['start'], s['end']))
             sec = (b - a).total_seconds()
             v = next((v for v in d['videos'] if datetime.fromisoformat(v['start']).replace(tzinfo=W) - timedelta(minutes=2) <= a), None)
-            if v and 25 <= sec <= 1500: out.append({'date': d['date'], 'num': s['num'], 'a': a, 'b': b, 'sec': sec, 'link': v['link'], 'text': s['text'], 'fn': s['function'], 'name': s.get('name') or ''})
+            if v and min_s <= sec <= naj: out.append({'date': d['date'], 'num': s['num'], 'a': a, 'b': b, 'sec': sec, 'link': v['link'], 'text': s['text'], 'fn': s['function'], 'name': s.get('name') or ''})
     return out
 
 def fetch(sp, path):
@@ -98,6 +98,8 @@ def main():
                 if ds is not None and ds >= 3:
                     ctx = st[ds - 3:ds]
                     k = next((q for q in range(len(words) - 1, max(len(words) - 40, 3), -1) if nw[q].startswith('dziekuj') and sum(1 for x in nw[q - 3:q] if x in ctx) >= 2 and words[q].start - words[q - 1].end < 1.5), None)
+                # dwa „dziękuję” z rzędu: drugie mówi już prowadzący obrady
+                if k is not None: k = next((q for q in range(max(0, k - 3), k) if nw[q].startswith('dziekuj')), k)
                 if k is not None:
                     j = k
                     while j + 1 < len(words) and j - k < 2 and words[j + 1].start - words[j].end < .4 and re.search(r'bardzo|panstwu|uprzejmie|za', norm(words[j + 1].word)): j += 1
@@ -113,4 +115,4 @@ def main():
         for f in glob.glob(f'{work}/{mp}-*.wav'): os.remove(f)
         rep[mp] = {'fraza': want, 'ma': got, 'inne': [c[0] for c in cand[1:8]], 'wystapien': len(sp)}; json.dump(rep[mp], open(f'{work}/mp-{mp}.json', 'w'), ensure_ascii=False); print(mp, json.dumps(rep[mp], ensure_ascii=False), flush=True)
     json.dump(rep, open(work + '/raport.json', 'w'), ensure_ascii=False, indent=1)
-main()
+if __name__ == '__main__': main()
