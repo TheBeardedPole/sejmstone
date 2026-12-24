@@ -108,8 +108,8 @@ const paraDzis=(uid,ryw)=>{const k=KONTA[uid];if(!k.pary||k.pary.d!==dzis())k.pa
 const doRangi=m=>!!(m.szuka&&m.uid.p&&m.uid.o&&KONTA[m.uid.p]&&KONTA[m.uid.o]&&!testuje(m.uid.p)&&!testuje(m.uid.o));
 const rankLimit=m=>doRangi(m)&&paraDzis(m.uid.p,m.uid.o).r>=PARA.rank;
 function bezNagrody(m,s,uid,ryw,grane){if(!grane)return'Mecz skończył się przed pierwszym głosowaniem. Bez nagrody.';
- if(Date.now()-(m.t0||0)<MINMIN*6e4||m.zagr&&m.zagr[s]<MINKART)return`Bez nagrody: dostaje się ją za mecz od ${MINMIN} minut, w którym zagrasz co najmniej ${MINKART} karty.`;
- if(paraDzis(uid,ryw).n>=PARA.nagrody)return ryw?`Bez nagrody: z tym samym rywalem nagrody są za ${PARA.nagrody} meczów dziennie.`:`Bez nagrody: z gośćmi bez konta nagrody są za ${PARA.nagrody} meczów dziennie. Zalogowany znajomy ma osobny limit.`;
+ if(Date.now()-(m.t0||0)<MINMIN*6e4||m.zagr&&m.zagr[s]<MINKART)return`Bez diet i punktów: dostaje się je za mecz od ${MINMIN} minut, w którym zagrasz co najmniej ${MINKART} karty.`;
+ if(paraDzis(uid,ryw).n>=PARA.nagrody)return ryw?`Bez diet i punktów: z tym samym rywalem nagrody są za ${PARA.nagrody} meczów dziennie.`:`Bez diet i punktów: z gośćmi bez konta nagrody są za ${PARA.nagrody} meczów dziennie. Zalogowany znajomy ma osobny limit.`;
  return''}
 // wynik idzie na dysk od razu, razem z listą meczów bez tego jednego: po awarii ani się nie cofnie, ani nie policzy drugi raz
 function rozlicz(m,zwyc){if(m.rozl||!m.S)return;rozlicz0(m,zwyc);zapisz();zapiszMecze()}
