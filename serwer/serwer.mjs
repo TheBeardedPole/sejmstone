@@ -53,7 +53,7 @@ function opinia(req,uid,b){const ip=String(req.headers['x-forwarded-for']||req.s
  fs.appendFileSync(f,JSON.stringify({kiedy:new Date().toISOString(),nick:k?k.nick:null,zap:zaproszenia()[kodZ(req.headers['x-zaproszenie'])]||null,rodzaj:String(b.rodzaj||'').slice(0,20),tekst,gdzie:String(b.gdzie||'').slice(0,300),ua:String(req.headers['user-agent']||'').slice(0,160)})+'\n',{mode:0o600});return{ok:true}}
 const hmac=s=>crypto.createHmac('sha256',CFG.sekret).update(s).digest('hex');
 const ciastka=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim().split('=')).filter(x=>x[0]));
-const kto=req=>{const h=req.headers.authorization||'';const s=SESJE[h.startsWith('Bearer ')?h.slice(7):ciastka(req).ss];return s&&s.do>Date.now()&&KONTA[s.uid]?s.uid:null};
+const kto=req=>{const h=req.headers.authorization||'';const s=SESJE[h.startsWith('Bearer ')?h.slice(7):ciastka(req).ss];if(!s||!(s.do>Date.now())||!KONTA[s.uid])return null;if(s.do-Date.now()<80*864e5){s.do=Date.now()+90*864e5;brudne=true}return s.uid}; // kto gra, tego sesja się przedłuża
 function konto(uid,nick){if(!KONTA[uid]){let n=(nick||'Poseł').slice(0,20),k=1;const zajete=new Set(Object.values(KONTA).map(x=>x.nick.toLowerCase()));while(zajete.has((k>1?n+k:n).toLowerCase()))k++;
   KONTA[uid]={nick:k>1?n+k:n,r:EKO.start,w:0,l:0,d:0,diety:EKO.paczka,mandat:0,karty:[],od:Date.now()};brudne=true}return KONTA[uid]}
 function sesja(uid){const t=token();SESJE[t]={uid,do:Date.now()+90*864e5};brudne=true;return t}
@@ -63,8 +63,10 @@ const powrot=z=>{const F=FRONTY();return z&&F.some(f=>z===f||z.startsWith(f.repl
 const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''));res.writeHead(302,{Location:z+'#ss='+t});res.end()};
 const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k),ri:rangaI(k),gw:wRandze(k),gwMax:GW,w:k.w,l:k.l});
 function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>gwiazdki(b[1])-gwiazdki(a[1])||b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}
+// odcisk kolekcji: każda odebrana nagroda go zmienia, więc drugi klik i nieaktualna karta przeglądarki nie odbiorą następnej
+const stanK=k=>`${k.karty.length}.${k.ks||0}`,nieakt=(uid,b)=>b.stan!=null&&b.stan!==stanK(KONTA[uid])?{blad:'Ta nagroda jest już odebrana. Konto odświeżone.',stary:true,ja:ja(uid)}:null;
 function ja(uid){const k=KONTA[uid];const brak=PULA.filter(d=>!k.karty.includes(d.id));
- return{...publiczne(uid,k),bw:k.bw||0,test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{para:PARA.nagrody,minMecz:MINMIN,minKart:MINKART,bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
+ return{...publiczne(uid,k),bw:k.bw||0,bl:k.bl||0,stan:stanK(k),test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{para:PARA.nagrody,minMecz:MINMIN,minKart:MINKART,bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
 function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};if(!PULA.some(d=>!k.karty.includes(d.id)))return{blad:'Masz już wszystkie karty z paczek.'};
  k.diety-=EKO.paczka;const out=losuj(k);brudne=true;return{karty:out,ja:ja(uid)}}
 function losuj(k){let brak=PULA.filter(d=>!k.karty.includes(d.id));const out=[];
@@ -81,11 +83,11 @@ function kadKrok(k,n){const typ=KAD.typ(n),brak=PULA.filter(d=>!k.karty.includes
  if(typ==='diety')return{typ,ile:KAD.diety};
  for(const r of RZAD[typ]){const P=brak.filter(d=>d.rar===r);if(P.length)return{typ:'wybor',rar:r,karty:P.map(d=>d.id)}}
  return typ==='leg'?{typ:'mandat',ile:KAD.mandat}:{typ:'diety',ile:KAD.diety}}
-function kadStan(k){const s=k.ks||0,p=k.kp||0,n=s+1;return{p,s,n,od:kadProg(s),do:kadProg(n),gotowe:p>=kadProg(n),teraz:kadKrok(k,n),plan:Array.from({length:8},(_,i)=>({n:n+i,typ:KAD.typ(n+i),do:kadProg(n+i)})),pkt:KAD.pkt}}
+function kadStan(k){const s=k.ks||0,p=k.kp||0,n=s+1;return{p,s,n,od:kadProg(s),do:kadProg(n),gotowe:p>=kadProg(n),teraz:kadKrok(k,n),plan:Array.from({length:8},(_,i)=>{const x=kadKrok(k,n+i);return{n:n+i,typ:x.typ==='wybor'?(x.rar==='legendary'?'leg':x.rar):x.typ,do:kadProg(n+i)}}),pkt:KAD.pkt}}
 function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kadProg(n))return{blad:'To posiedzenie jeszcze trwa. Brakuje punktów.'};const x=kadKrok(k,n);let karty=[],info='';
  if(x.typ==='paczka')karty=losuj(k);
  else if(x.typ==='diety'){k.diety+=x.ile;info=`+${x.ile} diet`}
- else if(x.typ==='mandat'){k.mandat+=x.ile;info=`Legenda +${x.ile}`}
+ else if(x.typ==='mandat'){k.mandat+=x.ile;info=`Ultralegenda +${x.ile}`}
  else if(x.typ==='wybor'){const id=x.karty.find(q=>String(q)===wybor);if(id==null)return{blad:'Wybierz kartę.'};k.karty.push(id);karty=[id]}
  else if(x.typ==='klucz'){if(!x.kluby.includes(wybor))return{blad:'Wybierz klub.'};for(const d of LEG.filter(d=>d.c===wybor))for(const id of[d.id,...ZEST.filter(z=>z.leg===d.i).map(z=>z.id)])if(!k.karty.includes(id)){k.karty.push(id);karty.push(id)}}
  k.ks=n;brudne=true;return{karty:karty.length?karty:undefined,info,ja:ja(uid)}}
@@ -93,7 +95,7 @@ function kadOdbierz(uid,wybor){const k=KONTA[uid],n=(k.ks||0)+1;if((k.kp||0)<kad
 const TESTOK=()=>CFG.test_karty??!!CFG.biala_lista;
 const testuje=uid=>!!(uid&&KONTA[uid]&&KONTA[uid].test&&TESTOK());
 const maKlub=(uid,c)=>!MALE.has(c)||testuje(uid)||!!(uid&&LEG.some(d=>d.c===c&&KONTA[uid].karty.includes(d.id)));
-const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'legenda tego klubu (mały klub odblokujesz też na 2. posiedzeniu Kadencji)'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
+const maKarty=(uid,t)=>testuje(uid)?null:typeof t==='string'?(maKlub(uid,t)?null:{n:'ultralegenda tego klubu. Jego gotową talię odblokujesz na 2. posiedzeniu Kadencji'}):(t.ids.map(i=>G.D[i]).find(d=>DOZDOBYCIA.has(d.id)&&!(uid&&KONTA[uid].karty.includes(d.id)))||null);
 // rozliczenie meczu: raz, gdy jest wynik albo ktoś wyszedł po pierwszym głosowaniu
 // dziennik meczów: jedna linia na mecz, czyta go serwer/deploy/porzucenia.sh (wzorce wychodzenia z meczów z tym samym rywalem)
 const DZIENNIK=path.join(DANE,'mecze.jsonl');
@@ -292,9 +294,9 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
   if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
    if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/test'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});if(!TESTOK())return json(res,{blad:'Tryb testowy jest wyłączony.'});KONTA[UID].test=!!b.on;brudne=true;return json(res,{ja:ja(UID)})}
-  if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,paczka(UID))}
-  if(u.pathname==='/api/kadencja'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,kadOdbierz(UID,b.wybor==null?null:String(b.wybor)))}
-  if(u.pathname==='/api/legenda'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,wezLegende(UID,String(b.id)))}
+  if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||paczka(UID))}
+  if(u.pathname==='/api/kadencja'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||kadOdbierz(UID,b.wybor==null?null:String(b.wybor)))}
+  if(u.pathname==='/api/legenda'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||wezLegende(UID,String(b.id)))}
   if(u.pathname==='/api/nowy'||u.pathname==='/api/dolacz'||u.pathname==='/api/szukaj'){const t0=talia(b.talia);if(t0){const brak=maKarty(UID,t0);if(brak)return json(res,{blad:UID?`Nie masz jeszcze karty: ${brak.n}.`:'Tą talią zagrasz po zalogowaniu. Talie podstawowe są dla każdego.'})}}
   if(u.pathname==='/api/szukaj'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});
    if(UID)for(const g of[...T.values()])if(g.m.uid&&g.m.uid[g.side]===UID&&!g.m.S&&g.m.szuka)koniec(g.m,g.side);
