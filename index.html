@@ -1672,6 +1672,18 @@ html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
 @media(max-width:900px){#cofnij{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 html body .cichy{background:none;color:#a9b6d6;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-left:10px;padding:0 10px}html body .cichy:hover{color:#ff9aa5}
 html body #deckp .nzap{display:inline-block;margin-left:10px;font:600 12.5px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:var(--t-wp)}html body #deckp .nzap[hidden]{display:none}
+html body .wr .gra#grajBtn,html body .wr .gra.czl{width:auto;min-width:min(292px,84vw);padding-inline:20px;z-index:8}
+.dact{display:flex;flex-direction:column;gap:8px}.dact button{flex:1 1 auto}html body .dact .ghost{padding:0 10px;font-size:14.5px}
+.dsav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dsav button{min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body .dsav button.on{border-color:#f4f7ff}
+@media(min-width:901px){
+ html body #deckp{top:0;max-height:calc(100vh - var(--dt,24px) - 20px);overflow:auto;scrollbar-width:thin;scrollbar-color:#33436b transparent}
+ html body #deckp>*{flex:none}html body #deckp .dl{max-height:none;flex:1 1 auto;min-height:112px;scrollbar-width:thin;scrollbar-color:#33436b transparent}
+ html body #deckp .dact{position:sticky;bottom:-14px;z-index:2;margin:0 -14px;padding:10px 14px;background:#0d1529}html body #deckp .dact:last-child{margin-bottom:-14px}
+ html body #deckp .dsav{max-height:84px;overflow:auto;scrollbar-width:thin;scrollbar-color:#33436b transparent}
+ html body .panel.wide:has(.coll)>p{max-width:none;margin:8px 0 4px}
+ body:has(#ov:not([hidden]) .coll) #cofnij{left:calc(50% - 170px);max-width:calc(100vw - 400px)}
+}
+@media(min-width:901px) and (max-height:860px){html body #deckp{gap:7px;padding-block:10px}html body #deckp .curve{height:46px}html body #deckp .dsav{max-height:40px}}
 </style>
 </head>
 <body>
@@ -3872,9 +3884,12 @@ function renderDeck(){
   <div class="curve">${cur.map((n,k)=>`<div><span>${n}</span><i style="height:${n/mx*44}px"></i><span>${k===7?'8+':k+1}</span></div>`).join('')}</div>
   ${C.msg?`<div class="warn" role="status">${esc(C.msg)}</div>`:''}${ds.length&&!bl.length?`<div class="tbl ok" role="status"><b>Talia gotowa do gry</b>${esc(zap)}</div>`:(zap?`<div class="tbl ok" role="status">${esc(zap)}</div>`:'')+bledyHtml(bl)}
   <div class="dl">${ds.map(d=>`<div class="dr r-${d.rar}${zle.has(d.i)?' zla':''}" data-dk="${d.i}" style="--club:${d.spell?'#b38a4a':CC[d.c]}"><span class="mc">${d.cost}</span><span class="th">${art(d)}</span><button class="dn" data-dinfo="${d.i}" aria-label="Pokaż kartę: ${esc(d.n)}">${esc(d.n)}</button><button data-dr="${d.id}" aria-label="Usuń: ${esc(d.n)}">×</button></div>`).join('')||'<p class="dmeta">Klikaj karty po lewej, żeby je dodać.</p>'}</div>
-  <div class="row"><button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button><button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
-  <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}<button class="ghost" id="dClear" ${ds.length||ed>=0?'':'disabled'}>${ed>=0?'Nowa talia':'Wyczyść'}</button></div>
-  ${saved.length?`<div class="dmeta">Zapisane talie: ${saved.map((s,k)=>`<button class="ghost" data-load="${k}" style="min-height:36px;margin:4px 4px 0 0">${esc(s.n)}</button>`).join('')}</div>`:''}`}
+  <div class="dact"><div class="row"><button class="go" id="dPlay" ${ds.length&&!bl.length?'':'disabled'}>Graj tą talią</button><button class="ghost" id="dSave" ${ds.length?'':'disabled'}>Zapisz</button></div>
+  <div class="row">${ds.length<DECKN?'<button class="ghost" id="dFill">Uzupełnij resztę</button>':''}${ed>=0?'<button class="ghost" id="dKopia">Zapisz jako kopię</button>':''}${ed<0?`<button class="ghost" id="dClear" ${ds.length?'':'disabled'}>Wyczyść</button>`:''}</div></div>
+  ${saved.length?`<div class="dmeta dsav"><span>Zapisane talie</span>${ed>=0?'<button class="ghost" id="dClear">+ Nowa talia</button>':''}${saved.map((s,k)=>`<button class="ghost${k===ed?' on':''}" data-load="${k}">${esc(s.n)}</button>`).join('')}</div>`:''}`;panelWys()}
+// na komputerze panel talii sięga dokładnie do dołu okna, także zanim przewiniesz stronę: lista kart się przewija, przyciski zostają na wierzchu
+function panelWys(){const p=document.getElementById('deckp');if(p)p.style.setProperty('--dt',Math.max(24,Math.round(p.parentElement.getBoundingClientRect().top))+'px')}
+if(!window.__norender){document.getElementById('ov').addEventListener('scroll',panelWys,{passive:true});addEventListener('resize',panelWys)}
 function renderColl(){document.getElementById('ovp').innerHTML=collHtml();renderGrid();renderDeck()}
 function inspectHtml(i){
   const d=D[i];
