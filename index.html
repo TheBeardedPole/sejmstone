@@ -1759,15 +1759,26 @@ function riskOf(u,o){const d=D[u.d],t=tierOf(o);let k=u.mlod?null:d.risk,why='';
   if(!k&&!u.mlod&&!S.ponad[o]&&t.k==='krucha'&&d.c===t.small){k='bunt';why='Krucha koalicja: najmniejszy klub-gość głosuje jak Buntownik.'}
   let p=0,off='';if(k){if(k==='waga'&&maMin(o,'nowacka'))off='Bez prac domowych: nie ma z czego wagarować.';else if(u.safe)off='Pewny: nie losuje przy najbliższym głosowaniu.';else if(S.dysc[o])off='Dyscyplina partyjna: nikt nie losuje.';else p=(t.k==='spojna'||S.ponad[o])?1/6:1/3}
   const rep=!!(S.rep&&S.rep.by!==o);return{k,p,off,why,rep}}
-function voteOdds(){const sure={p:-(S.press.p||0),o:-(S.press.o||0)},risky={p:0,o:0};let dist=new Map([[(S.press.o||0)-(S.press.p||0),1]]);
-  for(const o of['p','o'])for(const u of units(o)){const v=voteOf(u,o),r=riskOf(u,o),sg=o==='p'?1:-1;
-    const pf=r.p,pa=r.rep?(1-pf)/2:0,pok=1-pf-pa;
-    if(pf||pa)risky[o]+=v;else sure[o]+=v;
-    const out=[[sg*v,pok]];if(pf)out.push([r.k==='bunt'?-sg*v:0,pf]);if(pa)out.push([0,pa]);
-    const nd=new Map();for(const[d,q]of dist)for(const[dv,pq]of out)if(pq>0)nd.set(d+dv,(nd.get(d+dv)||0)+q*pq);dist=nd}
-  const kd=kohN('p')-kohN('o');sure.p+=kohN('p');sure.o+=kohN('o');if(kd){const nd=new Map();for(const[d,q]of dist)nd.set(d+kd,q);dist=nd}
-  let win=0,tie=0;for(const[d,q]of dist){if(d>0)win+=q;else if(d===0)tie+=q}
-  return{sure,risky,win,tie,lose:Math.max(0,1-win-tie)}}
+// co liczy się na tablicy, gdyby głosowano teraz: bez posłów, których wyłączą własne utajnione (cudzych nie zdradza), i ze zmianą barw Pawłowskiej
+function naTablicy(){const n=turnsToVote(),E=units('o'),moje=S.sec.p||[],bez=new Set(),barwy=new Set(),sum={p:kohN('p'),o:kohN('o')},pr={p:S.press.p||0,o:S.press.o||0};
+  if(moje.includes('s_imie')&&(n===1||n===2&&S.cur==='o'))for(const u of E)if(u.ent===(S.cur==='o'?S.turn:S.turn-1))bez.add(u);
+  if(moje.includes('s_kibel')){const K=E.filter(u=>!bez.has(u)).sort((a,b)=>voteOf(b,'o')-voteOf(a,'o'))[0];if(K)bez.add(K)}
+  for(const o of['p','o'])for(const u of units(o))if(!bez.has(u))sum[o]+=voteOf(u,o);
+  for(const o of['p','o'])for(const u of units(o)){if(bez.has(u)||!isN(u,'Monika Pawłowska'))continue;const w=other(o),v=voteOf(u,o);if(sum[w]-pr[w]>sum[o]-v-pr[o]){sum[o]-=v;sum[w]+=v;barwy.add(u)}}
+  return{bez,barwy,p:Math.max(0,sum.p-pr.p),o:Math.max(0,sum.o-pr.o)}}
+// szansa na wygraną, gdyby głosowano teraz: te same zasady co doVote. Stan: [moje, rywala, które Pawłowskie przyszły, wolna powtórka Polski 2050, prawdopodobieństwo]
+function voteOdds(){const{bez,barwy}=naTablicy(),pr={p:S.press.p||0,o:S.press.o||0},baza=[kohN('p'),kohN('o')],sure={p:baza[0]-pr.p,o:baza[1]-pr.o},risky={p:0,o:0},paw=[];let L=[[0,0,0,0,1]];
+  for(const o of['p','o']){const j=o==='p'?0:1,U=units(o),tech=U.filter(u=>cOf(u)==='Polska2050').length>=3;L.forEach(s=>{s[3]=tech?1:0});
+    for(const u of U){if(bez.has(u))continue;const v=voteOf(u,o),r=riskOf(u,o),pf=r.p,q=r.rep?.5:1,los=pf||r.rep,ip=isN(u,'Monika Pawłowska')?paw.push([j,v]):0;
+      (los?risky:sure)[barwy.has(u)?other(o):o]+=v;if(!los&&!ip){baza[j]+=v;continue}
+      const m=new Map(),dod=(s,k,w,t,x)=>{if(!(x>0))return;const y=[s[0],s[1],s[2],t,s[4]*x];if(k>=0)y[k]+=w;const id=y.slice(0,4).join(),z=m.get(id);z?z[4]+=y[4]:m.set(id,y)};
+      for(const s of L){const ok=(x,t)=>{dod(s,ip?2:j,ip?1<<ip-1:v,t,x*q);dod(s,-1,0,t,x*(1-q))},nie=(x,t)=>dod(s,r.k==='bunt'?1-j:-1,v,t,x);
+        ok(1-pf,s[3]);if(s[3]&&pf){ok(pf*(1-pf),0);nie(pf*pf,0)}else nie(pf,s[3])}
+      L=[...m.values()]}}
+  let win=0,tie=0;for(const[a,b,mk,,q]of L){const x=[baza[0]+a,baza[1]+b],P=paw.filter((_,k)=>mk>>k&1);for(const[j,v]of P)x[j]+=v;
+    for(const[j,v]of P)if(x[1-j]-(j?pr.p:pr.o)>x[j]-v-(j?pr.o:pr.p)){x[j]-=v;x[1-j]+=v}
+    const np=Math.max(0,x[0])-pr.p,no=Math.max(0,x[1])-pr.o;let d=Math.max(0,np)-Math.max(0,no);if(!d&&S.dogr)d=np-no;if(d>0)win+=q;else if(!d)tie+=q}
+  return{sure,risky,win,tie,lose:Math.max(0,1-win-tie),bez,barwy}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
@@ -2750,20 +2761,18 @@ function doVote(){
   const imie={};for(const o of['p','o']){const lt=S.cur===o?S.turn:S.turn-1,F=units(o).filter(u=>u.ent===lt);if(F.length&&secHit(other(o),'s_imie')){imie[o]=new Set(F);log(()=>`Głosowanie imienne: ${F.length} ${ja(o)?'z twoich posłów':'z posłów rywala'} nie głosuje.`)}}
   const kibel={};for(const o of['p','o']){const K=units(o).filter(u=>!(imie[o]&&imie[o].has(u))).sort((a,b)=>voteOf(b,o)-voteOf(a,o))[0];if(K&&secHit(other(o),'s_kibel')){kibel[o]=K;log(`Zatrzaśnięty w kiblu: ${nm(K)} nie zdąża na głosowanie.`)}}
   for(const o of['p','o']){
-    const t=tierOf(o),half=t.k==='spojna'||S.ponad[o];let tech=units(o).filter(u=>cOf(u)==='Polska2050').length>=3;
-    const rep=S.rep&&S.rep.by!==o;
+    let tech=units(o).filter(u=>cOf(u)==='Polska2050').length>=3;
     for(const u of units(o)){
-      const d=D[u.d],val=voteOf(u,o);let risk=u.mlod?null:d.risk;
-      if(!S.ponad[o]&&t.k==='krucha'&&d.c===t.small&&!risk&&!u.mlod)risk='bunt';
+      const d=D[u.d],val=voteOf(u,o),{k:risk,p:ryz,rep}=riskOf(u,o); // to samo ryzyko, które widać na kaflu
       let st='ok';
       if(imie[o]&&imie[o].has(u)){R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st:'imie',swing:false,parts:voteParts(u,o)});continue}
       if(kibel[o]===u){R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st:'kibel',swing:false,parts:voteParts(u,o)});continue}
-      if(risk&&!u.safe&&!S.dysc[o]&&Math.random()<(half?1/6:1/3)){st=risk==='waga'?'abs':'reb';if(tech){tech=false;if(Math.random()>=(half?1/6:1/3))st='ok';log('Problemy techniczne: rzut ryzyka powtórzony.')}}
+      if(ryz&&Math.random()<ryz){st=risk==='waga'?'abs':'reb';if(tech){tech=false;if(Math.random()>=ryz)st='ok';log('Problemy techniczne: rzut ryzyka powtórzony.')}}
       if(rep&&st==='ok'&&rnd(2))st='abs';
-      R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st,rk:!!(risk&&!u.safe&&!S.dysc[o]||rep),k:risk,swing:d.swing&&!u.sil,parts:voteParts(u,o)});
+      R.rows[o].push({u:u.u,c:cOf(u),n:d.n,val,st,rk:!!(ryz||rep),k:risk,swing:d.swing&&!u.sil,parts:voteParts(u,o)});
       if(st==='ok')R.sum[o]+=val;else if(st==='reb')R.sum[other(o)]+=val}
     const kn=kohN(o);if(kn){R.sum[o]+=kn;R.koh=R.koh||{};R.koh[o]=kn;log(()=>`Szorstka przyjaźń: ${ja(o)?'dostajesz':'przeciwnik dostaje'} +${kn} głosy.`)}}
-  for(const o of['p','o'])R.rows[o].forEach((r,j)=>{const u=units(o)[j];if(!u||!isN(u,'Monika Pawłowska')||r.st!=='ok')return;const w=other(o),without=R.sum[o]-r.val;if(R.sum[w]>without){R.sum[o]-=r.val;R.sum[w]+=r.val;r.st='reb';r.flip=true;log('Pawłowska zmienia barwy i głosuje z prowadzącymi.')}});
+  for(const o of['p','o'])R.rows[o].forEach((r,j)=>{const u=units(o)[j];if(!u||!isN(u,'Monika Pawłowska')||r.st!=='ok')return;const w=other(o),without=R.sum[o]-r.val;if(R.sum[w]-S.press[w]>without-S.press[o]){R.sum[o]-=r.val;R.sum[w]+=r.val;r.st='reb';r.flip=true;log('Pawłowska zmienia barwy i głosuje z prowadzącymi.')}});
   for(const o of['p','o'])R.sum[o]=Math.max(0,R.sum[o]);
   const netto={p:R.sum.p-S.press.p,o:R.sum.o-S.press.o};
   for(const o of['p','o'])if(S.press[o]){const n=Math.min(S.press[o],R.sum[o]);R.press=R.press||{};R.press[o]=n;R.sum[o]-=n}
@@ -3336,7 +3345,7 @@ function unitHtml(u,o){
   // jedno słowo między liczbami: Ad vocem (w turze wejścia z zieloną ramą) albo Polemika; Milczek i ryzyko mają pierwszeństwo
   const slw=taunt(u)||riskOf(u,o).k?'':hasAdv(u)?'adv':hasPol(u)?'pol':'';if(slw)cls.push('ma-'+slw);if(slw==='adv'&&u.fresh&&u.can)cls.push('teraz');
   const ic=[elusive(u)?'ochr':'',hasPol(u)&&slw!=='pol'?'pol':'',hasAdv(u)&&slw!=='adv'?'adv':'',hasMil(u)&&!taunt(u)?'mil':'',u.imm?'imm':''].filter(Boolean);
-  const rk=riskOf(u,o),rkT=rk.k?`${RISK[rk.k][0]}: ${rk.p?`${Math.round(rk.p*100)}% szansy, że ${rk.k==='waga'?'nie przyjdzie na głosowanie':'zagłosuje z rywalem'}.`:rk.off}${rk.why?' '+rk.why:''}`:'';
+  const rk=riskOf(u,o),zm=isN(u,'Monika Pawłowska')&&bill()&&naTablicy().barwy.has(u);let rkT=rk.k?`${RISK[rk.k][0]}: ${rk.p?`${Math.round(rk.p*100)}% szansy, że ${rk.k==='waga'?'nie przyjdzie na głosowanie':'zagłosuje z rywalem'}.`:rk.off}${rk.why?' '+rk.why:''}`:'';if(zm)rkT=`Zmiana barw: gdyby głosowano teraz, zagłosuje z rywalem, bo prowadzi.${rkT?' '+rkT:''}`;
   const attr=tgt?`data-t="${u.u}"`:mine?`data-a="${u.u}"`:'';
   // Polemika: przy wyborze celu widać od razu, kto nie odda, i dlaczego
   const pa=tgt&&!mine&&tm.kind==='atk'?findU(tm.uid):null,pAtk=pa&&hasPol(pa)?pa:null,pOk=pAtk&&(d.sp||0)<(D[pAtk.d].sp||0);
@@ -3345,7 +3354,7 @@ function unitHtml(u,o){
   ${vote!==A?`<span class="vc${vote<A?' dn':''}" title="Przy tej ustawie daje ${vote} zamiast ${A}: ${esc(voteParts(u,o).slice(atkParts(u,o).length).map(x=>x[0]+' '+(x[1]>0?'+':'−')+Math.abs(x[1])).join(', '))}">${BALLOT}${vote<0?'−'+-vote:vote}</span>`:''}
   <span class="por">${u.mlod||u.trl?`<span class="ph mpc" style="--mp:url(${u.trl?'troll-'+u.trl:'sawicki-'+u.mlod}.webp);--sps:100% 100%;background-position:50% 50%,50% 50%;--sc:${TLO[d.c]}"></span>`:art(d)}</span>${(k=>k!=='niez.'&&CC[k]?`<span class="cbg" title="Klub: ${esc(CN[k])}" style="background-image:url(zn-${k}.webp)"></span>`:'')(cOf(u))}<span class="cn">${!u.nick&&d.star==='gduo'?'<span class="dlugi">Dynamic </span>Gduo':esc(u.nick||(d.tok&&!d.star?d.n:d.n.split(' ').pop()))}${u.mlod?" ’"+SAWROK[u.mlod].slice(2):''}</span>
   ${slw?`<span class="slw k-${slw}" title="${esc(KWD[slw][0]+': '+KWD[slw][1])}">${kic(slw)}${KWD[slw][0]}</span>`:''}${ic.length?`<span class="ics">${ic.map(k=>`<i class="k-${k}" title="${KWD[k][0]}">${kic(k)}</i>`).join('')}</span>`:''}
-  ${u.pk&&marsz(u.pk.o)&&u.pk.o!==o?`<span class="pkb" title="Przywołanie do porządku: ${u.pk.n} z 3. Po trzecim poseł idzie do domu.">${['I','II'][u.pk.n-1]}<small> z III</small></span>`:''}${licz(u)}${isStar(u,'gduo')?`<i class="mgn"></i><span class="bojk"><span class="dlugi">Bójka po ${S.cur!==o?'tej turze':mine?'turze rywala':'twojej turze'}</span><span class="krotki">${S.cur!==o?'Zaraz bum':'Za turę'}</span></span>`:''}${rk.k?`<span class="rk ${rk.p?rk.k:'safe'}" title="${esc(rkT)}">${rk.p?`${RKI[rk.k]||''}${Math.round(rk.p*100)}%`:'Pewny'}</span>`:''}
+  ${u.pk&&marsz(u.pk.o)&&u.pk.o!==o?`<span class="pkb" title="Przywołanie do porządku: ${u.pk.n} z 3. Po trzecim poseł idzie do domu.">${['I','II'][u.pk.n-1]}<small> z III</small></span>`:''}${licz(u)}${isStar(u,'gduo')?`<i class="mgn"></i><span class="bojk"><span class="dlugi">Bójka po ${S.cur!==o?'tej turze':mine?'turze rywala':'twojej turze'}</span><span class="krotki">${S.cur!==o?'Zaraz bum':'Za turę'}</span></span>`:''}${zm?`<span class="rk bunt" title="${esc(rkT)}">Zmieni barwy</span>`:rk.k?`<span class="rk ${rk.p?rk.k:'safe'}" title="${esc(rkT)}">${rk.p?`${RKI[rk.k]||''}${Math.round(rk.p*100)}%`:'Pewny'}</span>`:''}
   ${pAtk?`<span class="polt${pOk?' ok':''}" title="Polemika: ${esc(D[pAtk.d].n)} ma ${D[pAtk.d].sp||0} wystąpień, ${esc(d.n)} ma ${d.sp||0}.">${pOk?'Bez kontry':'Odda cios'}<small>${d.sp||0} ${pOk?'<':'≥'} ${D[pAtk.d].sp||0}</small></span>`:''}
   <span class="a${A>d.atk?' up':A<d.atk?' dn':''}">${A}</span><span class="h${ranny(u)?' dmg':H>d.hp?' up':''}">${H}</span></div>`}
 // ryzyko na kaflu: drzwi = nie przyjdzie, strzałka w bok = zagłosuje z rywalem
@@ -3500,7 +3509,7 @@ if(matchMedia('(hover:hover)').matches){
   document.addEventListener('mouseover',e=>{if(drag&&drag.on)return;const el=e.target.closest(HOVSEL);if(el===hovEl)return;hideHov();if(!el||!document.getElementById('insp').hidden)return;hovEl=el;hovT=setTimeout(()=>{if(el.isConnected)showHov(el)},el.dataset.hh||el.dataset.koal?140:el.dataset.u?320:420)});
   addEventListener('scroll',hideHov,true)}
 
-function previewTally(){if(S.bn>=S.bills.length)return{p:0,o:0};const s=o=>Math.max(0,units(o).reduce((a,u)=>a+voteOf(u,o),0)+kohN(o)-(S.press[o]||0));return{p:s('p'),o:s('o')}}
+function previewTally(){if(S.bn>=S.bills.length)return{p:0,o:0};const{p,o}=naTablicy();return{p,o}}
 // ---------- sala: tablica, kluby, porządek obrad ----------
 const BALLOT='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12v6H2zM5 8V2h6v6M6.5 5l1.2 1.200L9.8 4"/></svg>';
 const PICON={tok:'<path d="M8 3a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3.5 14c0-3 2-4.5 4.5-4.500s4.5 1.5 4.5 4.500M13 3v4M11 5h4"/>',cwk:'<path d="M3 6h7a3 3 0 013 3v1h-3V9H3zM6 6V3M4 3h4M11.5 12.500v2"/>',rap:'<path d="M4 2h6l3 3v9H4zM6.5 7h4M6.5 9.500h4M6.5 12h2.5"/>',stol:'<path d="M5 2v7h6V2M5 9v5M11 9v5M5 5.500h6"/>',otw:'<path d="M8 13a5 5 0 115-5M13 4v4H9"/>',temat:'<path d="M2 6v4h3l5 3V3L5 6zM12.5 5.500q2 2.5 0 5"/>',chaos:'<path d="M9 1L4 9h4l-1 6 5-8H8z"/>',mown:'<path d="M3 6h10l-1.5 3h-7zM5 9l.5 5h5l.5-5M8 6V3"/>',lista:'<path d="M3 4l1 1 2-2M3 8.500l1 1 2-2M3 13l1 1 2-2M8 4h5M8 8.500h5M8 13h5"/>',dysc:'<path d="M8 2l5 2v4c0 3-2.5 5-5 6-2.5-1-5-3-5-6V4zM5.8 8l1.6 1.600L10.5 6.5"/>',pol:'<path d="M2 3h12v7H7l-3 3v-3H2z"/>',kamp:'<path d="M4 14V2l9 3-9 4"/>'};
@@ -3536,7 +3545,8 @@ function tabHtml(){
   const own=t=>(t%2===1)===(S.first==='p')?'p':'o';
   const pips=n>0?Array.from({length:n},(_,k)=>`<i class="${own(S.turn+k)}${k===0?' now':''}" title="Tura ${own(S.turn+k)==='p'?'twoja':'rywala'}"></i>`).join(''):'';
   const seg=(v,c)=>v>0?`<i class="${c}" style="flex:${v}"></i>`:'';
-  const note=o=>kohTxt(o)+[f.risky[o]?`${f.risky[o]} niepewne`:'',S.press[o]?`−${S.press[o]} kary`:''].filter(Boolean).join(', ');
+  const utaj=[...f.bez].reduce((s,u)=>s+voteOf(u,'o'),0);
+  const note=o=>kohTxt(o)+[o==='o'&&utaj>0?`−${utaj} utajnione`:'',f.risky[o]?`${f.risky[o]} niepewne`:'',S.press[o]?`−${S.press[o]} kary`:''].filter(Boolean).join(', ');
   return tabShell({soon:n!=null&&n<=2,tw:n===1?'<b class="cm">Czas mija</b><span>Głosowanie <br>po tej turze</span>':`<b>${n??''}</b><span>${turWord(n||0)==='turę'?'tura':turWord(n||0)} do <br>głosowania</span><div class="pips">${pips}</div>`,
     title:SJ.bills[b.k].t,ef:b.off?(TUT?'':'Weto: bez efektu'):EFF[b.eff][0],eft:b.off?'':EFF[b.eff][1],ei:b.off?'off':b.eff,p:P,o:O,
     seg:P+O?seg(Math.max(0,f.sure.p),'ps')+seg(f.risky.p,'pr')+seg(f.risky.o,'or')+seg(Math.max(0,f.sure.o),'os'):'',note:`<span>${note('p')}</span><span>${note('o')}</span>`,
