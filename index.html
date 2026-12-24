@@ -1714,6 +1714,11 @@ html body #bramka{background:radial-gradient(1200px 600px at 70% -10%,#16234a 0,
 html body #bramka .kp{flex:none;width:min(520px,100%)}#bramka .bpole{display:flex;gap:8px}html body #bramka .bpole input{flex:1;min-width:0;min-height:48px;font-size:17px}html body #bramka .bpole button{min-height:48px;padding:0 22px;font-size:17px}
 #bramka .bkr{display:flex;justify-content:center;flex:none;padding-top:26px;pointer-events:none}#bramka .bkr .card{flex:none;margin:0 6px}
 @media(max-height:520px){html body #bramka{gap:12px;padding-top:12px}#bramka .bzn strong{font-size:34px;margin:0}#bramka .bzn span,#bramka .bkr{display:none}}
+html body #deckp{box-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* karty do zdobycia: przygaszone, ale czytelne; plakietka z kłódką na dolnej krawędzi zamiast na napisach */
+html body .card.card.brak{filter:none}html body .card.card.brak>.fr{filter:saturate(.65) brightness(.68)}html body .card.card.brak>:is(.cost,.atk,.hp,.rzd,.deco){filter:brightness(.78)}
+html body .card.card.brak::after{top:auto;bottom:-16px;z-index:8;padding:5px 11px 5px 26px;border-radius:7px;background:#0a1022 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 7V5.2a3 3 0 0 1 6 0V7' fill='none' stroke='%23f4f7ff' stroke-width='1.8'/%3E%3Crect x='3.2' y='7' width='9.6' height='7' rx='1.4' fill='%23f4f7ff'/%3E%3C/svg%3E") 8px 50%/14px no-repeat;color:#f4f7ff;box-shadow:0 0 0 1.5px rgba(223,230,247,.55),0 3px 8px rgba(0,0,0,.6);font:800 12px/1.2 Archivo,sans-serif}
+html body .card.card.tb.brak>.tribe{visibility:hidden}
 </style>
 </head>
 <body>
