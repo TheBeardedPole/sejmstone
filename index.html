@@ -1971,7 +1971,7 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
  html body.ingame:not(.nohand) #netbar :is(span,em){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}html body.ingame #netbar span:not(:last-of-type){display:none!important}}
 @media (max-height:345px) and (orientation:landscape){html body.ingame .top #rulesBtn{display:none}html body.ingame #netbar:not([hidden]){top:76px}}
 /* ekran startowy na telefonie: pasek na dole zamiast przycisku na kaflach */
-.graj{display:contents}.graj>b{display:none}
+.graj{display:contents}.graj>b,.graj>.gop{display:none}
 @media(max-width:700px),(max-height:520px) and (max-width:1000px){
  html body .graj{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#0a1022;border-top:1px solid rgba(150,180,255,.35);box-shadow:0 -8px 24px rgba(0,0,0,.6)}
  html body .graj>b{display:block;grid-column:1/-1;font:800 14px/1.2 Archivo,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2042,6 +2042,20 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
 html body .mp .pvb.cel{padding:4px 7px;font-size:clamp(14px,calc(var(--mpw)*.2),22px);max-width:max(68px,calc(var(--mpw)*1.04));box-sizing:border-box;width:max-content;white-space:normal;text-align:center;animation:none}
 html body .mp .pvb.cel:is(.die,.long){font-size:clamp(11.5px,calc(var(--mpw)*.12),15px)}
 html body .mp .pvb.cel small{display:block;margin-top:2px;font:700 clamp(10.5px,calc(var(--mpw)*.1),13px)/1.1 Archivo,sans-serif}
+/* pasek startu: dwa przyciski obok siebie, pod nazwą moc klubu albo powód blokady, na końcu poziom komputera */
+@media(max-width:700px),(max-height:520px) and (max-width:1000px){
+ html body .graj .go.go.gra{min-width:0!important;grid-row:auto;order:2}
+ html body .graj .pozw{grid-column:1/-1;order:3}
+ html body .graj>.gop{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;grid-column:1/-1;font:500 13px/1.3 Archivo,sans-serif;text-align:center;color:#c3cde6}
+ html body .graj>.gop.zk{color:#ffd98a}
+ html body .ov:has(.wyb){padding-bottom:190px}}
+@media (max-height:520px) and (min-width:601px) and (max-width:1000px){html body .wr{position:static}html body .graj{grid-template-columns:repeat(3,minmax(0,1fr))}html body .graj>b{grid-column:auto;grid-row:auto;align-self:center;font-size:17px}html body .graj .go.go.gra{min-height:44px}html body .graj .pozw{grid-column:1;justify-content:flex-start}html body .graj>.gop{grid-column:2/-1;order:4;align-self:center}html body .ov:has(.wyb){padding-bottom:116px}}
+/* ranking na telefonie: długi nick łamie się zamiast rozpychać tabelę */
+@media(max-width:600px){html body #kontop table{table-layout:fixed}html body #kontop td{padding:4px;overflow-wrap:anywhere}html body #kontop td:first-child{width:32px;white-space:nowrap}html body #kontop td:nth-child(3){width:38%}html body #kontop td:last-child{width:62px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}html body #kontop .gwz{display:block}}
+/* Co nowego: strzałka mówi, że wpis się rozwija */
+html body .nowe summary small{flex:none}html body .nowe summary small::after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}html body .nowe details[open] summary small::after{transform:translateY(4px) rotate(225deg)}
+/* zasady i nowości: „Wróć” cały czas pod ręką, a nie dopiero na końcu */
+html body #ovp p:has(>[data-close]){position:sticky;bottom:10px;z-index:3;width:fit-content;margin-bottom:0}html body #ovp p>[data-close]{box-shadow:0 0 0 3px #0a1022,0 6px 18px rgba(0,0,0,.6)}
 @media (max-height:520px) and (orientation:landscape){html body.ingame .banner:has(button):not(:empty){gap:3px;padding:4px 9px 4px 8px;bottom:4px}}
 @media (max-height:520px) and (max-width:819px) and (orientation:landscape){html body.ingame :is(#n,.banner:not(:empty):not(:has(button))){width:150px}}
 </style>
@@ -4351,6 +4365,8 @@ function zostawTalie(txt){if(!niezapisana())return;const b={ids:[...C.ids],name:
 function wezTalie(k){const s=loadDecks()[k];if(!s)return;zostawTalie();const ids=s.ids.filter(id=>byId.has(id)),n=s.ids.length-ids.length;
   Object.assign(C,{ids,name:s.n,main:s.main||'',editing:k,org:talSyg(s),ok:'',msg:!n?'':n===1?'Z talii zniknęła karta, której nie ma już w grze. Dobierz inną.':MARTWE})}
 let view='start',rulesOpen=false,inspect=null;
+let ZASY=0; // gdzie był ekran, zanim otwarto zasady albo nowości
+function zasOtworz(k){const o=document.getElementById('ov');if(!rulesOpen)ZASY=o.hidden?0:o.scrollTop;rulesOpen=k;render();o.scrollTop=0}
 const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
 function toggleCard(i){
   const d=D[i];
@@ -4602,7 +4618,7 @@ const els=TUT?[...document.querySelectorAll('.tuth')]:[];let a=[...document.quer
 // każde otwarte okno ma jeden wpis w historii; od wierzchu: [nazwa, czy otwarte, jak zamknąć]
 const WARSTWY=[['opinia',()=>{const p=document.getElementById('opiniap');return!!p&&!p.hidden},()=>{document.getElementById('opiniap').hidden=true}],['ust',()=>USTOPEN,()=>ustOkno(false)],
  ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['konto',()=>KOPEN,()=>{KOPEN=false;KNOWE=null;kontoRender()}],['karta',()=>inspect!=null,()=>hideInspect()],
- ['coll',()=>view==='coll',()=>{view='start';render()}],['zasady',()=>!!rulesOpen,()=>{rulesOpen=false;render()}]];
+ ['coll',()=>view==='coll',()=>{view='start';render()}],['zasady',()=>!!rulesOpen,()=>{rulesOpen=false;render();document.getElementById('ov').scrollTop=ZASY}]];
 if(!window.__norender&&typeof history!=='undefined'){
   const otw=()=>WARSTWY.filter(w=>w[1]());let st=null,ile=0,czek=0; // ile: wpisy tej strony w historii, czek: czekamy na własne cofnięcie
   try{st=history.state}catch(e){}if(st&&st.sejm){ile=st.sejm;if((st.co||[]).includes('coll'))view='coll'} // odświeżenie w kolekcji zostawia cię w kolekcji
@@ -4700,7 +4716,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
       if(k==='zamknij'){ustOkno(false);return}if(k==='wyjdz'){ustOkno(false);wyjdzPytaj();return}
       if(k==='dzw1'||k==='dzw0'){MUTE=k==='dzw0';try{localStorage.setItem('sejmstone.mute',MUTE?'1':'0')}catch(x){}if(!MUTE)snd('turn');else if(GL){GL.pause();GL=null}}
       else if(POZIOMY[k])setPoziom(k);
-      else if(k==='tut'||k==='tut2'){ustOkno(false);tutStart(k==='tut2'?LEK1+1:0);return}else if(k==='zasady'){ustOkno(false);rulesOpen=true;render();return}
+      else if(k==='tut'||k==='tut2'){ustOkno(false);tutStart(k==='tut2'?LEK1+1:0);return}else if(k==='zasady'){ustOkno(false);zasOtworz(true);return}
       else if(k==='test'){netPost('test',{on:!(KONTO&&KONTO.test)}).then(j=>{if(j.ja)KONTO=j.ja;else if(j.blad)NETMSG=j.blad;ustOkno();if(!S)render()}).catch(()=>{});return}
       else if(k==='testtalie'){const a=loadDecks().filter(x=>!/^Test \d+%: /.test(x.n));let n=0;for(const t of TESTTALIE)if(!a.some(x=>x.n===t.n)){a.push({n:t.n,ids:[...t.ids],main:t.main});n++}saveDecks(a);b.textContent=n?`Dodano ${n}`:'Już są na liście';b.disabled=true;if(!S)render();return}
       else if(k==='opinia'){ustOkno(false);opiniaOkno();return}else if(k==='konto'){ustOkno(false);KOPEN=true;kontoRender();return}
@@ -4914,9 +4930,9 @@ document.addEventListener('click',e=>{
   if(el=q('[data-del-saved]')){usunTalie(+el.dataset.delSaved);return}
   if(el=q('[data-pick]')){const o=document.getElementById('ov'),y=o.scrollTop;setPick(el.dataset.pick);render();o.scrollTop=y;const f=document.querySelector('.dt.on');if(f)f.focus({preventScroll:true});return}
   if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
-  if(q('[data-nowe]')){try{localStorage.setItem('sejmstone.nowe',ZMIANY[0].id)}catch(x){}rulesOpen='nowe';render();document.getElementById('ov').scrollTop=0;return}
-  if(q('[data-rules]')||q('#rulesBtn')){rulesOpen=true;render();return}
-  if(q('[data-close]')){rulesOpen=false;render();return}
+  if(q('[data-nowe]')){try{localStorage.setItem('sejmstone.nowe',ZMIANY[0].id)}catch(x){}zasOtworz('nowe');return}
+  if(q('[data-rules]')||q('#rulesBtn')){zasOtworz(true);return}
+  if(q('[data-close]')){rulesOpen=false;render();document.getElementById('ov').scrollTop=ZASY;return}
   if(q('#ustBtn')){ustOkno(true);return}
   if(q('#graWroc')){graWroc();return}
   if(q('#graPorzuc')){try{localStorage.removeItem(GRAK)}catch(x){}render();return}
