@@ -2056,6 +2056,13 @@ html body .mp .pvb.cel small{display:block;margin-top:2px;font:700 clamp(10.5px,
 html body .nowe summary small{flex:none}html body .nowe summary small::after{content:"";display:inline-block;width:7px;height:7px;margin:0 3px 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}html body .nowe details[open] summary small::after{transform:translateY(4px) rotate(225deg)}
 /* zasady i nowości: „Wróć” cały czas pod ręką, a nie dopiero na końcu */
 html body #ovp p:has(>[data-close]){position:sticky;bottom:10px;z-index:3;width:fit-content;margin-bottom:0}html body #ovp p>[data-close]{box-shadow:0 0 0 3px #0a1022,0 6px 18px rgba(0,0,0,.6)}
+/* cele pod palec */
+html body.dotyk #tut .tb button{min-height:42px;min-width:64px}html body #tut:not(.kon) .tb [data-tut=koniec]{order:-1;margin-right:auto}
+html body.dotyk .card .ib::after{content:"";position:absolute;inset:-8px}
+html body.dotyk #deckp :is(#dName,#dMain,.dact button){min-height:44px}
+@media (max-height:520px) and (min-height:360px) and (orientation:landscape){
+ html body.ingame:not(:has(#netbar:not([hidden]))) .top .ghost{min-height:44px}
+ html body.ingame .agenda{width:126px;top:calc((100dvh - var(--hv))/2 - 20px)}html body.ingame .hist{grid-template-columns:repeat(3,1fr);gap:6px}html body.ingame .hist>span:nth-child(n+4){display:none}}
 @media (max-height:520px) and (orientation:landscape){html body.ingame .banner:has(button):not(:empty){gap:3px;padding:4px 9px 4px 8px;bottom:4px}}
 @media (max-height:520px) and (max-width:819px) and (orientation:landscape){html body.ingame :is(#n,.banner:not(:empty):not(:has(button))){width:150px}}
 /* samouczek na telefonie: przy wyborze celu zostaje tylko polecenie */
