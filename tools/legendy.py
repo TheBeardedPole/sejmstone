@@ -317,6 +317,14 @@ for n,p,bg,fn,lo,mid,hi in(('marszalek','58',('#c9962e','#4a2c08'),laska,'#2a180
  ('nowacka','263',('#2f6f52','#12301f'),zeszyt,'#0c2014','#6fa080','#fbfff0'),('rutnicki','317',('#35a84a','#0f4a22'),boisko,'#082a12','#6fb878','#f4fff0'),
  ('siemoniak','337',('#3a4658','#0a0e16'),zaluzje,'#070a10','#7a8698','#f0f4fa'),('premier','400',('#f58220','#7a2a08'),konkrety,'#3a1404','#d08a50','#fff4e0')):
     sklad(n,p+'.webp',(0,0,9999,9999),grad(*bg),fn,lo,mid,hi,top=96,sk=.84)
+def rada(d):
+    prom(d,300,420,(255,236,214,26),n=13)
+    # puste krzesła po obu stronach stołu, każde z tabliczką resortu
+    for x,L in((72,('MF','MON','MEN')),(528,('MZ','MSZ','MKiŚ'))):
+        for k,n in enumerate(L):
+            y=26+k*134;d.rounded_rectangle(s(x-46,y,x+46,y+104),radius=44,fill=(92,20,24,255),outline=(255,206,150,255),width=7);d.rounded_rectangle(s(x-30,y+16,x+30,y+80),radius=30,fill=(132,34,34,255))
+            d.rounded_rectangle(s(x-58,y+82,x+58,y+122),radius=8,fill=(255,248,236,255),outline=(60,16,16,255),width=5);d.text((x*X,(y+102)*X),n,font=F(26),fill=(60,16,16,255),anchor='mm')
+sklad('grabiec','grabiec',(0,0,9999,9999),grad('#d9583a','#4a0f16'),rada,'#2a080c','#c2705a','#fff0e0',top=84,sk=.86)
 # --- Dynamic Gduo: dwóch posłów na jednym plakacie, a na sali każdy osobno ---
 def komiks(d,t=((92,96,'ŁUP!',-1),(508,82,'BUM!',1))):
     for k in range(20):a=math.radians(k*18);d.polygon(s(300,360,300+900*math.cos(a-.08),360+900*math.sin(a-.08),300+900*math.cos(a+.08),360+900*math.sin(a+.08)),fill=(255,232,92,130))
