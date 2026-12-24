@@ -12,10 +12,17 @@ const G=load(),DECKS=new Set([...G.DECKTYPES.map(d=>d.id),...Object.keys(G.BLOKI
 // ---------- konta, ranking, diety, paczki ----------
 // Gra jest darmowa: diet nie da się kupić, zdobywa się je tylko grą. Paczka nigdy nie daje karty, którą już masz.
 const DANE=process.env.SEJMSTONE_DANE||path.join(ROOT,'serwer','dane');fs.mkdirSync(DANE,{recursive:true});
-const czytaj=(n,d)=>{try{return JSON.parse(fs.readFileSync(path.join(DANE,n),'utf8'))}catch(e){return d}};
-let CFG=czytaj('config.json',null);if(!CFG){CFG={sekret:crypto.randomBytes(32).toString('hex'),google_id:'',google_secret:'',baza:'',dev_login:true};fs.writeFileSync(path.join(DANE,'config.json'),JSON.stringify(CFG,null,1),{mode:0o600})}
+// Brak pliku to pierwszy start. Plik, który jest, ale nie da się go odczytać: konta i config zatrzymują serwer (inaczej pierwszy zapis skasowałby konta),
+// a sesje i mecze odkładamy jako *.zepsuty i gramy dalej.
+const czytaj=(n,d)=>{const f=path.join(DANE,n);try{const x=JSON.parse(fs.readFileSync(f,'utf8'));if(!x||typeof x!=='object'||Array.isArray(x)!==Array.isArray(d))throw new Error('zła zawartość');return x}
+ catch(e){if(e.code==='ENOENT')return d;console.error(`Nie da się odczytać ${f}: ${e.message}`);
+  if(n==='konta.json'||n==='config.json'){console.error('Serwer nie startuje. Przywróć plik z kopii (/var/backups/sejmstone) albo popraw jego uprawnienia.');process.exit(1)}
+  try{fs.renameSync(f,f+'.zepsuty')}catch(x){console.error(x.message)}return d}};
+let CFG=czytaj('config.json',null);if(!CFG){
+ if(fs.existsSync(path.join(DANE,'konta.json'))){console.error('Są konta, ale brakuje config.json z sekretem, z którego powstają ich identyfikatory. Przywróć go z kopii.');process.exit(1)}
+ CFG={sekret:crypto.randomBytes(32).toString('hex'),google_id:'',google_secret:'',baza:'',dev_login:!DANE.startsWith('/var/')};fs.writeFileSync(path.join(DANE,'config.json'),JSON.stringify(CFG,null,1),{mode:0o600})}
 const KONTA=czytaj('konta.json',{}),SESJE=czytaj('sesje.json',{});let brudne=false;
-const zapisz=()=>{if(!brudne)return;brudne=false;for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}};
+const zapisz=()=>{if(!brudne)return;brudne=false;try{for(const[n,o]of[['konta.json',KONTA],['sesje.json',SESJE]]){const f=path.join(DANE,n);fs.writeFileSync(f+'.tmp',JSON.stringify(o),{mode:0o600});fs.renameSync(f+'.tmp',f)}}catch(e){brudne=true;console.error('zapis kont',e)}};
 setInterval(zapisz,5000);process.on('SIGTERM',()=>{zapisz();zapiszMecze();process.exit(0)});process.on('SIGINT',()=>{zapisz();zapiszMecze();process.exit(0)});
 const EKO={paczka:100,wPaczce:3,mecz:25,wygrana:25,mandatMecz:1,mandatWygrana:1,mandatLegenda:20,szanse:{legendary:5,epic:20,rare:75},K:32,start:1000,
  bot:{latwy:{wygrana:34,przegrana:17,mandat:0},trudny:{wygrana:34,przegrana:17,mandat:1},dzienDiety:100,dzienMandat:2}}; // paczka: z człowiekiem co 2 wygrane albo 4 mecze, z komputerem co 3 wygrane albo 6 meczów
@@ -93,7 +100,9 @@ const DZIENNIK=path.join(DANE,'mecze.jsonl');
 function dziennik(m,zwyc){try{if(fs.existsSync(DZIENNIK)&&fs.statSync(DZIENNIK).size>50e6)return;const S=m.S,U=m.uid||{};
   fs.appendFileSync(DZIENNIK,JSON.stringify({kiedy:new Date().toISOString(),tryb:m.bot?'bot':m.rank?'rank':m.szuka?'tow':'stol',p:U.p||null,o:U.o||null,zwyc:zwyc||null,
    powod:m.bezczynny?'bezczynnosc':m.porzucil?'wyjscie':'wynik',porzucil:m.bezczynny?null:m.porzucil||null,runda:S.round||0,glosowan:(S.results||[]).length,min:Math.round((Date.now()-(m.t0||m.ts))/6e4)})+'\n',{mode:0o600})}catch(e){console.error('dziennik',e)}}
-function rozlicz(m,zwyc){if(m.rozl||!m.S)return;m.rozl=true;dziennik(m,zwyc);
+// wynik idzie na dysk od razu, razem z listą meczów bez tego jednego: po awarii ani się nie cofnie, ani nie policzy drugi raz
+function rozlicz(m,zwyc){if(m.rozl||!m.S)return;rozlicz0(m,zwyc);zapisz();zapiszMecze()}
+function rozlicz0(m,zwyc){m.rozl=true;dziennik(m,zwyc);
  if(m.bot){const k=KONTA[m.uid.p];if(!k||!m.S.over)return;const E=EKO.bot[m.bot],b=botDzis(k),win=zwyc==='p';
   const diety=Math.max(0,Math.min(win?E.wygrana:E.przegrana,EKO.bot.dzienDiety-b.diety)),mandat=Math.max(0,Math.min(win?E.mandat:0,EKO.bot.dzienMandat-b.mandat));
   const kad=Math.max(0,Math.min(win&&m.bot==='trudny'?KAD.pkt.botTrudny:KAD.pkt.bot,KAD.pkt.botDzien-(b.kad||0)));b.kad=(b.kad||0)+kad;k.kp=(k.kp||0)+kad;
@@ -252,7 +261,7 @@ function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join
 setInterval(()=>{const t=Date.now();for(const m of M.values()){for(const s of['p','o'])if(m.es[s])m.es[s].write(': .\n\n');if(t-m.ts>2*3600e3||!m.S&&!m.es.p&&t-m.ts>10*60e3){m.bezczynny=true;koniec(m,'p')}}for(const[ip,x]of RUCH)if(t-x.t>60e3)RUCH.delete(ip)},20000);
 // ---------- mecze przeżywają restart serwera (wdrożenie): stan na dysk przy wyłączeniu i co kilkanaście sekund ----------
 const MECZE=path.join(DANE,'mecze.json');
-function zapiszMecze(){try{const a=[...M.values()].filter(m=>m.S&&!m.S.over).map(m=>({kod:m.kod,bot:m.bot,rank:m.rank,szuka:m.szuka,talie:m.talie,S:m.S,tok:m.tok,uid:m.uid,ts:m.ts,t0:m.t0,log:m.log,got:m.got,ack:m.ack,bn:m.bn||0}));
+function zapiszMecze(){try{const a=[...M.values()].filter(m=>m.S&&!m.S.over&&!m.rozl).map(m=>({kod:m.kod,bot:m.bot,rank:m.rank,szuka:m.szuka,talie:m.talie,S:m.S,tok:m.tok,uid:m.uid,ts:m.ts,t0:m.t0,log:m.log,got:m.got,ack:m.ack,bn:m.bn||0}));
   if(!a.length){if(fs.existsSync(MECZE))fs.unlinkSync(MECZE);return}fs.writeFileSync(MECZE+'.tmp',JSON.stringify(a),{mode:0o600});fs.renameSync(MECZE+'.tmp',MECZE)}catch(e){console.error('zapis meczów',e)}}
 {let n=0;for(const x of czytaj('mecze.json',[])){try{if(!x||!x.kod||!x.S||!x.tok||!x.tok.p||M.has(x.kod)||Date.now()-x.ts>2*3600e3)continue;
    const m={...x,es:{p:null,o:null},uid:x.uid||{},log:x.log||{p:[],o:[]},got:x.got||{p:true,o:true},ack:x.ack||{p:false,o:false}};M.set(m.kod,m);T.set(m.tok.p,{m,side:'p'});if(m.tok.o)T.set(m.tok.o,{m,side:'o'});if(m.bot)botPobudka(m);n++}catch(e){console.error('wczytanie meczu',e)}}
