@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 """Ręczne poprawki dwóch źle wyciętych portretów: Matecki (biała poświata po tle) i Gosek (resztki tła:
-krzesło i ciemne plamy przy uszach). Poprawia mp/<id>.webp i kafel w portrety-N.webp.
+krzesło i ciemne plamy przy uszach). Poprawia mp/<id>.webp i plik gry p/<id>.webp.
 Można uruchamiać ponownie.   python3 tools/wyciecia_poprawki.py"""
-import json
-import re
 from collections import deque
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-KAFLE = json.loads(re.search(r'window\.KAFLE=(\{.*?\})', (ROOT / 'foto.js').read_text()).group(1))
-KW, KH = 220, 274            # kafel w arkuszu portrety-N.webp (8 x 6)
+KW, KH = 220, 274            # rozmiar pliku gry p/<id>.webp
 
 
 def bez_poswiaty(im, jasne=140, szare=30):
@@ -66,13 +63,9 @@ def main():
         p = ROOT / f'mp/{mp}.webp'
         im = f(Image.open(p).convert('RGBA'))
         im.save(p, quality=90, method=6, alpha_quality=95)
-        k = KAFLE[str(mp)]; m = k % 48
-        ark = ROOT / f'portrety-{k // 48}.webp'
-        sh = Image.open(ark).convert('RGBA')
-        x, y = m % 8 * KW, m // 8 * KH
-        sh.paste(im.resize((KW, KH), Image.LANCZOS), (x, y))
-        sh.save(ark, quality=86, method=6, alpha_quality=90)
-        print(p.name, '->', ark.name, 'kafel', m)
+        gra = ROOT / f'p/{mp}.webp'
+        im.resize((KW, KH), Image.LANCZOS).save(gra, quality=84, method=6, alpha_quality=85)
+        print(p.name, '->', gra.relative_to(ROOT))
 
 
 if __name__ == '__main__':
