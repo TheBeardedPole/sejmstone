@@ -189,7 +189,9 @@ let ORIGIN='*';
 const json=(res,o,kod=200)=>{res.writeHead(kod,{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin'});res.end(JSON.stringify(o))};
 const body=req=>new Promise((ok,no)=>{let b='';req.on('data',d=>{b+=d;if(b.length>20000){no(new Error('za duże'));req.destroy()}});req.on('end',()=>{try{ok(b?JSON.parse(b):{})}catch(e){no(e)}})});
 const token=()=>crypto.randomBytes(18).toString('base64url');
-http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og=req.headers.origin,F=FRONTY().map(f=>new URL(f).origin);ORIGIN=!F.length?'*':og&&F.includes(og)?og:F[0]}
+// nieprzewidziany błąd: najpierw zapis kont i meczów, potem wyjście z kodem 1 (usługa ma Restart=on-failure, więc wstanie sama)
+process.on('uncaughtException',e=>{console.error(e);if(e&&e.syscall==='listen')process.exit(1);try{zapisz()}catch(x){console.error(x)}try{zapiszMecze()}catch(x){console.error(x)}process.exit(1)});
+http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch(e){return json(res,{blad:'Zły adres.'},400)}{const og=req.headers.origin,F=FRONTY().map(f=>new URL(f).origin);ORIGIN=!F.length?'*':og&&F.includes(og)?og:F[0]}
  try{
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization, X-Zaproszenie','Access-Control-Allow-Methods':'POST, GET','Access-Control-Max-Age':'600'});return res.end()}
   if(u.pathname==='/api/ping')return json(res,{ok:true,mecze:M.size,szuka:KOLEJKA.length,zamkniete:!!CFG.biala_lista,wstep:wpuszczony(req,u)});
