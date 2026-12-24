@@ -14,6 +14,8 @@ UDZIAL_PARY = 0.6    # ...i tyle wszystkich meczów rankingowych któregoś z ni
 MIN_GRACZ = 5        # gracz z tyloma meczami rankingowymi...
 UDZIAL_GRACZ = 0.4   # ...który wychodzi z takiej części: często wychodzi (bez względu na rywala)
 
+WYJSCIA = ('wyjscie', 'rozlaczenie', 'bezczynnosc')   # kliknięte „Wyjdź”, brak powrotu po rozłączeniu, dwie tury bez ruchu
+
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
     kat, dni = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else 30
@@ -36,12 +38,12 @@ def main():
     pary = collections.defaultdict(list); gracz = collections.Counter(); wyszedl = collections.Counter()
     for m in M:
         pary[tuple(sorted((m['p'], m['o'])))].append(m); gracz[m['p']] += 1; gracz[m['o']] += 1
-        if m.get('powod') == 'wyjscie' and m.get('porzucil'): wyszedl[m[m['porzucil']]] += 1
+        if m.get('powod') in WYJSCIA and m.get('porzucil'): wyszedl[m[m['porzucil']]] += 1
     flagi = []
     for (a, b), L in pary.items():
         w = {a: 0, b: 0}; wcz = 0
         for m in L:
-            if m.get('powod') == 'wyjscie' and m.get('porzucil'):
+            if m.get('powod') in WYJSCIA and m.get('porzucil'):
                 w[m[m['porzucil']]] += 1; wcz += not m.get('glosowan')
         ost = max(m['kiedy'] for m in L)[:16].replace('T', ' ')
         opis = f'{nick(a)} i {nick(b)}: {len(L)} meczów, wyjścia {nick(a)} {w[a]}, {nick(b)} {w[b]} (przed 1. głosowaniem: {wcz}), ostatni {ost}'
