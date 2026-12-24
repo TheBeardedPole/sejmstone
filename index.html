@@ -1695,6 +1695,25 @@ html body .hpow{background:radial-gradient(circle at 42% 32%,#2c3f72,#0d1427 75%
 html body #deckp :is(.tbl,.warn){margin:0}html body #deckp .warn.info{--n:var(--n-info)}html body #deckp .warn.ok{--n:var(--n-plus)}
 html body .ftb{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}html body .ftb:hover{background:#1a2644}html body .ftb[aria-pressed=true]{background:#f4f7ff;color:#0a1022;border-color:#f4f7ff;box-shadow:none}
 html body :is(.wyb .lead,.wr .pw p){color:#dfe6f7}
+/* konto, brama, okna: granat i biel zamiast brązu i pergaminu */
+html body :is(#kontop,#opiniap,#ustp,#mmp){background:rgba(6,10,19,.8)}
+html body :is(#kontop,#ustp,#mmp) .km,html body #ustp .ur small,html body #mmp .albo{color:#4a587a}
+html body #kontop h3{border-top-color:#d5dcec;font-weight:850;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em}
+html body #kontop td{border-bottom-color:#d5dcec}html body #kontop tr.ja td{background:#dfe8ff}html body #kontop tr.ja td:first-child{box-shadow:inset 4px 0 0 #0a1022}
+html body #kontop :is(.krg span,.kc){background:#e4eaf8;color:#0a1022;border-color:#cfd8ec}html body #kontop .krg span{opacity:1}html body #kontop .krg span:not(.byl):not(.jest){background:none;color:#4a587a}
+html body #kontop :is(.krg .jest,.kc.now){background:#0a1022;color:#f4f7ff;border-color:#0a1022}html body #kontop .kc.klucz{border-color:var(--t-wp);box-shadow:inset 0 0 0 2px var(--t-wp)}
+html body #kontop .kdr{scrollbar-width:thin;scrollbar-color:#b9c3dc transparent}
+html body #kontop .kbar{background:#dfe6f7;border-color:#b9c3dc}html body #kontop .kbar i{background:var(--t-wp)}
+html body #kontop .kwyb{background:#e4eaf8;border-color:#cfd8ec}html body #kontop .kok{color:#0f6b3a}
+html body #kontop .kl.kl{width:190px;padding:0;background:none;color:#0a1022;border-radius:12px;cursor:pointer}html body #kontop .kl.kl:is(:hover,:focus-visible){background:none;outline:4px solid #0a1022;outline-offset:4px}html body #kontop .kl .kkn{color:#0a1022;font-weight:800;line-height:1.2;margin-top:18px}html body #kontop .kk:not(.kwyb){padding-top:26px;row-gap:34px}
+html body :is(#kontop,#bramka,#opiniap,#ustp,#mmp) .kp{color-scheme:light}
+html body :is(#kontop,#topr) .gwz{color:#b87400}
+html body #mmp .kod{color:#0a1022}html body #mmp .krec{border-color:#cfd8ec;border-top-color:#0a1022}
+html body #bramka{background:radial-gradient(1200px 600px at 70% -10%,#16234a 0,transparent 60%),#060a13;flex-direction:column;align-items:center;justify-content:flex-start;gap:22px;padding:clamp(22px,8vh,90px) 14px 0;overflow:hidden auto}
+#bramka .bzn{text-align:center;color:#eaf0ff;font:500 18px/1.4 Archivo,sans-serif}#bramka .bzn strong{display:block;font-weight:900;font-size:clamp(44px,8vw,84px);line-height:.95;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:12px}#bramka .bzn span{display:block;max-width:46ch;margin:0 auto;color:#c3cde6}
+html body #bramka .kp{flex:none;width:min(520px,100%)}#bramka .bpole{display:flex;gap:8px}html body #bramka .bpole input{flex:1;min-width:0;min-height:48px;font-size:17px}html body #bramka .bpole button{min-height:48px;padding:0 22px;font-size:17px}
+#bramka .bkr{display:flex;justify-content:center;flex:none;padding-top:26px;pointer-events:none}#bramka .bkr .card{flex:none;margin:0 6px}
+@media(max-height:520px){html body #bramka{gap:12px;padding-top:12px}#bramka .bzn strong{font-size:34px;margin:0}#bramka .bzn span,#bramka .bkr{display:none}}
 </style>
 </head>
 <body>
@@ -4165,7 +4184,7 @@ const mam=d=>!NETOK||!doZdobycia(d)||!!(KONTO&&(KONTO.test||KONTO.karty.includes
 // zamknięte testy: bez kodu zaproszenia strona nie wpuszcza dalej
 function bramka(zle){let p=document.getElementById('bramka');if(!p){p=document.createElement('div');p.id='bramka';document.body.appendChild(p);
     p.addEventListener('submit',e=>{e.preventDefault();ZK=document.getElementById('bkod').value.toUpperCase().replace(/[^A-Z0-9]/g,'');fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j.wstep){try{localStorage.setItem('sejmstone.zk',ZK)}catch(x){}p.remove();netBar();kontoLoad();if(!S)render()}else bramka(true)}).catch(()=>bramka(true))})}
-  p.innerHTML=`<form class="kp"><h2>Sejmstone: zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod, który dostałeś od autora.</p><p><input id="bkod" maxlength="16" placeholder="KOD ZAPROSZENIA" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form>`}
+  p.innerHTML=`<div class="bzn"><strong>Sejmstone</strong><span>Sadzasz posłów, debatujesz z ławą rywala i wygrywasz głosowania nad prawdziwymi ustawami.</span></div><form class="kp"><h2>Zamknięte testy</h2><p>Gra jest jeszcze w testach i wpuszcza tylko zaproszonych. Wpisz kod, który dostałeś od autora.</p><p class="bpole"><input id="bkod" maxlength="16" placeholder="KOD ZAPROSZENIA" aria-label="Kod zaproszenia" autocomplete="off" autofocus> <button>Wejdź</button></p>${zle?'<p class="kerr">Ten kod nie pasuje.</p>':''}</form><div class="bkr" aria-hidden="true">${D.filter(d=>d.tb&&d.star&&!d.tok).slice(0,innerWidth<700?3:5).map(d=>cardHtml(d.i,{info:false}).replace('tabindex="0" role="button"','')).join('')}</div>`}
 // opinia: trafia prosto na serwer gry, do skrzynki autora
 function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=document.createElement('div');p.id='opiniap';document.body.appendChild(p);
     p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-k="zamknij"]'))p.hidden=true});
