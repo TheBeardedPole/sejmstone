@@ -3136,7 +3136,8 @@ function play0(o,hi,{repl=null,tgt=null}={}){
   if(k){const T=targets(k,o,i).filter(x=>x!==u);
     if(T.length){if(o==='p'&&(!FAST||PV)){S.tm={kind:'ab',uid:u.u,valid:T.map(x=>x.u),msg:abPrompt(d)};}else resolveAb(o,u,aiTarget(k,o,i,T))}}
   cleanup();return''}
-const abPrompt=d=>d.ab==='club'?(d.c==='Razem'?'wybierz posła rywala, którego weźmiesz na celownik':'wybierz swojego posła innego klubu, który dostanie +1 Wpływu i +2 Poparcia'):({law:'wybierz posła rywala do uciszenia',society:'wybierz swojego posła, który dostanie +2 Poparcia',marshal:'wybierz posła rywala, który pójdzie do domu',vmarshal:'wybierz posła rywala, który wróci na rękę',chair:`wybierz posła ${CNG[d.c]}: rywala idzie do domu, twój dostaje +2/+2`})[d.ab];
+const PERSP={'Krzysztof Bosak':'wybierz posła, któremu zamienisz Wpływ z Poparciem','Szymon Hołownia':'wybierz posła rywala, który wróci na rękę','Michał Kołodziejczak':'wybierz posła rywala do uciszenia'};
+const abPrompt=d=>d.ab==='pers'?PERSP[d.n]||'wybierz posła':d.ab==='club'?(d.c==='Razem'?'wybierz posła rywala, którego weźmiesz na celownik':'wybierz swojego posła innego klubu, który dostanie +1 Wpływu i +2 Poparcia'):({law:'wybierz posła rywala do uciszenia',society:'wybierz swojego posła, który dostanie +2 Poparcia',marshal:'wybierz posła rywala, który pójdzie do domu',vmarshal:'wybierz posła rywala, który wróci na rękę',chair:`wybierz posła ${CNG[d.c]}: rywala idzie do domu, twój dostaje +2/+2`})[d.ab];
 function persAb(o,u,t){const d=D[u.d];
   if(d.n==='Krzysztof Bosak'){const a=atkOf(t),h=hpOf(t);t.grow=(t.grow||0)+(h-a);t.hp=a;if(bigMaj(t))t.wz=true;t.mhp=Math.max(t.mhp,a);fx({t:'txt',u:t.u,s:'Zmiana kroku!'});log(`Bosak tańczy z ${nm(t)}: ${a}/${h} → ${h}/${a}.`)}
   if(d.n==='Szymon Hołownia'){log(`Hołownia odbiera głos: ${nm(t)}.`);bounce(t,1);if(S.hand[o].length<HANDMAX){S.hand[o].push(SEJMFLIX);if(o==='p')fx({t:'draw'})}}
