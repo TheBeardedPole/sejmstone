@@ -3621,7 +3621,7 @@ function playFx(snap){
 // ogon: chwila na obejrzenie skutku, zanim zacznie się następny ruch. M: mnożnik z tempa rywala, tylko w jego turze.
 const ogon=(ev,M)=>ev.every(e=>e.t==='turn'||e.t==='draw')?100:(ev.some(e=>/^(dmg|heal|txt|speech|talia)$/.test(e.t))?450:250)*M;
 const FXMS={loty:520,unik:700,talia:700,podzial:3300,duet:1500,play:560,atk:430,txt:120,chaos:500,speech:500,sec:900,kar:300};
-function czasFx(ev,M=1){let t=0,land=0,lastA=null,minE=0;if(!ev||!ev.length)return 0;const we=new Set(),wy=new Set();for(const e of ev)if(e.t==='play')we.add(e.u);else if(e.t==='die'||e.t==='bounce')wy.add(e.u);
+function czasFx(ev,M=1){let t=0,land=0,lastA=null,minE=0;if(!ev||!ev.length)return 0;const we=new Set(),wy=new Set();for(const e of ev)if(e.t==='play')we.add(e.u);else if(e.t==='die'||e.t==='bounce')wy.add(e.u);else if(e.t==='duet')wy.add(e.v);
   for(const e of ev){const pad=e.t==='die'||e.t==='bounce';
    if(e.t!=='shot'&&!e.l&&!pad&&land>t)t=land;if(pad&&land-420>t)t=land-420;
    if(e.t==='shot'){land=t+LOT;t+=e.k==='wykrzyknik'?170:120}else if(e.t==='card')t+=e.ms*M-200;else if(e.t==='turn')t+=e.o==='p'?850:0;else if(e.t==='ust')t+=e.k==='czyt'?650:0;else if(e.t==='bojka')t+=bojT(e.A.length).koniec;
