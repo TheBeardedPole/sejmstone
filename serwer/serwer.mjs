@@ -188,10 +188,10 @@ function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringif
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
 const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wniosek formalny$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
 // animacje z miejsca rywala: podpisy kart z drugiej strony, Utajnione bez nazwy, bez cudzego dobierania; zagr: karta, którą gracz właśnie zagrał z ręki
-const ETYK={'Zgłaszasz wniosek formalny':'Przeciwnik zgłasza wniosek formalny','Twoje utajnione':'Utajnione przeciwnika','Znajdujesz Celę':'Rywal znajduje Celę','Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada'};
+const ETYK={'Zgłaszasz wniosek formalny':'Rywal zgłasza wniosek formalny','Twoje utajnione':'Utajnione rywala','Znajdujesz Celę':'Rywal znajduje Celę','Pełna ręka: karta przepada':'Rywal ma pełną rękę: karta przepada'};
 for(const[a,b]of Object.entries(ETYK))ETYK[b]=a;
 function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^Zgłaszasz/.test(e.label)?1700:e.ms}:e);
- if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Przeciwnik zagrywa',ms:1500})}
+ if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Rywal zagrywa',ms:1500})}
  return L}
 function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();if(m.bot)m.czFx=m.ts+G.czasFx(fxP);wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
