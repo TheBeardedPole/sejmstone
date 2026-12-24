@@ -123,9 +123,10 @@ def area(fn):
     return None
 
 # ---- committees ----
-comm = collections.defaultdict(list); chair = {}
+comm = collections.defaultdict(list); chair = {}; cname = {}
 for c in j('committees.json'):
     g = GROUP_OF.get(c['code'])
+    cname[c['code']] = re.sub(r'^Komisja (Nadzwyczajna|Ustawodawcza|Regulaminowa)?', lambda x: 'Komisji ' + (x[1][:-1] + 'ej' if x[1] else ''), c['name'])  # genitive: „Przewodnicząca Komisji Zdrowia”
     for m in c['members']:
         if g:
             comm[m['id']].append(g)
@@ -141,6 +142,16 @@ for term, people in past.items():
     for n, b in people:
         if (n, b) in born:
             terms[(n, b)] += 1
+
+# ---- votes against the line of the club the MP sat in on that day (bill effect „Zdrada”) ----
+def against_club(v, i):
+    for club, bl in (v.get('ballots') or {}).items():
+        k = next((k for k, lst in bl.items() if i in lst), None)
+        if not k:
+            continue
+        cnt = {x: len(bl.get(x, [])) for x in 'YNA'}; n = sum(cnt.values()); line = max(cnt, key=cnt.get)
+        return club != 'niez.' and n >= 3 and cnt[line] * 2 > n and k in 'YN' and line in 'YN' and k != line
+    return False
 
 def pct_rank(vals):
     # tie-aware: equal values share their average rank
@@ -182,17 +193,17 @@ for m in mps:
         power, parea = 'deputy', area(fn)
     elif i in chair:
         power, parea = 'cchair', chair[i][1]
-    votes = ''
+    votes = ''; zdr = ''
     for (s, n, *_ ) in POOL:
         v = votings.get((s, n)); ch = ' '
         for club, bl in (v.get('ballots') or {}).items():
             for k, lst in bl.items():
                 if i in lst:
                     ch = {'Y': 'F', 'N': 'A', 'A': 'a', 'X': '-'}[k]
-        votes += ch
+        votes += ch; zdr += '1' if against_club(v, i) else '0'
     cards.append(dict(id=i, n=m['firstLastName'], c=m['club'], g=primary, gs=sorted(set(gs)), prom=round(prom, 4),
-                      ns=ns, rb=rb, kw=kw, rar=rar, off=fn if rar in ('legendary', 'epic') else (f'{chair[i][2].capitalize()} komisji {chair[i][0]}' if i in chair else None),
-                      pw=power, pa=parea, v=votes, sp=speeches[i], abs=round(100 * ns_raw[i], 1),
+                      ns=ns, rb=rb, kw=kw, rar=rar, off=fn if rar in ('legendary', 'epic') else (f"Przewodnicząc{'a' if m['firstLastName'].split()[0].endswith('a') else 'y'} {cname[chair[i][0]]}" if i in chair else None),
+                      pw=power, pa=parea, v=votes, z=zdr, sp=speeches[i], abs=round(100 * ns_raw[i], 1),
                       reb=round(100 * rb_raw.get(i, 0), 1), t=t))
 
 # cost 1-5 by prominence rank: 30/25/20/15/10 %
@@ -222,9 +233,12 @@ for (s, n, cat, g, short) in POOL:
         pos[club] = {'Y': 'F', 'N': 'A', 'A': 'a'}[p]
     bills.append(dict(t=short, s=first, cat=cat, g=g, sit=s, num=n, date=v['date'][:10], yes=v['yes'], no=v['no'],
                       abst=v['abstain'], pos=pos, druk=pr))
+    if short in POPR['dalej']:
+        bills[-1]['dalej'] = POPR['dalej'][short]
 
 # ---- photo sprite (Sejmomat's static/foto/<id>.jpg, 110x137) ----
-meta = dict(built=DZIEN.isoformat(), votes=len(votings), mps=len(cards))
+meta = dict(built=DZIEN.isoformat(), votes=len(votings), mps=len(cards),
+            od=min(v['date'] for v in votings.values())[:10], do=max(v['date'] for v in votings.values())[:10])
 FOTO = sys.argv[3] if len(sys.argv) > 3 else None
 if FOTO:
     from PIL import Image
