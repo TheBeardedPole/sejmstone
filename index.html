@@ -2058,6 +2058,7 @@ html body .fxturn.moc small{display:block;margin-top:4px;font:600 .62em/1.2 Arch
 html body .mp.mp.tgt .pvb{top:0}
 @media (min-width:821px) and (min-height:521px){
  html body.ingame{--os:calc(var(--s,1px)*66)}
+ @media (max-width:1200px) and (orientation:landscape){html body.ingame{--os:52px}}
  html body.ingame .hand .hrow{transform:translateX(var(--os))}
  html body.ingame .fxturn{left:calc(50% + var(--os))}
  /* polecenie nad ręką, przy celach; przy mocy klubu zostawia ją odsłoniętą */
@@ -4238,7 +4239,7 @@ function playVote(R,done){
   t+=350;for(const o of['p','o']){if(R.koh&&R.koh[o]){at(t,()=>{cur[o]+=R.koh[o];show(o);snd('tick');pop(podN(o),`Szorstka przyjaźń +${R.koh[o]}`,'txt')});t+=800}
     if(R.swing&&R.swing[o]){at(t,()=>{cur[o]+=R.swing[o];show(o);pop(podN(o),`Języczek u wagi +${R.swing[o]}`,'txt')});t+=800}
     if(R.press&&R.press[o]){at(t,()=>{cur[o]-=R.press[o];show(o);snd('hit');pop(podN(o),`Stracone głosy −${R.press[o]}`,'txt')});t+=800}}
-  const end=()=>{if(stop||!trwa())return;stop=true;tm.forEach(clearTimeout);for(const f of document.querySelectorAll('.vfly'))f.remove();cur.p=R.sum.p;cur.o=R.sum.o;show('p');show('o');const w=R.win&&N[R.win];if(w)w.animate([{scale:1},{scale:1.5},{scale:1.2}],{duration:450,fill:'forwards'});snd('gong');setTimeout(()=>{document.body.classList.remove('voting');if(trwa())done()},950)};
+  const end=()=>{if(stop||!trwa())return;stop=true;tm.forEach(clearTimeout);for(const f of document.querySelectorAll('.vfly'))f.remove();cur.p=R.sum.p;cur.o=R.sum.o;show('p');show('o');const w=R.win&&N[R.win];if(w)w.animate([{scale:1},{scale:1.2},{scale:1.1}],{duration:450,fill:'forwards'});snd('gong');setTimeout(()=>{document.body.classList.remove('voting');if(trwa())done()},950)};
   T.querySelector('#vSkip').onclick=end;tm.push(setTimeout(end,t))}
 
 // ---------- strzałka celowania ----------
@@ -4605,7 +4606,7 @@ function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900||innerHei
 // pojęcia z tekstu lekcji (pogrubione) dostają podpis ze strzałką przy tym, o czym mowa
 const TW=[[/^ręk/i,['#hand .card'],'t','Ręka'],[/^sal/i,['#rowp'],'t','Sala'],[/^tur/i,['#endBtn'],'l','Koniec tury'],[/^koszt/i,['#hand .card .cost'],'l','Koszt'],[/^kapita/i,['.hbar.p .capx'],'t','Kapitał'],[/^wpływ/i,['#rowp .mp .a','#hand .card .atk'],'l','Wpływ'],[/^poparci/i,['#rowp .mp .h','#hand .card .hp'],'r','Poparcie'],
  [/^milcz/i,['#rowo .mp.taunt','.mp.taunt'],'t','Milczek'],[/^ad vocem/i,['#hand .card','#rowp .mp .slw.k-adv','#rowp .mp .k-adv'],'r','Ad vocem','t'],[/^moc/i,['#powerBtn'],'t','Moc klubu'],[/^ustaw/i,['.agenda .druk.cur h3'],'t','Ustawa'],[/^efekt/i,['#tally .tt em'],'t','Efekt'],[/^komisj/i,['.agenda .druk.cur .dk2 b'],'t','Komisja'],
- [/^utajnion/i,['.hbar.p .secs','.hbar.p .seals'],'t','Utajnione'],[/^większo/i,['.hbar.p .hn small'],'t','Większość'],[/^wnios/i,['#hand .card'],'l','Wniosek formalny'],[/^zdolno/i,['#hand .card .tx'],'r','Zdolność'],[/^zadyszk/i,['.hbar.p .capx'],'b','Zadyszka'],[/^wagarowicz/i,['#rowp .mp .rk.waga'],'b','Wagarowicz'],[/^buntownik/i,['#rowp .mp .rk.bunt'],'b','Buntownik'],[/^lokomotyw/i,['#hand .card'],'l','Lokomotywa']];
+ [/^utajnion/i,['.hbar.p .secs','.hbar.p .seals'],'t','Utajnione'],[/^większo/i,['.hbar.p .hn small'],'t','Większość'],[/^wnios/i,['#hand .card'],'l','Wniosek formalny'],[/^zdolno/i,['#hand .card'],'t','Zdolność'],[/^zadyszk/i,['.hbar.p .capx'],'b','Zadyszka'],[/^wagarowicz/i,['#rowp .mp .rk.waga'],'b','Wagarowicz'],[/^buntownik/i,['#rowp .mp .rk.bunt'],'b','Buntownik'],[/^lokomotyw/i,['#hand .card'],'l','Lokomotywa']];
 let TWP=[];
 function tutPojecia(p){TWP=[];if(!TUT||!S||S.screen!=='play')return;const bylo=new Set();
   for(const b of p.querySelectorAll('p b')){const w=TW.find(x=>x[0].test(b.textContent.trim()));if(!w||bylo.has(w))continue;
@@ -4692,8 +4693,8 @@ function zapytaj(h,t,tak,nie,f){document.getElementById('pytg')?.remove();const 
   p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(e.target!==p&&!b)return;e.stopPropagation();p.remove();if(b&&b.dataset.p==='tak')f()});p.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();p.remove()}});document.body.appendChild(p);p.querySelector('.gl').focus()}
 WARSTWY.unshift(['pytanie',()=>!!document.getElementById('pytg'),()=>document.getElementById('pytg').remove()]);
 // nowy mecz kasuje niedokończony, więc najpierw pytamy. Zapis z przeglądarki przepada tylko wtedy, gdy nowy mecz też liczy przeglądarka
-function nowyMecz(f){const z=!NETARM&&(NET?S&&!S.over&&S.screen!=='over'&&{S}:!(NETOK&&KONTO)&&graZapis());if(!z){f();return}const r=z.S.results||[];
-  zapytaj('Porzucić niedokończony mecz?',NET&&!NET.bot?'Trwa mecz z człowiekiem. Porzucony to przegrana.':`Runda ${z.S.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}. Nowy mecz go zastąpi.`,'Nowy mecz','Zostaw',f)}
+function nowyMecz(f){const z=!NETARM&&!NET&&!(NETOK&&KONTO)&&graZapis();if(!z){f();return}const r=z.S.results||[];
+  zapytaj('Porzucić niedokończony mecz?',`Runda ${z.S.round||1}, ustawy ${r.filter(x=>x.win==='p').length}:${r.filter(x=>x.win==='o').length}. Nowy mecz go zastąpi.`,'Nowy mecz','Zostaw',f)}
 // zegar meczu z człowiekiem: serwer liczy, strona tylko odlicza do podanej chwili
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},nzg=end=>end?` <time class="nzg" data-do="${end}">${mmss(end-Date.now())}</time>`:'';
 function netStatus(){const L=NET&&NET.limit,z=co=>L&&L.co===co?nzg(L.end):'';if(!S||!NET)return'';if(S.screen==='over')return NET.bot?'':NET.wyszedl?'Rywal wyszedł.':!NET.rywal?'Rywal rozłączony.':NET.rew==='rywal'?'Rywal proponuje rewanż.':'';
