@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Build data.js for Sejmstone from a Sejmomat checkout's data/ folder.
 
-Usage: python3 build_data.py <sejmomat data dir> [out=data.js] [photo dir = static/foto]
-Get fresh data without touching worktrees:
-  git -C ~/projects/sejmomat/ai-transmisja fetch origin
-  git -C ~/projects/sejmomat/ai-transmisja archive origin/main data/mps.json data/committees.json \
-      data/votings data/speeches data/past_terms.json data/ai/bills.json static/foto | tar -x -C /some/dir
-  python3 build_data.py /some/dir/data data.js /some/dir/static/foto
+To rebuild data.js run ONE command, which does all three steps and shows what changed on the cards:
+  python3 tools/przebuduj.py ~/projects/sejmomat/main            # today's data.js, only checks
+  python3 tools/przebuduj.py ~/projects/sejmomat/main --zapisz   # writes data.js and mps.webp
+It takes the data with git archive from the commit in poprawki.json ("baza") and never changes that repo.
+Steps: build_data.py, augment_v3.py, tools/loko.py. Hand corrections live in poprawki.json, never in data.js.
+
+This step alone: python3 build_data.py <sejmomat data dir> [out=data.js] [photo dir = static/foto] [--dzien=RRRR-MM-DD]
 """
 import json, glob, re, sys, collections, datetime, os
 
+DZIEN = next((datetime.date.fromisoformat(a[8:]) for a in sys.argv if a.startswith('--dzien=')), datetime.date.today())
+sys.argv = [a for a in sys.argv if not a.startswith('--dzien=')]
 DATA = sys.argv[1].rstrip('/')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data.js')
 j = lambda p: json.load(open(os.path.join(DATA, p)))
+POPR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'poprawki.json')))
 
 # ---- committee groups (doc: Treasury, Law, Security, Society, World, Land) ----
 GROUP_OF = {
@@ -61,6 +65,10 @@ POOL = [
 
 mps = [m for m in j('mps.json') if m['active']]
 ids = {m['id'] for m in mps}
+for p in POPR['kluby']:  # club changes newer than the data; an entry stops working once the data has caught up
+    for m in mps:
+        if m['id'] == p['id'] and m['club'] == p['z']:
+            m['club'] = p['na']
 votings = {}
 for f in glob.glob(f'{DATA}/votings/*.json'):
     d = json.load(open(f))
@@ -85,7 +93,7 @@ for v in votings.values():
 
 # ---- speeches (as MP only; no chairing, no answering as minister) and latest office ----
 speeches = collections.Counter(); office = {}
-cut = (datetime.date.today() - datetime.timedelta(days=150)).isoformat()
+cut = (DZIEN - datetime.timedelta(days=150)).isoformat()
 for f in sorted(glob.glob(f'{DATA}/speeches/*.json')):
     s = json.load(open(f))
     for t in s['statements']:
@@ -206,6 +214,7 @@ for (s, n, cat, g, short) in POOL:
     if not first:
         t = re.sub(r'^Pkt\. \d+ ', '', v['title']); t = re.sub(r'\s*\(druk.*$', '', t)
         first = t[0].upper() + t[1:] + '.'
+    first = POPR['ustawy'].get(short, first)
     pos = {}
     for club, bl in v['ballots'].items():
         cnt = {k: len(bl.get(k, [])) for k in 'YNA'}
@@ -215,7 +224,7 @@ for (s, n, cat, g, short) in POOL:
                       abst=v['abstain'], pos=pos, druk=pr))
 
 # ---- photo sprite (Sejmomat's static/foto/<id>.jpg, 110x137) ----
-meta = dict(built=datetime.date.today().isoformat(), votes=len(votings), mps=len(cards))
+meta = dict(built=DZIEN.isoformat(), votes=len(votings), mps=len(cards))
 FOTO = sys.argv[3] if len(sys.argv) > 3 else None
 if FOTO:
     from PIL import Image

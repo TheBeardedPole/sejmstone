@@ -1,21 +1,17 @@
 """Adds the v3 fields to data.js (run after build_data.py, same data folder):
 nv  personal votes in the 2023 election (Sejm API numberOfVotes)
-role marshal / vmarshal (data/presidium.json) or chair (club chair, data/clubs.json officers)
+role marshal / vmarshal / chair (club chair), from poprawki.json "funkcje": the Sejm API does not have them
 meta.coh  {"A|B": share of votes where clubs A and B took the same majority position}, last 183 days
 meta.size {club: MPs}
-usage: python3 augment_v3.py <sejmomat data dir> [data.js]"""
+usage: python3 augment_v3.py <sejmomat data dir> [data.js] [--dzien=RRRR-MM-DD]; normally run by tools/przebuduj.py"""
 import collections, datetime, glob, itertools, json, os, sys
+DZIEN = next((datetime.date.fromisoformat(x[8:]) for x in sys.argv if x.startswith('--dzien=')), datetime.date.today())
+sys.argv = [x for x in sys.argv if not x.startswith('--dzien=')]
 DATA = sys.argv[1].rstrip('/'); OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), 'data.js')
 src = open(OUT).read(); S = json.loads(src[src.index('=') + 1:].rstrip().rstrip(';'))
 mps = {m['id']: m for m in json.load(open(f'{DATA}/mps.json'))}
-role = {}
-for c in json.load(open(f'{DATA}/clubs.json')):
-    for o in c.get('officers') or []:
-        if o['function'].startswith('przewodnicz'):
-            role[o['id']] = 'chair'
-p = json.load(open(f'{DATA}/presidium.json'))
-for i in p['deputies']: role[i] = 'vmarshal'
-role[p['marshal']] = 'marshal'
+POPR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'poprawki.json')))
+role = {o['id']: o['rola'] for o in POPR['funkcje']['osoby']}
 for c in S['cards']:
     c['nv'] = mps.get(c['id'], {}).get('numberOfVotes') or 0
     c['role'] = role.get(c['id'])
@@ -62,7 +58,7 @@ RANK = {'pm': 3, 'minister': 2, 'deputy': 1, 'cchair': 0, None: 0}
 changed = []
 for c in S['cards']:
     g = gov.get(c['id'])
-    if not g:
+    if not g or str(c['id']) in POPR['bez_urzedu']:  # left the government, although a signature is still in the window
         continue
     _, kind = g
     (ar, label), _n = areas[c['id']].most_common(1)[0] if c['id'] in areas else ((None, ''), 0)
@@ -81,7 +77,19 @@ for c in S['cards']:
         c['off'] = (lab[0].upper() + lab[1:]) if kind == 'minister' and lab.startswith('minister') else f"{pre}{' (' + lab + ')' if lab and kind != 'pm' else ''}"
         changed.append(f"{c['n']}: {kind} {ar}")
 print('offices from answers:', len(gov), 'changed:', changed)
-since = (datetime.date.today() - datetime.timedelta(days=183)).isoformat()
+# offices checked by hand (poprawki.json), only where the data above found none
+byid = {c['id']: c for c in S['cards']}
+for u in POPR['urzedy']:
+    c = byid.get(u['id'])
+    if not c or RANK[u['pw']] <= RANK[c.get('pw')]:
+        print('poprawki: urząd już w danych albo poseł bez mandatu, wpis do usunięcia:', u['n'])
+        continue
+    c['cost'] = min(5, c['cost'] + RANK[u['pw']] - RANK[c.get('pw')])
+    c['pw'], c['pa'], c['off'] = u['pw'], u['pa'], u['off']
+    if c['g'] == 'none' and u['pa']:  # no committees: the ministry decides the group, as in build_data.py
+        c['g'] = u['pa']
+    c['rar'] = 'epic' if u['pw'] == 'deputy' else 'legendary'
+since = (DZIEN - datetime.timedelta(days=183)).isoformat()
 agree = collections.Counter(); tot = collections.Counter(); magr = collections.Counter(); mtot = collections.Counter()
 for f in glob.glob(f'{DATA}/votings/*.json'):
     for v in json.load(open(f))['votings']:
@@ -106,7 +114,7 @@ for c in S['cards']:
     if ag: c['ag'] = ag
 S['meta']['coh'] = {f'{a}|{b}': round(agree[a, b] / tot[a, b], 3) for (a, b) in tot if tot[a, b] >= 50}
 S['meta']['size'] = dict(collections.Counter(c['c'] for c in S['cards']))
-S['meta']['augmented'] = datetime.date.today().isoformat()
+S['meta']['augmented'] = DZIEN.isoformat()
 open(OUT, 'w').write('window.SEJM=' + json.dumps(S, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print('roles', collections.Counter(role.values()), 'pairs', len(S['meta']['coh']))
 print(sorted(((v, k) for k, v in S['meta']['coh'].items()))[:6])

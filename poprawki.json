@@ -1,0 +1,36 @@
+{
+ "opis":"Ręczne poprawki do danych z Sejmomatu. Czyta je build_data.py i augment_v3.py; całość uruchamia tools/przebuduj.py.",
+ "baza":{"commit": "76ec5576", "dzien": "2026-12-16", "dzien_zgodnosci": "2026-12-17"},
+ "funkcje":{
+  "stan":"2026-12-17",
+  "zrodlo":"Prezydium Sejmu i prezydia klubów, spisane ręcznie: API Sejmu ich nie podaje",
+  "osoby":[
+   {"id": 58, "n": "Włodzimierz Czarzasty", "rola": "marshal"},
+   {"id": 33, "n": "Krzysztof Bosak", "rola": "vmarshal"},
+   {"id": 133, "n": "Szymon Hołownia", "rola": "vmarshal"},
+   {"id": 258, "n": "Dorota Niedziela", "rola": "vmarshal"},
+   {"id": 421, "n": "Monika Wielichowska", "rola": "vmarshal"},
+   {"id": 449, "n": "Piotr Zgorzelski", "rola": "vmarshal"},
+   {"id": 20, "n": "Mariusz Błaszczak", "rola": "chair"},
+   {"id": 173, "n": "Zbigniew Konwiński", "rola": "chair"},
+   {"id": 283, "n": "Krzysztof Paszyk", "rola": "chair"},
+   {"id": 296, "n": "Grzegorz Płaczek", "rola": "chair"},
+   {"id": 321, "n": "Jarosław Sachajko", "rola": "chair"},
+   {"id": 330, "n": "Łukasz Schreiber", "rola": "chair"},
+   {"id": 340, "n": "Włodzimierz Skalik", "rola": "chair"},
+   {"id": 359, "n": "Mirosław Suchoń", "rola": "chair"},
+   {"id": 445, "n": "Marcelina Zawisza", "rola": "chair"},
+   {"id": 460, "n": "Anna Maria Żukowska", "rola": "chair"}
+  ]},
+ "kluby":[
+  {"id": 490, "n": "Michał Połuboczek", "z": "Konfederacja", "na": "RozwojPlus", "zrodlo": "Sejmomat po 16 grudnia 2026. Działa tylko, dopóki dane podają stary klub."}
+ ],
+ "urzedy":[],
+ "bez_urzedu":{},
+ "ustawy":{
+  "Prokuratura Europejska":"Rządowy projekt dostosowuje polskie ustawy do przystąpienia Polski do Prokuratury Europejskiej.",
+  "Kodeks spółek handlowych":"Rządowy projekt zmienia Kodeks spółek handlowych oraz kilka innych ustaw.",
+  "Modernizacja Służby Więziennej":"Rządowy projekt zmienia ustawę o Służbie Więziennej oraz programy modernizacji służb mundurowych.",
+  "Zmiany w służbie zagranicznej":"Rządowy projekt zmienia ustawę o służbie zagranicznej oraz przepisy o działalności gospodarczej osób pełniących funkcje publiczne."
+ }
+}
