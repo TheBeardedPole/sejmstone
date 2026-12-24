@@ -25,8 +25,15 @@
  "kluby":[
   {"id": 490, "n": "Michał Połuboczek", "z": "Konfederacja", "na": "RozwojPlus", "zrodlo": "Sejmomat po 16 grudnia 2026. Działa tylko, dopóki dane podają stary klub."}
  ],
- "urzedy":[],
- "bez_urzedu":{},
+ "urzedy":[
+  {"id": 115, "n": "Jan Grabiec", "pw": "minister", "pa": "society", "off": "Minister - Członek Rady Ministrów, Przewodniczący Komitetu do Spraw Pożytku Publicznego", "stan": "2026-12-03", "zrodlo": "stenogram z 3 grudnia 2026: odpowiadał z tym tytułem (nazwisko zapisane razem z funkcją, więc wypowiedź nie ma id posła); grupa Społeczeństwo od Komitetu Pożytku Publicznego"},
+  {"id": 371, "n": "Adam Szłapka", "pw": "deputy", "pa": null, "off": "Sekretarz Stanu w Kancelarii Prezesa Rady Ministrów", "stan": "2026-11-06", "zrodlo": "stenogram z 6 listopada 2026: tak podpisane okrzyki z sali"},
+  {"id": 441, "n": "Paweł Zalewski", "pw": "deputy", "pa": "security", "off": "Sekretarz Stanu w Ministerstwie Obrony Narodowej", "stan": "2026-11-05", "zrodlo": "porządek komisji SUE z 5 listopada 2026: referuje jako sekretarz stanu w MON"},
+  {"id": 451, "n": "Urszula Sara Zielińska", "pw": "deputy", "pa": "land", "off": "Sekretarz Stanu w Ministerstwie Klimatu i Środowiska", "stan": "2026-12-10", "zrodlo": "odpowiedzi na interpelacje do 10 grudnia 2026, podpisane bez drugiego imienia, więc nie pasowały do posłanki"}
+ ],
+ "bez_urzedu":{
+  "264": "Maja Ewa Nowak: ostatni podpis jako sekretarz stanu 1 lipca 2026, od tego dnia mówi jako poseł"
+ },
  "ustawy":{
   "Prokuratura Europejska":"Rządowy projekt dostosowuje polskie ustawy do przystąpienia Polski do Prokuratury Europejskiej.",
   "Kodeks spółek handlowych":"Rządowy projekt zmienia Kodeks spółek handlowych oraz kilka innych ustaw.",
