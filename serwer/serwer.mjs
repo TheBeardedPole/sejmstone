@@ -45,8 +45,11 @@ let ZAP={},zapM=0;const zapPlik=path.join(DANE,'zaproszenia.json');
 const zaproszenia=()=>{try{const m=fs.statSync(zapPlik).mtimeMs;if(m!==zapM){zapM=m;ZAP=JSON.parse(fs.readFileSync(zapPlik,'utf8'))}}catch(e){ZAP={}}return ZAP};
 const kodZ=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);
 const wpuszczony=(req,u)=>!CFG.biala_lista||Object.hasOwn(zaproszenia(),kodZ(req.headers['x-zaproszenie']||u.searchParams.get('k')||ciastka(req).zk));
+// adres gracza: ostatni wpis X-Forwarded-For dopisuje nasze proxy, wcześniejsze może wymyślić przeglądarka. IPv6 liczymy całą siecią /64, bo tyle dostaje jedno łącze
+const adres=req=>{const a=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',').pop().trim().replace(/^::ffff:(?=\d+\.)/i,'');if(!a.includes(':'))return a;
+ const[l,p='']=a.toLowerCase().split('::'),L=l?l.split(':'):[],P=p?p.split(':'):[];return[...L,...Array(Math.max(0,8-L.length-P.length)).fill('0'),...P].slice(0,4).map(x=>x.replace(/^0+(?=.)/,'')).join(':')};
 const OPINIE=new Map(); // ile opinii z jednego adresu w ostatniej godzinie
-function opinia(req,uid,b){const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim(),t=Date.now(),L=(OPINIE.get(ip)||[]).filter(x=>t-x<3600e3);
+function opinia(req,uid,b){const ip=adres(req),t=Date.now(),L=(OPINIE.get(ip)||[]).filter(x=>t-x<3600e3);
  const tekst=String(b.tekst||'').trim().slice(0,3000);if(tekst.length<5)return{blad:'Napisz choć kilka słów.'};if(L.length>=10)return{blad:'Za dużo opinii naraz. Spróbuj za godzinę.'};
  const f=path.join(DANE,'opinie.jsonl');try{if(fs.statSync(f).size>20e6)return{blad:'Skrzynka jest pełna.'}}catch(e){}
  L.push(t);OPINIE.set(ip,L);const k=uid&&KONTA[uid];
@@ -54,12 +57,16 @@ function opinia(req,uid,b){const ip=String(req.headers['x-forwarded-for']||req.s
 const hmac=s=>crypto.createHmac('sha256',CFG.sekret).update(s).digest('hex');
 const ciastka=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(x=>x.trim().split('=')).filter(x=>x[0]));
 const kto=req=>{const h=req.headers.authorization||'';const s=SESJE[h.startsWith('Bearer ')?h.slice(7):ciastka(req).ss];if(!s||!(s.do>Date.now())||!KONTA[s.uid])return null;if(s.do-Date.now()<80*864e5){s.do=Date.now()+90*864e5;brudne=true}return s.uid}; // kto gra, tego sesja się przedłuża
-function konto(uid,nick){if(!KONTA[uid]){let n=(nick||'Poseł').slice(0,20),k=1;const zajete=new Set(Object.values(KONTA).map(x=>x.nick.toLowerCase()));while(zajete.has((k>1?n+k:n).toLowerCase()))k++;
+// nick: litery łacińskie (także polskie), cyfry, spacja, - i _. Zajętość sprawdzamy bez wielkości liter, ogonków i odstępów, żeby nikt nie udawał kogoś innego
+const nickCzysty=x=>String(x||'').normalize('NFKC').replace(/[^\p{Script=Latin}0-9 _-]/gu,'').replace(/ +/g,' ').trim().slice(0,20).trim();
+const nickKlucz=n=>n.normalize('NFD').replace(/[^\p{Script=Latin}0-9]/gu,'').toLowerCase().replace(/ł/g,'l');
+function konto(uid,nick){if(!KONTA[uid]){let n=(nick||'Poseł').slice(0,20),k=1;const zajete=new Set(Object.values(KONTA).map(x=>nickKlucz(x.nick)));while(zajete.has(nickKlucz(k>1?n+k:n)))k++;
   KONTA[uid]={nick:k>1?n+k:n,r:EKO.start,w:0,l:0,d:0,diety:EKO.paczka,mandat:0,karty:[],od:Date.now()};brudne=true}return KONTA[uid]}
 function sesja(uid){const t=token();SESJE[t]={uid,do:Date.now()+90*864e5};brudne=true;return t}
 // strony, z których wolno grać na tym serwerze (i na które wraca logowanie)
 const FRONTY=()=>[CFG.baza,...(CFG.fronty||[])].filter(Boolean);
-const powrot=z=>{const F=FRONTY();return z&&F.some(f=>z===f||z.startsWith(f.replace(/\/$/,'')+'/'))?z:(F[0]||'')+'/'};
+const powrot=z=>{const F=FRONTY();if(!F.length)try{const a=new URL(z);return a.pathname.replace(/^\/+/,'/')+a.search}catch(e){return'/'} // bez „baza” w configu (lokalnie) wracamy na ten sam serwer
+ return z&&F.some(f=>z===f||z.startsWith(f.replace(/\/$/,'')+'/')||z.startsWith(f+'?'))?z:(F[0]||'')+'/'};
 const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''));res.writeHead(302,{Location:z+'#ss='+t});res.end()};
 const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k),ri:rangaI(k),gw:wRandze(k),gwMax:GW,w:k.w,l:k.l});
 function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>gwiazdki(b[1])-gwiazdki(a[1])||b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}
@@ -133,7 +140,14 @@ const NIE=new Set(['k','t','s','n','g','eff','kind','msg','pk','screen','label']
 function swap(x,key){if(Array.isArray(x))return x.map(v=>swap(v,key));
  if(x&&typeof x==='object'){const o={};for(const k in x)o[k]=swap(x[k],k);if('p'in x&&'o'in x){const t=o.p;o.p=o.o;o.o=t}return o}
  if((x==='p'||x==='o')&&!NIE.has(key))return x==='p'?'o':'p';return x}
-const RUCH=new Map(),LIMIT_MIN=+(process.env.LIMIT_MIN||300),LIMIT_STOLOW=1000; // żądania POST na minutę z jednego adresu; stoły naraz na całym serwerze
+const RUCH=new Map(),LIMIT_MIN=+(process.env.LIMIT_MIN||300),LIMIT_STOLOW=+(process.env.LIMIT_STOLOW||1000); // żądania POST na minutę z jednego adresu; stoły naraz na całym serwerze
+// stoły z ludźmi naraz: z jednego konta i (goście bez konta) z jednego adresu. Adres bywa wspólny dla wielu osób: akademik, sieć komórkowa, więc ma więcej miejsca
+const STOLY={konto:3,adres:12,...JSON.parse(process.env.STOLY||'{}')};
+const zajmuje=(m,s,uid,ip)=>!m.bot&&!!m.tok[s]&&!(m.S&&m.S.over&&!m.es[s])&&(uid?m.uid[s]===uid:!m.uid[s]&&!!m.ip&&m.ip[s]===ip);
+// '' gdy wolno usiąść do kolejnego stołu. Najpierw znikają własne stoły, przy których nikt nie czeka
+function zaDuzo(uid,ip){const max=uid?STOLY.konto:STOLY.adres,moje=()=>[...M.values()].filter(m=>zajmuje(m,'p',uid,ip)||zajmuje(m,'o',uid,ip));let L=moje();
+ for(const m of L.filter(m=>!m.S&&!m.es.p).sort((a,b)=>a.ts-b.ts)){if(L.length<max)break;usun(m);L=moje()}
+ return L.length<max?'':uid?`Masz już ${max} otwarte stoły. Dokończ albo zamknij któryś z nich.`:'Z tego adresu gra już za dużo gości naraz. Zaloguj się albo spróbuj za chwilę.'}
 const M=new Map(),T=new Map(); // mecze wg kodu, gracze wg tokenu
 const kod=()=>{const A='ABCDEFGHJKLMNPRSTUWXYZ23456789';let k;do{k=Array.from({length:5},()=>A[crypto.randomInt(A.length)]).join('')}while(M.has(k));return k};
 const mainT=t=>typeof t.main==='string'&&t.main?t.main.slice(0,30):'';
@@ -158,8 +172,8 @@ function zegar(m){const S=m.S,jest=S&&S.screen==='play'&&!S.over&&['p','o'].some
 // ---------- obecność i czas w meczu z człowiekiem ----------
 // W sekundach. brak: tyle czekamy na rozłączonego, potem przegrywa (przed pierwszą turą meczu z wyszukiwania brak0 i bez wyniku).
 // mull: wybór kart, potem zostaje ręka, jaka jest. tura: potem kończy się sama, a druga z rzędu bez żadnego ruchu to przegrana.
-// lic: licytacja albo inwestycja, potem oferta 0. glos: wynik głosowania, odkąd pierwszy gracz kliknął dalej.
-const CZASY={brak:90,brak0:30,mull:90,tura:180,lic:45,glos:20,...JSON.parse(process.env.CZASY||'{}')};
+// lic: licytacja albo inwestycja, potem oferta 0. glos: wynik głosowania, odkąd pierwszy gracz kliknął dalej. pusto: przy stole nie ma nikogo, potem koniec bez wyniku.
+const CZASY={brak:90,brak0:30,mull:90,tura:180,lic:45,glos:20,pusto:600,...JSON.parse(process.env.CZASY||'{}')};
 const drugi=s=>s==='p'?'o':'p';
 function limit(m){const S=m.S;if(m.bot||!S||S.over||m.rozl){m.lim=null;return null}
  const co=S.screen==='mull'?'mull':S.screen==='vote'?(m.ack.p||m.ack.o?'glos':''):S.screen==='play'?(S.lic?'lic':'tura'):'',k=co+S.turn;
@@ -168,8 +182,9 @@ function limit(m){const S=m.S;if(m.bot||!S||S.over||m.rozl){m.lim=null;return nu
 function obecnosc(m){const p=!!m.es.p,o=!!m.es.o;if(m.bot||!m.S||m.S.over||m.rozl||p===o){m.brak=null;return null}
  const s=p?'o':'p';if(!m.brak||m.brak.s!==s)m.brak={s,end:Date.now()+(m.szuka&&m.S.screen==='mull'?CZASY.brak0:CZASY.brak)*1000};return m.brak}
 const zostalo=x=>x?Math.max(0,x.end-Date.now()):null;
+function zamknijPusty(m){for(const s of['p','o'])if(m.tok[s])PO.set(m.tok[s],{ts:Date.now(),txt:'Obaj gracze wyszli z sali na dłużej, więc mecz skończył się bez wyniku.'});m.bezczynny=true;m.rozl=true;dziennik(m,null);usun(m)}
 function pilnuj(){for(const m of[...M.values()])if(!m.bot&&m.S&&!m.S.over&&!m.rozl)try{
- const b=obecnosc(m),t=Date.now();if(!m.es.p&&!m.es.o){m.lim=null;continue}
+ const b=obecnosc(m),t=Date.now();if(!m.es.p&&!m.es.o){m.lim=null;m.pusto??=t;if(t-m.pusto>CZASY.pusto*1000)zamknijPusty(m);continue}m.pusto=null;
  if(b&&t>=b.end){koniec(m,b.s,'brak');continue}
  const L=limit(m);if(!L||t<L.end)continue;m.lim=null;
  if(L.co==='mull'){for(const s of['p','o'])if(!m.got[s])ruch(m,s,'mull',[[]])}
@@ -189,7 +204,8 @@ function widok(m,side,fx,anim){const czas=zegar(m);const st=side==='p'?structure
  const czekam=m.S.screen==='mull'&&m.got[side]?'mull':(m.S.screen==='vote'||m.S.screen==='over')&&m.ack[side]&&m.S.screen==='vote'?'vote':'';
  if(m.S.screen==='mull'&&m.got[side])st.screen='mull';
  fx=(fx||[]).filter(e=>!(e&&e.t==='rosnie'&&e.o!=='p')); // rosnącą kartę z ręki albo talii widzi tylko jej właściciel
- return{s:st,fx:fx||[],czekam,rywal:!!m.es[drugi(side)],limit:lm?{co:lm.co,ms:zostalo(lm)}:null,brak:zostalo(obecnosc(m))}}
+ const of=m.oferty||{},lic=!m.bot&&m.S.lic&&!m.S.lic.pal; // kto już dał ofertę, bez kwoty
+ return{s:st,fx:fx||[],czekam,...(lic?{oferta:{ja:of[side]!=null,rywal:of[drugi(side)]!=null}}:{}),rywal:!!m.es[drugi(side)],limit:lm?{co:lm.co,ms:zostalo(lm)}:null,brak:zostalo(obecnosc(m))}}
 function wyslij(m,side,o){const r=m.es[side];if(r)r.write('data: '+JSON.stringify(o)+'\n\n')}
 // to samo zdanie w Przebiegu rywala, ale bez nazw kart, których rywal nie ma prawa znać
 const dlaRywala=l=>l.replace(/^Utajnione: .* czeka w ukryciu\.$/,'Utajnione czeka w ukryciu.').replace(/^(Grant na badania|Czarna skrzynka): .*?( na rękę\.| za 0 kapitału\.)$/,'$1: wniosek formalny$2').replace(/^Marszałek: „.*” na rękę\.$/,'Marszałek: formuła na rękę.').replace(/^(.+): .+ trafia na rękę\.$/,'$1: legenda na rękę.');
@@ -227,7 +243,7 @@ function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=
  if(a==='bid'&&S0.screen==='play'&&S0.lic){const n=Math.max(0,Math.min(5,S0.max[side]+(S0.max[side]<10?1:0)+S0.bonus[side],args[0]|0));
   if(S0.lic.pal){if(S0.lic.by!==side)return'To nie twoja inwestycja.';return wGrze(m,side,S=>{G.inwestuj('p',n)})}
   if(m.bot)return wGrze(m,'p',S=>{G.rozstrzygnij(S.lic.by,n,G.ofertaAI('o'))});
-  m.oferty=m.oferty||{};if(m.oferty[side]!=null)return'Oferta już złożona.';m.oferty[side]=n;if(m.oferty.p!=null&&m.oferty.o!=null)return licKoniec(m);return null}
+  m.oferty=m.oferty||{};if(m.oferty[side]!=null)return'Oferta już złożona.';m.oferty[side]=n;if(m.oferty.p!=null&&m.oferty.o!=null)return licKoniec(m);rozeslij(m);return null}
  if(!moja)return'Teraz nie twoja tura.';
  return wGrze(m,side,S=>{const U=id=>Number.isInteger(id)?G.findU(id):null;
   if(a!=='resolveAb'&&S.tm&&S.tm.kind==='ab')S.tm=null;
@@ -248,8 +264,8 @@ function dalej(m){return wGrze(m,'p',S=>{if(S.over){S.screen='over';return}S.scr
 function paruj(m){if(!KOLEJKA.includes(m)||!m.es.p)return;const rk=x=>x&&KONTA[x]?KONTA[x].r:EKO.start,U=m.uid.p,r=rk(U);
  const x=KOLEJKA.filter(q=>q!==m&&q.es.p&&(!U||q.uid.p!==U)).sort((x,y)=>(!!x.uid.p!==!!U)-(!!y.uid.p!==!!U)||Math.abs(rk(x.uid.p)-r)-Math.abs(rk(y.uid.p)-r))[0];if(!x)return;
  for(const q of[x,m])KOLEJKA.splice(KOLEJKA.indexOf(q),1);const g=T.get(m.tok.p);M.delete(m.kod);
- x.talie.o=m.talie.p;x.tok.o=m.tok.p;x.uid.o=U;x.es.o=m.es.p;g.m=x;g.side='o';start(x)}
-const wKolejce=(tk,uid,t,es)=>({kod:kod(),szuka:true,talie:{p:t,o:null},S:null,es:{p:es||null,o:null},tok:{p:tk},uid:{p:uid},ts:Date.now()});
+ x.talie.o=m.talie.p;x.tok.o=m.tok.p;x.uid.o=U;(x.ip??={}).o=m.ip&&m.ip.p||null;x.es.o=m.es.p;g.m=x;g.side='o';start(x)}
+const wKolejce=(tk,uid,t,es,ip)=>({kod:kod(),szuka:true,talie:{p:t,o:null},S:null,es:{p:es||null,o:null},tok:{p:tk},uid:{p:uid},ip:{p:ip||null},ts:Date.now()});
 // rewanż: ten sam stół, te same talie, gdy zgodzą się obaj
 function rewanz(m,s){const i=drugi(s);if(m.bot||!m.S||!m.S.over)return'Rewanż jest możliwy dopiero po meczu.';if(!m.tok[i]||!m.es[i])return'Rywala już tu nie ma.';
  if(!(T.get(m.tok[i]).v>=2))return'Rywal ma starszą wersję strony i nie może przyjąć rewanżu.';
@@ -268,16 +284,16 @@ process.on('uncaughtException',e=>{console.error(e);if(e&&e.syscall==='listen')p
 http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch(e){return json(res,{blad:'Zły adres.'},400)}{const og=req.headers.origin,F=FRONTY().map(f=>new URL(f).origin);ORIGIN=!F.length?'*':og&&F.includes(og)?og:F[0]}
  try{
   if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization, X-Zaproszenie','Access-Control-Allow-Methods':'POST, GET','Access-Control-Max-Age':'600'});return res.end()}
-  if(u.pathname==='/api/ping')return json(res,{ok:true,mecze:M.size,szuka:KOLEJKA.filter(m=>m.es.p).length,zamkniete:!!CFG.biala_lista,wstep:wpuszczony(req,u)});
+  if(u.pathname==='/api/ping')return json(res,{ok:true,mecze:M.size,szuka:KOLEJKA.filter(m=>m.es.p).length,ludzie:[...M.values()].reduce((n,m)=>n+(!m.bot&&m.S&&!m.S.over?!!m.es.p+!!m.es.o:0),0),zamkniete:!!CFG.biala_lista,wstep:wpuszczony(req,u)});
   if(u.pathname.startsWith('/api/')&&!['/api/zdarzenia','/api/callback'].includes(u.pathname)&&!wpuszczony(req,u))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.',zamkniete:true},403);
   if(u.pathname==='/api/stol'){const g=T.get(u.searchParams.get('t'));if(!g)return json(res,{blad:'Nie ma takiego stołu.',brak:true,czemu:(PO.get(u.searchParams.get('t'))||{}).txt},404);return json(res,{ok:true,gra:!!g.m.S,over:!!(g.m.S&&g.m.S.over),bot:g.m.bot||''})}
   if(u.pathname==='/api/zdarzenia'){const g=T.get(u.searchParams.get('t'));if(!g)return json(res,{blad:'Nie ma takiego stołu.'},404);const m=g.m;g.v=+u.searchParams.get('v')||1; // wersja strony: starsze karty nie znają rewanżu ani powrotu do kolejki
    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no','Access-Control-Allow-Origin':ORIGIN});res.write(': ok\n\n');
-   if(m.es[g.side])try{m.es[g.side].end()}catch(e){}m.es[g.side]=res;obecnosc(m);
+   if(m.es[g.side])try{m.es[g.side].write('data: {"przejete":true}\n\n');m.es[g.side].end()}catch(e){}m.es[g.side]=res;obecnosc(m);
    if(m.S)wyslij(m,g.side,widok(m,g.side));wyslij(m,drugi(g.side),{rywal:true});
    req.on('close',()=>{const m=g.m;if(m.es[g.side]===res){m.es[g.side]=null;wyslij(m,drugi(g.side),{rywal:false,brak:zostalo(obecnosc(m))})}});paruj(m);return}
   if(u.pathname==='/api/ja'){const uid=kto(req);return json(res,{konto:uid?ja(uid):null,ranking:ranking(),google:!!CFG.google_id,dev:!!CFG.dev_login})}
-  if(u.pathname==='/api/devlogin'){if(!CFG.dev_login)return json(res,{blad:'Wyłączone.'},403);const n=String(u.searchParams.get('nick')||'Tester').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,20)||'Tester';const uid=hmac('dev|'+n).slice(0,24);konto(uid,n);res.setHeader('Set-Cookie',`zp=${encodeURIComponent(u.searchParams.get('z')||'')}; Path=/; Max-Age=60`);req.headers.cookie=`zp=${encodeURIComponent(u.searchParams.get('z')||'')}`;return wroc(res,req,sesja(uid))}
+  if(u.pathname==='/api/devlogin'){if(!CFG.dev_login)return json(res,{blad:'Wyłączone.'},403);const n=nickCzysty(u.searchParams.get('nick')||'Tester')||'Tester';const uid=hmac('dev|'+n).slice(0,24);konto(uid,n);res.setHeader('Set-Cookie',`zp=${encodeURIComponent(u.searchParams.get('z')||'')}; Path=/; Max-Age=60`);req.headers.cookie=`zp=${encodeURIComponent(u.searchParams.get('z')||'')}`;return wroc(res,req,sesja(uid))}
   if(u.pathname==='/api/login'){if(!CFG.google_id)return json(res,{blad:'Logowanie przez Google nie jest jeszcze ustawione.'},503);const st=token();res.setHeader('Set-Cookie',[`zk=${kodZ(u.searchParams.get('k'))}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`,`st=${st}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`,`zp=${encodeURIComponent(u.searchParams.get('z')||'')}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`]);
    res.writeHead(302,{Location:'https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CFG.google_id,redirect_uri:CFG.google_redirect||CFG.baza+'/api/callback',response_type:'code',scope:'openid',state:'sejmstone.'+st,prompt:'select_account'})});return res.end()}
   if(u.pathname==='/api/callback'){const st=ciastka(req).st;if(!st||'sejmstone.'+st!==u.searchParams.get('state')||!u.searchParams.get('code'))return json(res,{blad:'Logowanie nie powiodło się.'},400);
@@ -286,9 +302,10 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
    if(CFG.biala_lista&&!Object.hasOwn(zaproszenia(),kodZ(ciastka(req).zk)))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.'},403);
    const uid=hmac('google|'+sub).slice(0,24);konto(uid).zap=kodZ(ciastka(req).zk)||undefined;return wroc(res,req,sesja(uid))}
   if(req.method!=='POST')return plik(u.pathname,req,res);
-  {const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim(),t=Date.now(),x=RUCH.get(ip);if(!x||t-x.t>60e3)RUCH.set(ip,{t,n:1});else if(++x.n>LIMIT_MIN)return json(res,{blad:'Za dużo naraz. Odczekaj chwilę.'},429)}
+  {const ip=adres(req),t=Date.now(),x=RUCH.get(ip);if(!x||t-x.t>60e3)RUCH.set(ip,{t,n:1});else if(++x.n>LIMIT_MIN)return json(res,{blad:'Za dużo naraz. Odczekaj chwilę.'},429)}
   const b=await body(req);
   const UID=kto(req);
+  const IP=adres(req);
   if(['/api/bot','/api/szukaj','/api/nowy'].includes(u.pathname)&&M.size>=LIMIT_STOLOW)return json(res,{blad:'Serwer jest pełny, spróbuj za chwilę.'});
   if(u.pathname==='/api/wyloguj'){const h=req.headers.authorization||'';delete SESJE[h.slice(7)];brudne=true;return json(res,{ok:true})}
   if(u.pathname==='/api/opinia')return json(res,opinia(req,UID,b));
@@ -298,8 +315,8 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
    // tryb testowy: komputer gra jedną z wyrównanych talii testowych (inną niż talia gracza)
    const tt=testuje(UID)?(G.TESTTALIE||[]).filter(x=>x.n!==(t&&t.n)).map(x=>({n:x.n,main:x.main,ids:x.ids.map(id=>G.byId.get(id))})).filter(x=>x.ids.every(i=>Number.isInteger(i))):[];
    const m={kod:kod(),bot:poziom,tempo:b.tempo===2?2:1,talie:{p:t,o:tt.length?tt[crypto.randomInt(tt.length)]:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
-  if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
-   if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
+  if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=nickCzysty(b.nick);if(n===KONTA[UID].nick)return json(res,{ja:ja(UID)});if(n.length<3||!nickKlucz(n))return json(res,{blad:'Nick musi mieć co najmniej 3 znaki: litery łacińskie, cyfry, spacje, - albo _.'});
+   if(Object.entries(KONTA).some(([x,k])=>x!==UID&&nickKlucz(k.nick)===nickKlucz(n)))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/test'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});if(!TESTOK())return json(res,{blad:'Tryb testowy jest wyłączony.'});KONTA[UID].test=!!b.on;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/paczka'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||paczka(UID))}
   if(u.pathname==='/api/kadencja'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});return json(res,nieakt(UID,b)||kadOdbierz(UID,b.wybor==null?null:String(b.wybor)))}
@@ -307,11 +324,11 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
   if(u.pathname==='/api/nowy'||u.pathname==='/api/dolacz'||u.pathname==='/api/szukaj'){const t0=talia(b.talia);if(t0){const brak=maKarty(UID,t0);if(brak)return json(res,{blad:UID?`Nie masz jeszcze karty: ${brak.n}.`:'Tą talią zagrasz po zalogowaniu. Talie podstawowe są dla każdego.'})}}
   if(u.pathname==='/api/szukaj'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});
    if(UID)for(const g of[...T.values()])if(g.m.uid&&g.m.uid[g.side]===UID&&!g.m.S&&g.m.szuka)koniec(g.m,g.side);
-   const tk=token(),m=wKolejce(tk,UID,t);M.set(m.kod,m);T.set(tk,{m,side:'p'});KOLEJKA.push(m);return json(res,{t:tk,kod:'szukanie',szuka:true})}
-  if(u.pathname==='/api/nowy'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});if(M.size>=2000)return json(res,{blad:'Serwer jest pełny, spróbuj za chwilę.'});
-   const m={kod:kod(),talie:{p:t,o:null},S:null,es:{p:null,o:null},tok:{},uid:{p:UID},ts:Date.now()};const tk=token();m.tok.p=tk;M.set(m.kod,m);T.set(tk,{m,side:'p'});return json(res,{t:tk,kod:m.kod})}
+   const za=zaDuzo(UID,IP);if(za)return json(res,{blad:za});const tk=token(),m=wKolejce(tk,UID,t,null,IP);M.set(m.kod,m);T.set(tk,{m,side:'p'});KOLEJKA.push(m);return json(res,{t:tk,kod:'szukanie',szuka:true})}
+  if(u.pathname==='/api/nowy'){const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});const za=zaDuzo(UID,IP);if(za)return json(res,{blad:za});
+   const m={kod:kod(),talie:{p:t,o:null},S:null,es:{p:null,o:null},tok:{},uid:{p:UID},ip:{p:IP},ts:Date.now()};const tk=token();m.tok.p=tk;M.set(m.kod,m);T.set(tk,{m,side:'p'});return json(res,{t:tk,kod:m.kod})}
   if(u.pathname==='/api/dolacz'){const m=M.get(String(b.kod||'').toUpperCase());if(!m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});if(m.talie.o||m.szuka)return json(res,{blad:'Ten stół jest już zajęty.'});if(UID&&m.uid.p===UID)return json(res,{blad:'Nie możesz grać przeciwko sobie.'});
-   const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});m.talie.o=t;m.uid.o=UID;const tk=token();m.tok.o=tk;T.set(tk,{m,side:'o'});json(res,{t:tk,kod:m.kod});start(m);return}
+   const t=talia(b.talia);if(!t)return json(res,{blad:taliaBlad(b.talia)});const za=zaDuzo(UID,IP);if(za)return json(res,{blad:za});if(M.get(m.kod)!==m)return json(res,{blad:'Nie ma stołu o takim kodzie.'});m.talie.o=t;m.uid.o=UID;(m.ip??={}).o=IP;const tk=token();m.tok.o=tk;T.set(tk,{m,side:'o'});json(res,{t:tk,kod:m.kod});start(m);return}
   const g=T.get(b.t);if(!g)return json(res,{blad:'Nie ma takiego stołu.'});
   if(u.pathname==='/api/ruch'){if(!g.m.S)return json(res,{blad:'Rywal jeszcze nie dołączył.'});const a=String(b.a),tura=g.m.S.turn,e=ruch(g.m,g.side,a,b.args);if(!e&&!['mull','closeVote'].includes(a)){(g.m.ruszyl??={})[g.side]=tura;if(g.m.leni)g.m.leni[g.side]=0}return json(res,e?{blad:e}:{ok:true})}
   if(u.pathname==='/api/rewanz'){const e=rewanz(g.m,g.side);return json(res,e?{blad:e}:{ok:true})}
@@ -327,11 +344,11 @@ function koniec(m,side,powod=''){const inny=drugi(side),gra=!m.bot&&!!m.S,wyg=gr
  // przed pierwszą turą mecz jeszcze się nie liczy; kto został z wyszukiwania, wraca do kolejki
  if(gra&&m.S.screen==='mull'){m.rozl=true;if(powod)PO.set(m.tok[side],{ts:Date.now(),txt:'Nie było cię, więc mecz się nie zaczął. Nic nie tracisz.'});
   const g=T.get(m.tok[inny]),r=m.es[inny],co=powod?'Rywal nie pojawił się na sali.':'Rywal wyszedł, zanim mecz się zaczął.';
-  if(m.szuka&&g&&r&&g.v>=2){const n=wKolejce(m.tok[inny],m.uid[inny],m.talie[inny],r);m.tok[inny]=null;m.es[inny]=null;usun(m);g.m=n;g.side='p';M.set(n.kod,n);KOLEJKA.push(n);wyslij(n,'p',{szukaj:true,info:co+' Szukamy dalej.'});paruj(n);return}
+  if(m.szuka&&g&&r&&g.v>=2){const n=wKolejce(m.tok[inny],m.uid[inny],m.talie[inny],r,m.ip&&m.ip[inny]);m.tok[inny]=null;m.es[inny]=null;usun(m);g.m=n;g.side='p';M.set(n.kod,n);KOLEJKA.push(n);wyslij(n,'p',{szukaj:true,info:co+' Szukamy dalej.'});paruj(n);return}
   wyslij(m,inny,{koniec:co+' Bez wyniku.'});usun(m);return}
  if(m.S&&!m.S.over){m.porzucil=side;m.powod=powod;rozlicz(m,inny)}
  wyslij(m,inny,{koniec:(powod==='brak'?'Rywal nie wrócił na salę.':powod==='bezruch'?'Rywal przestał grać.':'Rywal wyszedł z gry.')+wyg,wygrana:!!wyg});
- if(powod){const txt=powod==='brak'?`Nie było cię dłużej niż ${CZASY.brak} sekund, więc ten mecz przegrywasz.`:'Dwie tury z rzędu bez żadnego ruchu: ten mecz przegrywasz.';PO.set(m.tok[side],{ts:Date.now(),txt});wyslij(m,side,{koniec:txt})}
+ if(powod){const txt=powod==='brak'?`Nie było cię dłużej niż ${CZASY.brak} sekund, więc ten mecz przegrywasz.`:'Dwie tury z rzędu bez żadnego ruchu: ten mecz przegrywasz.';PO.set(m.tok[side],{ts:Date.now(),txt});wyslij(m,side,{koniec:txt,przegrana:true})}
  usun(m)}
 // pliki gry: znacznik wersji (ETag) i odpowiedź 304, tekst spakowany gzipem raz na wersję; obrazy, dźwięki i pismo mogą poleżeć godzinę u gracza
 const SPAK=new Map(),TEKST=/^\.(html|js|svg|css|json)$/;
@@ -343,14 +360,15 @@ function plik(p,req,res){if(p==='/')p='/index.html';const f=path.normalize(path.
   if(gz)H['Content-Encoding']='gzip';const c=gz&&SPAK.get(f);if(c&&c.v===v)return daj(c.d);
   fs.readFile(f,(e,d)=>{if(e)return nie();if(!gz)return daj(d);zlib.gzip(d,{level:6},(e,d)=>{if(e)return json(res,{blad:'Błąd serwera.'},500);SPAK.set(f,{v,d});daj(d)})})})}
 setInterval(()=>{const t=Date.now();for(const m of[...M.values()]){for(const s of['p','o'])if(m.es[s])m.es[s].write(': .\n\n');const nikt=!m.es.p&&!m.es.o;
- if(t-m.ts>2*3600e3||(!m.S||m.S.over&&!m.bot)&&nikt&&t-m.ts>10*60e3){ // dwie godziny ciszy: nikt nie grał, więc bez wyniku
+ m.nikt=nikt?m.nikt||t:0; // szukający, który zniknął, nie wraca do kolejki po dwóch minutach; założony stół czeka dziesięć, bo kod wysyła się z innej aplikacji
+ if(t-m.ts>2*3600e3||(!m.S||m.S.over&&!m.bot)&&nikt&&t-m.nikt>(m.szuka&&!m.S?2:10)*60e3){ // dwie godziny ciszy: nikt nie grał, więc bez wyniku
   if(m.S&&!m.S.over&&!m.rozl&&!m.bot){m.bezczynny=true;m.rozl=true;dziennik(m,null)}for(const s of['p','o'])wyslij(m,s,m.S&&m.S.over?{rywal:false,wyszedl:true}:{koniec:'Od dwóch godzin nic się tu nie działo, więc zamykamy stół. Bez wyniku.'});usun(m)}}
  for(const[k,x]of PO)if(t-x.ts>24*3600e3)PO.delete(k);for(const[ip,x]of RUCH)if(t-x.t>60e3)RUCH.delete(ip)},20000);
 // ---------- mecze przeżywają restart serwera (wdrożenie): stan na dysk przy wyłączeniu i co kilkanaście sekund ----------
 const MECZE=path.join(DANE,'mecze.json');
-function zapiszMecze(){try{const a=[...M.values()].filter(m=>m.S&&!m.S.over&&!m.rozl).map(m=>({kod:m.kod,bot:m.bot,rank:m.rank,szuka:m.szuka,talie:m.talie,S:m.S,tok:m.tok,uid:m.uid,ts:m.ts,t0:m.t0,log:m.log,got:m.got,ack:m.ack,bn:m.bn||0,zagr:m.zagr,leni:m.leni}));
+function zapiszMecze(){try{const a=[...M.values()].filter(m=>!m.S||!m.S.over&&!m.rozl).map(m=>({kod:m.kod,bot:m.bot,rank:m.rank,szuka:m.szuka,talie:m.talie,S:m.S,tok:m.tok,uid:m.uid,ts:m.ts,t0:m.t0,log:m.log,got:m.got,ack:m.ack,bn:m.bn||0,zagr:m.zagr,leni:m.leni,oferty:m.oferty,ip:m.ip}));
   if(!a.length){if(fs.existsSync(MECZE))fs.unlinkSync(MECZE);return}fs.writeFileSync(MECZE+'.tmp',JSON.stringify(a),{mode:0o600});fs.renameSync(MECZE+'.tmp',MECZE)}catch(e){console.error('zapis meczów',e)}}
-{let n=0;for(const x of czytaj('mecze.json',[])){try{if(!x||!x.kod||!x.S||!x.tok||!x.tok.p||M.has(x.kod)||Date.now()-x.ts>2*3600e3)continue;
-   const m={...x,es:{p:null,o:null},uid:x.uid||{},log:x.log||{p:[],o:[]},got:x.got||{p:true,o:true},ack:x.ack||{p:false,o:false}};M.set(m.kod,m);T.set(m.tok.p,{m,side:'p'});if(m.tok.o)T.set(m.tok.o,{m,side:'o'});if(m.bot)botPobudka(m);n++}catch(e){console.error('wczytanie meczu',e)}}
+{let n=0;for(const x of czytaj('mecze.json',[])){try{if(!x||!x.kod||!x.S&&!(x.talie&&x.talie.p)||!x.tok||!x.tok.p||M.has(x.kod)||Date.now()-x.ts>2*3600e3)continue;
+   const m={...x,es:{p:null,o:null},uid:x.uid||{},log:x.log||{p:[],o:[]},got:x.got||{p:true,o:true},ack:x.ack||{p:false,o:false}};M.set(m.kod,m);T.set(m.tok.p,{m,side:'p'});if(m.tok.o)T.set(m.tok.o,{m,side:'o'});if(!m.S&&m.szuka)KOLEJKA.push(m);if(m.bot)botPobudka(m);if(m.S)n++}catch(e){console.error('wczytanie meczu',e)}}
  if(n)console.log('Wznowione mecze: '+n)}
 setInterval(zapiszMecze,15000);
