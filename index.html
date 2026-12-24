@@ -2058,6 +2058,8 @@ html body .fxturn.moc small{display:block;margin-top:4px;font:600 .62em/1.2 Arch
 html body .mp.mp.tgt .pvb{top:0}
 @media (min-width:821px) and (min-height:521px){
  html body.ingame{--os:calc(var(--s,1px)*66)}
+ html body.ingame .hand .hrow{transform:translateX(var(--os))}
+ html body.ingame .fxturn{left:calc(50% + var(--os))}
  /* polecenie nad ręką, przy celach; przy mocy klubu zostawia ją odsłoniętą */
  html body.ingame #banner:has(#tmCancel){left:calc(50% + var(--os));right:auto;top:auto;bottom:calc(var(--hv) + 10px);transform:translateX(-50%);width:max-content;max-width:calc(var(--s,1px)*560);display:flex;flex-wrap:nowrap;align-items:center;gap:14px;z-index:61}
  html body.ingame #banner:has(#tmCancel[data-k=power]){left:auto;right:calc(50% - var(--os) - var(--hh)*.5 - 2px);transform:none}
@@ -2065,6 +2067,9 @@ html body .mp.mp.tgt .pvb{top:0}
  /* głosowanie: podpis pod oczami, nie na nich */
  html body .mp.mp .vlab{top:auto;bottom:calc(var(--mpw)*.36);left:4px;right:4px;transform:none;padding:4px 5px;font-stretch:75%;white-space:normal;text-align:center;line-height:1.1}
 }
+/* laptop: podgląd posła w wąskiej kolumnie, żeby nie wchodził na salę */
+@media (max-height:800px) and (min-height:600px) and (min-width:821px){html body #hov.dock:not(.dot){flex-direction:column;width:264px;gap:6px}html body #hov.dock:not(.dot) .hcard{zoom:.75}}
+@media (max-height:719px) and (min-height:600px) and (min-width:821px){html body #hov.dock:not(.dot) .hcard{zoom:.62}}
 #powerBtn.tuth{border-radius:50%}
 #pytg{position:fixed;inset:0;z-index:91;background:rgba(6,10,19,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 #pytg .kp{width:min(420px,94vw);box-sizing:border-box;background:#f4f7ff;color:#0a1022;border-radius:14px;padding:18px 22px 20px;font:500 16px/1.4 Archivo,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.1)}
