@@ -2058,6 +2058,8 @@ html body .nowe summary small{flex:none}html body .nowe summary small::after{con
 html body #ovp p:has(>[data-close]){position:sticky;bottom:10px;z-index:3;width:fit-content;margin-bottom:0}html body #ovp p>[data-close]{box-shadow:0 0 0 3px #0a1022,0 6px 18px rgba(0,0,0,.6)}
 @media (max-height:520px) and (orientation:landscape){html body.ingame .banner:has(button):not(:empty){gap:3px;padding:4px 9px 4px 8px;bottom:4px}}
 @media (max-height:520px) and (max-width:819px) and (orientation:landscape){html body.ingame :is(#n,.banner:not(:empty):not(:has(button))){width:150px}}
+/* samouczek na telefonie: przy wyborze celu zostaje tylko polecenie */
+@media (max-height:520px),(max-width:600px){html body:has(#table.aim) #tut:not(.kon) :is(.tk,p){display:none}}
 </style>
 </head>
 <body>
@@ -4588,8 +4590,8 @@ function tutTick(){let p=document.getElementById('tut');if(!TUT){if(p)p.hidden=t
 function tutMiejsce(p,ost){const mob=innerHeight<=520||innerWidth<=900||innerHeight>innerWidth;const kom=!mob&&S&&S.screen==='play'&&innerWidth>860,sala=kom&&document.querySelector('#table .arena');if(!(mob||sala)||ost||!S){if(TUT)TUT.rog=null;return}
   p.style.right='auto';p.style.bottom='auto';const w=p.offsetWidth,h=p.offsetHeight,W=innerWidth,H=innerHeight,m=4,rc=e=>{const r=e.getBoundingClientRect();return r.width?r:(e.closest('#hand')||e).getBoundingClientRect()}; // karta, która dopiero wlatuje, ma jeszcze zerowy rozmiar: omijamy wtedy całą rękę
   const R=[];for(const e of document.querySelectorAll('.tuth'))R.push([rc(e),80]);for(const x of TWP)if(x.el.isConnected){const q=x.el.getBoundingClientRect(),d=x.side,b=100,v=34;R.push([{left:q.left-(d==='l'?b:0),right:q.right+(d==='r'?b:0),top:q.top-(d==='t'?v:0),bottom:q.bottom+(d==='b'?v:0)},80])}
-  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote','.vrg .P','.vrg .O','.vr h2','#hov.dot','#hand .peek'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),/voteOk|hov|peek/.test(q)?80:1]);
-  const a=sala&&sala.getBoundingClientRect(),K=a?[[a.left+16,H-h-10],[a.left+16,a.top+8],[a.right-w-16,a.top+8],[a.right-w-16,H-h-10],[8,H-h-10]]:[[m,m],[W-w-m,m],[m,H-h-m],[W-w-m,H-h-m],[(W-w)/2,m],[(W-w)/2,H-h-m]];
+  for(const q of['#rowp [data-u]','#rowo [data-u]','#hand [data-h]','#tally','.hbar.p','#endBtn','#powerBtn','.tmsg','#voteOk','.vote','.vrg .P','.vrg .O','.vr h2','#hov.dot','#hand .peek'])for(const e of document.querySelectorAll(q))R.push([e.getBoundingClientRect(),/voteOk|hov|peek/.test(q)||e.matches('.tgt')?80:/data-u|endBtn/.test(q)&&(mob||innerWidth<=1200)?10:1]);
+  const a=sala&&sala.getBoundingClientRect(),K=a?[[a.left+16,H-h-10],[a.left+16,a.top+8],[a.right-w-16,a.top+8],[a.right-w-16,H-h-10],[8,H-h-10],...(W<=1200?[[8,m+4],[W-w-8,H-h-112]]:[])]:[...(H>W?[[(W-w)/2,(q=>q?q.top+q.height/2-h/2:m)(gdzie('#tally'))]]:[]),[m,m],[W-w-m,m],[m,H-h-m],[W-w-m,H-h-m],[(W-w)/2,m],[(W-w)/2,H-h-m]];
   const kara=([x,y])=>R.reduce((a,[r,g])=>{const ox=Math.min(x+w,r.right)-Math.max(x,r.left),oy=Math.min(y+h,r.bottom)-Math.max(y,r.top);return a+(ox>0&&oy>0?ox*oy*g:0)},0);
   const k=K.map(kara);let b=0;for(let i=1;i<K.length;i++)if(k[i]<k[b])b=i;if(TUT.rog!=null&&TUT.rogI===TUT.i&&k[TUT.rog]<=k[b]*1.25+200)b=TUT.rog;TUT.rog=b;TUT.rogI=TUT.i;
   p.style.left=Math.max(m,K[b][0])+'px';p.style.top=Math.max(m,K[b][1])+'px'}
