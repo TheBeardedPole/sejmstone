@@ -1819,7 +1819,7 @@ const D=MPS.map((c,i)=>{
   const budget=2*cost+1+(risk?1:0)+(ab==='none'?1:0)-tax;
   let atk=Math.max(1,Math.round(budget*.45)),hp=Math.max(1,budget-atk);
   const sh=(pv<.25?0:pv<.75?1:pv<.9?2:3)-1;hp=Math.max(1,hp+sh);atk=Math.max(1,atk-sh);
-  if(mil)hp+=2;
+  if(mil||ps<.15&&RZAD.includes(c.pw))hp+=2;
   const rar=c.role==='marshal'?'legendary':c.role==='vmarshal'&&c.rar!=='legendary'?'epic':c.role==='chair'&&c.rar==='common'?'rare':c.rar;
   return{...c,i,cost,atk,hp,risk,pol,adv,mil,loko,swing,ab,rar}});
 // zdolności klubowe: posłowie bez urzędu w mniejszych klubach (PiS i KO zostają przy komisjach)
