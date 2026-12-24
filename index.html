@@ -2052,6 +2052,8 @@ html body .capx i.spent:not(.zad){background:rgba(120,150,220,.28)}
 html body .capx .zadl.plus{background:#143a73;border-color:#7fb0ff;color:#eaf2ff!important}
 @media (max-height:520px){html body.ingame .capx .zadw{display:contents}}
 html body .hbar.p .seals i.on{background:var(--for);color:#04240f;box-shadow:none}html body .hbar.o .seals i.on{background:var(--ag);color:#fff;box-shadow:none}
+/* moc rywala na planszy */
+html body .fxturn.moc small{display:block;margin-top:4px;font:600 .62em/1.2 Archivo,sans-serif;text-transform:none;letter-spacing:0;text-align:center}
 /* celowanie: liczba na celu siedzi na górnej krawędzi, ponad grotem */
 html body .mp.mp.tgt .pvb{top:0}
 @media (min-width:821px) and (min-height:521px){
@@ -3115,7 +3117,7 @@ function usePower0(o,tgt){
   const kind=POWERS[k][2];let t=null;
   if(kind){t=findU(tgt);if(!t||!targets(kind,o).includes(t))return'Wybierz cel.'}
   if(['tok','cwk','elek'].includes(k)&&units(o).length>=SEATS)return'Sala pełna.';
-  S.cap[o]-=c;S.pused=true;
+  S.cap[o]-=c;S.pused=true;fx({t:'moc',o,k});
   if(k==='dysc'){t.safe=true;t.hp+=1;t.mhp=Math.max(t.mhp,t.hp);fx({t:'heal',u:t.u,n:1})}
   if(k==='pol')hurt(t,1);
   if(k==='lista')draw(o);
@@ -3575,6 +3577,7 @@ function playFx(snap){
       t+=200;continue}
     if(e.t==='chaos'){later(at,()=>{const a=document.querySelector('.arena');if(a&&!RM)a.animate([{transform:'none',filter:'none'},{transform:'rotate(-.6deg) translateX(-6px)',filter:'hue-rotate(60deg) saturate(1.6)'},{transform:'rotate(.6deg) translateX(6px)'},{transform:'none',filter:'none'}],{duration:520});turnSign('Obstrukcja!','sec',900)});t+=500;continue}
     if(e.t==='speech'){later(at,()=>{const n=document.querySelector(`#tally .tn.${other(e.o)}`);snd('hit');if(n)pop(n.getBoundingClientRect(),`Przemówienie −${e.n}`,'txt')});t+=500;continue}
+    if(e.t==='moc'){later(at,()=>{const m=document.querySelector(`.hbar.${e.o} .hpow`);if(m&&!RM)m.animate([{scale:1},{scale:1.18},{scale:1}],{duration:420});if(e.o!=='o')return;snd('card');turnSign('Moc rywala: '+POWERS[e.k][0],'sec moc',1400);const z={lista:'Rywal dobiera kartę.',rap:'Rywal bierze Raport na rękę.',otw:`Rywal ma +${OTWN} kapitału w następnej turze.`}[e.k],b=z&&[...document.querySelectorAll('.fxturn.moc')].pop();if(b){const s=document.createElement('small');s.textContent=z;b.appendChild(s)}});if(e.o==='o')t+=900;continue}
     if(e.t==='sec'){later(at,()=>{snd('card');turnSign('Rywal zagrywa utajnione','sec',1100)});t+=900;continue}
     if(e.t==='kar'){later(at,()=>{if(RM)return;const k=document.createElement('div');k.className='fxkar';document.body.appendChild(k);const W=innerWidth;k.animate([{transform:`translate(-160px,0) rotate(90deg)`},{transform:`translate(${W*.35}px,-18px) rotate(86deg)`,offset:.4},{transform:`translate(${W*.6}px,10px) rotate(96deg)`,offset:.7},{transform:`translate(${W+160}px,0) rotate(90deg)`}],{duration:1500,easing:'linear'}).onfinish=()=>k.remove()});t+=300;continue}
     if(e.t==='draw'){const cs=document.querySelectorAll('#hand .card'),el=cs[cs.length-nd+di],k=di++;if(el){el.style.opacity=0;later(at+k*180,()=>{el.style.opacity='';snd('draw');if(RM)return;const p=e===zUst&&ustEl()||document.querySelector('.pile.p'),a=p?p.getBoundingClientRect():{left:innerWidth,top:innerHeight/2},r=el.getBoundingClientRect();el.animate([{translate:`${a.left-r.left}px ${a.top-r.top}px`,rotate:'y 180deg',opacity:.4},{translate:`${(a.left-r.left)*.45}px ${(a.top-r.top)*.5-70}px`,rotate:'y 60deg',opacity:1,offset:.5},{translate:'0 0',rotate:'y 0deg'}],{duration:560,easing:'ease-out'})})}continue}
@@ -3588,7 +3591,7 @@ function playFx(snap){
 const FXMS={lic:1300,loty:520,unik:700,legenda:1480,podzial:3300,duet:1500,play:560,atk:430,txt:120,die:200,bounce:200,chaos:500,speech:500,sec:900,kar:300,weto:1700};
 function czasFx(ev){let t=0,land=0,lastA=null;if(!ev||!ev.length)return 0;for(const e of ev){const pad=e.t==='die'||e.t==='bounce';
    if(e.t!=='shot'&&!e.l&&!pad&&land>t)t=land;if(pad&&land-420>t)t=land-420;
-   if(e.t==='shot'){land=t+LOT;t+=e.k==='wykrzyknik'?170:120}else if(e.t==='card')t+=e.ms-200;else if(e.t==='turn')t+=e.o==='p'?850:0;else if(e.t==='ust')t+=e.k==='czyt'?650:0;else if(e.t==='bojka')t+=bojT(e.A.length).koniec;
+   if(e.t==='shot'){land=t+LOT;t+=e.k==='wykrzyknik'?170:120}else if(e.t==='card')t+=e.ms-200;else if(e.t==='turn')t+=e.o==='p'?850:0;else if(e.t==='ust')t+=e.k==='czyt'?650:0;else if(e.t==='moc')t+=e.o==='o'?900:0;else if(e.t==='bojka')t+=bojT(e.A.length).koniec;
    else if(e.t==='dmg'){if(!e.l&&e.u===lastA){t+=340;lastA=null}}else if(e.t!=='play'||!ev.some(q=>q.t==='duet'&&q.u===e.u))t+=FXMS[e.t]||0;if(e.t==='atk')lastA=e.a}
   return Math.max(t,land)+(ev.every(e=>e.t==='turn'||e.t==='draw')?100:800)}
 
