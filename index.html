@@ -2037,6 +2037,49 @@ html body .mp.mp .slw,html body .mp.mp.taunt:not(.najp)::before{bottom:clamp(-6p
 @media (min-width:601px) and (min-height:521px){
  html body.dotyk.ingame .top .ghost,html body.dotyk.ingame #logBtn,html body.dotyk.ingame #tmCancel{min-height:44px}
 }
+/* audyt2: menu2 */
+/* okno konta: nagłówek z krzyżykiem zostaje na wierzchu, pod nim trzy części */
+html body #kontop{--kpd:30px;padding:var(--kpd) 10px}html body #kontop .kgo2{position:sticky;top:calc(-1*var(--kpd));z-index:12;display:flex;align-items:center;gap:12px;margin:-18px -24px 6px;padding:12px 14px 8px 24px;border-radius:14px 14px 0 0;background:#f4f7ff}
+html body #kontop .kgo2 h2{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}html body #kontop .kgo2 .kx{position:static;flex:none}
+html body #kontop .ktab{display:flex;gap:6px;margin:12px 0 4px;border-bottom:2px solid #d5dcec}
+html body #kontop .ktab button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 8px;border-radius:8px 8px 0 0;background:none;color:#2c3650;font-size:16px}
+html body #kontop .ktab button:hover{background:#e4eaf8}html body #kontop .ktab button[aria-selected=true]{background:#0a1022;color:#f4f7ff}
+html body :is(#topr,#kontop) .kdot{display:inline-grid;place-items:center;width:auto;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:var(--t-wp);color:#0a1022;box-shadow:none;font:800 13px/1 Archivo,sans-serif}
+html body #kontop section+section h3,html body #kontop .krg{margin-top:16px}html body #kontop .ktab~section:first-of-type h3{border-top:0;margin-top:4px}
+html body #kontop .kdr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));overflow:visible;padding:4px 0 12px}html body #kontop .kc{min-width:0;padding:6px 3px;justify-content:flex-start}
+html body #kontop .kza{margin-top:18px;border-top:1px solid #d5dcec;padding-top:10px}html body #kontop summary{cursor:pointer;font-weight:750;padding:8px 0}
+html body #kontop .kza th{padding:4px 8px;text-align:left;font-size:13px;color:#4a587a}html body #kontop .kza :is(td,th):not(:first-child){text-align:center}
+/* wybór nagrody: wskazanie, opis i osobne potwierdzenie */
+html body #kontop .kszer{width:min(1060px,96vw)}html body #kontop .kfil{display:flex;gap:8px;margin:6px 0}html body #kontop .kfil select{min-height:44px;min-width:0;flex:0 1 240px;padding:0 10px;font-size:16px}
+html body #kontop .kk.kwl{gap:34px 18px;padding:24px 0 30px;min-height:240px}html body #kontop .kw{position:relative;width:190px}html body #kontop .kw .card{width:190px;cursor:pointer}html body #kontop .kw>b{display:block;margin-top:14px;text-align:center}
+html body #kontop .kw.on .card{outline:5px solid #0a1022;outline-offset:4px}
+html body #kontop .kpot{position:sticky;bottom:calc(-1*var(--kpd));z-index:12;display:flex;align-items:center;gap:16px;margin:0 -24px -22px;padding:12px 24px 14px;background:#e4eaf8;border-top:1px solid #b9c3dc;border-radius:0 0 14px 14px}
+html body #kontop .kpot>div{flex:1;min-width:0;max-height:min(24vh,190px);overflow:auto;font-size:14px}html body #kontop .kpot h4{margin:0 0 2px;font-size:17px}html body #kontop .kpot p{margin:2px 0}html body #kontop .kpot button{flex:none;min-height:48px;padding:6px 20px;font-size:16px}
+html body #kontop .kerr:last-child{position:sticky;bottom:calc(-1*var(--kpd));z-index:13;margin:22px -24px -22px}
+html body:has(#kontop:not([hidden]),#nowek) .insp{z-index:95}html body #kontop .ib{background:#0a1022}
+/* nowe karty */
+#nowek{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:calc(20px + 16px*var(--nz,1));padding:12px;box-sizing:border-box;overflow:auto;background:radial-gradient(900px 520px at 50% 45%,#1c2f63 0,transparent 70%),#060a13;color:#f4f7ff;font-family:Archivo,sans-serif}
+#nowek h2{margin:0;font:850 30px/1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.03em}
+#nowek .nkk{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(20px*var(--nz,1)) calc(16px*var(--nz,1))}
+#nowek .nk{--rb:#7fb2ff;position:relative;zoom:var(--nz,1);width:190px;min-height:356px}#nowek .nk.r-epic{--rb:#c58bff}#nowek .nk.r-legendary{--rb:#ffc247}
+#nowek .nk .card{width:190px;margin:0}#nowek .nk .cback{position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(135deg,rgba(150,180,255,.07) 0 10px,transparent 10px 20px),linear-gradient(160deg,#22315c,#0b1222);border:3px solid #f4f7ff;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+#nowek.odslania .nk:not(.odk) .card{visibility:hidden}#nowek.odslania .nk:not(.odk) .cback{opacity:1}
+#nowek .nkp{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#nowek:not(.gotowe) .nkp{visibility:hidden}
+#nowek .nkp button{min-height:48px;margin:0;padding:6px 22px;border:1px solid rgba(150,180,255,.4);border-radius:10px;background:rgba(255,255,255,.07);color:#f4f7ff;font:750 16px Archivo,sans-serif;cursor:pointer}#nowek .nkp .go{background:#f4f7ff;color:#0a1022}
+#nowek .sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:520px){#nowek{gap:14px}#nowek h2{font-size:20px}#nowek .nkp button{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){
+ #nowek.odslania .odk .card{animation:nkodk .34s cubic-bezier(.2,.8,.3,1)}#nowek.odslania .odk::after{content:"";position:absolute;inset:-6px;border-radius:16px;box-shadow:0 0 0 4px var(--rb),0 0 50px 14px var(--rb);opacity:0;pointer-events:none;animation:nkblysk .7s ease-out}
+ #nowek.odslania .odk.r-legendary::after{animation-duration:1.5s}}
+@keyframes nkodk{0%{transform:scaleX(.02) scaleY(1.04)}100%{transform:none}}@keyframes nkblysk{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+/* nagroda na ekranie wyniku */
+html body .vr .nagr .czek{display:inline-flex;align-items:center;gap:10px}html body .vr .nagr .czek b{color:#ffd76a}html body .vr .nagr .czek button{min-height:40px;padding:4px 16px;border:0;border-radius:8px;background:#f4f7ff;color:#0a1022;font:750 15px Archivo,sans-serif;cursor:pointer}
+@media(max-width:600px){
+ html body #kontop{--kpd:12px;padding-inline:6px}html body #kontop .kp{width:100%;box-sizing:border-box;padding:14px 14px 18px}html body #kontop .kgo2{margin:-14px -14px 6px;padding:10px 10px 6px 14px}
+ html body #kontop .kdr{grid-template-columns:repeat(4,minmax(0,1fr))}html body #kontop .kza :is(td,th){padding:5px 3px;font-size:13px}
+ html body #kontop .kgo2 button{padding:4px 12px;min-height:44px}html body #kontop .kszer h2{font-size:18px;line-height:1.1}html body #kontop .kfil select{flex:1 1 0}
+ html body #kontop .kk.kwl{gap:28px 10px}html body #kontop .kw{zoom:.84}html body #kontop .kpot{margin:0 -14px -18px;padding:10px 14px 12px;flex-direction:column;align-items:stretch;gap:8px}html body #kontop .kpot>div{flex:none;max-height:22vh}html body #kontop .kerr:last-child{margin:18px -14px -18px}}
+@media(max-height:520px){html body #kontop{--kpd:8px;padding-inline:8px}html body #kontop .kpot>div{max-height:20vh}}
 </style>
 </head>
 <body>
@@ -4585,7 +4628,7 @@ const els=TUT?[...document.querySelectorAll('.tuth')]:[];let a=[...document.quer
 // ---------- „Wstecz” w przeglądarce zamyka to, co otwarte, zamiast wychodzić z gry ----------
 // każde otwarte okno ma jeden wpis w historii; od wierzchu: [nazwa, czy otwarte, jak zamknąć]
 const WARSTWY=[['opinia',()=>{const p=document.getElementById('opiniap');return!!p&&!p.hidden},()=>{document.getElementById('opiniap').hidden=true}],['ust',()=>USTOPEN,()=>ustOkno(false)],
- ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['konto',()=>KOPEN,()=>{KOPEN=false;KNOWE=null;kontoRender()}],['karta',()=>inspect!=null,()=>hideInspect()],
+ ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['nowek',()=>!!KNOWE,()=>{KNOWE=null;kontoRender()}],['kwyb',()=>KOPEN&&!!KWYB,()=>{KWYB=null;kontoRender()}],['konto',()=>KOPEN,()=>{KOPEN=false;kontoRender()}],['karta',()=>inspect!=null,()=>hideInspect()],
  ['coll',()=>view==='coll',()=>{view='start';render()}],['zasady',()=>!!rulesOpen,()=>{rulesOpen=false;render()}]];
 if(!window.__norender&&typeof history!=='undefined'){
   const otw=()=>WARSTWY.filter(w=>w[1]());let st=null,ile=0,czek=0; // ile: wpisy tej strony w historii, czek: czekamy na własne cofnięcie
@@ -4612,11 +4655,11 @@ function netStart(spec){const arm=NETARM;NETARM=null;const talia=typeof spec==='
 function netReka(){if(!NET.ord||S.screen==='mull'){NET.ord=null;return}const H=S.hand.p.slice(),L=[];for(const i of NET.ord){const k=H.indexOf(i);if(k>=0){H.splice(k,1);L.push(i)}}S.hand.p=NET.ord=[...L,...H]}
 // nagroda za ostatni mecz: na ekranie wyniku osobno, a gdy mecz urwał się wcześniej, w komunikacie na starcie
 let NAGR=null;
-function nagrHtml(){const g=NAGR;if(!g)return'';const L=[g.diety?`<b>+${g.diety} diet</b>`:'',g.kad?`<b>Kadencja +${g.kad}</b>`:'',g.mandat?`<b>Legenda +${g.mandat}</b>`:'',g.rank&&g.gw?`<b class="${g.gw>0?'':'min'}">${g.gw>0?'+1':'−1'} ★</b>`:'',g.rank&&g.szczyt&&g.r?`<b class="${g.r>0?'':'min'}">Ranking ${g.r>0?'+':'−'}${Math.abs(g.r)}</b>`:''].filter(Boolean).join('');
+function nagrHtml(){const g=NAGR;if(!g)return'';const L=[g.diety?`<b>+${g.diety} diet</b>`:'',g.kad?`<b>Kadencja +${g.kad}</b>`:'',g.mandat?`<b>Ultralegenda +${g.mandat}</b>`:'',g.rank&&g.gw?`<b class="${g.gw>0?'':'min'}">${g.gw>0?'+1':'−1'} ★</b>`:'',g.rank&&g.szczyt&&g.r?`<b class="${g.r>0?'':'min'}">Ranking ${g.r>0?'+':'−'}${Math.abs(g.r)}</b>`:''].filter(Boolean).join('');
   const st=g.rank?`<span class="nst">${g.awans?'<strong>Awans!</strong> ':''}${esc(g.ranga)}${g.szczyt?'':` <i class="gwz" aria-label="${g.st} z ${g.gwMax} gwiazdek">${'★'.repeat(g.st)}<i>${'★'.repeat(Math.max(0,g.gwMax-g.st))}</i></i>`}</span>`:'',ex=g.bot?(g.limit?'Kilometrówka na dziś wyjeżdżona: to limit diet z komputera. Z ludźmi grasz dalej o nagrody.':''):g.bez||'';
-  return L||st||ex?`<div class="nagr" role="status">${L?`<p>${L}</p>`:''}${st}${ex?`<small>${esc(ex)}</small>`:''}</div>`:''}
+  return L||st||ex?`<div class="nagr" role="status">${L?`<p>${L}</p>`:''}${st}${ex?`<small>${esc(ex)}</small>`:''}${czekaHtml()}</div>`:''}
 function netSluchaj(){const ja=NET,es=NET.es=new EventSource(NETBASE+'/api/zdarzenia?v=2&t='+encodeURIComponent(NET.t));
-  es.onmessage=e=>{if(NET!==ja){es.close();return}const m=JSON.parse(e.data),teraz=Date.now();if(m.rywal!=null){NET.rywal=m.rywal;NET.brak=m.brak!=null?teraz+m.brak:0}if(m.wyszedl)NET.wyszedl=true;if(m.rewanz)NET.rew=m.rewanz;if(m.info)NETMSG=m.info;if(m.nagroda){const g=NAGR=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Legenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
+  es.onmessage=e=>{if(NET!==ja){es.close();return}const m=JSON.parse(e.data),teraz=Date.now();if(m.rywal!=null){NET.rywal=m.rywal;NET.brak=m.brak!=null?teraz+m.brak:0}if(m.wyszedl)NET.wyszedl=true;if(m.rewanz)NET.rew=m.rewanz;if(m.info)NETMSG=m.info;if(m.nagroda){const g=NAGR=m.nagroda;const co=[g.diety?`+${g.diety} diet`:'',g.kad?`Kadencja +${g.kad}`:'',g.mandat?`Ultralegenda +${g.mandat}`:'',g.rank?(g.awans?`Awans: ${g.ranga}!`:g.szczyt?`Ranking ${g.r>=0?'+':'−'}${Math.abs(g.r)}`:g.gw?`${g.gw>0?'+1':'−1'} ★ (${g.ranga} ${g.st}/${g.gwMax})`:`${g.ranga} ${g.st}/${g.gwMax} ★`):''].filter(Boolean).join(' · ');
       g.txt=[co?`Za mecz: ${co}.`:'',g.bez||''].filter(Boolean).join(' ');kontoLoad();const f=S&&S.screen==='over'&&document.querySelector('.vr .fin');if(f&&!document.querySelector('.vr .nagr'))f.insertAdjacentHTML('afterend',nagrHtml())}
     if(m.koniec){if(S&&S.over)NET.wyszedl=true;else{NETMSG=m.koniec+(NAGR&&NAGR.txt?' '+NAGR.txt:'');NETDOB=!!m.wygrana;NAGR=null;netLeave();S=null;render();return}}
     if(m.szukaj){NET.kol=[];NET.czeka=true;NET.wait='';FX=[];S=null;view='start';render()}
@@ -4676,7 +4719,7 @@ function netBar(){let b=document.getElementById('netbar');if(!b){b=document.crea
 function toprRender(){let t=document.getElementById('topr');if(!t){t=document.createElement('div');t.id='topr';document.body.appendChild(t);
     t.addEventListener('click',e=>{const b=e.target.closest('[data-top]');if(!b)return;const k=b.dataset.top;if(k==='konto'){KOPEN=true;kontoRender()}else if(k==='opinia')opiniaOkno();else ustOkno(true)})}
   const na=!S&&view==='start'&&!rulesOpen;document.body.classList.toggle('nastart',na);t.hidden=!na;if(!na)return;
-  t.innerHTML=`${NETOK?'<button data-top="opinia">Opinia</button>':''}<button data-top="ust">Ustawienia</button>${NETOK?`<button data-top="konto" class="kch">${KONTO?`${esc(KONTO.nick)}<small>${esc(KONTO.ranga)} ${gwz(KONTO)}</small>${KONTO.kad&&KONTO.kad.gotowe?'<i class="kdot" title="Nagroda do odebrania"></i>':''}`:'Zaloguj się'}</button>`:''}`}
+  t.innerHTML=`${NETOK?'<button data-top="opinia">Opinia</button>':''}<button data-top="ust">Ustawienia</button>${NETOK?`<button data-top="konto" class="kch">${KONTO?`${esc(KONTO.nick)}<small>${esc(KONTO.ranga)} ${gwz(KONTO)}</small>${kNag()?`<i class="kdot" title="Nagrody do odebrania: ${kNag()}">${kNag()}</i>`:''}`:'Zaloguj się'}</button>`:''}`}
 // ustawienia: wszystko, co dotąd było rozrzucone po paskach
 let USTOPEN=false;
 function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElementById('ustp');if(!p){if(!USTOPEN)return;p=document.createElement('div');p.id='ustp';document.body.appendChild(p);
@@ -4688,7 +4731,7 @@ function ustOkno(otworz){if(otworz!=null)USTOPEN=otworz;let p=document.getElemen
       else if(k==='test'){netPost('test',{on:!(KONTO&&KONTO.test)}).then(j=>{if(j.ja)KONTO=j.ja;else if(j.blad)NETMSG=j.blad;ustOkno();if(!S)render()}).catch(()=>{});return}
       else if(k==='testtalie'){const a=loadDecks().filter(x=>!/^Test \d+%: /.test(x.n));let n=0;for(const t of TESTTALIE)if(!a.some(x=>x.n===t.n)){a.push({n:t.n,ids:[...t.ids],main:t.main});n++}saveDecks(a);b.textContent=n?`Dodano ${n}`:'Już są na liście';b.disabled=true;if(!S)render();return}
       else if(k==='opinia'){ustOkno(false);opiniaOkno();return}else if(k==='konto'){ustOkno(false);KOPEN=true;kontoRender();return}
-      else if(k==='wyloguj'){netPost('wyloguj',{}).then(()=>{KONTO=null;SS='';try{localStorage.removeItem('sejmstone.ss')}catch(x){}kontoLoad();ustOkno()});return}
+      else if(k==='wyloguj'){netPost('wyloguj',{}).then(()=>{SS='';kontoUstaw(null);try{localStorage.removeItem('sejmstone.ss')}catch(x){}kontoLoad();ustOkno()});return}
       ustOkno()})}
   p.hidden=!USTOPEN;if(!USTOPEN)return;const seg=(a,an,b,bn,on)=>`<span class="seg"><button data-u="${a}" class="${on?'on':''}" aria-pressed="${on}">${an}</button><button data-u="${b}" class="${on?'':'on'}" aria-pressed="${!on}">${bn}</button></span>`;
   p.innerHTML=`<div class="kp" role="dialog" aria-label="Ustawienia"><button class="kx" data-u="zamknij" aria-label="Zamknij">×</button><h2>Ustawienia</h2>
@@ -4748,39 +4791,84 @@ function opiniaOkno(stan){let p=document.getElementById('opiniap');if(!p){p=docu
 // konto: ranking, diety, paczki i droga do legendy. Nic tu nie da się kupić: wszystko zdobywa się grą.
 const gwz=x=>x&&x.gwMax&&!(x.rangi&&x.ri===x.rangi.length-1)&&x.ranga!=='Marszałek Sejmu'?`<span class="gwz" aria-label="${x.gw} z ${x.gwMax} gwiazdek">${'★'.repeat(x.gw)}<i>${'★'.repeat(x.gwMax-x.gw)}</i></span>`:'';
 let KONTO=null,RANK=[],KCFG={},KOPEN=false,KNOWE=null,KMSG='',KOK='';
-const KADN={paczka:'Paczka',diety:'50 diet',rare:'Rzadka karta',epic:'Epicka karta',leg:'Legendarna karta',klucz:'Mały klub',mandat:'Legenda +10'},RARN={rare:'rzadką',epic:'epicką',legendary:'legendarną'};
-function kontoLoad(){return fetch(NETBASE+'/api/ja',{headers:netHdr()}).then(r=>r.json()).then(j=>{KONTO=j.konto;RANK=j.ranking||[];KCFG=j;netBar();if(!S&&view==='start')render();if(KOPEN)kontoRender()}).catch(()=>{})}
+// KTAB: otwarta część okna, KWYB: otwarty wybór karty, KBUSY: czekamy na odpowiedź serwera, KNOWZ: nowe karty są z paczki, więc leżą rewersem
+let KTAB='nagrody',KWYB=null,KBUSY=false,KNOWZ=false,KPROB=0;
+const KADN={paczka:'Paczka',diety:'50 diet',rare:'Rzadka karta',epic:'Epicka karta',leg:'Legendarna karta',klucz:'Mały klub',mandat:'Ultralegenda +10'},RARN={rare:'rzadką',epic:'epicką',legendary:'legendarną'};
+// ostatni znany stan konta zostaje w przeglądarce: gdy serwer chwilowo nie odpowiada, talie z kartami z konta są dalej ważne
+const KPAM='sejmstone.konto';
+function kontoUstaw(k){KONTO=k;try{if(k)localStorage.setItem(KPAM,JSON.stringify({ss:SS.slice(0,8),k}));else localStorage.removeItem(KPAM)}catch(e){}}
+function kontoPamiec(){try{const z=JSON.parse(localStorage.getItem(KPAM)||'null');return z&&SS&&z.ss===SS.slice(0,8)&&z.k&&Array.isArray(z.k.karty)&&z.k.eko?z.k:null}catch(e){return null}}
+function kontoLoad(){const ss=SS,po=()=>{netBar();if(!S&&view==='start')render();if(KOPEN)kontoRender();const n=document.querySelector('.vr .nagr');if(n&&NAGR)n.outerHTML=nagrHtml()};
+  return fetch(NETBASE+'/api/ja',{headers:netHdr()}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{KPROB=0;if(ss!==SS)return;
+    if(ss&&!j.konto){SS='';try{localStorage.removeItem('sejmstone.ss')}catch(e){}if(!S)NETMSG='Sesja wygasła. Zaloguj się ponownie.'}
+    kontoUstaw(j.konto);RANK=j.ranking||[];KCFG=j;po()},
+   ()=>{if(ss!==SS)return;if(ss&&!KONTO){KONTO=kontoPamiec();po()}if(KPROB<8)setTimeout(kontoLoad,Math.min(60,3*2**KPROB++)*1000)})}
+// ile nagród można teraz odebrać: posiedzenie Kadencji, paczka, ultralegenda
+const kNag=()=>{const K=KONTO,E=K&&K.eko;return E?(K.kad&&K.kad.gotowe?1:0)+(K.diety>=E.paczka&&K.doPaczek>0?1:0)+(K.mandat>=E.mandatLegenda&&K.legendy.length?1:0):0};
+const czekaHtml=()=>{const n=kNag();return n?`<span class="czek"><b>${n===1?'Czeka 1 nagroda':`Czekają ${n} nagrody`}</b><button type="button" data-konto="nagrody">Odbierz</button></span>`:''};
+// jak zdobyć kartę, której gracz nie ma
+function jakZdobyc(d){if(!KONTO)return'Tę kartę trzeba zdobyć. Zaloguj się i graj, karty dostajesz za mecze.';const E=KONTO.eko,L=d.zest?D[d.leg]:d;
+  return L.tb?`${d.zest?`Przychodzi razem z ultralegendą: ${L.n}. `:''}Ultralegendę wybierasz za ${E.mandatLegenda} pkt (masz ${KONTO.mandat})${SMALL.includes(L.c)?' albo z małym klubem w Kadencji':''}.`:`Wypada z paczek (paczka: ${E.paczka} diet, masz ${KONTO.diety}). Karty wybierasz też w Kadencji.`}
+const zdobBtn=()=>`<button type="button" class="zdb" data-konto="nagrody">${KONTO?'Otwórz konto':'Zaloguj się'}</button>`;
+// wybór karty w nagrodę: najpierw wskazujesz, potem potwierdzasz
+function kwybLista(){const W=KWYB,K=KONTO,T=K.kad&&K.kad.teraz;if(W.k==='legenda')return K.legendy.map(id=>({id,i:byId.get(id)}));
+  return T.typ==='klucz'?T.kluby.map(c=>({id:c,i:(D.find(x=>x.tb&&x.c===c&&!x.tok)||{}).i,klub:c})):(T.karty||[]).map(id=>({id,i:byId.get(id)}))}
+function kwybKarty(){const W=KWYB,L=kwybLista().filter(x=>x.i!=null&&(!W.club||D[x.i].c===W.club)&&(!W.cost||D[x.i].cost===+W.cost)).sort((a,b)=>D[a.i].cost-D[b.i].cost||surname(D[a.i].n).localeCompare(surname(D[b.i].n),'pl'));
+  return L.map(x=>`<div class="kw${String(x.id)===W.sel?' on':''}">${cardHtml(x.i,{attr:`data-k="wez" data-id="${esc(x.id)}"`})}${x.klub?`<b>${esc(CN[x.klub]||x.klub)}</b>`:''}</div>`).join('')||'<p>Żadna karta nie pasuje do tych filtrów.</p>'}
+function kwybPasek(){const W=KWYB,x=W.sel&&kwybLista().find(x=>String(x.id)===W.sel);if(!x)return`<p>${DOT?'Dotknij karty':'Kliknij kartę'}, żeby zobaczyć opis. Wybór potwierdzasz osobno.</p>`;
+  const d=D[x.i],z=D.filter(c=>c.zest&&c.leg===d.i).map(c=>c.n);
+  return`<div><h4>${esc(d.n)}</h4>${mech(d).filter(([t])=>!/^(Komisja|Większość|Wniosek formalny|Ultralegenda|W Sejmie)/.test(t)).map(([t,o])=>`<p><b>${esc(t)}.</b> ${esc(o)}</p>`).join('')}${z.length?`<p><b>W zestawie:</b> ${esc(z.join(', '))}.</p>`:''}${x.klub?'<p><b>Do tego:</b> gotowa talia tego klubu.</p>':''}</div><button data-k="biore">${x.klub?'Biorę ten klub':'Biorę tę kartę'}</button>`}
+function kwybHtml(){const W=KWYB,L=kwybLista(),T=KONTO.kad&&KONTO.kad.teraz,kl=[...new Set(L.map(x=>D[x.i].c))].sort((a,b)=>CN[a].localeCompare(CN[b],'pl')),ko=[...new Set(L.map(x=>D[x.i].cost))].sort((a,b)=>a-b);
+  return`<div class="kgo2"><button data-k="wroc">← Wróć</button><h2>${W.k==='legenda'?'Wybierz ultralegendę':T.typ==='klucz'?'Wybierz mały klub':`Wybierz ${RARN[T.rar]} kartę`}</h2><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button></div>
+   ${L.length>12?`<div class="kfil"><select data-kf="club" aria-label="Klub">${opt('','Wszystkie kluby',W.club)}${kl.map(c=>opt(c,CN[c],W.club)).join('')}</select><select data-kf="cost" aria-label="Koszt">${opt('','Każdy koszt',W.cost)}${ko.map(c=>opt(c,'Koszt '+c,W.cost)).join('')}</select></div>`:''}
+   <div class="kk kwl">${kwybKarty()}</div><div class="kpot" role="status">${kwybPasek()}</div>`}
+// nowe karty na cały ekran: z paczki odsłaniają się po kolei, kliknięcie gdziekolwiek odsłania resztę od razu
+function nowekRender(){let p=document.getElementById('nowek');if(!KNOWE){if(p)p.remove();return}if(p&&p.K===KNOWE)return;if(p)p.remove();
+  const ro={rare:0,epic:1,legendary:2},L=KNOWE.map(id=>byId.get(id)).filter(i=>i!=null).sort((a,b)=>KNOWZ?(ro[D[a].rar]||0)-(ro[D[b].rar]||0):0);if(!L.length){KNOWE=null;return}
+  p=document.createElement('div');p.id='nowek';p.K=KNOWE;p.setAttribute('role','dialog');p.setAttribute('aria-label','Nowe karty');
+  p.innerHTML=`<h2>${L.length===1?'Nowa karta':'Nowe karty'}</h2><div class="nkk">${L.map(i=>`<div class="nk r-${D[i].rar}"><i class="cback"></i>${cardHtml(i)}</div>`).join('')}</div><p class="sr" role="status"></p><div class="nkp"><button class="go" data-nk="ok">Gotowe</button>${S&&S.screen!=='over'?'':'<button data-nk="talia">Pokaż w kreatorze talii</button>'}</div>`;
+  document.body.appendChild(p);const N=[...p.querySelectorAll('.nk')];let t=0;
+  const miesci=()=>{let z=0;const w=innerWidth-24,h=innerHeight-(innerHeight<520?104:176);for(let c=1;c<=N.length;c++){const r=Math.ceil(N.length/c);z=Math.max(z,Math.min(1.25,w/(c*206),h/(r*376)))}p.style.setProperty('--nz',z.toFixed(3))};miesci();addEventListener('resize',function f(){if(p.isConnected)miesci();else removeEventListener('resize',f)});
+  const koniec=()=>{clearTimeout(t);p.classList.add('gotowe');p.querySelector('.sr').textContent=L.map(i=>D[i].n+', '+RN[D[i].rar]).join('. ');p.querySelector('[data-nk=ok]').focus({preventScroll:true})};
+  const krok=()=>{if(!p.isConnected||p.K!==KNOWE)return;const n=N.find(x=>!x.classList.contains('odk'));if(!n){koniec();return}n.classList.add('odk');const leg=n.classList.contains('r-legendary');snd(leg?'slamL':n.classList.contains('r-epic')?'turn':'card');t=setTimeout(krok,leg?900:520)};
+  if(!KNOWZ||RM){for(const n of N)n.classList.add('odk');if(!KNOWZ)snd('slamL');koniec()}else{p.classList.add('odslania');t=setTimeout(krok,450)}
+  p.addEventListener('click',e=>{if(e.target.closest('[data-i]'))return;const b=e.target.closest('[data-nk]');if(!p.classList.contains('gotowe')){for(const n of N)n.classList.add('odk');snd('card');koniec();return}
+    if(!b)return;const K=KNOWE;KNOWE=null;nowekRender();if(b.dataset.nk==='talia'){KOPEN=false;Object.assign(C,{q:'',club:'',rar:'',cost:'',kw:'',own:'',tb:false,nowe:K});view='coll';kontoRender();render();document.getElementById('ov').scrollTop=0}else kontoRender()})}
 function kontoRender(){let p=document.getElementById('kontop');if(!p){p=document.createElement('div');p.id='kontop';document.body.appendChild(p);
-    p.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(e.target===p){KOPEN=false;kontoRender();return}if(!t)return;const k=t.dataset.k;KMSG='';KOK='';
-      const po=r=>{if(r.blad)KMSG=r.blad;else{if(r.ja)KONTO=r.ja;if(r.karty)KNOWE=r.karty}kontoRender();netBar()};
-      if(k==='zamknij'){KOPEN=false;KNOWE=null}else if(k==='paczka'){netPost('paczka',{}).then(po);return}else if(k==='legenda'){netPost('legenda',{id:t.dataset.id}).then(po);return}else if(k==='kad'){netPost('kadencja',{wybor:t.dataset.id||null}).then(r=>{if(r.info)KOK=r.info+'.';po(r)});return}
-      else if(k==='nick'){netPost('nick',{nick:document.getElementById('knick').value}).then(po);return}else if(k==='wyloguj'){netPost('wyloguj',{}).then(()=>{KONTO=null;SS='';try{localStorage.removeItem('sejmstone.ss')}catch(e){}kontoLoad()});return}
-      else if(k==='dev'){location.href=NETBASE+'/api/devlogin?k='+encodeURIComponent(ZK)+'&z='+encodeURIComponent(location.origin+location.pathname)+'&nick='+encodeURIComponent(document.getElementById('kdev').value||'Tester');return}else if(k==='ok'){KNOWE=null}
-      kontoRender()})}
-  p.hidden=!KOPEN;if(!KOPEN)return;const K=KONTO,E=K&&K.eko,karta=id=>{const i=byId.get(id);return i==null?'':cardHtml(i,{info:false})};
-  const rank=`<h3>Ranking</h3>${K&&K.rangi?`<div class="krg">${K.rangi.map((x,i)=>`<span class="${i<K.ri?'byl':i===K.ri?'jest':''}">${esc(x)}</span>`).join('')}</div>
+    p.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.kf;if(f&&KWYB){KWYB[f]=e.target.value;p.querySelector('.kwl').innerHTML=kwybKarty()}});
+    p.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(e.target===p){KOPEN=false;KWYB=null;kontoRender();return}if(!t||e.target.closest('[data-i]'))return;const k=t.dataset.k;
+      if(k==='wez'){KWYB.sel=t.dataset.id;for(const x of p.querySelectorAll('.kw'))x.classList.toggle('on',x.contains(t));p.querySelector('.kpot').innerHTML=kwybPasek();return}
+      const po=r=>{KBUSY=false;if(r.ja)kontoUstaw(r.ja);if(r.info)KOK=r.info+'.';if(r.blad)KMSG=r.blad;if(!r.blad||r.stary){KWYB=null;p.scrollTop=0}if(r.karty){KNOWE=r.karty;KNOWZ=!!r.paczka}kontoRender();if(!S&&view==='start')render();else if(view==='coll')renderColl();netBar()};
+      const wez=(a,b)=>{if(KBUSY)return;KBUSY=true;const z=a==='paczka'||a==='kadencja'&&KONTO.kad.teraz.typ==='paczka';netPost(a,{...b,stan:KONTO.stan}).then(r=>({...r,paczka:z})).catch(()=>({blad:'Serwer nie odpowiada.'})).then(po)};
+      if(KBUSY)return;KMSG='';KOK='';
+      if(k==='zamknij'){KOPEN=false;KNOWE=null;KWYB=null}else if(k==='tab')KTAB=t.dataset.t;else if(k==='wybierz'){KWYB={k:t.dataset.w,sel:'',club:'',cost:''};p.scrollTop=0}else if(k==='wroc')KWYB=null
+      else if(k==='paczka'){wez('paczka',{});return}else if(k==='kad'){wez('kadencja',{wybor:null});return}else if(k==='biore'){if(KWYB.k==='legenda')wez('legenda',{id:KWYB.sel});else wez('kadencja',{wybor:KWYB.sel});return}
+      else if(k==='nick'){KBUSY=true;netPost('nick',{nick:document.getElementById('knick').value}).catch(()=>({blad:'Serwer nie odpowiada.'})).then(r=>{if(!r.blad)KOK='Zapisano nick.';po(r)});return}else if(k==='wyloguj'){netPost('wyloguj',{}).then(()=>{SS='';kontoUstaw(null);KTAB='nagrody';try{localStorage.removeItem('sejmstone.ss')}catch(e){}kontoLoad()});return}
+      else if(k==='dev'){location.href=NETBASE+'/api/devlogin?k='+encodeURIComponent(ZK)+'&z='+encodeURIComponent(location.origin+location.pathname)+'&nick='+encodeURIComponent(document.getElementById('kdev').value||'Tester');return}
+      kontoRender();if(k==='tab')p.querySelector(`[data-t="${KTAB}"]`).focus({preventScroll:true})})}
+  nowekRender();p.hidden=!KOPEN;if(!KOPEN){KWYB=null;return}const K=KONTO,E=K&&K.eko;if(!K)KWYB=null;
+  if(KWYB){const T=K.kad&&K.kad.teraz;if(KWYB.k==='legenda'?!(K.mandat>=E.mandatLegenda&&K.legendy.length):!(K.kad&&K.kad.gotowe&&/^(wybor|klucz)$/.test(T.typ)))KWYB=null}
+  if(KWYB){const w=p.querySelector('.kwl');if(w&&p.KW===KWYB&&!KMSG)return;p.KW=KWYB;p.innerHTML=`<div class="kp kszer" role="dialog" aria-label="Wybór nagrody">${kwybHtml()}${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}</div>`;return}
+  const rank=`${K&&K.rangi?`<div class="krg">${K.rangi.map((x,i)=>`<span class="${i<K.ri?'byl':i===K.ri?'jest':''}">${esc(x)}</span>`).join('')}</div>
    <p class="km">Mecz rankingowy: wygrana +1 ★, przegrana −1 ★. Do rangi ${esc(K.rangi[K.bezStrat-1])} gwiazdek nie tracisz, a zdobytej rangi nie tracisz nigdy.</p>`:''}${RANK.length?`<table>${RANK.map(r=>`<tr${K&&r.nick===K.nick?' class="ja"':''}><td>${r.m}.</td><td>${esc(r.nick)}</td><td>${esc(r.ranga)} ${gwz(r)}</td><td>${r.w}:${r.l}</td></tr>`).join('')}</table>`:'<p>Jeszcze nikt nie grał o ranking.</p>'}`;
-  if(!K){p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>Konto</h2><p>Z kontem zbierasz karty i grasz o ranking. Za darmo, nic tu nie kupisz.</p>
-    ${KCFG.google?`<p><a class="kgo" href="${NETBASE}/api/login?k=${encodeURIComponent(ZK)}&z=${encodeURIComponent(location.origin+location.pathname)}">Zaloguj przez Google</a></p><p class="km">Od Google bierzemy tylko anonimowy identyfikator. Bez e-maila, bez nazwiska.</p>`:''}${KCFG.dev?`<p class="km">Tryb testowy: <input id="kdev" placeholder="nick" maxlength="20"> <button data-k="dev">Wejdź testowo</button></p>`:''}${rank}</div>`;return}
-  const pct=Math.min(100,Math.round(100*K.mandat/E.mandatLegenda));
+  if(!K){p.innerHTML=`<div class="kp" role="dialog" aria-label="Konto"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>Konto</h2><p>Z kontem zbierasz karty i grasz o ranking. Za darmo, nic tu nie kupisz.</p>
+    ${KCFG.google?`<p><a class="kgo" href="${NETBASE}/api/login?k=${encodeURIComponent(ZK)}&z=${encodeURIComponent(location.origin+location.pathname)}">Zaloguj przez Google</a></p><p class="km">Od Google bierzemy tylko anonimowy identyfikator. Bez e-maila, bez nazwiska.</p>`:''}${KCFG.dev?`<p class="km">Tryb testowy: <input id="kdev" placeholder="nick" maxlength="20"> <button data-k="dev">Wejdź testowo</button></p>`:''}<h3>Ranking</h3>${rank}</div>`;return}
   // Kadencja: jedna droga konta, nagrody widać z góry
-  const A=K.kad,T=A&&A.teraz,kpct=A?Math.min(100,Math.round(100*(A.p-A.od)/Math.max(1,A.do-A.od))):0,klub=c=>{const d=D.find(x=>x.tb&&x.c===c&&!x.tok);return`<button class="kl" data-k="kad" data-id="${esc(c)}">${d?cardHtml(d.i,{info:false}):''}<b class="kkn">${esc(CN[c]||c)}</b></button>`};
-  const kad=!A?'':`<h3>Kadencja · posiedzenie ${A.n}</h3><div class="kdr">${A.plan.map((x,k)=>`<span class="kc${k?'':' now'}${x.typ==='klucz'?' klucz':''}"><b>${x.n}</b>${KADN[x.typ]}</span>`).join('')}</div>
-   <div class="kbar"><i style="width:${kpct}%"></i></div><p>${A.gotowe?'<b>Nagroda czeka.</b>':`<b>${A.p-A.od}/${A.do-A.od} pkt</b> do nagrody: ${KADN[A.plan[0].typ].toLowerCase()}.`}</p>
-   <p class="km">Z człowiekiem: ${A.pkt.wygrana} pkt za wygraną, ${A.pkt.przegrana} za przegraną. Z komputerem: ${A.pkt.bot} pkt, ${A.pkt.botTrudny} za wygraną z trudnym (do ${A.pkt.botDzien} dziennie${K.bot&&K.bot.kad!=null?`, dziś ${K.bot.kad}`:''}).</p>
-   ${!A.gotowe?'':T.typ==='wybor'?`<p><b>Wybierz ${RARN[T.rar]} kartę:</b></p><div class="kk kwyb">${T.karty.map(id=>`<button class="kl" data-k="kad" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`
-    :T.typ==='klucz'?`<p><b>Wybierz mały klub.</b> Dostajesz jego legendę z towarzyszem i grasz nim od razu.</p><div class="kk">${T.kluby.map(klub).join('')}</div>`
-    :`<p><button data-k="kad">${T.typ==='paczka'?'Odbierz paczkę':T.typ==='mandat'?'Odbierz: Legenda +'+T.ile:'Odbierz '+T.ile+' diet'}</button></p>`}`;
-  p.innerHTML=`<div class="kp"><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button><h2>${esc(K.nick)}</h2>
-   <p><b>${esc(K.ranga)}</b> ${gwz(K)}${K.rangi&&K.ri<K.rangi.length-1?` · do rangi ${esc(K.rangi[K.ri+1])}: ${K.gwMax-K.gw} ★`:` · ranking ${K.r}`} · bilans ${K.w}:${K.l}</p>${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}
-   ${KNOWE?`<h3>Nowe karty</h3><div class="kk">${KNOWE.map(karta).join('')}</div><p><button data-k="ok">Gotowe</button></p>`:`${kad}
-   <h3>Diety: ${K.diety}</h3><p class="km">Paczka z ludźmi: co ${Math.ceil(E.paczka/(E.mecz+E.wygrana))} wygrane albo ${Math.ceil(E.paczka/E.mecz)} mecze (${E.mecz+E.wygrana} diet za wygraną, ${E.mecz} za przegraną)${E.para?`; liczą się mecze od ${E.minMecz} minut, w których zagrasz ${E.minKart} karty, do ${E.para} dziennie z tym samym rywalem`:''}. Z komputerem: co ${Math.ceil(E.paczka/E.bot.trudny.wygrana)} wygrane albo ${Math.ceil(E.paczka/E.bot.trudny.przegrana)} meczów (${E.bot.trudny.wygrana} i ${E.bot.trudny.przegrana} diet${E.bot.zaspany?`, z Zaspanym ${E.bot.zaspany.wygrana} i ${E.bot.zaspany.przegrana}`:''}), do ${E.bot.dzienDiety} diet dziennie (dziś ${K.bot.diety}). Diet się nie kupuje.</p>
-   <p><button data-k="paczka" ${K.diety<E.paczka||!K.doPaczek?'disabled':''}>Otwórz paczkę · ${E.paczka} diet</button> ${K.doPaczek?`${E.wPaczce} nowe karty, bez powtórek. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>
-   <p class="km">Szanse: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%.</p>
-   <h3>Legenda: ${K.mandat}/${E.mandatLegenda}</h3><div class="kbar"><i style="width:${pct}%"></i></div><p>${K.mandat>=E.mandatLegenda&&K.legendy.length?'<b>Wybierz legendę.</b> Towarzysz przychodzi razem z nią.':`Za ${E.mandatLegenda} pkt wybierasz legendę z towarzyszem.`}</p>
-   <p class="km">Z człowiekiem: ${E.mandatMecz!=null?E.mandatMecz+E.mandatWygrana:2} pkt za wygraną, ${E.mandatMecz!=null?E.mandatMecz:1} za przegraną. Wygrana z trudnym komputerem: ${E.bot.trudny.mandat} pkt (do ${E.bot.dzienMandat} dziennie, dziś ${K.bot.mandat}).</p>
-   ${K.mandat>=E.mandatLegenda&&K.legendy.length?`<div class="kk">${K.legendy.map(id=>`<button class="kl" data-k="legenda" data-id="${esc(id)}">${karta(id)}</button>`).join('')}</div>`:`<p class="km">Zostało legend: ${K.legendy.length}.</p>`}`}
-   ${rank}<p class="km">Nick: <input id="knick" value="${esc(K.nick)}" maxlength="20"> <button data-k="nick">Zapisz</button> · <button data-k="wyloguj">Wyloguj</button></p></div>`}
+  const A=K.kad,T=A&&A.teraz,pr=(a,b)=>Math.min(100,Math.round(100*a/Math.max(1,b))),kJest=K.mandat>=E.mandatLegenda&&K.legendy.length;
+  const kad=!A?'':`<section><h3>Kadencja · posiedzenie ${A.n}</h3><div class="kdr">${A.plan.map((x,k)=>`<span class="kc${k?'':' now'}${x.typ==='klucz'?' klucz':''}"><b>${x.n}</b>${KADN[x.typ]}</span>`).join('')}</div>
+   <div class="kbar"><i style="width:${pr(A.p-A.od,A.do-A.od)}%"></i></div><p>${A.gotowe?`<b>Nagroda czeka.</b>${T.typ==='klucz'?' Dostaniesz ultralegendę klubu z towarzyszem i jego gotową talię.':''}`:`<b>${A.p-A.od}/${A.do-A.od} pkt</b> do nagrody: ${KADN[A.plan[0].typ].toLowerCase()}.`}</p>
+   ${!A.gotowe?'':`<p>${T.typ==='wybor'?`<button data-k="wybierz" data-w="kad">Wybierz ${RARN[T.rar]} kartę</button>`:T.typ==='klucz'?'<button data-k="wybierz" data-w="kad">Wybierz mały klub</button>':`<button data-k="kad">${T.typ==='paczka'?'Odbierz paczkę':T.typ==='mandat'?'Odbierz: Ultralegenda +'+T.ile:'Odbierz '+T.ile+' diet'}</button>`}</p>`}</section>`;
+  const B=E.bot,P=A&&A.pkt,w=(a,b)=>a===b?a:`${a} / ${b}`,wiersz=(n,d1,d2,k1,k2,m1,m2)=>`<tr><td>${n}</td><td>${w(d1,d2)}</td><td>${w(k1,k2)}</td><td>${w(m1,m2)}</td></tr>`;
+  const zaco=!P?'':`<details class="kza"${(p.querySelector('.kza')||{}).open?' open':''}><summary>Za co są nagrody</summary><table><tr><th>wygrana / przegrana</th><th>Diety</th><th>Kadencja</th><th>Ultralegenda</th></tr>${wiersz('Człowiek',E.mecz+E.wygrana,E.mecz,P.wygrana,P.przegrana,E.mandatMecz+E.mandatWygrana,E.mandatMecz)}${Object.keys(POZIOMY).filter(k=>B[k]).reverse().map(k=>wiersz('Komputer: '+POZIOMY[k][0],B[k].wygrana,B[k].przegrana,k==='trudny'?P.botTrudny:P.bot,P.bot,B[k].mandat,0)).join('')}</table>
+   <p class="km">Dziś z komputerem: ${K.bot.diety} z ${B.dzienDiety} diet, ${K.bot.kad||0} z ${P.botDzien} pkt Kadencji, ${K.bot.mandat} z ${B.dzienMandat} pkt ultralegendy.</p>${E.para?`<p class="km">Z człowiekiem liczą się mecze od ${E.minMecz} minut, w których zagrasz ${E.minKart} karty, do ${E.para} dziennie z tym samym rywalem.</p>`:''}<p class="km">Diet ani kart nie da się kupić.</p></details>`;
+  const n=kNag(),nagrody=()=>`${kad}<section><h3>Diety: ${K.diety}</h3><p>${K.doPaczek?`Paczka to ${E.wPaczce} nowe karty, bez powtórek. Zostało ${K.doPaczek} z ${K.pula}.`:'Masz już wszystkie karty z paczek.'}</p>${K.doPaczek?`<p><button data-k="paczka" ${K.diety<E.paczka?'disabled':''}>Otwórz paczkę · ${E.paczka} diet</button></p><p class="km">Szanse: rzadka ${E.szanse.rare}%, epicka ${E.szanse.epic}%, legendarna ${E.szanse.legendary}%.</p>`:''}</section>
+   <section><h3>Ultralegenda: ${K.mandat}/${E.mandatLegenda} pkt</h3><div class="kbar"><i style="width:${pr(K.mandat,E.mandatLegenda)}%"></i></div><p>${K.legendy.length?`Za ${E.mandatLegenda} pkt wybierasz ${K.legendy.length>1?`jedną z ${K.legendy.length} ultralegend`:'ostatnią ultralegendę'}. Towarzysz przychodzi razem z nią.`:'Masz już wszystkie ultralegendy.'}</p>${kJest?'<p><button data-k="wybierz" data-w="legenda">Wybierz ultralegendę</button></p>':''}</section>${zaco}`;
+  const profil=()=>`<section><h3>Bilans</h3><p>Mecze rankingowe: <b>${K.w}:${K.l}</b>${K.bl!=null?` · z komputerem: <b>${K.bw}:${K.bl}</b>`:''}</p></section><section><h3>Nick</h3><p><input id="knick" value="${esc(K.nick)}" maxlength="20" aria-label="Nick"> <button data-k="nick">Zapisz</button></p></section><section><h3>Sesja</h3><p><button data-k="wyloguj">Wyloguj</button></p></section>`;
+  p.innerHTML=`<div class="kp" role="dialog" aria-label="Konto"><div class="kgo2"><h2>${esc(K.nick)}</h2><button class="kx" data-k="zamknij" aria-label="Zamknij">×</button></div>
+   <p><b>${esc(K.ranga)}</b> ${gwz(K)}${K.rangi&&K.ri<K.rangi.length-1?` · do rangi ${esc(K.rangi[K.ri+1])}: ${K.gwMax-K.gw} ★`:` · ranking ${K.r}`}</p>
+   <div class="ktab" role="tablist">${[['nagrody','Nagrody'],['ranking','Ranking'],['profil','Profil']].map(([k,t])=>`<button role="tab" data-k="tab" data-t="${k}" aria-selected="${KTAB===k}">${t}${k==='nagrody'&&n?`<i class="kdot">${n}</i>`:''}</button>`).join('')}</div>
+   ${KMSG?`<p class="kerr">${esc(KMSG)}</p>`:''}${KOK?`<p class="kok">${esc(KOK)}</p>`:''}${KTAB==='ranking'?rank:KTAB==='profil'?profil():nagrody()}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-konto]');if(!b)return;hideInspect();KTAB=b.dataset.konto;KWYB=null;KOPEN=true;kontoRender()});
 if(!SRV&&typeof fetch==='function'&&typeof EventSource==='function'&&(NETBASE||!/claude/.test(location.hostname)&&location.protocol!=='file:'))fetch(NETBASE+'/api/ping',{headers:netHdr()}).then(r=>r.json()).then(j=>{if(j&&j.ok){NETOK=true;PICKED=pickPocz();PODST.p=PODST.o=true;if(j.zamkniete&&!j.wstep){bramka();return}netBar();kontoLoad();netWroc();if(!S)render()}}).catch(()=>{});
 
 // ---------- działania gracza ----------
