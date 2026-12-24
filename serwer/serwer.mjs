@@ -146,10 +146,14 @@ function taliaBlad(t){if(typeof t==='string')return DECKS.has(t)?'':'Nie ma taki
 const talia=t=>taliaBlad(t)?null:typeof t==='string'?t:{ids:[...t.ids],n:String(t.n||'Talia').slice(0,40),main:mainT(t)};
 // Terlecki na sali: tura trwa G.CZAS sekund (plus chwila na animacje), potem serwer kończy ją sam
 const NA_ANIMACJE=3500;
+function zegarStop(m,kto,tura,ms){m.zt.h=setTimeout(()=>{if(M.get(m.kod)!==m||!m.S||m.S.screen!=='play'||m.S.turn!==tura||!m.zt||m.zt.tura!==tura)return;
+  if(!(m.bot&&kto==='o'))return ruch(m,kto,'endTurn',['czas']);
+  if(m.S.lic){m.zt.end+=500;return zegarStop(m,kto,tura,500)} // komputer nie traci czasu, gdy licytację rozstrzyga gracz
+  if(m.prz===tura)return;clearTimeout(m.bt);m.bt=null;m.bn=0;wGrze(m,'p',S=>{G.czasMinal();G.endTurn()})},ms);m.zt.h.unref()}
 function zegar(m){const S=m.S,jest=S&&S.screen==='play'&&!S.over&&['p','o'].some(o=>S.board[o].some(u=>!u.sil&&G.D[u.d].star==='terlecki'));
  if(!jest){if(m.zt){clearTimeout(m.zt.h);m.zt=null}return null}
  if(!m.zt||m.zt.tura!==S.turn){if(m.zt)clearTimeout(m.zt.h);const kto=S.cur,tura=S.turn,ms=G.CZAS*1000+NA_ANIMACJE;m.zt={tura,end:Date.now()+ms,h:null};
-  if(!(m.bot&&kto==='o')){m.zt.h=setTimeout(()=>{if(M.get(m.kod)===m&&m.S&&m.S.screen==='play'&&m.S.turn===tura&&m.zt&&m.zt.tura===tura)ruch(m,kto,'endTurn',['czas'])},ms+400);m.zt.h.unref()}}
+  zegarStop(m,kto,tura,ms+400)}
  return Math.max(0,m.zt.end-Date.now())}
 // ---------- obecność i czas w meczu z człowiekiem ----------
 // W sekundach. brak: tyle czekamy na rozłączonego, potem przegrywa (przed pierwszą turą meczu z wyszukiwania brak0 i bez wyniku).
@@ -195,7 +199,7 @@ for(const[a,b]of Object.entries(ETYK))ETYK[b]=a;
 function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^(Zgłaszasz|Zagrywasz kartę)/.test(e.label)?1700:e.ms}:e);
  if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Rywal zagrywa',ms:1500})}
  return L}
-function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();if(m.bot)m.czFx=m.ts+G.czasFx(fxP);wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
+function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();if(m.bot)m.czFx=m.ts+G.czasFx(fxP,m.S.cur==='o'?G.tempoP(m.tempo)[2]:1);wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
 function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];m.zagr0=null;G.setS(st);G.takeFx();let blad=null;
  try{blad=f(G.S)||null}catch(e){console.error('błąd ruchu',e);G.setS(null);m.S=przed;return'Ten ruch się nie udał.'}
@@ -209,11 +213,14 @@ function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
  if(m.S.screen==='vote'){m.ack.o=true;return}
  if(m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
  m.bt=setTimeout(()=>{m.bt=null;if(M.get(m.kod)!==m||!m.S||m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
-  G.setSkill(1,G.POZIOMY[m.bot][1]);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},Math.max(m.bn?700:900,(m.czFx||0)-Date.now()+250))} // tak samo jak w meczu liczonym w przeglądarce (aiTurn)
+  G.setSkill(1,G.POZIOMY[m.bot][1]);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},m.prz===m.S.turn?0:Math.max(m.bn?G.tempoP(m.tempo)[1]:700,(m.czFx||0)-Date.now()+G.tempoP(m.tempo)[0]))} // tak samo jak w meczu liczonym w przeglądarce (aiTurn)
 function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=S0.cur===side&&S0.screen==='play';
  if(a==='mull'){if(S0.screen!=='mull'||m.got[side])return'Karty już wybrane.';const idx=[...new Set((args[0]||[]).filter(Number.isInteger))];
   const e=wGrzeCicho(m,side,S=>{const h=S.hand.p;if(idx.some(k=>k<0||k>=h.length))return'Zły wybór kart.';const back=idx.map(k=>h[k]);S.hand.p=h.filter((_,k)=>!idx.includes(k));S.deck.p.push(...back);G.shuf(S.deck.p);for(let k=0;k<back.length;k++)G.draw('p')});
   if(e)return e;m.got[side]=true;if(m.got.p&&m.got.o)return wGrze(m,'p',S=>{G.giveCoin();S.screen='play';G.startTurn(S.first)});rozeslij(m);return null}
+ // mecz z komputerem: tempo jego ruchów i „Przewiń”, czyli reszta jego tury bez czekania
+ if(a==='tempo'){if(m.bot)m.tempo=args[0]===2?2:1;return null}
+ if(a==='przewin'){if(m.bot&&S0.screen==='play'&&S0.cur==='o'&&m.prz!==S0.turn){m.prz=S0.turn;clearTimeout(m.bt);m.bt=null;botPobudka(m)}return null}
  if(a==='closeVote'){if(S0.screen!=='vote'&&S0.screen!=='over')return null;if(S0.screen==='over')return null;m.ack[side]=true;
   if(m.bot)m.ack.o=true;if(m.ack.p&&m.ack.o)return dalej(m);rozeslij(m);return null}
  // licytacja: w meczu z człowiekiem licytują obaj, także poza swoją turą; kto nie zdąży (CZASY.lic), daje 0
@@ -290,7 +297,7 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
    const poziom=Object.hasOwn(G.POZIOMY,b.poziom)?b.poziom:'latwy',inne=[...DECKS].filter(x=>x!=='mix'&&x!==t&&(poziom==='trudny'?!G.BLOKI[x]:!MALE.has(x))),tk=token();
    // tryb testowy: komputer gra jedną z wyrównanych talii testowych (inną niż talia gracza)
    const tt=testuje(UID)?(G.TESTTALIE||[]).filter(x=>x.n!==(t&&t.n)).map(x=>({n:x.n,main:x.main,ids:x.ids.map(id=>G.byId.get(id))})).filter(x=>x.ids.every(i=>Number.isInteger(i))):[];
-   const m={kod:kod(),bot:poziom,talie:{p:t,o:tt.length?tt[crypto.randomInt(tt.length)]:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
+   const m={kod:kod(),bot:poziom,tempo:b.tempo===2?2:1,talie:{p:t,o:tt.length?tt[crypto.randomInt(tt.length)]:inne[crypto.randomInt(inne.length)]},S:null,es:{p:null,o:null},tok:{p:tk},uid:{p:UID},ts:Date.now()};M.set(m.kod,m);T.set(tk,{m,side:'p'});json(res,{t:tk,kod:'komputer',bot:poziom});start(m);return}
   if(u.pathname==='/api/nick'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});const n=String(b.nick||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,20);if(n.length<3)return json(res,{blad:'Nick musi mieć co najmniej 3 znaki.'});
    if(Object.entries(KONTA).some(([x,k])=>x!==UID&&k.nick.toLowerCase()===n.toLowerCase()))return json(res,{blad:'Ten nick jest zajęty.'});KONTA[UID].nick=n;brudne=true;return json(res,{ja:ja(UID)})}
   if(u.pathname==='/api/test'){if(!UID)return json(res,{blad:'Najpierw się zaloguj.'});if(!TESTOK())return json(res,{blad:'Tryb testowy jest wyłączony.'});KONTA[UID].test=!!b.on;brudne=true;return json(res,{ja:ja(UID)})}
