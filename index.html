@@ -1666,6 +1666,7 @@ html body .mp .krotki{display:none}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
 /* audyt: mecz */
+body.ingame{-webkit-user-select:none;user-select:none}body.ingame :is(input,textarea){-webkit-user-select:text;user-select:text}
 @media (hover:hover){body.poza-reka #hand .card,body:has(#table.aim) #hand .card{pointer-events:none}}
 </style>
 </head>
@@ -4205,6 +4206,7 @@ document.addEventListener('pointerup',e=>{
     else if(units('p').length>=SEATS&&!bezMiejsca('p',S.hand.p[d0.hi])){if(uid!=null&&d0.valid.includes(uid)){const r=play('p',d0.hi,{repl:uid});if(r)log(r)}}
     else if(el&&el.closest('#rowp,.arena')){const r=play('p',d0.hi);if(r)log(r)}}
   render()});
+document.addEventListener('pointercancel',()=>{if(!drag)return;const d0=drag;drag=null;document.body.classList.remove('dragon');if(!d0.on)return;d0.g.remove();clearPV();if(S)render()});
 addEventListener('resize',()=>{if(S&&S.screen)fanHand()});
 document.addEventListener('click',e=>{if(Date.now()-dragJust<300){e.stopPropagation();e.preventDefault()}},true);
 // mysz: nad ręką karta opada, zanim zasłoni moc klubu albo posłów; drugie kliknięcie w to samo miejsce nie zagrywa karty, która się tam właśnie wsunęła
@@ -4212,7 +4214,7 @@ document.addEventListener('click',e=>{if(Date.now()-dragJust<300){e.stopPropagat
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hand [data-h]');if(!c||!mysz()||!e.detail)return;if(kl&&!dalej(e)){e.stopPropagation();e.preventDefault();return}
   kl=S&&S.screen==='play'&&S.cur==='p'&&c.classList.contains('ok')?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
 document.addEventListener('pointermove',e=>{if(kl&&dalej(e))kl=null;if(drag||!mysz())return;const h=document.querySelector('.hand');if(h)document.body.classList.toggle('poza-reka',e.clientY<h.getBoundingClientRect().top-4)})}
-document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.card,.mp'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(drag||e.target.closest&&e.target.closest('.card,.mp'))e.preventDefault()});
 
 function playIds(name,ids,main){const b=taliaBledy(ids,main);if(b.length){NETARM=null;NETMSG=b.map(x=>x.s).join(' ');netBar();return}view='start';newGame({id:'custom',n:name,main:main||'',ids:ids.map(id=>byId.get(id)).filter(i=>i!==undefined)})}
 document.addEventListener('change',e=>{if(e.target.id==='dMain'){C.main=e.target.value;C.msg='';renderDeck()}});
