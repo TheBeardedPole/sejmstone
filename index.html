@@ -1665,6 +1665,12 @@ html body .mp .krotki{display:none}
 @media (max-height:520px) and (orientation:landscape),(max-width:900px) and (orientation:portrait){html body .mp .dlugi{display:none}html body .mp .krotki{display:inline}html body .mp .bojk{top:calc(var(--mpw)*.16);padding:2px 5px;white-space:nowrap;max-width:none}}
 /* bójka: tablica nie zdradza wyniku, zanim opadnie kurz */
 html body.wbojce #tally :is(.ts,.tnote,.te){opacity:0!important}
+/* audyt: talie */
+#cofnij{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:72;display:flex;align-items:center;gap:14px;width:max-content;max-width:min(560px,94vw);padding:9px 10px 9px 14px;background:#f4f7ff;color:#0a1022;border-left:6px solid var(--n-info);border-radius:9px;font:600 15px/1.35 Archivo,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.6)}
+#cofnij span{overflow-wrap:anywhere}
+#cofnij button{flex:none;background:#0a1022;color:#f4f7ff;border-radius:8px;font:700 15px Archivo,sans-serif}#cofnij button:hover{background:#1c2a52}
+@media(max-width:900px){#cofnij{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+html body .cichy{background:none;color:#a9b6d6;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;margin-left:10px;padding:0 10px}html body .cichy:hover{color:#ff9aa5}
 </style>
 </head>
 <body>
@@ -3589,7 +3595,7 @@ function graBaner(){const z=!NET&&!TUT&&graZapis();if(!z)return'';const s=z.S,r=
 function render(){
   if(PV||window.__norender)return;graZapisz();clearPV();hideHov();const snap=snapUnits(),B=document.body;netBar();
   const ov=document.getElementById('ov'),ovp=document.getElementById('ovp');ovp.className='panel';
-  B.classList.toggle('ingame',!!S&&view!=='coll'&&!rulesOpen);obrot();B.classList.toggle('nohand',!S||S.screen!=='play'&&S.screen!=='voteanim');B.classList.remove('voting');
+  if(S&&view!=='coll')cofnijZamknij();B.classList.toggle('ingame',!!S&&view!=='coll'&&!rulesOpen);obrot();B.classList.toggle('nohand',!S||S.screen!=='play'&&S.screen!=='voteanim');B.classList.remove('voting');
   if(view==='coll'){ov.hidden=false;ovp.className='panel wide';renderColl();return}
   if(rulesOpen){ov.hidden=false;ovp.innerHTML=rulesOpen==='nowe'?noweHtml():rulesHtml();return}
   const tb=document.getElementById('table');
@@ -3724,7 +3730,7 @@ function startHtml(){
   ${pk?`<div class="pw"><span class="hpow"><b>${powerCost(c)}</b>${picon(pk)}</span><p><strong>${esc(POWERS[pk][0])}.</strong> ${esc(POWERS[pk][1])}</p></div>`:''}${extra?`<p class="ex">${esc(extra)}</p>`:''}${bledyHtml(bl)}
   <button class="go gra" id="grajBtn" ${sd?`data-play-saved="${sv}" ${full?'':'disabled'}`:`data-deck="${t.id}" ${zamk?'disabled':''}`}>${zamk?'Do odblokowania':NETOK?'Graj z komputerem':'Graj'}</button>
   ${NETOK?`<button class="go gra czl" data-mm="1" ${zamk||sd&&!full?'disabled':''}>Graj z człowiekiem</button>`:''}
-  ${sd?`<div class="row"><button class="ghost" data-edit-saved="${sv}">${full?'Edytuj':'Popraw talię'}</button><button class="ghost" data-del-saved="${sv}">Usuń</button></div>`:''}
+  ${sd?`<div class="row"><button class="ghost" data-edit-saved="${sv}">${full?'Edytuj':'Popraw talię'}</button><button class="cichy" data-del-saved="${sv}">Usuń talię</button></div>`:''}
   <div class="row"><button class="ghost" id="openColl">Karty i własna talia</button>${tutBylo()?'<button class="ghost" id="openTut">Samouczek</button>':''}<button class="ghost" data-rules="1">Jak grać</button><button class="ghost nwb${noweCzyt()?'':' kropka'}" data-nowe="1">Co nowego</button></div></div></div>
   <h3 class="sec">Ultralegendy</h3><div class="lgs" aria-hidden="true">${leg.map(i=>cardHtml(i,{info:false})).join('')}</div>
   <p class="note">Prototyp, gra z komputerem. ${SJ.meta.mps} posłów z danych Sejmomatu: ${nf(SJ.meta.votes)} głosowań, stan na ${fmtDate(SJ.meta.built)}. Ikony wniosków: <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (Lorc, Delapouite, guard13007), CC BY 3.0. Młodsi Sawiccy: Adrian Grycuk (2015, CC BY-SA 3.0 pl), StagiaireMGIMO (2014, CC BY-SA 4.0), Radosław Drożdżewski (2010, CC BY-SA 3.0), Kancelaria Sejmu (2007), Wikimedia Commons. Głosy z sali i głosy posłów: transmisje obrad Sejmu, Kancelaria Sejmu. Zdjęcia i logotypy klubów: Sejm RP. Ultralegendy, zdjęcia przerobione: Radosław Sikorski, Ministerstwo Spraw Zagranicznych RP, <a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>; Adrian Zandberg, zandberg2025.pl; Donald Tusk, Jarosław Kaczyński i Zbigniew Ziobro, Wikimedia Commons, domena publiczna; Adam Gomoła, Sejm RP.</p>`}
@@ -3767,6 +3773,15 @@ const TESTTALIE=[{"n":"Test: Razem + Rozwój Plus, Grodzka","main":"Razem","ids"
 const DKEY='sejmstone.decks.v3';
 function loadDecks(){try{return JSON.parse(localStorage.getItem(DKEY)||'[]').filter(x=>x&&Array.isArray(x.ids))}catch(e){return[]}}
 function saveDecks(a){try{localStorage.setItem(DKEY,JSON.stringify(a));return true}catch(e){return false}}
+// pasek „Cofnij”: 10 sekund na odkręcenie czegoś, co przed chwilą zniknęło
+let COFT=0;
+function cofnijZamknij(){clearTimeout(COFT);const p=document.getElementById('cofnij');if(p)p.remove()}
+function cofnijPasek(txt,fn){cofnijZamknij();const p=document.createElement('div');p.id='cofnij';p.setAttribute('role','status');p.innerHTML=`<span>${esc(txt)}</span><button type="button">Cofnij</button>`;
+  p.querySelector('button').addEventListener('click',()=>{cofnijZamknij();fn()});document.body.appendChild(p);
+  const koniec=()=>{if(p.matches(':hover,:focus-within'))COFT=setTimeout(koniec,2000);else p.remove()};COFT=setTimeout(koniec,10000)}
+// po usunięciu wybrana jest talia startowa, a kliknięcia przez chwilę nic nie robią: drugi klik z rozpędu nie trafi w następną talię ani w inny przycisk
+function usunTalie(k){const a=loadDecks(),s=a[k];if(!s)return;a.splice(k,1);if(!saveDecks(a))return;setPick(NETOK?'koalicja':'KO');dragJust=Date.now()+300;render();
+  cofnijPasek(`Usunięto talię „${s.n}”.`,()=>{const b=loadDecks(),j=Math.min(k,b.length);b.splice(j,0,s);if(saveDecks(b)){setPick('s:'+j);render()}})}
 let C={main:'',tb:false,q:'',club:'',rar:'',cost:'',kw:'',sort:'cost',name:'Moja talia',ids:[],editing:null,msg:''};
 let view='start',rulesOpen=false,inspect=null;
 const deckIdx=()=>C.ids.map(id=>byId.get(id)).filter(i=>i!==undefined);
@@ -4231,7 +4246,7 @@ document.addEventListener('click',e=>{
   if(el=q('[data-load]')){const s=loadDecks()[+el.dataset.load];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=+el.dataset.load;C.msg=''}renderDeck();markGrid();return}
   if(el=q('[data-play-saved]')){const s=loadDecks()[+el.dataset.playSaved];if(s)playIds(s.n,s.ids,s.main);return}
   if(el=q('[data-edit-saved]')){const k=+el.dataset.editSaved,s=loadDecks()[k];if(s){C.ids=[...s.ids];C.name=s.n;C.main=s.main||'';C.editing=k;C.msg=''}view='coll';render();return}
-  if(el=q('[data-del-saved]')){const a=loadDecks();a.splice(+el.dataset.delSaved,1);saveDecks(a);if(C.editing!=null)C.editing=null;render();return}
+  if(el=q('[data-del-saved]')){usunTalie(+el.dataset.delSaved);return}
   if(el=q('[data-pick]')){const o=document.getElementById('ov'),y=o.scrollTop;setPick(el.dataset.pick);render();o.scrollTop=y;const f=document.querySelector('.dt.on');if(f)f.focus({preventScroll:true});return}
   if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
   if(q('[data-nowe]')){try{localStorage.setItem('sejmstone.nowe',ZMIANY[0].id)}catch(x){}rulesOpen='nowe';render();document.getElementById('ov').scrollTop=0;return}
