@@ -64,7 +64,7 @@ const wroc=(res,req,t)=>{const z=powrot(decodeURIComponent(ciastka(req).zp||''))
 const publiczne=(uid,k)=>({nick:k.nick,r:Math.round(k.r),ranga:ranga(k),ri:rangaI(k),gw:wRandze(k),gwMax:GW,w:k.w,l:k.l});
 function ranking(){return Object.entries(KONTA).filter(([,k])=>k.w+k.l+k.d>0).sort((a,b)=>gwiazdki(b[1])-gwiazdki(a[1])||b[1].r-a[1].r).slice(0,50).map(([u,k],i)=>({m:i+1,...publiczne(u,k)}))}
 function ja(uid){const k=KONTA[uid];const brak=PULA.filter(d=>!k.karty.includes(d.id));
- return{...publiczne(uid,k),test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
+ return{...publiczne(uid,k),test:testuje(uid),testOk:!!TESTOK(),rangi:RANGI,bezStrat:BEZSTRAT,diety:k.diety,mandat:k.mandat,karty:k.karty,doPaczek:brak.length,pula:PULA.length,legendy:LEG.filter(d=>!k.karty.includes(d.id)).map(d=>d.id),kad:kadStan(k),bot:{...botDzis(k)},eko:{para:PARA.nagrody,minMecz:MINMIN,minKart:MINKART,bot:EKO.bot,paczka:EKO.paczka,wPaczce:EKO.wPaczce,mandatLegenda:EKO.mandatLegenda,mandatMecz:EKO.mandatMecz,mandatWygrana:EKO.mandatWygrana,mecz:EKO.mecz,wygrana:EKO.wygrana,szanse:EKO.szanse}}}
 function paczka(uid){const k=KONTA[uid];if(k.diety<EKO.paczka)return{blad:'Za mało diet.'};if(!PULA.some(d=>!k.karty.includes(d.id)))return{blad:'Masz już wszystkie karty z paczek.'};
  k.diety-=EKO.paczka;const out=losuj(k);brudne=true;return{karty:out,ja:ja(uid)}}
 function losuj(k){let brak=PULA.filter(d=>!k.karty.includes(d.id));const out=[];
@@ -193,7 +193,7 @@ for(const[a,b]of Object.entries(ETYK))ETYK[b]=a;
 function fxRywala(fx,zagr){const L=swap(fx.filter(e=>e.t!=='draw')).map(e=>e.t!=='card'?e:e.label==='Utajnione'?{t:'sec'}:ETYK[e.label]?{...e,label:ETYK[e.label],ms:/^Zgłaszasz/.test(e.label)?1700:e.ms}:e);
  if(zagr!=null&&!G.D[zagr].spell){const k=L.findIndex(e=>e.t==='play'||e.t==='legenda');if(k>=0&&L[k].t==='play')L.splice(k,0,{t:'card',d:zagr,label:'Przeciwnik zagrywa',ms:1500})}
  return L}
-function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
+function rozeslij(m,fxP,fxO,anim){m.ts=Date.now();if(m.bot)m.czFx=m.ts+G.czasFx(fxP);wyslij(m,'p',widok(m,'p',fxP,anim));wyslij(m,'o',widok(m,'o',fxO,anim))}
 // wykonaj coś w grze z miejsca gracza `side`; zwraca błąd albo null
 function wGrze(m,side,f,bot){const przed=m.S,st=side==='p'?structuredClone(m.S):swap(m.S);st.log=[];m.zagr0=null;G.setS(st);G.takeFx();let blad=null;
  try{blad=f(G.S)||null}catch(e){console.error('błąd ruchu',e);G.setS(null);m.S=przed;return'Ten ruch się nie udał.'}
@@ -207,7 +207,7 @@ function botPobudka(m){if(m.bt||M.get(m.kod)!==m||!m.S||m.S.over)return;
  if(m.S.screen==='vote'){m.ack.o=true;return}
  if(m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
  m.bt=setTimeout(()=>{m.bt=null;if(M.get(m.kod)!==m||!m.S||m.S.screen!=='play'||m.S.cur!=='o'||m.S.lic)return;
-  G.setSkill(1,m.bot==='trudny'?1:.8);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},m.bn?1250:1500)}
+  G.setSkill(1,m.bot==='trudny'?1:.8);wGrze(m,'p',S=>{if((m.bn=(m.bn||0)+1)>60||!G.aiAct('o')){m.bn=0;G.endTurn()}});G.setSkill(1,1)},Math.max(m.bn?700:900,(m.czFx||0)-Date.now()+250))} // tak samo jak w meczu liczonym w przeglądarce (aiTurn)
 function ruch(m,side,a,args){args=Array.isArray(args)?args:[];const S0=m.S,moja=S0.cur===side&&S0.screen==='play';
  if(a==='mull'){if(S0.screen!=='mull'||m.got[side])return'Karty już wybrane.';const idx=[...new Set((args[0]||[]).filter(Number.isInteger))];
   const e=wGrzeCicho(m,side,S=>{const h=S.hand.p;if(idx.some(k=>k<0||k>=h.length))return'Zły wybór kart.';const back=idx.map(k=>h[k]);S.hand.p=h.filter((_,k)=>!idx.includes(k));S.deck.p.push(...back);G.shuf(S.deck.p);for(let k=0;k<back.length;k++)G.draw('p')});
@@ -312,7 +312,7 @@ http.createServer(async(req,res)=>{let u;try{u=new URL(req.url,'http://x')}catch
 const PO=new Map(); // co powiedzieć graczowi, który wraca do meczu, gdy już go nie ma: token -> {txt,ts}
 function usun(m){const qi=KOLEJKA.indexOf(m);if(qi>=0)KOLEJKA.splice(qi,1);for(const s of['p','o']){const r=m.es[s];m.es[s]=null;if(r)try{r.end()}catch(e){}if(m.tok[s])T.delete(m.tok[s])}if(m.zt)clearTimeout(m.zt.h);if(m.bt)clearTimeout(m.bt);M.delete(m.kod)}
 // side schodzi z meczu; powod: '' wyszedł sam, 'brak' nie wrócił po rozłączeniu, 'bezruch' dwie tury bez ruchu
-function koniec(m,side,powod=''){const inny=drugi(side),gra=!m.bot&&!!m.S;
+function koniec(m,side,powod=''){const inny=drugi(side),gra=!m.bot&&!!m.S,wyg=gra&&(m.S.results||[]).length?' Wygrywasz.':'';
  // po meczu wychodzi tylko on: rywal zostaje na ekranie wyniku
  if(gra&&m.S.over){const r=m.es[side];T.delete(m.tok[side]);m.tok[side]=null;m.es[side]=null;m.rew=null;if(r)r.end();if(m.tok[inny]&&m.es[inny])wyslij(m,inny,{rywal:false,wyszedl:true});else usun(m);return}
  // przed pierwszą turą mecz jeszcze się nie liczy; kto został z wyszukiwania, wraca do kolejki
@@ -321,7 +321,7 @@ function koniec(m,side,powod=''){const inny=drugi(side),gra=!m.bot&&!!m.S;
   if(m.szuka&&g&&r&&g.v>=2){const n=wKolejce(m.tok[inny],m.uid[inny],m.talie[inny],r);m.tok[inny]=null;m.es[inny]=null;usun(m);g.m=n;g.side='p';M.set(n.kod,n);KOLEJKA.push(n);wyslij(n,'p',{szukaj:true,info:co+' Szukamy dalej.'});paruj(n);return}
   wyslij(m,inny,{koniec:co+' Bez wyniku.'});usun(m);return}
  if(m.S&&!m.S.over){m.porzucil=side;m.powod=powod;rozlicz(m,inny)}
- wyslij(m,inny,{koniec:powod==='brak'?'Rywal nie wrócił na salę. Wygrywasz.':powod==='bezruch'?'Rywal przestał grać. Wygrywasz.':gra?'Rywal wyszedł z gry. Wygrywasz.':'Rywal wyszedł z gry.',wygrana:gra});
+ wyslij(m,inny,{koniec:(powod==='brak'?'Rywal nie wrócił na salę.':powod==='bezruch'?'Rywal przestał grać.':'Rywal wyszedł z gry.')+wyg,wygrana:!!wyg});
  if(powod){const txt=powod==='brak'?`Nie było cię dłużej niż ${CZASY.brak} sekund, więc ten mecz przegrywasz.`:'Dwie tury z rzędu bez żadnego ruchu: ten mecz przegrywasz.';PO.set(m.tok[side],{ts:Date.now(),txt});wyslij(m,side,{koniec:txt})}
  usun(m)}
 function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join(ROOT,decodeURIComponent(p)));
