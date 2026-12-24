@@ -1,6 +1,6 @@
 // Sejmstone: serwer meczów gracz–gracz. Bez zależności: node serwer/serwer.mjs [port]
 // Zasady liczy ta sama gra (index.html) uruchomiona w vm; przeglądarki wysyłają ruchy i dostają tylko to, co wolno im widzieć.
-import http from 'http';import fs from 'fs';import path from 'path';import vm from 'vm';import crypto from 'crypto';import {fileURLToPath} from 'url';
+import http from 'http';import fs from 'fs';import path from 'path';import vm from 'vm';import crypto from 'crypto';import zlib from 'zlib';import {fileURLToPath} from 'url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),PORT=+(process.argv[2]||process.env.PORT||8790);
 function load(){const h=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),i=h.indexOf('<script>\n{'),js=h.slice(i+8,h.indexOf('</script>',i));
  const stub=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='length'?0:['forEach','map','filter'].includes(k)?()=>[]:stub,set:()=>true,apply:()=>stub,has:()=>true});
@@ -184,7 +184,7 @@ function wGrzeCicho(m,side,f){const st=side==='p'?structuredClone(m.S):swap(m.S)
 function dalej(m){if(m.vt){clearTimeout(m.vt);m.vt=null}const kto=m.S.cur;return wGrze(m,'p',S=>{if(S.over){S.screen='over';return}S.screen='play';G.startTurn(S.cur==='p'?'o':'p')})}
 function start(m){G.setS(null);G.PODST.p=true;G.PODST.o=m.bot!=='trudny';G.newGame(m.talie.p,m.talie.o);G.PODST.p=G.PODST.o=false;const S=G.S;S.gracze={p:m.uid.p&&KONTA[m.uid.p]?publiczne(m.uid.p,KONTA[m.uid.p]):null,o:m.uid.o&&KONTA[m.uid.o]?publiczne(m.uid.o,KONTA[m.uid.o]):null};S.tryb=m.bot?'bot':m.rank?'rank':m.szuka?'tow':'stol';G.takeFx();G.setS(null);S.log=[];m.S=S;m.log={p:[],o:[]};m.got={p:false,o:!!m.bot};m.ack={p:false,o:false};m.t0=Date.now();rozeslij(m)}
 // ---------- http ----------
-const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.css':'text/css','.json':'application/json'};
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.mp3':'audio/mpeg','.png':'image/png','.svg':'image/svg+xml','.css':'text/css','.json':'application/json','.woff2':'font/woff2','.jpg':'image/jpeg'};
 let ORIGIN='*';
 const json=(res,o,kod=200)=>{res.writeHead(kod,{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin'});res.end(JSON.stringify(o))};
 const body=req=>new Promise((ok,no)=>{let b='';req.on('data',d=>{b+=d;if(b.length>20000){no(new Error('za duże'));req.destroy()}});req.on('end',()=>{try{ok(b?JSON.parse(b):{})}catch(e){no(e)}})});
@@ -209,7 +209,7 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
    let sub=null;try{sub=JSON.parse(Buffer.from(r.id_token.split('.')[1],'base64url').toString()).sub}catch(e){}if(!sub)return json(res,{blad:'Logowanie nie powiodło się.'},400);
    if(CFG.biala_lista&&!Object.hasOwn(zaproszenia(),kodZ(ciastka(req).zk)))return json(res,{blad:'Trwają zamknięte testy. Potrzebny jest kod zaproszenia.'},403);
    const uid=hmac('google|'+sub).slice(0,24);konto(uid).zap=kodZ(ciastka(req).zk)||undefined;return wroc(res,req,sesja(uid))}
-  if(req.method!=='POST')return plik(u.pathname,res);
+  if(req.method!=='POST')return plik(u.pathname,req,res);
   {const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim(),t=Date.now(),x=RUCH.get(ip);if(!x||t-x.t>60e3)RUCH.set(ip,{t,n:1});else if(++x.n>LIMIT_MIN)return json(res,{blad:'Za dużo naraz. Odczekaj chwilę.'},429)}
   const b=await body(req);
   const UID=kto(req);
@@ -244,9 +244,15 @@ http.createServer(async(req,res)=>{const u=new URL(req.url,'http://x');{const og
   json(res,{blad:'Nie ma takiego adresu.'},404)
  }catch(e){console.error(e);try{json(res,{blad:'Błąd serwera.'},500)}catch(x){}}}).listen(PORT,process.env.HOST||'127.0.0.1',()=>console.log('Sejmstone PvP: http://localhost:'+PORT));
 function koniec(m,side){const inny=side==='p'?'o':'p';const qi=KOLEJKA.indexOf(m);if(qi>=0)KOLEJKA.splice(qi,1);if(m.S&&!m.S.over){m.porzucil=side;rozlicz(m,inny)}wyslij(m,inny,{koniec:'Rywal wyszedł z gry.'});for(const s of['p','o']){if(m.es[s])try{m.es[s].end()}catch(e){}if(m.tok[s])T.delete(m.tok[s])}if(m.vt)clearTimeout(m.vt);if(m.bt)clearTimeout(m.bt);if(m.lt)clearTimeout(m.lt);M.delete(m.kod)}
-function plik(p,res){if(p==='/')p='/index.html';const f=path.normalize(path.join(ROOT,decodeURIComponent(p)));
- if(!f.startsWith(ROOT+path.sep)||/(^|\/)(\.|tools\/|serwer\/)/.test(path.relative(ROOT,f))||!MIME[path.extname(f)])return json(res,{blad:'Nie ma takiego pliku.'},404);
- fs.readFile(f,(e,d)=>{if(e)return json(res,{blad:'Nie ma takiego pliku.'},404);res.writeHead(200,{'Content-Type':MIME[path.extname(f)],'Cache-Control':'no-cache'});res.end(d)})}
+// pliki gry: znacznik wersji (ETag) i odpowiedź 304, tekst spakowany gzipem raz na wersję; obrazy, dźwięki i pismo mogą poleżeć godzinę u gracza
+const SPAK=new Map(),TEKST=/^\.(html|js|svg|css|json)$/;
+function plik(p,req,res){if(p==='/')p='/index.html';const f=path.normalize(path.join(ROOT,decodeURIComponent(p))),x=path.extname(f),nie=()=>json(res,{blad:'Nie ma takiego pliku.'},404);
+ if(!f.startsWith(ROOT+path.sep)||/(^|\/)(\.|tools\/|serwer\/)/.test(path.relative(ROOT,f))||!MIME[x])return nie();
+ fs.stat(f,(e,s)=>{if(e||!s.isFile())return nie();const t=TEKST.test(x),v=`W/"${s.size.toString(36)}-${Math.round(s.mtimeMs).toString(36)}"`,H={'Content-Type':MIME[x],'Cache-Control':t?'no-cache':'public, max-age=3600, stale-while-revalidate=604800',ETag:v};
+  if(t)H.Vary='Accept-Encoding';if(String(req.headers['if-none-match']||'').split(/,\s*/).includes(v)){res.writeHead(304,H);return res.end()}
+  const gz=t&&/\bgzip\b/.test(req.headers['accept-encoding']||''),daj=d=>{H['Content-Length']=d.length;res.writeHead(200,H);res.end(d)};
+  if(gz)H['Content-Encoding']='gzip';const c=gz&&SPAK.get(f);if(c&&c.v===v)return daj(c.d);
+  fs.readFile(f,(e,d)=>{if(e)return nie();if(!gz)return daj(d);zlib.gzip(d,{level:6},(e,d)=>{if(e)return json(res,{blad:'Błąd serwera.'},500);SPAK.set(f,{v,d});daj(d)})})})}
 setInterval(()=>{const t=Date.now();for(const m of M.values()){for(const s of['p','o'])if(m.es[s])m.es[s].write(': .\n\n');if(t-m.ts>2*3600e3||!m.S&&!m.es.p&&t-m.ts>10*60e3){m.bezczynny=true;koniec(m,'p')}}for(const[ip,x]of RUCH)if(t-x.t>60e3)RUCH.delete(ip)},20000);
 // ---------- mecze przeżywają restart serwera (wdrożenie): stan na dysk przy wyłączeniu i co kilkanaście sekund ----------
 const MECZE=path.join(DANE,'mecze.json');
