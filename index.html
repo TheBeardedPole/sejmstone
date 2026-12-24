@@ -6,8 +6,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sejmstone prototyp</title>
 <meta name="claude:search" content="Grywalny prototyp karcianki parlamentarnej po polsku, gra z komputerem na prawdziwych danych z Sejmu: każdy urzędujący poseł to karta ze zdjęciem, a koszt, ryzyko nieobecności i buntu wynikają z jego głosowań. Przeglądasz wszystkie 460 kart, budujesz i zapisujesz własną talię 20 kart, potem w dziesięciu rundach walczysz o trzy prawdziwe ustawy, z ukrytymi kartami utajnionymi i podglądem efektu przed zagraniem. Na karcie posła widać jego szansę na nieobecność albo bunt, a panel głosowania liczy szansę na wygraną. Ozdobne karty w ramkach według rzadkości, w stylu cyfrowych gier karcianych, na sali plenarnej z tablicą wyników.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Brygada+1918:wght@400..700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="f-archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="f-archivo-ext.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* pismo z własnych plików (licencja SIL OFL 1.1): Archivo, Brygada 1918, Dancing Script */
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(f-archivo-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(f-archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Brygada 1918";font-weight:400 700;font-display:swap;src:url(f-brygada-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Brygada 1918";font-weight:400 700;font-display:swap;src:url(f-brygada.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Dancing Script";font-weight:700;font-display:swap;src:url(f-dancing-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Dancing Script";font-weight:700;font-display:swap;src:url(f-dancing.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#2a1d16;--bg2:#3a2a20;--felt:#33241b;--ink:#f6efe6;--mute:#c9b8a6;--card:#fff;--cink:#1b1512;--for:#22a45d;--ag:#e0413f;--grey:#6d5d52;--acc:#4cc9f0;--line:#5a4334}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
