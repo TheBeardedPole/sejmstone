@@ -4969,7 +4969,7 @@ const els=TUT?[...document.querySelectorAll('.tuth')].filter(e=>e.getBoundingCli
 // ---------- „Wstecz” w przeglądarce zamyka to, co otwarte, zamiast wychodzić z gry ----------
 // każde otwarte okno ma jeden wpis w historii; od wierzchu: [nazwa, czy otwarte, jak zamknąć]
 const WARSTWY=[['opinia',()=>{const p=document.getElementById('opiniap');return!!p&&!p.hidden},()=>{document.getElementById('opiniap').hidden=true}],['ust',()=>USTOPEN,()=>ustOkno(false)],
- ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['walk',()=>!!WALK&&!S&&!NET,()=>walkZamknij()],['nowek',()=>!!KNOWE,()=>{KNOWE=null;kontoRender()}],['kwyb',()=>KOPEN&&!!KWYB,()=>{KWYB=null;kontoRender()}],['konto',()=>KOPEN,()=>{KOPEN=false;kontoRender()}],['karta',()=>inspect!=null,()=>hideInspect()],
+ ['mm',()=>mmWidac(),()=>{if(NET&&NET.czeka)netLeave();MMOPEN=false;NETMSG='';netBar()}],['karta',()=>inspect!=null,()=>hideInspect()],['walk',()=>!!WALK&&!S&&!NET,()=>walkZamknij()],['nowek',()=>!!KNOWE,()=>{KNOWE=null;kontoRender()}],['kwyb',()=>KOPEN&&!!KWYB,()=>{KWYB=null;kontoRender()}],['konto',()=>KOPEN,()=>{KOPEN=false;kontoRender()}],
  ['coll',()=>view==='coll',()=>{view='start';render()}],['zasady',()=>!!rulesOpen,()=>{rulesOpen=false;render();document.getElementById('ov').scrollTop=ZASY}]];
 if(!window.__norender&&typeof history!=='undefined'){
   const otw=()=>WARSTWY.filter(w=>w[1]());let st=null,ile=0,czek=0; // ile: wpisy tej strony w historii, czek: czekamy na własne cofnięcie
@@ -4991,13 +4991,13 @@ if(!SRV&&!window.__norender){
   const szuk=(k,w)=>{if(!k)return null;try{return[...(w||document).querySelectorAll(k)].find(e=>!e.disabled&&widac(e)&&!(e.matches('.mp[data-u]')&&!(S&&findU(+e.dataset.u))))||null}catch(e){return null}};
   let KLAW=false;addEventListener('keydown',e=>{if(/^(Tab|Enter| |Arrow.*|Escape)$/.test(e.key))KLAW=true},true);addEventListener('pointerdown',()=>{KLAW=false},true);
   // okna: tylko jedno na wierzchu, reszta strony czeka (inert), fokus wchodzi do okna i wraca tam, skąd przyszedł
-  const OKNA=['pytp','bramka','opiniap','ustp','mmp','kontop','insp'];let okno=null,skad=null,wOknie=null,sala=null;
+  const OKNA=['pytg','pytp','bramka','netok','insp','nowek','opiniap','ustp','mmp','kontop'];let okno=null,skad=null,wOknie=null,sala=null;
   const wierzch=()=>OKNA.map(ID).find(p=>p&&!p.hidden&&p.firstElementChild)||(rulesOpen&&view!=='coll'?ID('ov'):null);
   function oknoStan(){const p=wierzch();
     if(p!==okno){if(!okno)skad=sala;okno=p;wOknie=null;
       if(!p){ID('ovp').removeAttribute('role');ID('ovp').removeAttribute('aria-modal');ID('ovp').removeAttribute('aria-label')}}
     for(const e of document.body.children)if(!/^(SCRIPT|STYLE)$/.test(e.tagName)&&e.id!=='czyt'){const z=!!p&&e!==p;if(e.inert!==z)e.inert=z}
-    if(p){const k=p.querySelector('.kp')||p.querySelector('.in')||ID('ovp');if(!k.getAttribute('role'))k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');const h=k.querySelector('h2');if(h&&!k.getAttribute('aria-label'))k.setAttribute('aria-label',h.textContent);
+    if(p){const k=p.id==='ov'?ID('ovp'):p.querySelector('.kp')||p.querySelector('.in')||p;if(!k.getAttribute('role'))k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');const h=k.querySelector('h2');if(h&&!k.getAttribute('aria-label'))k.setAttribute('aria-label',h.textContent);
       if(!p.contains(document.activeElement)){const F=[...p.querySelectorAll(FOK)].filter(widac);let c=wOknie&&(szuk(wOknie.k,p)||F[Math.min(wOknie.i,F.length-1)]);
         if(!c)if(p.id==='ov'){c=h;if(h)h.tabIndex=-1}else c=F[0];if(c)c.focus({preventScroll:true})}}
     else if(skad&&zgubiony()){const c=widac(skad.el)&&!skad.el.disabled?skad.el:szuk(skad.k);if(c)c.focus({preventScroll:true})}
