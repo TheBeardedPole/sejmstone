@@ -2072,6 +2072,21 @@ html body:has(#kontop:not([hidden]),#nowek) .insp{z-index:95}html body #kontop .
  #nowek.odslania .odk .card{animation:nkodk .34s cubic-bezier(.2,.8,.3,1)}#nowek.odslania .odk::after{content:"";position:absolute;inset:-6px;border-radius:16px;box-shadow:0 0 0 4px var(--rb),0 0 50px 14px var(--rb);opacity:0;pointer-events:none;animation:nkblysk .7s ease-out}
  #nowek.odslania .odk.r-legendary::after{animation-duration:1.5s}}
 @keyframes nkodk{0%{transform:scaleX(.02) scaleY(1.04)}100%{transform:none}}@keyframes nkblysk{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+/* kolekcja i kreator */
+html body .grid .gkon{grid-column:1/-1;height:1px}.fwy{min-height:44px}
+html body :is(.tbl,.warn) .zdb{display:block;margin-top:8px;min-height:40px;padding:6px 14px;border:0;border-radius:8px;background:#0a1022;color:#f4f7ff;font:750 14px Archivo,sans-serif;cursor:pointer}
+.dkod{display:grid;gap:8px;padding:10px 12px;border-radius:10px;background:#f4f7ff;color:#0a1022;font:600 14px Archivo,sans-serif}.dkod textarea{width:100%;box-sizing:border-box;resize:vertical;font:500 16px/1.35 Archivo,sans-serif;overflow-wrap:anywhere;padding:8px;border:1px solid #b9c3dc;border-radius:8px;background:#fff;color:#0a1022}.dkod p{margin:0;color:#7a0f1a}html body .dkod .ghost{color:#0a1022;border-color:#b9c3dc;background:none}
+/* Jak grać */
+.zas{max-width:1040px;margin:0 auto}.zgl{position:sticky;top:-24px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;background:#0a1226;box-shadow:0 0 0 100vmax #0a1226;clip-path:inset(0 -100vmax)}.zgl h2{margin:0}html body .zgl .go{margin:0;min-height:44px}
+.zsk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin:10px 0 20px}.zsk ul{margin:0;padding-left:20px;font-size:18px;line-height:1.45;color:var(--ink)}.zsk li{margin:0 0 10px}
+.zka{display:flex;align-items:center;gap:18px}.zka .card{width:190px;margin:0;flex:none;pointer-events:none}.zka dl{display:grid;grid-template-columns:34px minmax(0,170px);gap:12px 10px;align-items:center;margin:0;font-size:15px}.zka dd{margin:0}.zka dt{display:grid;place-items:center;height:34px;border-radius:7px;background:#f4f7ff;color:#0a1022;font-weight:850;font-size:19px}.zka .w{background:#ffc247}.zka .p{background:#6fd0ff}
+.zdz{border-top:1px solid #33436b}.zdz>summary{cursor:pointer;padding:13px 4px;font:800 18px Archivo,sans-serif;color:var(--ink)}.zdz>summary:hover{color:#ffd76a}.zdz .rules{padding:0 4px 16px;font-size:15px;line-height:1.5}.zdz .rules li{break-inside:avoid;margin-bottom:5px}
+.zsl{margin:0}.zsl div{break-inside:avoid;margin-bottom:10px}.zsl dt{font-weight:800;color:var(--ink)}.zsl dd{margin:0}
+@media(max-width:860px){.zsk{grid-template-columns:minmax(0,1fr);gap:14px}.zsk ul{font-size:16px}.zka{justify-content:center}.zka .card{zoom:.8}}
+/* komunikat na telefonie nie zasłania przycisku konta: leży nad dolnym paskiem startu */
+@media(max-width:860px){html body.nastart #netbar:not([hidden]){top:auto;bottom:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;flex-wrap:nowrap}}
+@media(max-width:700px){html body.nastart #netbar:not([hidden]){bottom:var(--gph,150px)}}
+@media(max-height:520px) and (max-width:1000px){html body.nastart #netbar:not([hidden]){top:auto;bottom:var(--gph,84px);max-width:calc(100vw - 24px)}}
 /* nagroda na ekranie wyniku */
 html body .vr .nagr .czek{display:inline-flex;align-items:center;gap:10px}html body .vr .nagr .czek b{color:#ffd76a}html body .vr .nagr .czek button{min-height:40px;padding:4px 16px;border:0;border-radius:8px;background:#f4f7ff;color:#0a1022;font:750 15px Archivo,sans-serif;cursor:pointer}
 @media(max-width:600px){
@@ -4168,7 +4183,7 @@ function render(){
   const ov=document.getElementById('ov'),ovp=document.getElementById('ovp');ovp.className='panel';
   if(S&&view!=='coll')cofnijZamknij();B.classList.toggle('ingame',!!S&&view!=='coll'&&!rulesOpen);obrot();B.classList.toggle('nohand',!S||S.screen!=='play'&&S.screen!=='voteanim');B.classList.remove('voting');
   if(view==='coll'){ov.hidden=false;ovp.className='panel wide';renderColl();return}
-  if(rulesOpen){ov.hidden=false;ovp.innerHTML=rulesOpen==='nowe'?noweHtml():rulesHtml();return}
+  if(rulesOpen){ov.hidden=false;ovp.innerHTML=rulesOpen==='nowe'?noweHtml():zasadyHtml();return}
   const tb=document.getElementById('table');
   if(S&&S.screen==='mull'&&OTW!==S.uid0){OTW=S.uid0;glos('otwarcie')}
   if(!S){ov.hidden=false;ovp.innerHTML=graBaner()+startHtml();tb.innerHTML='';document.getElementById('hand').innerHTML='';document.getElementById('banner').innerHTML='';drawArrow();return}
@@ -4347,6 +4362,18 @@ function rulesHtml(){
   <h3>Prywatność</h3><ul><li>Bez konta serwer nie zapisuje o tobie nic poza zwykłymi logami technicznymi. Ustawienia, talie i niedokończony mecz zostają w twojej przeglądarce.</li><li>Konto: od Google bierzemy tylko anonimowy identyfikator, bez e-maila i nazwiska. Zapisujemy nick, karty, postęp i wyniki meczów.</li><li>Opinia: zapisujemy jej treść, nick i rodzaj przeglądarki.</li><li>Bez reklam i bez śledzenia. Czcionki ładują się z Google Fonts.</li><li>Chcesz usunąć konto? Napisz przez „Opinia” i podaj nick.</li></ul><h3>Zastrzeżenie</h3><p>Dane z Sejmomatu są obiektywne. Ta gra nie jest, bo musiałaby przestać być zabawna. Jak chcecie inny spin, to kod jest dostępny <a href="https://github.com/TheBeardedPole/sejmstone" target="_blank" rel="noopener" style="color:inherit">na githubie</a> i możecie przerabiać do woli.</p></div>
   <p><button class="go" data-close="1">Wróć</button></p>`}
 
+// strona „Jak grać”: skrót i karta z opisem na górze, słownik i rozwijane działy. Treść działów pisze rulesHtml(), tu tylko dzielimy ją po nagłówkach
+function slownik(){const M={};for(const[n,x]of[...Object.values(KWD),...Object.values(RISK),...Object.values(CLUBAB),...POJ.map(x=>[x[1],x[2]])])if(!M[n])M[n]=x;
+  Object.assign(M,{Kapitał:'Tym płacisz za karty i moc klubu. Odnawia się co turę i rośnie o 1.','Wniosek formalny':'Karta bez posła: działa i znika.',Większość:'Dodatek dla posłów klubu, gdy masz ich na sali dość.','Przy zagraniu':'Działa raz, gdy kładziesz kartę z ręki.','Do domu':'Poseł znika z sali.'});
+  return Object.entries(M).sort((a,b)=>a[0].localeCompare(b[0],'pl'))}
+function zasadyHtml(){const[gl,...R]=rulesHtml().split('<h3>'),konc=R.length-1,kon=R[konc].indexOf('</div>\n  <p><button'),X=D.find(d=>d.rar==='common'&&!d.spell&&!d.tb&&!d.tok&&!d.risk&&d.ab!=='club'&&d.cost===3&&!kwOf(d).length)||D[0];if(kon>=0)R[konc]=R[konc].slice(0,kon);
+  const dz=R.map(x=>{const i=x.indexOf('</h3>');return[x.slice(0,i),x.slice(i+5)]}),bl=(h,x)=>`<details class="zdz"><summary>${h}</summary><div class="rules">${x}</div></details>`,E=KONTO&&KONTO.eko;
+  return`<div class="zas"><div class="zgl"><h2>Jak grać</h2><button class="go" data-close="1">Wróć</button></div>
+  <div class="zsk"><ul><li>Wygrywa, kto weźmie <b>2 z 3 ustaw</b>. Głosowania są po rundach ${VOTES.slice(0,-1).join(', ')} i ${VOTES[VOTES.length-1]}.</li><li>Za <b>kapitał</b> sadzasz na sali posłów i zagrywasz wnioski formalne. Co turę masz go o 1 więcej.</li><li>W głosowaniu liczy się suma <b>Wpływu</b> twoich posłów przeciw sumie rywala.</li><li>Każdy poseł raz na turę może <b>debatować</b> z posłem rywala. Komu spadnie Poparcie do 0, idzie do domu.</li><li><b>Zielona ramka</b> znaczy: teraz możesz tego użyć.</li></ul>
+  <div class="zka">${cardHtml(X.i,{info:false}).replace('tabindex="0" role="button"','')}<dl><dt class="k">${X.cost}</dt><dd><b>Koszt</b> w kapitale</dd><dt class="w">${X.atk}</dt><dd><b>Wpływ:</b> głosy i siła w debacie</dd><dt class="p">${X.hp}</dt><dd><b>Poparcie:</b> ile wytrzyma</dd></dl></div></div>
+  ${bl('Słownik',`<dl class="zsl">${slownik().map(([n,x])=>`<div><dt>${esc(n)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>`)}
+  ${dz.map(([h,x])=>bl(h,h==='Wnioski formalne'?`<p><button type="button" class="ghost" data-wnk="1">Zobacz je na kartach</button></p>${x}`:x)+(h==='Talia'?bl('Konto i nagrody',`<ul><li><strong>Kadencja:</strong> za mecze dostajesz punkty, a każde posiedzenie ma nagrodę znaną z góry: paczkę, diety, kartę do wyboru albo mały klub.</li><li><strong>Diety:</strong> za ${E?E.paczka:100} otwierasz paczkę z ${E?E.wPaczce:3} nowymi kartami. Karty się nie powtarzają.</li><li><strong>Punkty ultralegendy:</strong> za ${E?E.mandatLegenda:20} wybierasz jedną ultralegendę z towarzyszem. Legendarna karta to co innego: najwyższa rzadkość zwykłych posłów.</li><li><strong>Gwiazdki i rangi:</strong> za mecze rankingowe z ludźmi. Wygrana daje gwiazdkę, przegrana może ją zabrać, ale zdobytej rangi nie tracisz.</li><li>Dokładne liczby są w oknie konta. Niczego nie da się kupić.</li></ul>`):'')).join('')}</div>`}
+
 // ---------- kolekcja i budowanie talii ----------
 // tryb testowy: 7 talii własnych wyrównanych między sobą (komputer–komputer każda z każdą, 1024 mecze na parę, 2026-12-22: 49–52% wygranych). Gra nimi też komputer, gdy konto ma włączony tryb testowy.
 const TESTTALIE=[{"n":"Test: Razem + Rozwój Plus, Grodzka","main":"Razem","ids":["tb-grodzka",484,366,137,442,463,445,42,48,246,99,318,205,330,167,"s-z_kon","s-z_afe","s-z_ser","s-z_ksr",378]},{"n":"Test: Polska 2050 + Lewica, Czarzasty","main":"Polska2050","ids":["tb-czarzasty",36,358,106,430,59,391,312,417,382,117,460,133,389,402,"s-h_gu","s-h_flx","s-h_now","s-l_obi",470]},{"n":"Test: PiS + PSL, Nawrocki","main":"PiS","ids":["tb-nawrocki",199,13,22,119,15,480,210,283,230,204,229,362,4,120,"s-p_min","s-weto","s-p_kup",325,"s-z_ks"]},{"n":"Test: KO + Centrum, Wałęsa","main":"KO","ids":["tb-walesa",212,53,47,396,271,124,97,272,231,178,158,220,302,23,"s-uchyl",173,"s-wf","s-pyt","s-dysc"]},{"n":"Test: PSL + Centrum, Kosiniak-Kamysz","main":"PSL-TD","ids":["tb-kosiniak",320,53,13,159,211,15,164,158,283,282,341,229,120,359,"s-p_awa",286,"s-p_kup","s-s_prz","s-c_roz"]},{"n":"Test: Polska 2050 + Centrum, Palikot","main":"Polska2050","ids":["tb-palikot",219,53,106,327,158,112,312,341,382,117,39,276,133,359,"s-h_gu","s-h_flx","s-h_now",23,"s-zamk"]},{"n":"Test: PiS + Razem, Zandberg","main":"PiS","ids":["tb-zandberg",199,484,325,28,130,22,234,45,476,210,445,387,"s-z_ser",64,"s-z_kon","s-z_afe",362,236,311]}];
@@ -4381,7 +4408,7 @@ function wezTalie(k){const s=loadDecks()[k];if(!s)return;zostawTalie();const ids
   Object.assign(C,{ids,name:s.n,main:s.main||'',editing:k,org:talSyg(s),ok:'',msg:!n?'':n===1?'Z talii zniknęła karta, której nie ma już w grze. Dobierz inną.':MARTWE})}
 // kod talii: zwykły tekst do skopiowania, na przykład „Moja talia: SEJM1/Razem/484,366,tb-grodzka”. Liczba po SEJM to wersja zapisu
 const kodTalii=t=>`${t.n.replace(/\s+/g,' ')}: SEJM1/${t.main||''}/${t.ids.join(',')}`;
-function zKodu(txt){const m=/^([^]*?):?\s*SEJM(\d+)\/([\w-]*)\/([\w,\s-]+)/.exec(String(txt||'').trim());if(!m)return{blad:'To nie jest kod talii. Szukaj tekstu, w którym jest SEJM1.'};if(m[2]!=='1')return{blad:'Ten kod jest z nowszej wersji gry. Odśwież stronę.'};
+function zKodu(txt){const m=/([^\n]*?):?\s*SEJM(\d+)\s*\/\s*([\w-]*)\s*\/\s*([\w-]+(?:\s*,\s*[\w-]+)*)/.exec(String(txt||'').trim());if(!m)return{blad:'To nie jest kod talii. Szukaj tekstu, w którym jest SEJM1.'};if(m[2]!=='1')return{blad:'Ten kod jest z nowszej wersji gry. Odśwież stronę.'};
   const W=[...new Set(m[4].replace(/\s/g,'').split(',').filter(Boolean))].slice(0,60).map(x=>/^\d+$/.test(x)?+x:x),ids=W.filter(id=>byId.has(id)&&!D[byId.get(id)].tok);
   return ids.length?{n:m[1].trim().slice(0,40)||'Moja talia',main:Object.hasOwn(CN,m[3])&&m[3]!=='niez.'?m[3]:'',ids,brak:W.length-ids.length}:{blad:'W tym kodzie nie ma żadnej karty z gry.'}}
 function wczytajKod(){const r=zKodu(document.getElementById('dKod').value);if(r.blad){C.kod={...C.kod,txt:document.getElementById('dKod').value,blad:r.blad};renderDeck();return}
@@ -4411,8 +4438,8 @@ const KWL={adv:'Ad vocem',pol:'Polemika',mil:'Milczek',loko:'Lokomotywy',ochr:'O
 // szukanie: bez polskich znaków, każde słowo osobno, w nazwisku, klubie, urzędzie, słowach kluczowych i opisie karty
 const bezOg=s=>(' '+String(s||'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'')+' ').replace(/[^a-z0-9]+/g,' '),SZC=[];
 const szukDane=d=>SZC[d.i]||(SZC[d.i]=[bezOg(d.n),bezOg([CN[d.spell?d.cl:d.c],d.spell?d.cl:d.c,(d.spell?d.cl:d.c)==='Konfederacja_KP'?'KKP':'',d.off,d.spell?'':officeName(d)].join(' ')),bezOg([typeOf(d),...kwOf(d).map(k=>KWD[k][0]),d.risk?RISK[d.risk][0]:'',d.klasa,abText(d)].join(' '))]);
-// 0: początek imienia lub nazwiska, 1: klub albo urząd, 2: reszta, -1: nie pasuje. Krótkie słowo liczy się tylko od początku wyrazu
-function szukRanga(d,W){let r=0;for(const w of W){const[n,k,t]=szukDane(d),p=' '+w,x=n.includes(p)?0:k.includes(p)?1:n.includes(w)||t.includes(w.length<4?p:w)||w.length>3&&k.includes(w)?2:-1;if(x<0)return-1;r=Math.max(r,x)}return r}
+// 0: skrót klubu, 1: początek imienia lub nazwiska, 2: klub albo urząd, 3: reszta, -1: nie pasuje. Krótkie słowo poza nazwiskiem musi być całym wyrazem
+function szukRanga(d,W){let r=0;for(const w of W){const[n,k,t]=szukDane(d),p=' '+w,kr=w.length<4,x=kr&&k.includes(p+' ')?0:n.includes(p)?1:!kr&&k.includes(p)?2:n.includes(w)||(kr?t.includes(p+' '):t.includes(w)||k.includes(w))?3:-1;if(x<0)return-1;r=Math.max(r,x)}return r}
 // grupy przy sortowaniu po klubie: wnioski ogólne, potem kluby od największego, na końcu zestawy ultralegend
 const KOLK=Object.keys(CC).filter(c=>c!=='niez.').sort((a,b)=>(SIZE[b]||0)-(SIZE[a]||0));
 const grupaK=d=>d.zest?90:d.spell&&!d.cl?-1:(k=>k<0?80:k)(KOLK.indexOf(d.spell?d.cl:d.c));
@@ -4737,7 +4764,8 @@ function netBar(){let b=document.getElementById('netbar');if(!b){b=document.crea
   else if(S)b.hidden=true;
   else if(NETARM)b.innerHTML=`<b>Gra z człowiekiem</b><span>${NETARM.rank?'Wybierz talię, a znajdziemy ci rywala.':NETARM.kod?`Wybierz talię, żeby dołączyć do stołu ${esc(NETARM.kod)}.`:'Wybierz talię, żeby założyć stół.'}</span><button data-net="anuluj">Anuluj</button>${msg}`;
   else if(NETMSG&&!mmWidac())b.innerHTML=`${msg}${NETLOK&&/nie odpowiada/.test(NETMSG)?'<button data-net="lokal">Zagraj bez nagród</button>':''}<button data-net="msgx" aria-label="Zamknij komunikat">×</button>`;
-  else b.hidden=true}
+  else b.hidden=true;
+  if(!b.hidden&&!S&&typeof innerWidth==='number'){const g=document.querySelector('.graj'),r=g&&getComputedStyle(g).position==='fixed'&&g.offsetHeight;b.style.setProperty('--gph',(r||0)+10+'px')}}
 // prawy górny róg ekranu startowego: opinia, ustawienia, konto
 function toprRender(){let t=document.getElementById('topr');if(!t){t=document.createElement('div');t.id='topr';document.body.appendChild(t);
     t.addEventListener('click',e=>{const b=e.target.closest('[data-top]');if(!b)return;const k=b.dataset.top;if(k==='konto'){KOPEN=true;kontoRender()}else if(k==='opinia')opiniaOkno();else ustOkno(true)})}
@@ -4985,7 +5013,7 @@ document.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);let el;
   if(el=q('[data-i]')){e.stopPropagation();showInspect(+el.dataset.i);return}
   if(q('#inspClose')||e.target.id==='insp'){hideInspect();return}
-  if(q('#openColl')||q('#collBtn')){view='coll';render();document.getElementById('ov').scrollTop=0;return}
+  if(q('#openColl')||q('#collBtn')){C.nowe=null;view='coll';render();document.getElementById('ov').scrollTop=0;return}
   if(q('#ftb')){C.tb=!C.tb;document.getElementById('ftb').setAttribute('aria-pressed',C.tb);renderGrid();return}
   if(q('#fwy')){Object.assign(C,{q:'',club:'',rar:'',cost:'',kw:'',own:'',tb:false,nowe:null},C.sortP?{sort:C.sortP,sortP:''}:{});renderColl();document.getElementById('fq').focus({preventScroll:true});return}
   if(q('#closeColl')){view='start';render();return}
@@ -5016,6 +5044,7 @@ document.addEventListener('click',e=>{
   if(el=q('[data-deck]')){newGame(el.dataset.deck);return}
   if(q('[data-nowe]')){try{localStorage.setItem('sejmstone.nowe',ZMIANY[0].id)}catch(x){}rulesOpen='nowe';render();document.getElementById('ov').scrollTop=0;return}
   if(q('[data-rules]')||q('#rulesBtn')){rulesOpen=true;render();return}
+  if(q('[data-wnk]')){rulesOpen=false;Object.assign(C,{q:'',club:'spell',rar:'',cost:'',kw:'',own:'',tb:false,nowe:null,sortP:C.sortP||C.sort,sort:'club'});view='coll';render();document.getElementById('ov').scrollTop=0;return}
   if(q('[data-close]')){rulesOpen=false;render();return}
   if(q('#ustBtn')){ustOkno(true);return}
   if(q('#graWroc')){graWroc();return}
