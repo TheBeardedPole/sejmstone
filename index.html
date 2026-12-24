@@ -2187,12 +2187,15 @@ function deckOk(list,d,main){
 // talia podstawowa: sami zwykli posłowie i wnioski formalne, dobrani losowo pod krzywą kosztów, bez legend. Ma dać się grać, nie wygrywać turnieje.
 const PODST={p:false,o:false};
 // strojenie talii podstawowych: powyżej zera część zwykłych posłów to ci ze zdolnościami (niższe statystyki, ale mocniejsi w grze), poniżej zera ci bez zdolności
-const JAK={Lewica:0,KO:0,PiS:-.5,koalicja:.5,Konfederacja:-.5,Centrum:-.5,Polska2050:-1,'PSL-TD':-1,RozwojPlus:1,opozycja:-1,...(window.__jak||{})};
+const JAK={Lewica:0,KO:0,PiS:-.5,koalicja:.5,Konfederacja:-.5,Centrum:-.5,Polska2050:-1,'PSL-TD':-1,RozwojPlus:1,opozycja:-.7,...(window.__jak||{})};
 // drugie pokrętło: krzywa kosztów. Powyżej zera tyle najtańszych posłów zamienia się na drogich (talia mocniejsza, bo tani zwykli posłowie są słabi), poniżej zera odwrotnie
-const KRZ={KO:0,PiS:-2,koalicja:0,Polska2050:0,RozwojPlus:3,Centrum:2,Konfederacja:-1,'PSL-TD':-2,opozycja:-2,...(window.__krz||{})};
+const KRZ={KO:0,PiS:-2,koalicja:0,Polska2050:0,RozwojPlus:3,Centrum:2,Konfederacja:-1,'PSL-TD':-2,opozycja:-1,...(window.__krz||{})};
+// talia Opozycja na start: najwyżej tylu ryzykownych posłów (Buntownicy i Wagarowicze). Bez limitu było ich 13 na 16 posłów; zera nie ma, bo cała Konfederacja to Buntownicy
+const RYZMAX={opozycja:4,...(window.__ryz||{})};
+const ryzOk=(l,x,id)=>RYZMAX[id]==null||!x.risk||l.filter(i=>D[i].risk).length<RYZMAX[id];
 function krzywa(l,id,main){const n=KRZ[id]||0,ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common';
   for(let g=0;g<Math.abs(n);g++){const K=l.map((i,j)=>j).filter(j=>ok(D[l[j]])&&(n>0?D[l[j]].cost<=2:D[l[j]].cost>=4));if(!K.length)break;const j=K.reduce((a,b)=>(n>0?D[l[b]].cost<D[l[a]].cost:D[l[b]].cost>D[l[a]].cost)?b:a),d=D[l[j]],rest=l.filter((_,k)=>k!==j);
-    const kl=new Set(l.filter(i=>!D[i].spell).map(i=>D[i].c));let P=D.filter(x=>ok(x)&&kl.has(x.c)&&(n>0?x.cost>=5&&x.cost<=6:x.cost<=2)&&!rest.includes(x.i)&&!deckOk(rest,x,main));const sw=P.filter(x=>x.c===d.c);if(sw.length)P=sw;if(!P.length)break;l[j]=pick(P).i}
+    const kl=new Set(l.filter(i=>!D[i].spell).map(i=>D[i].c));let P=D.filter(x=>ok(x)&&kl.has(x.c)&&(n>0?x.cost>=5&&x.cost<=6:x.cost<=2)&&!rest.includes(x.i)&&ryzOk(rest,x,id)&&!deckOk(rest,x,main));const sw=P.filter(x=>x.c===d.c);if(sw.length)P=sw;if(!P.length)break;l[j]=pick(P).i}
   return l}
 // trzecie pokrętło: tylu własnych posłów zastępują posłowie najbliższych klubów (słabsza Większość)
 const ROZ={'PSL-TD':3,...(window.__roz||{})};
@@ -2203,7 +2206,7 @@ function rozrzedz(l,id,main){const n=ROZ[id]||0;if(!n||!BIG.includes(id))return 
 const BEZW={PiS:9,KO:9,...(window.__bezw||{})};
 function bezWyd(l,id,main){for(let g=0;g<(BEZW[id]||0);g++){const j=l.findIndex(i=>D[i].spell&&D[i].cl);if(j<0)break;const rest=l.filter((_,k)=>k!==j),P=SPI.filter(i=>D[i].spell!=='uchyl'&&!rest.includes(i)&&!deckOk(rest,D[i],main));if(!P.length)break;l[j]=pick(P)}return l}
 function jakosc(l,id,main){krzywa(l,id,main);rozrzedz(l,id,main);bezWyd(l,id,main);const q=JAK[id]||0;if(!q)return l;const ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common';
-  for(let j=0;j<l.length;j++){const d=D[l[j]];if(!ok(d)||Math.random()>=Math.abs(q))continue;const rest=l.filter((_,k)=>k!==j),P=D.filter(x=>ok(x)&&x.c===d.c&&x.cost===d.cost&&!rest.includes(x.i)&&!deckOk(rest,x,main));if(!P.length)continue;
+  for(let j=0;j<l.length;j++){const d=D[l[j]];if(!ok(d)||Math.random()>=Math.abs(q))continue;const rest=l.filter((_,k)=>k!==j),P=D.filter(x=>ok(x)&&x.c===d.c&&x.cost===d.cost&&!rest.includes(x.i)&&ryzOk(rest,x,id)&&!deckOk(rest,x,main));if(!P.length)continue;
     const w=x=>-(x.atk+x.hp)*Math.sign(q),m=Math.max(...P.map(w));l[j]=pick(P.filter(x=>w(x)===m)).i}
   return l}
 function buildBasic(id){const l=buildDeck0(id==='mix'?pick(BIG):id),ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common',cl=id==='mix'?mainClub(l):id,al=SMALL.includes(cl)?allyOf(cl):null;
@@ -2211,9 +2214,9 @@ function buildBasic(id){const l=buildDeck0(id==='mix'?pick(BIG):id),ok=d=>!d.spe
     let P=kand(d.c);if(!P.length&&al)P=kand(al);if(!P.length)P=kand(null);if(!P.length)continue;const m=Math.min(...P.map(x=>Math.abs(x.cost-d.cost)));l[j]=pick(P.filter(x=>Math.abs(x.cost-d.cost)===m)).i}
   return jakosc(l,id,cl)}
 // dwie najprostsze talie na start: zwykli posłowie z kilku klubów i wnioski ogólne, bez wniosków klubowych
-const BLOKI={koalicja:{n:'Koalicja',main:'KO',kluby:['KO','Polska2050','PSL-TD','Lewica','Centrum'],t:'Talia na start: zwykli posłowie klubów rządzących i wnioski ogólne. Prosta, bez kart specjalnych.'},
- opozycja:{n:'Opozycja',main:'PiS',kluby:['PiS','RozwojPlus','Konfederacja'],t:'Talia na start: zwykli posłowie klubów opozycji i wnioski ogólne. Prosta, bez kart specjalnych.'}};
-function buildBlok(k){const B=BLOKI[k],l=[],ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common'&&!deckOk(l,d,B.main);
+const BLOKI={koalicja:{n:'Koalicja',main:'KO',kluby:['KO','Polska2050','PSL-TD','Lewica','Centrum'],t:'Talia na start: zwykli posłowie klubów rządzących i wnioski ogólne.'},
+ opozycja:{n:'Opozycja',main:'PiS',kluby:['PiS','RozwojPlus','Konfederacja'],t:'Talia na start: zwykli posłowie klubów opozycji i wnioski ogólne. Kilku może nie przyjść na głosowanie albo zagłosować za rywalem.'}};
+function buildBlok(k){const B=BLOKI[k],l=[],ok=d=>!d.spell&&!d.tb&&!d.tok&&!d.zest&&d.rar==='common'&&ryzOk(l,d,k)&&!deckOk(l,d,B.main);
   const inne=B.kluby.filter(c=>c!==B.main);let ni=rnd(inne.length);
   CURVE.forEach((cost,n)=>{const c=n%3===0?B.main:inne[ni++%inne.length];let P=D.filter(d=>ok(d)&&d.cost===cost&&d.c===c);if(!P.length)P=D.filter(d=>ok(d)&&d.cost===cost&&B.kluby.includes(d.c));if(!P.length)P=D.filter(d=>ok(d)&&Math.abs(d.cost-cost)<=1&&B.kluby.includes(d.c));if(P.length)l.push(pick(P).i)});
   for(const i of shuf(SPI.filter(i=>D[i].spell!=='uchyl'))){if(l.length>=DECKN)break;if(!deckOk(l,D[i],B.main))l.push(i)}
@@ -3580,10 +3583,13 @@ let TIPS={};try{TIPS=JSON.parse(localStorage.getItem('sejmstone.tips')||'{}')}ca
 let tipNow=null;
 function tip(){
   if(TUT||S.cur!=='p'||S.screen!=='play'||terlNaSali())return''; // przy zegarze Terleckiego nie ma czasu na podpowiedzi
-  const C=[['play',()=>S.hand.p.some((_,h)=>!canPlay('p',h)),'Podświetlone karty możesz zagrać. Przeciągnij jedną na salę.'],
+  const C=[['pusta',()=>S.hand.p.length&&!movesLeft()&&S.cap.p>=S.max.p&&S.max.p<10,'Nie masz teraz czego zagrać. Na początku to normalne: zakończ turę, w następnej będziesz mieć o 1 kapitału więcej.'],
+    ['play',()=>S.hand.p.some((_,h)=>!canPlay('p',h)),'Podświetlone karty możesz zagrać. Przeciągnij jedną na salę.'],
     ['atk',()=>units('p').some(u=>attackOk('p',u))&&targets('atk','p').length,'Twój poseł z zieloną obwódką może debatować. Przeciągnij z niego strzałkę na posła rywala. Obaj tracą tyle Poparcia, ile Wpływu ma drugi.'],
     ['speech',()=>units('p').some(unitReady)&&!targets('atk','p').length,'Nie ma z kim debatować? Przeciągnij posła na mównicę, a rywal straci głosy w najbliższym głosowaniu.'],
+    ['ryz',()=>turnsToVote()<=4&&units('p').some(u=>riskOf(u,'p').p),'Plakietka z procentami na pośle to ryzyko w głosowaniu. Wagarowicz może nie przyjść, a Buntownik oddać głosy rywalowi.'],
     ['vote',()=>turnsToVote()<=2,'Zaraz głosowanie. Wygrywa wyższy wynik na tablicy, czyli suma Wpływu posłów z premiami. Dwie wygrane ustawy kończą mecz.'],
+    ['koal',()=>tierOf('p').k!=='jeden',`Posłowie różnych klubów na twojej sali tworzą koalicję. ${DOTYK?'Dotknij nazwy klubu':'Najedź na nazwę klubu'} przy swoim portrecie, a zobaczysz, co ci daje.`],
     ['power',()=>powerReady(),'Okrągły przycisk przy twoim portrecie to moc klubu. Możesz jej użyć raz na turę.']];
   const id=S.turn+'/'+S.uid0;
   if(tipNow&&tipNow.t===id){const c=C.find(c=>c[0]===tipNow.k);if(c&&c[1]())return c[2]}
