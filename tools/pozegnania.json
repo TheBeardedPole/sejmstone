@@ -1,0 +1,656 @@
+[
+{
+"id": 442,
+"data": "2024-11-19",
+"nr": 3,
+"cytat": "naprawdę ręce mi opadają."
+},
+{
+"id": 76,
+"data": "2026-06-11",
+"nr": 31,
+"cytat": "Koniec, kropka."
+},
+{
+"id": 263,
+"data": "2026-04-28",
+"nr": 129,
+"cytat": "Trudno, my to w Sejmie zniesiemy."
+},
+{
+"id": 400,
+"data": "2023-12-12",
+"nr": 3,
+"cytat": "Zobaczycie to za 4 lata, przyznacie mi rację."
+},
+{
+"id": 317,
+"data": "2023-11-28",
+"nr": 54,
+"cytat": "Taka jest prawda."
+},
+{
+"id": 90,
+"data": "2026-10-08",
+"nr": 214,
+"cytat": "To szaleństwo musi się skończyć."
+},
+{
+"id": 246,
+"data": "2026-11-17",
+"nr": 147,
+"cytat": "Niestety nie udało wam się to."
+},
+{
+"id": 128,
+"data": "2026-04-30",
+"nr": 20,
+"cytat": "Czas mi się skończył."
+},
+{
+"id": 200,
+"data": "2024-10-01",
+"nr": 18,
+"cytat": "Jeszcze ostatnie słowo, panie marszałku."
+},
+{
+"id": 388,
+"data": "2025-04-03",
+"nr": 70,
+"cytat": "Rachunek dość zaskakujący w stosunku do poprzednich."
+},
+{
+"id": 183,
+"data": "2023-11-29",
+"nr": 136,
+"cytat": "I tak to się niestety musiało skończyć."
+},
+{
+"id": 241,
+"data": "2024-02-22",
+"nr": 89,
+"cytat": "Skończyła się taśma."
+},
+{
+"id": 337,
+"data": "2025-05-20",
+"nr": 111,
+"cytat": "Na pytania szczegółowe odpowiemy na piśmie."
+},
+{
+"id": 174,
+"data": "2026-09-18",
+"nr": 20,
+"cytat": "Naprawdę dajcie spokój."
+},
+{
+"id": 456,
+"data": "2025-02-20",
+"nr": 182,
+"cytat": "Donald Tusk pójdzie siedzieć, zobaczycie."
+},
+{
+"id": 148,
+"data": "2025-03-20",
+"nr": 124,
+"cytat": "Ale jak się okazało, tylko mi się wydawało."
+},
+{
+"id": 97,
+"data": "2025-04-02",
+"nr": 7,
+"cytat": "Mów mi ˝wuju˝, Jarku."
+},
+{
+"id": 58,
+"data": "2023-12-11",
+"nr": 121,
+"cytat": "Pamiętajcie o tym."
+},
+{
+"id": 162,
+"data": "2026-04-14",
+"nr": 8,
+"cytat": "Jeszcze nie ma pani marszałek, tak."
+},
+{
+"id": 106,
+"data": "2024-03-20",
+"nr": 92,
+"cytat": "Proszę mi pozwolić dokończyć."
+},
+{
+"id": 321,
+"data": "2026-12-04",
+"nr": 15,
+"cytat": "Na koniec na wszystko tobie odpowiem."
+},
+{
+"id": 68,
+"data": "2026-05-15",
+"nr": 18,
+"cytat": "10 lat więzienia i do widzenia."
+},
+{
+"id": 387,
+"data": "2025-05-21",
+"nr": 211,
+"cytat": "Szkoda, że nie ma odpowiedzialności za słowa."
+},
+{
+"id": 326,
+"data": "2026-09-15",
+"nr": 110,
+"cytat": "Ale daremny żal i próżny trud."
+},
+{
+"id": 371,
+"data": "2025-07-09",
+"nr": 240,
+"cytat": "Ale ja jeszcze nie skończyłem o Mercosurze."
+},
+{
+"id": 86,
+"data": "2026-03-12",
+"nr": 113,
+"cytat": "Naprawdę ręce opadają."
+},
+{
+"id": 381,
+"data": "2024-01-17",
+"nr": 87,
+"cytat": "Odpowiecie za to."
+},
+{
+"id": 205,
+"data": "2025-12-03",
+"nr": 77,
+"cytat": "Dramat."
+},
+{
+"id": 231,
+"data": "2026-11-18",
+"nr": 101,
+"cytat": "Już kończę, ostatnie pół minuty."
+},
+{
+"id": 256,
+"data": "2024-05-09",
+"nr": 39,
+"cytat": "Na razie jakichś specjalnych osiągnięć nie widać."
+},
+{
+"id": 459,
+"data": "2024-02-22",
+"nr": 13,
+"cytat": "Na razie bardzo dziękuję, panie marszałku."
+},
+{
+"id": 392,
+"data": "2023-11-22",
+"nr": 48,
+"cytat": "Jezus Maria!"
+},
+{
+"id": 249,
+"data": "2026-07-01",
+"nr": 217,
+"cytat": "No, dajcie spokój w ogóle."
+},
+{
+"id": 59,
+"data": "2023-11-29",
+"nr": 138,
+"cytat": "No litości."
+},
+{
+"id": 156,
+"data": "2023-11-29",
+"nr": 113,
+"cytat": "Proszę mnie nie oceniać, grzesznego katolika."
+},
+{
+"id": 218,
+"data": "2023-12-07",
+"nr": 62,
+"cytat": "Tak, rozliczymy was."
+},
+{
+"id": 177,
+"data": "2024-02-09",
+"nr": 82,
+"cytat": "Do zobaczenia na marszach równości."
+},
+{
+"id": 33,
+"data": "2025-03-07",
+"nr": 115,
+"cytat": "No litości."
+},
+{
+"id": 483,
+"data": "2025-12-19",
+"nr": 95,
+"cytat": "Proszę mi nie przerywać."
+},
+{
+"id": 119,
+"data": "2026-02-13",
+"nr": 51,
+"cytat": "Panie marszałku, jeszcze sekundkę."
+},
+{
+"id": 270,
+"data": "2025-04-04",
+"nr": 42,
+"cytat": "Panie marszałku, jeszcze minutka."
+},
+{
+"id": 118,
+"data": "2026-07-01",
+"nr": 154,
+"cytat": "Z mojej strony to wszystko."
+},
+{
+"id": 117,
+"data": "2023-11-28",
+"nr": 67,
+"cytat": "Dramat."
+},
+{
+"id": 141,
+"data": "2026-07-30",
+"nr": 228,
+"cytat": "I tyle."
+},
+{
+"id": 435,
+"data": "2026-12-01",
+"nr": 5,
+"cytat": "Szok."
+},
+{
+"id": 421,
+"data": "2025-01-24",
+"nr": 122,
+"cytat": "Więc do zobaczenia w najbliższą niedzielę."
+},
+{
+"id": 274,
+"data": "2026-01-21",
+"nr": 206,
+"cytat": "Chyba to wszystko."
+},
+{
+"id": 449,
+"data": "2024-12-04",
+"nr": 12,
+"cytat": "Jeszcze nie skończyłem."
+},
+{
+"id": 378,
+"data": "2025-06-11",
+"nr": 50,
+"cytat": "To hańba!"
+},
+{
+"id": 63,
+"data": "2026-12-03",
+"nr": 98,
+"cytat": "Zapamiętajcie to."
+},
+{
+"id": 13,
+"data": "2025-12-04",
+"nr": 29,
+"cytat": "Trudno."
+},
+{
+"id": 276,
+"data": "2024-04-24",
+"nr": 35,
+"cytat": "Tak wom powiem na koniec."
+},
+{
+"id": 439,
+"data": "2024-11-08",
+"nr": 240,
+"cytat": "Ja tylko krótko."
+},
+{
+"id": 130,
+"data": "2024-12-19",
+"nr": 29,
+"cytat": "Litości."
+},
+{
+"id": 460,
+"data": "2026-09-02",
+"nr": 14,
+"cytat": "Tak, my rządzimy i dlatego rozliczymy tę aferę."
+},
+{
+"id": 419,
+"data": "2026-05-12",
+"nr": 92,
+"cytat": "I koniec."
+},
+{
+"id": 402,
+"data": "2026-09-02",
+"nr": 166,
+"cytat": "Oczywiście nie zdążyłam z większością swojego wystąpienia."
+},
+{
+"id": 283,
+"data": "2026-12-04",
+"nr": 7,
+"cytat": "Zbyszku, to nie koniec."
+},
+{
+"id": 230,
+"data": "2025-07-08",
+"nr": 263,
+"cytat": "Zapamiętajcie to sobie."
+},
+{
+"id": 445,
+"data": "2026-09-15",
+"nr": 30,
+"cytat": "Ojej."
+},
+{
+"id": 139,
+"data": "2024-12-05",
+"nr": 212,
+"cytat": "Dajcie spokój, ludzie."
+},
+{
+"id": 360,
+"data": "2026-07-29",
+"nr": 244,
+"cytat": "Jeżeli nie, to trudno."
+},
+{
+"id": 20,
+"data": "2024-05-22",
+"nr": 11,
+"cytat": "Rzeczywiście to jest hańba."
+},
+{
+"id": 2,
+"data": "2025-03-19",
+"nr": 156,
+"cytat": "Koniec."
+},
+{
+"id": 389,
+"data": "2023-12-06",
+"nr": 126,
+"cytat": "Szkoda czasu."
+},
+{
+"id": 282,
+"data": "2023-11-22",
+"nr": 34,
+"cytat": "Ale to już jest koniec."
+},
+{
+"id": 340,
+"data": "2025-11-19",
+"nr": 188,
+"cytat": "Do zobaczenia w Białymstoku."
+},
+{
+"id": 91,
+"data": "2024-04-26",
+"nr": 29,
+"cytat": "Do widzenia."
+},
+{
+"id": 240,
+"data": "2024-12-05",
+"nr": 176,
+"cytat": "Tak że, panie Bodnar, do zobaczenia w sądzie."
+},
+{
+"id": 74,
+"data": "2024-07-24",
+"nr": 66,
+"cytat": "Jak zwykle zabrakło czasu, wyobraźni."
+},
+{
+"id": 426,
+"data": "2024-01-26",
+"nr": 101,
+"cytat": "To nie jest koniec."
+},
+{
+"id": 250,
+"data": "2024-01-25",
+"nr": 167,
+"cytat": "O zgrozo, tak nie wolno, to jest nieuczciwe."
+},
+{
+"id": 221,
+"data": "2026-01-22",
+"nr": 69,
+"cytat": "Do widzenia."
+},
+{
+"id": 480,
+"data": "2025-11-20",
+"nr": 113,
+"cytat": "po prostu brak słów."
+},
+{
+"id": 220,
+"data": "2024-11-19",
+"nr": 163,
+"cytat": "Do widzenia."
+},
+{
+"id": 272,
+"data": "2026-09-02",
+"nr": 231,
+"cytat": "Przepraszam, ale nie zdążyłam powiedzieć wszystkiego."
+},
+{
+"id": 489,
+"data": "2025-11-18",
+"nr": 203,
+"cytat": "Nie mam pytań."
+},
+{
+"id": 209,
+"data": "2024-06-27",
+"nr": 55,
+"cytat": "Ale cóż, trudno."
+},
+{
+"id": 236,
+"data": "2026-11-06",
+"nr": 194,
+"cytat": "To na razie tyle."
+},
+{
+"id": 372,
+"data": "2025-11-20",
+"nr": 285,
+"cytat": "Panie ministrze, ja nie mam pytań."
+},
+{
+"id": 157,
+"data": "2024-04-24",
+"nr": 140,
+"cytat": "Ale to już koniec."
+},
+{
+"id": 259,
+"data": "2025-02-20",
+"nr": 239,
+"cytat": "Dziękuję i dobranoc."
+},
+{
+"id": 51,
+"data": "2026-12-01",
+"nr": 6,
+"cytat": "Dziękuję, dobranoc."
+},
+{
+"id": 180,
+"data": "2025-03-05",
+"nr": 104,
+"cytat": "Wkrótce wrócimy, pamiętajcie o tym."
+},
+{
+"id": 478,
+"data": "2025-03-05",
+"nr": 100,
+"cytat": "Słuchajcie, zapłacicie za to, coście zrobili, spokojnie."
+},
+{
+"id": 417,
+"data": "2026-10-20",
+"nr": 131,
+"cytat": "To może wrócę za chwilę, dobrze?"
+},
+{
+"id": 44,
+"data": "2024-01-26",
+"nr": 74,
+"cytat": "Trudno."
+},
+{
+"id": 254,
+"data": "2024-12-20",
+"nr": 59,
+"cytat": "Do zobaczenia w 2025 r."
+},
+{
+"id": 485,
+"data": "2025-09-24",
+"nr": 257,
+"cytat": "Już kończę, już kończę, naprawdę."
+},
+{
+"id": 468,
+"data": "2026-06-17",
+"nr": 73,
+"cytat": "Przepraszam, jeszcze chwilunia."
+},
+{
+"id": 293,
+"data": "2026-06-10",
+"nr": 261,
+"cytat": "I dlatego przegraliście."
+},
+{
+"id": 208,
+"data": "2025-09-25",
+"nr": 292,
+"cytat": "No litości."
+},
+{
+"id": 145,
+"data": "2026-09-04",
+"nr": 122,
+"cytat": "Ojej, jak wysoko."
+},
+{
+"id": 18,
+"data": "2025-05-08",
+"nr": 116,
+"cytat": "Dlatego przegraliśmy."
+},
+{
+"id": 352,
+"data": "2024-12-18",
+"nr": 110,
+"cytat": "I to był koniec."
+},
+{
+"id": 427,
+"data": "2026-12-02",
+"nr": 169,
+"cytat": "Koniec, kropka."
+},
+{
+"id": 104,
+"data": "2024-07-23",
+"nr": 226,
+"cytat": "Koniec i kropka."
+},
+{
+"id": 287,
+"data": "2026-10-07",
+"nr": 84,
+"cytat": "Zaraz wrócę."
+},
+{
+"id": 239,
+"data": "2023-12-12",
+"nr": 244,
+"cytat": "Dobranoc, panie marszałku."
+},
+{
+"id": 19,
+"data": "2025-07-24",
+"nr": 21,
+"cytat": "To już jest koniec."
+},
+{
+"id": 137,
+"data": "2024-09-26",
+"nr": 191,
+"cytat": "Przegraliście to głosowanie."
+},
+{
+"id": 322,
+"data": "2026-02-12",
+"nr": 367,
+"cytat": "Darzbór i dobranoc."
+},
+{
+"id": 153,
+"data": "2025-04-03",
+"nr": 317,
+"cytat": "Dobranoc, Polsko."
+},
+{
+"id": 405,
+"data": "2026-10-21",
+"nr": 35,
+"cytat": "No i tyle."
+},
+{
+"id": 262,
+"data": "2024-12-19",
+"nr": 43,
+"cytat": "Ludzie, ręce opadają."
+},
+{
+"id": 175,
+"data": "2025-07-25",
+"nr": 190,
+"cytat": "Dobrze, już kończę, skracam."
+},
+{
+"id": 399,
+"data": "2026-09-15",
+"nr": 142,
+"cytat": "Przepraszam, spóźnione, więc trudno."
+},
+{
+"id": 165,
+"data": "2025-02-05",
+"nr": 196,
+"cytat": "Wolna Polska jeszcze wróci."
+},
+{
+"id": 488,
+"data": "2025-08-05",
+"nr": 155,
+"cytat": "Do zobaczenia."
+}
+]
